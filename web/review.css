@@ -1,0 +1,208 @@
+/* Compare an incoming file with the project still open on the canvas. */
+dialog:has(#projectReview) {
+  width: min(910px, 96vw);
+  max-width: 96vw;
+  max-height: 96dvh;
+  padding: 16px 22px;
+}
+dialog:has(#projectReview) #dialogBody {
+  padding-top: 5px;
+}
+#projectReview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.changeSummary,
+.changeNav,
+.changeFooter,
+#changeCounts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.changeSummary {
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: var(--small);
+}
+#incomingName {
+  direction: rtl;
+  text-align: left;
+  unicode-bidi: plaintext;
+}
+#changeCounts {
+  gap: 14px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+#changeCounts b {
+  color: var(--ink);
+  font-size: var(--body);
+}
+#changeCounts .danger b {
+  color: var(--bad);
+}
+.changeNav {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.changeNav select {
+  width: min(355px, 65%);
+  font-weight: 640;
+  height: 35px;
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 0 8px;
+  cursor: pointer;
+}
+.changeNav strong {
+  overflow-wrap: anywhere;
+}
+.changeNav button {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+#reviewPosition {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: var(--small);
+  white-space: nowrap;
+}
+.changeProofs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.changeProofs figure {
+  margin: 0;
+  background: var(--board);
+  border-radius: var(--r);
+  padding: 8px 12px 16px;
+  display: grid;
+  row-gap: 9px;
+}
+.changeProofs figcaption {
+  font-size: var(--small);
+  font-weight: 670;
+  text-align: center;
+}
+.changeProofs figure + figure figcaption {
+  color: var(--action);
+}
+.changeProofs figure > div {
+  display: grid;
+  place-items: center;
+  height: clamp(160px, calc(94dvh - 335px), 465px);
+  color: var(--muted);
+  font-size: var(--small);
+}
+.changeProofs img {
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  max-height: clamp(160px, calc(94dvh - 335px), 465px);
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 5px #211f2710);
+}
+#changeDetails,
+.changeInfo {
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  max-height: 4.6em;
+  overflow: auto;
+}
+#changeDetails {
+  text-align: center;
+  font-weight: 620;
+}
+.changeFooter {
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+.changeFooter p {
+  flex: 1;
+  max-width: 380px;
+  margin-right: auto;
+}
+.changeFooter button {
+  min-height: 38px;
+}
+@media (max-width: 720px) {
+  dialog:has(#projectReview) {
+    padding: 12px;
+  }
+  #projectReview {
+    gap: 10px;
+  }
+  .changeFooter {
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: space-between;
+    padding-top: 9px;
+  }
+  .changeFooter p {
+    flex-basis: 100%;
+    max-width: none;
+    margin-bottom: 4px;
+  }
+  .changeFooter button {
+    min-height: 44px;
+    font-size: 12px;
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .changeSummary {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  #changeCounts {
+    flex-shrink: 1;
+    column-gap: 10px;
+    row-gap: 2px;
+  }
+  .changeNav {
+    padding-top: 10px;
+    gap: 4px;
+  }
+  .changeNav select {
+    flex: 1;
+    height: 42px;
+    max-width: 100%;
+  }
+  .changeNav button {
+    min-height: 42px;
+    min-width: 42px;
+  }
+  .changeProofs {
+    gap: 6px;
+  }
+  .changeProofs figure {
+    padding: 6px 5px 9px;
+    row-gap: 5px;
+  }
+  .changeProofs figure > div {
+    height: clamp(132px, 41dvh, 69vw);
+  }
+  .changeProofs img {
+    max-height: clamp(132px, 41dvh, 69vw);
+  }
+  #reviewPosition {
+    margin: 0 3px;
+  }
+}
+@media (max-width: 405px) {
+  .changeFooter .icon {
+    display: none;
+  }
+  .changeFooter button {
+    min-width: 0;
+    padding: 0 6px;
+  }
+  .changeNav select {
+    font-size: 13px;
+  }
+}

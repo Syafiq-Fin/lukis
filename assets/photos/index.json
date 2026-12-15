@@ -1,0 +1,122 @@
+[
+  {
+    "id": "mist",
+    "name": "Mist over pines",
+    "tags": "mountains mist forest trees fog dawn pink white landscape calm nature",
+    "file": "mist.jpg",
+    "author": "James Bloedel",
+    "source": "https://commons.wikimedia.org/wiki/File:Misty_Mountains_(Unsplash_zR40wedS1aQ).jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": "latte",
+    "name": "Morning latte",
+    "tags": "coffee cup latte espresso art cafe foam brown wood food drink kopi",
+    "file": "latte.jpg",
+    "author": "Brigitte Tohm",
+    "source": "https://commons.wikimedia.org/wiki/File:Foamy_latte_art_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": "bauhaus",
+    "name": "White arches",
+    "tags": "architecture building geometric facade sky blue white minimal bauhaus",
+    "file": "bauhaus.jpg",
+    "author": "Samuel Zeller",
+    "source": "https://commons.wikimedia.org/wiki/File:White_Bauhaus_architecture_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": "rubber",
+    "name": "Green foliage",
+    "tags": "green botanical plants greenery foliage minimal leaves white garden",
+    "file": "rubber.jpg",
+    "author": "Scott Webb",
+    "source": "https://commons.wikimedia.org/wiki/File:Green_plants_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": "sand",
+    "name": "Sand in folds",
+    "tags": "ochre golden brown sand desert dunes pattern texture abstract landscape",
+    "file": "sand.jpg",
+    "author": "Lee Miller",
+    "source": "https://commons.wikimedia.org/wiki/File:Artsy_Sand_Dunes_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": "vase",
+    "name": "Afternoon bloom",
+    "tags": "pink bouquet light shadows still life flowers vase minimal romantic interiors",
+    "file": "vase.jpg",
+    "author": "Kristina M M",
+    "source": "https://commons.wikimedia.org/wiki/File:Modest_pink_flowers_in_a_vase_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": "surf",
+    "name": "Cold surf",
+    "tags": "blue sea surf wave beach ocean water foam coast nature breaking waves",
+    "file": "surf.jpg",
+    "author": "Ahmed Radwan",
+    "source": "https://commons.wikimedia.org/wiki/File:Ice_blue_waves_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": "tropics",
+    "name": "Fruit market",
+    "tags": "tropical food still life pineapple watermelon melon fruit turquoise blue yellow",
+    "file": "tropics.jpg",
+    "author": "Pumpkins",
+    "source": "https://commons.wikimedia.org/wiki/File:Fruit_collection_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": "summit",
+    "name": "Summit in cloud",
+    "tags": "mountain peak rock fog minimal black white grey sky landscape monochrome outdoor",
+    "file": "summit.jpg",
+    "author": "Fabian Irsara",
+    "source": "https://commons.wikimedia.org/wiki/File:Misty_Mountainside_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": "dusk",
+    "name": "Last light",
+    "tags": "sunset sky purple red orange gradient horizon dusk hills silhouette nature",
+    "file": "dusk.jpg",
+    "author": "Austin Schmid",
+    "source": "https://commons.wikimedia.org/wiki/File:Purple_and_Pink_sky_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": "pineapple",
+    "name": "Solo pineapple",
+    "tags": "pineapple fruit yellow tropical white minimal clean studio food",
+    "file": "pineapple.jpg",
+    "author": "Julien Pianetti",
+    "source": "https://commons.wikimedia.org/wiki/File:Pineapple_on_white_table.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": "honey",
+    "name": "Citrus and amber",
+    "tags": "mandarin orange fruit glass jar still life food citrus clementine black amber",
+    "file": "honey.jpg",
+    "author": "Roberta Sorge",
+    "source": "https://commons.wikimedia.org/wiki/File:Orange_unsplash.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+]

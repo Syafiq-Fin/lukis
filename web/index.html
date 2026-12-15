@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; img-src data: blob:; style-src 'unsafe-inline'; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Lukis · Kopi Club</title>
+<style>__CSS__</style></head><body>
+<header>
+ <div class="logo"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M2 22 12 4a7 7 0 0 1 12 7l-9 15A7 7 0 1 1 2 22ZM17 30l8-14c3-5 12-1 9 5l-4 8Q26 35 17 30Z"/></svg>Lukis</div>
+ <i class="line"></i><button id="project" class="project" aria-label="Project menu"><span id="projectName">Kopi Club</span><i data-icon="down"></i></button>
+ <div id="status" role="status"></div>
+ <i class="line wide"></i>
+ <button id="undo" title="Undo (Ctrl/⌘ Z)" aria-label="Undo" data-icon="undo"></button><button id="redo" title="Redo (Ctrl/⌘ Shift Z)" aria-label="Redo" data-icon="redo"></button>
+ <span class="spacer"></span>
+ <button id="commands" aria-label="Search actions and assets"><i data-icon="search"></i><span>Quick actions</span><kbd id="cmdHint">⌘ K</kbd></button>
+ <span class="spacer wide"></span>
+ <button id="createDesign" title="Create a new artboard" aria-label="New design"><i data-icon="plus"></i><span>New design</span></button>
+ <i class="line wide"></i>
+ <button id="preview" title="Preview (P)" aria-label="Preview" data-icon="play"></button>
+ <button id="save" title="Save project to file (Ctrl/⌘ S)" aria-label="Save project"><i data-icon="save"></i><span>Save</span></button>
+ <button class="primary" id="export"><i data-icon="download"></i>Export</button>
+</header>
+<main>
+ <aside id="left" aria-label="Library">
+ <nav id="rail" aria-label="Library sections"></nav>
+ <div id="catalog"></div>
+ <div id="productPanel" hidden>
+  <div class="sideHead"><h2>Products <span id="count"></span></h2><div class="spacer"></div><button id="closeProducts" title="Collapse library" aria-label="Collapse library" data-icon="sidebar"></button><button id="newProduct" aria-label="Add product" title="Add product" data-icon="plus"></button></div>
+  <div class="search"><i data-icon="search"></i><input type="search" id="search" aria-label="Search products" placeholder="Search products"></div>
+  <div id="products"></div>
+  <div class="import"><button id="import" class="border"><i data-icon="upload"></i>Import CSV</button></div></div>
+ </aside>
+
+ <section id="desk" aria-label="Design workspace">
+  <div id="viewport" aria-label="Infinite canvas">
+    <div id="neighbors"></div>
+    <div id="holder"><div id="caption"></div><div id="poster"></div><div id="hit"></div><div id="guides"></div></div>
+  </div>
+  <div id="canvasBar">
+    <div id="mobileForms" class="mobile"></div>
+    <button id="overview" title="See all designs (Shift 1)" aria-label="Fit all artboards"><i data-icon="grid"></i><span>Overview</span></button>
+    <div class="zoom"><button data-icon="minus" title="Zoom out" aria-label="Zoom out" id="less"></button><button id="fit" title="Fit current design (0)"></button><button data-icon="plus" aria-label="Zoom in" title="Zoom in" id="more"></button><button id="zoomMenu" aria-label="Zoom and view options" title="View options" data-icon="down"></button></div>
+    <button id="focusMode" title="Hide panels (Shift F)" aria-label="Toggle panels" data-icon="expand"></button>
+  </div>
+  <div class="tools" aria-label="Tools">
+   <button id="openLeft" class="mobile" aria-label="Library"><i data-icon="library"></i><span>Assets</span></button>
+   <button id="select" data-icon="pointer" aria-label="Select" title="Select (V)"></button><button id="pan" data-icon="hand" aria-label="Pan canvas" title="Pan (H or Space)"></button>
+   <i class="line"></i>
+   <button id="text" aria-label="Add text" title="Add text (T)"><i data-icon="text"></i><span>Text</span></button>
+   <button id="rect" data-icon="rect" aria-label="Add rectangle" title="Rectangle (R)"></button>
+   <button id="ellipse" data-icon="ellipse" aria-label="Add ellipse" title="Ellipse (O)"></button>
+   <button id="mobileShape" class="mobile" aria-label="Shapes"><i data-icon="shapes"></i><span>Shapes</span></button>
+   <button id="photo" aria-label="Add image" title="Upload an image"><i data-icon="photo"></i><span>Upload</span></button>
+   <i class="line"></i>
+   <button id="snap" data-icon="magnet" aria-label="Snap to objects and guides" title="Snap (S) · Hold Alt to suspend"></button>
+   <button id="showLayers" data-icon="layers" aria-label="Show layers" title="Layers"></button>
+   <button id="openRight" class="mobile" aria-label="Design properties"><i data-icon="options"></i><span>Design</span></button>
+  </div>
+  <div id="onObject" hidden role="group" aria-label="Selection actions"></div>
+  <div id="viewMenu" hidden></div>
+  <div id="formats" class="seg"></div>
+  <button class="mobile" id="touchHelp" aria-label="Keyboard shortcuts" data-icon="help"></button>
+  <div id="measure" hidden></div>
+ </section>
+ <aside id="right" aria-label="Inspector">
+  <div class="tabs"><button id="tabDesign">Design</button><button id="tabLayers">Layers</button><button aria-label="Close inspector" class="mobile" data-icon="close" id="closeRight"></button><button id="toggleRight" class="wide" title="Collapse inspector" aria-label="Collapse inspector" data-icon="panel"></button></div>
+  <div id="panel"></div>
+ </aside>
+ <div id="shade"></div>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogHead"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close" data-icon="close"></button></div><div id="dialogBody"></div></dialog>
+<div id="toast" role="status"></div>
+<input type="file" id="reviewFile" accept=".lukis" hidden>
+<input type="file" id="csv" accept=".csv,text/csv" hidden><input type="file" id="open" accept=".lukis,.json" hidden><input id="replaceImage" type="file" accept="image/png,image/jpeg,image/webp" hidden><input id="image" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<div id="boot" role="status">Opening Lukis…</div>
+<script>const wasm64="__WASM__",sample=__SAMPLE__;
+__SCRIPT__</script>
+</body></html>

@@ -1,0 +1,163 @@
+dialog:has(#photoTools) {
+  width: min(940px, 96vw);
+  max-width: 96vw;
+  max-height: 96dvh;
+}
+#photoTools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(272px, 31%);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--l) var(--xl);
+  height: min(648px, calc(94dvh - 104px));
+  min-width: 0;
+}
+#photoTools .ptStage {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--m);
+}
+#photoTools .ptViewport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--rr);
+  border: 1px solid var(--line);
+  background: repeating-conic-gradient(var(--cool) 0% 25%, var(--paper) 25% 50%) 0/24px 24px;
+  container-type: size;
+  padding: var(--l);
+}
+#photoPreview {
+  max-width: 100%;
+  max-height: 100%;
+  width: min(100cqw, calc(100cqh * var(--pt-aspect, 1)));
+  height: auto;
+  box-shadow: var(--shadow);
+  touch-action: none;
+  user-select: none;
+}
+#photoPreview.ptMovable {
+  cursor: grab;
+}
+#photoPreview.ptMovable:active {
+  cursor: grabbing;
+}
+#photoHint {
+  color: var(--muted);
+  margin: 0;
+  text-align: center;
+  font-size: var(--small);
+}
+#photoTools .ptOptions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--s);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 4px 4px;
+  min-height: 0;
+}
+#photoTools .ptTop,
+#photoTools .ptRow,
+#photoTools .ptFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s);
+}
+#photoTools .ptTop:not(:first-child) {
+  border-top: 1px solid var(--line);
+  padding-top: 4px;
+}
+#photoTools h3 {
+  margin: 0;
+  font-size: var(--body);
+  font-weight: 740;
+}
+#photoTools select {
+  width: 100%;
+  min-height: var(--tap);
+}
+#photoTools .ptOptions button {
+  font-size: var(--small);
+  padding-inline: 5px;
+  min-width: 0;
+}
+#photoTools .ptRow button {
+  flex: 1 0 auto;
+  border-color: var(--line);
+}
+#photoTools .ptRow button[aria-pressed='true'] {
+  border-color: var(--action);
+  color: var(--action);
+  background: var(--soft);
+}
+#photoCenter {
+  color: var(--action);
+}
+#photoTools .ptRange {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  font-weight: 580;
+  font-size: var(--small);
+}
+#photoTools output,
+#photoPixels {
+  color: var(--muted);
+  font-size: var(--small);
+  font-variant-numeric: tabular-nums;
+}
+#photoTools input[type='range'] {
+  grid-column: 1/-1;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-height: 26px;
+  height: 26px;
+  cursor: pointer;
+  accent-color: var(--action);
+}
+#photoTools .ptFoot {
+  grid-column: 1/-1;
+  padding-top: var(--m);
+  border-top: 1px solid var(--line);
+}
+#photoReset {
+  margin-right: auto;
+}
+#photoApply {
+  min-width: 96px;
+}
+@media (pointer: coarse) {
+  #photoTools input[type='range'] {
+    height: 44px;
+  }
+}
+@media (max-width: 650px) {
+  dialog:has(#photoTools) {
+    padding: var(--m);
+  }
+  #photoTools {
+    height: calc(96dvh - 86px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 38%) minmax(0, 1fr) auto;
+    gap: var(--s);
+  }
+  #photoTools .ptStage {
+    gap: var(--s);
+  }
+  #photoTools .ptViewport {
+    padding: var(--s);
+  }
+  #photoTools .ptRow {
+    gap: 4px;
+  }
+  #photoTools .ptFoot {
+    padding-top: var(--s);
+  }
+}
