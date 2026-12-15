@@ -7,6 +7,7 @@ const icons = {
   toolbox:'M3 5h10v9H3ZM3 18h10M17 3v9m-4-5h8m-4 8v5',
   device:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm3 17h4',
   outlet:'M5 9v11h14V9M2 9l2-6h16l2 6q-3 5-7 0-3 5-6 0-4 5-7 0Zm7 11v-6h6v6',
+  dither: 'M3 3h2v2H3zM11 3h2v2h-2zM19 3h2v2h-2zM7 8h2v2H7zM15 8h2v2h-2zM3 13h2v2H3zM11 13h2v2h-2zM19 13h2v2h-2zM7 18h2v2H7zM15 18h2v2h-2z',
   paletteKit:'M3 4h7v7H3Zm11 0h7v7h-7zM3 15h7v6H3zm10 6 4-6 5 6Z',
   sidebar: 'M3 5h18v14H3ZM10 5v14m7-10-3 3 3 3',
   panel: 'M3 5h18v14H3ZM14 5v14M7 9l3 3-3 3',
@@ -50,6 +51,7 @@ const icons = {
   down: 'm6 9 6 6 6-6',
   plus: 'M5 12h14M12 5v14',
   minus: 'M5 12h14',
+  pipette: 'm14 6 4-4a2.83 2.83 0 0 1 4 4l-4 4m-6-6 8 8M13 5l-1.5 1.5 6 6L19 11M12.5 7.5 3 17v2l-1 3 3-1h2l9.5-9.5',
   close: 'm6 6 12 12M6 18 18 6',
   save: 'M5 3h11l5 5v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5q0-2 2-2ZM8 3v6h8V3M7 21v-8h10v8',
   undo: 'M4 11h10a6 6 0 0 1 0 12H8M9 6l-5 5 5 5',
@@ -93,6 +95,7 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const enc = new TextEncoder(),
   dec = new TextDecoder();
 let wasm,
+  wasmModule,
   doc,
   sku,
   lang = 'en',
@@ -133,6 +136,13 @@ function call(req) {
   const response = JSON.parse(raw);
   if ('Err' in response) throw Error(response.Err);
   return response.Ok;
+}
+// Reuse the same dots as #boot. Update only the text node as counts advance,
+// so the wave continues and a normal textContent assignment ends it.
+const waitDots = document.querySelector('#boot .waitDots').cloneNode(true);
+function busyText(el, text) {
+  if (el.lastElementChild?.classList.contains('waitDots')) el.firstChild.data = text;
+  else el.replaceChildren(text, waitDots.cloneNode(true));
 }
 function toast(text) {
   clearTimeout(toastTimer);
@@ -179,33 +189,12 @@ function fresh(products) {
 // Never overwrite an unreadable autosave with the demo on startup.
 const rescueKey = 'lukis.unreadable.1';
 let rescueDraft = null, pauseAutosave = false;
-function save() {
-  let ok = true;
-  let warning = 'Local storage is full. Use Save project to keep your work.';
-  const warn = $('status').classList.contains('unsaved');
-  try {
-    if (pauseAutosave) throw Error('Autosave paused. Open Project to download the unreadable draft.');
-    versionCheckSave();
-    localStorage.setItem('lukis.v3', serializeProject());
-    versionSaved();
-  } catch (e) {
-    if (pauseAutosave || e?.message?.startsWith('Newer work')) warning = e.message;
-    ok = false;
-  }
-  $('status').classList.toggle('unsaved', !ok);
-  if (!ok && (!warn || $('status').title !== warning)) toast(warning);
-  $('status').innerHTML = ok ? icon('check') + '<span>Saved locally</span>' : 'Save to file';
-  $('status').title = ok
-    ? 'Saved in this browser. Save a project file to keep a portable copy.'
-    : warning;
-  $('undo').disabled = !undo.length;
-  $('redo').disabled = !redo.length;
-}
 function snapshot() {
   return { json: JSON.stringify(doc), sku, lang, size, historyRef: versionIdentity() };
 }
 function restore(x) {
   doc = JSON.parse(x.json);
+  setProjectChars(x.json.length);
   versionRecall(x.historyRef);
   sku = x.sku;
   lang = x.lang;
@@ -230,12 +219,8 @@ function edit(fn, what = 'all') {
       draw();
       return;
     }
-    undo.push(before);
-    while (
-      undo.length > 50 ||
-      (undo.length > 2 && undo.reduce((n, x) => n + x.json.length, 0) > 20000000)
-    )
-      undo.shift();
+    pushHistory(undo, before);
+    setProjectChars(next.length);
     redo = [];
     invalidate();
     save();
@@ -245,19 +230,10 @@ function edit(fn, what = 'all') {
     error(e);
   }
 }
-function changeLayer(fn, what = 'all') {
-  edit(() => {
-    const s = changeScene();
-    fn(
-      s.layers.find((l) => l.id === selected),
-      s,
-    );
-    delete doc.approved[key()];
-  }, what);
-}
 function historyStep(src, dst) {
+  if (src.at(-1)?.pages) return pageHistory(src, dst);
   if (src.length) {
-    dst.push(snapshot());
+    pushHistory(dst, snapshot());
     restore(src.pop());
     save();
   }
@@ -266,10 +242,9 @@ const thumbCache = new Map();
 function thumbnail(p) {
   const id = key(p, lang, 'portrait'),
     src = doc.scenes[id] || p;
-  const stamp = lang + JSON.stringify(src);
-  if (thumbCache.get(id)?.stamp !== stamp) {
+  if (thumbCache.get(id)?.src !== src) {
     const svg = render(design(p, lang, 'portrait'));
-    thumbCache.set(id, { stamp, url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) });
+    thumbCache.set(id, { src, url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) });
   }
   return thumbCache.get(id).url;
 }
@@ -402,17 +377,7 @@ function paint(what = 'all') {
   $('redo').disabled = !redo.length;
   if (what === 'all' || what === 'linked') productList();
   if (what !== 'field' && what !== 'linked') panel();
-  else if (what === 'linked') {
-    const count = $('reviewCount');
-    if (count)
-      count.textContent =
-        Object.keys(doc.approved).length + ' / ' + doc.products.length * 6 + ' approved';
-    if ($('approve')) $('approve').innerHTML = icon('check') + 'Approve design';
-    $('approve')?.classList.remove('approved');
-    if ($('price')) $('price').value = row().price_myr;
-    if ($('prodName')) $('prodName').value = row()['name_' + lang];
-    if ($('cta')) $('cta').value = row()['cta_' + lang];
-  }
+  else if (what === 'linked') updateLinkedFields();
   draw();
   hit();
   fit();
@@ -422,6 +387,20 @@ function paint(what = 'all') {
     tiles();
     $('tiles').scrollTop = y;
   }
+}
+function updateLinkedFields() {
+    const count = $('reviewCount');
+    if (count)
+      count.textContent =
+        Object.keys(doc.approved).length + ' / ' + doc.products.length * 6 + ' approved';
+    if ($('approve')) {
+      const approved = !!doc.approved[key()];
+      $('approve').innerHTML = icon('check') + (approved ? 'Approved · undo' : 'Approve design');
+      $('approve').classList.toggle('approved', approved);
+    }
+    if ($('price')) $('price').value = row().price_myr;
+    if ($('prodName')) $('prodName').value = row()['name_' + lang];
+    if ($('cta')) $('cta').value = row()['cta_' + lang];
 }
 const field = (id, title, v, kind = 'text') =>
   '<label>' + title + '<input id="' + id + '" type="' + kind + '" value="' + esc(v) + '"></label>';
@@ -435,17 +414,13 @@ const button = (id, txt, iconName, cls = 'border') =>
   txt +
   '</button>';
 const color = (id, title, val) =>
-  '<div class="paintField"><label for="' +
+  '<div class="paintField"><label id="' + id + 'Label" for="' +
   id +
   '">' +
   title +
-  '</label><div class="colour"><input type="color" id="' +
-  id +
-  '" aria-label="' +
-  title +
-  '" value="' +
-  esc(val) +
-  '"><input type="text" id="' +
+  '</label><div class="colour">' +
+  paintButton(id, val) +
+  '<input type="text" id="' +
   id +
   'Hex" aria-label="' +
   title +
@@ -555,15 +530,11 @@ function panelContent() {
       paint();
     }),
   );
-  const update = (k, v) =>
-    edit(() => {
-      const p = row();
-      let val = v.trim();
-      if (k === 'price_myr' && /^\d{1,6}(\.\d{1,2})?$/.test(val)) val = Number(val).toFixed(2);
-      const next = { ...p, [k]: val };
-      syncProduct(p, next);
-      doc.products[doc.products.indexOf(p)] = next;
-    }, 'linked');
+  const update = (k, v) => {
+    let val = v.trim();
+    if (k === 'price_myr' && /^\d{1,6}(\.\d{1,2})?$/.test(val)) val = Number(val).toFixed(2);
+    changeProduct({ ...row(), [k]: val }, 'linked');
+  };
   on('prodName', (v) => update('name_' + lang, v));
   on('price', (v) => update('price_myr', v));
   on('cta', (v) => update('cta_' + lang, v));
@@ -628,6 +599,7 @@ function reuse(source) {
         next.layers = copy.layers;
         next.bg = source.bg;
         next.accent = source.accent;
+        if (copy.dither) next.dither = copy.dither;
         if (overflow(next))
           throw Error('Adjust text fit before applying this layout to ' + p.sku + '.');
         if (render(next) !== render(original)) {
@@ -645,15 +617,14 @@ function syncProduct(old, p, changes = []) {
   let affected = 0;
   for (const l of langs)
     for (const z of Object.keys(SIZES)) {
-      const id = key(p, l, z),
-        next = make(p, l, z),
-        prev = make(old, l, z);
-      if (next.price === prev.price && next.cta === prev.cta && next.name === prev.name) continue;
+      if (!variantChanged(old,p,l)) continue;
+      const id = key(p, l, z), next = make(p,l,z);
       affected++;
       changes.push(id);
       delete doc.approved[id];
-      const s = doc.scenes[id];
-      if (s) {
+      if (doc.scenes[id]) {
+        const s = copyScene(doc.scenes[id]);
+        doc.scenes[id] = s;
         for (const a of s.layers) {
           if (['title', 'price', 'cta'].includes(a.id))
             a.text = next.layers.find((b) => b.id === a.id).text;
@@ -809,11 +780,7 @@ function layerPanel(l, s) {
       const p = row(),
         k = l.id === 'price' ? 'price_myr' : (l.id === 'title' ? 'name_' : 'cta_') + lang;
       if (k === 'price_myr' && /^\d{1,6}(\.\d{1,2})?$/.test(v)) v = Number(v).toFixed(2);
-      edit(() => {
-        const next = { ...p, [k]: v };
-        syncProduct(p, next);
-        doc.products[doc.products.indexOf(p)] = next;
-      });
+      changeProduct({ ...p, [k]: v }, 'all');
     });
     wireType(l);
   }
@@ -1006,6 +973,13 @@ function serializeProject() {
   return JSON.stringify({ ...doc, focus: key() });
 }
 function importProducts(products) {
+  // Row inserts, deletes and reordering need a structural edit and full validation.
+  if (products.length === doc.products.length && products.every((p,i) => p.sku === doc.products[i].sku)) {
+    const count = updateCampaign(products, 'csv');
+    if (count !== undefined && !$('modal').open)
+      toast(count + ' designs updated · ' + (products.length * 6 - count) + ' unchanged');
+    return;
+  }
   let changed = 0;
   const changes = [];
   edit(() => {
@@ -1079,10 +1053,9 @@ function projectMenu() {
       button('stayPaused', 'Keep paused', 'close'),
     );
     act('stayPaused', closeDialog);
-    act('resumeSave', () => {
+    act('resumeSave', async () => {
       pauseAutosave = false;
-      save();
-      if ($('status').classList.contains('unsaved')) pauseAutosave = true;
+      if (!(await save())) pauseAutosave = true;
       closeDialog();
     });
   });
@@ -1188,7 +1161,7 @@ function zip(files) {
   for (const [name, bytes] of files) {
     const path = enc.encode(name);
     let crc = 0xffffffff;
-    for (const b of bytes) crc = table[(crc ^ b) & 255] ^ (crc >>> 8);
+    for (let i = 0; i < bytes.length; i++) crc = table[(crc ^ bytes[i]) & 255] ^ (crc >>> 8);
     const common = [
       ...u16(20),
       ...u16(0x800),
@@ -1257,17 +1230,37 @@ function zip(files) {
     { type: 'application/zip' },
   );
 }
+// Keep startup responsive without a callback for every byte of the embedded engine.
+async function decodeWasm(data) {
+  let bytes;
+  if (Uint8Array.fromBase64) bytes = Uint8Array.fromBase64(data);
+  else {
+    const raw = atob(data);
+    bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+  }
+  if (bytes[0] !== 31 || bytes[1] !== 139) return bytes;
+  if (typeof DecompressionStream === 'undefined')
+    throw Error('Update your browser or use the uncompressed Lukis build.');
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Response(stream).arrayBuffer();
+}
 async function start() {
-  const binary = Uint8Array.from(atob(wasm64), (c) => c.charCodeAt(0));
-  wasm = (await WebAssembly.instantiate(binary, {})).instance.exports;
+  const binary = await decodeWasm(wasm64);
+  const compiled = await WebAssembly.instantiate(binary, {});
+  wasm = compiled.instance.exports;
+  wasmModule = compiled.module;
   doc = fresh(call({ op: 'csv', input: sample }));
   try {
     rescueDraft = localStorage.getItem(rescueKey);
   } catch {}
   let raw = null, unreadable = false;
   try {
-    raw = localStorage.getItem('lukis.v3');
-    if (raw !== null) doc = validate(JSON.parse(raw));
+    raw = await readAutosave();
+    if (raw !== null) {
+      doc = validate(JSON.parse(raw));
+      setProjectChars(raw.length);
+    }
   } catch {
     if (raw !== null) {
       unreadable = true;

@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Create posters and bilingual campaigns. Try Design Git, layout inspection, SVG editing and batch exports. Work offline or connect Claude or Codex through MCP.">
+<meta name="description" content="Design posters, logos and bilingual campaigns with Codex or Claude Code. Review each draft in Lukis, edit individual layers or work offline on your own.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Lukis — Open-source design studio</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="__FAVICON__">
+<style id="lukisTheme">__THEME__</style>
 <style>__STYLE__</style>
 </head>
 <body>
@@ -17,13 +18,14 @@
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
 <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10 0 6-6-6-6M14 3 10 21"/></symbol>
 <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
+<symbol id="frame" viewBox="0 0 24 24"><path d="M3 6h18M3 18h18M6 3v18M18 3v18"/></symbol>
 <symbol id="mouse" viewBox="0 0 33 36"><path d="M2 2 13 32l4-13 13-4Z" stroke="white" stroke-width="2.5" fill="currentColor"/></symbol>
 <symbol id="closed" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
 </defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="frame" id="top">
  <a class="logo" href="#top" aria-label="Lukis home"><svg><use href="#mark"/></svg>Lukis</a>
- <nav aria-label="Primary" id="nav"><a href="#studio">Studio tools</a><a href="#templates">Templates</a><a href="#mcp">Connect AI</a><a href="#faq">FAQ</a></nav>
+ <nav aria-label="Primary" id="nav"><a href="#campaign">Café demo</a><a href="#studio">Studio tools</a><a href="#templates">Templates</a><a href="#mcp">Connect AI</a><a href="#faq">FAQ</a></nav>
  <div class="navend"><a class="src" href="__REPO__"><svg><use href="#code"/></svg>__GITHUB__</a><a class="btn ink" href="__EDITOR__">Open editor <svg><use href="#link"/></svg></a>
  <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button></div>
 </header>
@@ -43,26 +45,63 @@
     <a href="__EDITOR__#template=flower-market" class="print" aria-label="Edit the Flower Market template">__MARKET__<i></i><i></i><i></i><i></i>
      <span aria-hidden="true" class="selection flower-box"><b></b><b></b><b></b><b></b></span>
      <span class="palette" aria-hidden="true"><b></b><b></b><b></b><em></em></span>
-     <span class="track" aria-hidden="true"><span class="pulse"></span><span class="cursor"><svg><use href="#mouse"/></svg><span>MCP</span></span></span>
+     <span class="track" aria-hidden="true"><span class="pulse"></span><span class="cursor"><svg><use href="#mouse"/></svg><span id="inviteCursor">AI</span></span></span>
     </a>
     <svg class="curl" viewBox="0 0 190 96" aria-hidden="true"><path d="M6 54Q59 30 94 38C142 48 105 87 71 84S5 26 80 20Q129 14 182 36" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg>
    </div>
-   <button id="motion" type="button" hidden aria-label="Pause poster animation" title="Pause poster animation">
-    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12m6-12v12" stroke-width="3"/><path d="M6 3.5 16 10 6 16.5Z" fill="currentColor"/></svg>
-   </button>
    <div class="intro">
     <div class="kicker">
      <span class="studio-label"><svg aria-hidden="true"><use href="#mark"/></svg>Open-source design studio</span>
      <a id="github-star" href="__REPO__" __HIDE_STAR__>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 3 6.2 6.9 1-5 4.85 1.2 6.85-6.1-3.2-6.1 3.2 1.2-6.85-5-4.85 6.9-1Z"/></svg>
-      Star on GitHub<span id="star-count" hidden></span>
+      <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 3 6.2 6.9 1-5 4.85 1.2 6.85-6.1-3.2-6.1 3.2 1.2-6.85-5-4.85 6.9-1Z"/></svg>
+      <span class="star-label">Star on GitHub</span>
+      <svg class="github-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>
+      <span id="star-count" hidden></span>
      </a>
     </div>
     <h1>One design.<br><em>Every</em> version.</h1>
-    <p>Create posters and campaigns. Compare edits with Design Git, catch layout issues and export in bulk.</p>
-    <div class="buttons"><a class="btn violet" href="__EDITOR__">Start designing <svg><use href="#arr"/></svg></a><a class="btn outline" href="#campaign">Brand a café <svg><use href="#down"/></svg></a></div>
-    <p class="free">Free to use <span>·</span> No account <span>·</span> Works offline</p>
+    <p>Describe a poster in chat. Watch it take shape in Lukis, then fine-tune each layer.</p>
+    <div id="inviteHome" hidden>
+     <div class="buttons">
+      <div id="inviteAgents" role="group" aria-label="Choose your assistant">
+       <button type="button" aria-pressed="true" data-agent="codex"><svg aria-hidden="true"><use href="#mouse"/></svg>Codex</button>
+       <button type="button" aria-pressed="false" data-agent="claude"><svg aria-hidden="true"><use href="#mouse"/></svg>Claude Code</button>
+      </div>
+      <button type="button" class="btn" id="copyInvite" aria-describedby="inviteHint"><svg aria-hidden="true"><use href="#icon-copy"/></svg>Copy prompt</button>
+     </div>
+     <p class="free" id="inviteHint" aria-live="polite"></p>
+    </div>
+    <div id="inviteOffline">
+     <div class="buttons"><a class="btn primary" href="https://lukis.io/editor#invite">Invite AI online <svg aria-hidden="true"><use href="#link"/></svg></a><a class="btn outline" href="#campaign">Brand a café <svg aria-hidden="true"><use href="#down"/></svg></a></div>
+     <p class="free">Free to use <span>·</span> No account <span>·</span> Edit offline</p>
+    </div>
    </div>
+ </section>
+ <section id="examples" class="frame examples" aria-labelledby="printHeading">
+  <div class="print-copy">
+   <div class="print-label">Poster examples</div>
+   <h2 id="printHeading">Pick a print.<br>Make it <em>yours.</em></h2>
+   <p>Open a poster to change the colours, edit the text or move any shape.</p>
+   <div class="print-actions">
+    <button type="button" id="shufflePrints" class="btn primary" aria-controls="prints">
+     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-4-4 4 4-4 4M3 18h2q2 0 4-3m6-6q2-3 4-3h2m-4-4 4 4-4 4"/></svg>Shuffle prints
+    </button>
+    <button type="button" id="allPrints" class="btn outline" aria-expanded="false" aria-controls="prints">
+     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>View all 8</span>
+    </button>
+   </div>
+   <span id="printStatus" class="visually-hidden" role="status"></span>
+  </div>
+  <div class="worktop" id="prints" role="group" aria-label="Editable posters">
+   <template id="printLink">
+    <div class="sample">
+     <a class="print">
+      <span class="art-label" aria-hidden="true"><svg><use href="#frame"/></svg><span></span><svg><use href="#link"/></svg></span>
+      <span class="track" aria-hidden="true"><span class="pulse"></span><span class="cursor"><svg><use href="#mouse"/></svg><span></span></span></span>
+     </a>
+    </div>
+   </template>
+  </div>
  </section>
  <section id="campaign" class="frame demo" aria-labelledby="demotitle">
   <div class="kit-heading">
@@ -87,7 +126,7 @@
    <fieldset><legend>Mascot</legend><div class="mascot-picks" id="mascots"></div></fieldset>
    <fieldset><legend>Colours</legend><div class="paint-picks" id="paint"></div></fieldset>
    <div class="mix-actions">
-    <a class="btn violet" id="createKit" href="__EDITOR__#restaurant=Kedai+Pagi&amp;mascot=bao&amp;palette=cherry">Open in editor <svg aria-hidden="true"><use href="#link"/></svg></a>
+    <a class="btn primary" id="createKit" href="__EDITOR__#restaurant=Kedai+Pagi&amp;mascot=bao&amp;palette=cherry">Open in editor <svg aria-hidden="true"><use href="#link"/></svg></a>
     <button id="mix" type="button" class="btn outline"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-4-4 4 4-4 4M3 18h2q2 0 4-3m6-6q2-3 4-3h2m-4-4 4 4-4 4"/></svg>Remix</button>
    </div>
    <span class="visually-hidden" id="kitStatus" role="status"></span>
@@ -95,7 +134,7 @@
   <dialog id="proof" aria-labelledby="proofTitle">
    <div class="proof-bar"><strong id="proofTitle"></strong><button id="dismissProof" aria-label="Close preview" type="button"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
    <div id="proofArt"></div>
-   <button id="saveProof" type="button" class="btn violet">Save PNG <svg aria-hidden="true"><use href="#down"/></svg></button>
+   <button id="saveProof" type="button" class="btn primary">Save PNG <svg aria-hidden="true"><use href="#down"/></svg></button>
    <p id="proofError" role="status" hidden></p>
   </dialog>
  </section>
@@ -110,14 +149,14 @@
  <div class="frame pair">
  <div>
    <div class="eyeline">CONNECT AI · MCP</div>
-   <h2 id="agentTitle">Ask for edits. <br><em>You decide.</em></h2>
+   <h2 id="agentTitle">Your canvas. <br><em>Your call.</em></h2>
    <div id="hostedIntro">
-     <p>Share the active page with Claude or Codex for up to 30 minutes. Allow price changes across six designs if you like. Review each proposal before applying it.</p>
-     <a class="btn mint" id="connectEditor" href="__EDITOR__#connect" target="_blank" rel="noopener">Connect AI in Lukis <svg aria-hidden="true"><use href="#link"/></svg></a>
+     <p>Share one page with Codex or Claude for up to 30 minutes. You can include all six versions to update prices. Review every edit in Lukis before it goes on the canvas.</p>
+     <a class="btn inverse" id="connectEditor" href="__EDITOR__#connect" target="_blank" rel="noopener">Connect AI in Lukis <svg aria-hidden="true"><use href="#link"/></svg></a>
    </div>
    <div id="localIntro" hidden>
      <p>Save a .lukis file in a dedicated folder. Ask Claude Code or Codex to make a copy, then drag it onto the original in Lukis to compare.</p>
-     <a class="btn mint" href="__SOURCE__" download>Get the Rust source <svg aria-hidden="true"><use href="#down"/></svg></a>
+     <a class="btn inverse" href="__SOURCE__" download>Get the Rust source <svg aria-hidden="true"><use href="#down"/></svg></a>
    </div>
    <button type="button" class="textlink" id="changeSetup">Use saved files instead</button>
    <a class="textlink" id="onlineSetup" href="https://lukis.io/editor#connect" target="_blank" rel="noopener" hidden>Connect online <svg aria-hidden="true"><use href="#link"/></svg></a>
@@ -138,6 +177,7 @@
   <div>
   <details><summary>Can I use Lukis without an account?</summary><p>Yes. Open the editor in a modern browser with WebAssembly. Your work stays in your browser unless you choose to share it. Use Save to keep a portable .lukis project before switching devices or clearing storage.</p><a class="inline" download href="__EDITOR__">Download the offline editor <svg><use href="#down"/></svg></a></details>
   <details><summary>Can I use my own products?</summary><p>Open Products, choose Import CSV and follow the example columns. Lukis uses one price across three formats and two languages. Keep your product codes stable to preserve layout edits when you import again.</p><a id="csv" class="inline" download="lukis-products.csv" href="__CSV__">Download the 30-product CSV <svg><use href="#down"/></svg></a></details>
+  <details><summary>How do I invite my AI?</summary><p>On the Lukis website, choose Codex or Claude Code and copy the prompt. Keep the editor open. Paste the prompt into a new chat that can run terminal commands and access the web. Compare the numbers in both windows before you approve. You can review each design before adding it. For Claude in the browser, use <a class="inline" href="#mcp">Connect AI</a>.</p></details>
   <details><summary>Can an agent overwrite my project?</summary><p>The live connector sends proposals to the editor. You can apply or discard them and disconnect at any time. The local file tools save a new copy and refuse to overwrite files. Other tools your agent uses may have separate permissions.</p></details>
   <details><summary>Does everyone need an AI subscription?</summary><p>No. The editor, included assets and exports work offline. Connect AI requires the online editor and your own AI client. Your provider’s usage limits and charges may apply.</p></details>
   <details><summary>How do I try Design Git?</summary><p>Download the sample below. Open Design Git in the editor, choose Import history and switch to Weekend promo. Inspect highlights a clipped title on the Malay story. Compare with the approved version and restore only Product name to keep the new price.</p><p>On phones, look under Tools. Versions stay in this browser. Use Export history to back up branches separately from your .lukis file.</p><a class="inline" href="Campaign-review.lukis-history" download>Download sample history <svg><use href="#down"/></svg></a></details>

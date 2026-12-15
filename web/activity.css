@@ -1,0 +1,238 @@
+/* The popup, its compact button and the frame use the guest's own ink. */
+:is(.agentFrame, .guestDock, .draftGlow).codex {
+  --guest: var(--guest-codex);
+  --halo: #397aff;
+  --glint: #64d9ff;
+}
+:is(.agentFrame, .guestDock, .draftGlow).claude {
+  --guest: var(--guest-claude);
+  --halo: #ff6331;
+  --glint: #ffac4a;
+}
+#guestShelf {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 9;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 7px;
+  pointer-events: none;
+  max-width: calc(100% - 20px);
+}
+.guestStrip,
+.guestDock {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.25;
+  background: white;
+  color: var(--guest);
+  border: 1px solid #21143818;
+  border-radius: 30px;
+  box-shadow:
+    0 2px 4px #25123814,
+    0 6px 15px #25123814;
+}
+button.guestDock {
+  padding: 0 12px 0 10px;
+  min-height: 36px;
+  font-size: 12px;
+  letter-spacing: -0.01em;
+}
+button.guestDock:hover:not(:disabled) {
+  background: white;
+  border-color: var(--guest);
+}
+.guestDock b,
+.guestStrip b {
+  font-weight: 780;
+  letter-spacing: -0.025em;
+}
+.guestDock > span,
+.guestStrip > span {
+  color: #60626c;
+  font-weight: 570;
+}
+.guestDock > span::before,
+.guestStrip > span::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #209761;
+  margin: 0 6px 1px 0;
+}
+:is(.guestDock, .guestStrip).working > span::before {
+  background: var(--guest);
+}
+:is(.guestDock, .guestStrip).pending > span::before {
+  background: #7647eb;
+}
+.guestDock.working {
+  border-color: var(--guest);
+}
+.guestStrip {
+  position: absolute;
+  top: -8px;
+  left: calc(50% - 10px);
+  transform: translate(-50%, -100%);
+  padding: 3px 4px 3px 15px;
+  gap: 9px;
+}
+.guestStrip button {
+  min-height: 36px;
+  min-width: 36px;
+  border-radius: 24px;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cool, #f1f1f6);
+  color: var(--ink, #242429);
+  font:
+    680 13px DM,
+    sans-serif;
+  cursor: pointer;
+}
+.guestStrip button.guestManage {
+  background: transparent;
+  color: var(--guest);
+  padding: 0 5px;
+}
+.guestStrip button:hover:not(:disabled) {
+  background: #e8e9f0;
+}
+.guestStrip button:focus-visible,
+button.guestDock:focus-visible {
+  outline: 3px solid var(--guest);
+  outline-offset: 2px;
+}
+#desk .guestCursor.resting {
+  opacity: 0;
+}
+#desk .guestNote {
+  pointer-events: none;
+}
+#desk .guestNote .guestStrip {
+  pointer-events: auto;
+}
+.agentFrame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 3;
+  contain: layout style;
+}
+.agentFrame::before,
+.agentFrame::after,
+.draftGlow::before,
+.draftGlow::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+.agentFrame::before,
+.draftGlow::before {
+  border: 3px solid var(--halo);
+  box-shadow:
+    0 0 0 1px white,
+    0 0 12px 2px color-mix(in srgb, var(--halo) 62%, transparent),
+    0 0 26px 4px color-mix(in srgb, var(--halo) 25%, transparent);
+}
+.agentFrame::after,
+.draftGlow::after {
+  border: 2px solid var(--glint);
+  box-shadow:
+    0 0 12px 4px var(--glint),
+    0 0 30px 6px var(--halo);
+  opacity: 0.55;
+}
+.agentFrame.outer::before,
+.agentFrame.outer::after {
+  inset: -7px;
+}
+.draftCanvas {
+  position: relative;
+  isolation: isolate;
+}
+.draftCanvas > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: var(--float);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .agentFrame::after,
+  .draftGlow::after {
+    animation: guestLight 1.25s ease-in-out infinite alternate;
+  }
+  .guestStrip,
+  .guestDock {
+    animation: guestChip 170ms ease-out backwards;
+  }
+  .guestDock.working > span::before,
+  .guestStrip.working > span::before {
+    animation: guestLight 0.86s ease-in-out alternate infinite;
+  }
+}
+@keyframes guestLight {
+  from {
+    opacity: 0.22;
+  }
+  to {
+    opacity: 0.86;
+  }
+}
+@keyframes guestChip {
+  from {
+    opacity: 0;
+  }
+}
+@container stage (max-width:790px) {
+  #guestShelf {
+    top: 58px;
+  }
+}
+@container stage (max-width:520px) {
+  #guestShelf {
+    top: 58px;
+    right: 10px;
+    gap: 4px;
+  }
+  button.guestDock {
+    min-height: 44px;
+    padding: 0 10px;
+    gap: 5px;
+  }
+  .guestStrip {
+    gap: 6px;
+    font-size: 12px;
+    padding: 2px 2px 2px 12px;
+  }
+  .guestStrip button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  #guestShelf:has(.guestDock:nth-child(2)) .guestDock:not(.working):not(.pending) > span {
+    display: none;
+  }
+}
+@container stage (max-width:365px) {
+  #guestShelf:has(.guestDock:nth-child(2)) .expandGuest {
+    display: none;
+  }
+  button.guestDock {
+    font-size: 11px;
+    gap: 3px;
+    padding-inline: 7px;
+  }
+}

@@ -44,6 +44,13 @@ function studioActions() {
       () => packMenu(),
     ],
     [
+      'themes',
+      'Editor themes',
+      'swatch',
+      'Choose a light or dark theme and a dithered desk.',
+      showEditorThemes,
+    ],
+    [
       'recover',
       'Recover artwork',
       'reset',
@@ -59,8 +66,7 @@ function studioActions() {
       'download',
       'Reuse file types, resolution and naming rules.',
       () => {
-        exportMenu();
-        $('exportExtras').open = true;
+        if (exportMenu()) $('exportExtras').open = true;
       },
     ],
   ];
@@ -216,7 +222,8 @@ function wireExportExtras(form, choices, update) {
     let errors = 0;
     scan.hidden = true;
     if (!items.length || items[0].layer) return;
-    scan.textContent = 'Inspecting ' + ids.length + (ids.length === 1 ? ' design…' : ' designs…');
+    delete scan.dataset.state;
+    busyText(scan, 'Inspecting ' + ids.length + (ids.length === 1 ? ' design' : ' designs'));
     scan.disabled = true;
     scan.hidden = false;
     // Yield on large batches. A stale check can never replace a new scope.

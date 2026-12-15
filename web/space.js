@@ -10,7 +10,9 @@ let boardMap = new Map(),
   clip = [],
   pull = null,
   hitDrag = null,
-  cameraFrame = 0;
+  cameraFrame = 0,
+  cameraQueue = [],
+  cluster = null;
 const view = $('viewport'),
   holder = $('holder');
 const boardTitle = (b) =>
@@ -83,9 +85,9 @@ function zoomAt(mult, x = view.clientWidth / 2, y = view.clientHeight / 2) {
   cam.y += (y - view.clientHeight / 2) * (1 / old - 1 / cam.z);
   camera();
 }
-function place(el, b) {
-  const x = (b.x - cam.x) * cam.z + view.clientWidth / 2,
-    y = (b.y - cam.y) * cam.z + view.clientHeight / 2;
+function place(el, b, viewportW, viewportH) {
+  const x = (b.x - cam.x) * cam.z + viewportW / 2,
+    y = (b.y - cam.y) * cam.z + viewportH / 2;
   el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
   el.style.width = cam.z * 1080 + 'px';
   el.style.height = cam.z * b.h + 'px';
@@ -106,23 +108,93 @@ function mini(b) {
   pasteboard.set(b.id, { src, url });
   return url;
 }
+// The sidebar can be rebuilt in the same edit. Resolve its current nodes
+// and board records on the next frame, leaving unseen previews lazy.
+const dirtyPages = new Set();
+let pagePreviewFrame = 0;
+function refreshPagePreviews() {
+  pagePreviewFrame = 0;
+  if (section === 'pages') {
+    for (const img of document.querySelectorAll('#tiles .pageItem img[data-key]')) {
+      const id = img.dataset.key;
+      if (!dirtyPages.has(id)) continue;
+      const tile = boardMap.get(id);
+      const card = img.closest('.pageItem');
+      if (!tile) {
+        card.remove();
+        continue;
+      }
+      const name = boardTitle(tile);
+      if (name !== card.title) {
+        card.title = name;
+        card.setAttribute('aria-label', name);
+        card.querySelector('span').firstChild.data = name;
+      }
+      img.parentNode.style.background = doc.scenes[id]?.bg || make(tile.p, tile.lang, tile.size).bg;
+      if (img.hasAttribute('src')) img.src = mini(tile);
+    }
+  }
+  dirtyPages.clear();
+}
+// Call before the next index/paint pass. Preserve unrelated loaded images
+// and button identities. Dropping stale nodes also invalidates queued loads.
+function invalidateBoards(ids) {
+  for (const id of typeof ids === 'string' ? [ids] : ids) {
+    if (section === 'pages') dirtyPages.add(id);
+    const item = pasteboard.get(id);
+    if (item) {
+      URL.revokeObjectURL(item.url);
+      pasteboard.delete(id);
+    }
+    nearby.get(id)?.remove();
+    nearby.delete(id);
+  }
+  if (dirtyPages.size && !pagePreviewFrame)
+    pagePreviewFrame = requestAnimationFrame(refreshPagePreviews);
+}
 function invalidate() {
+  thumbCache.clear();
+  cancelAnimationFrame(pagePreviewFrame);
+  pagePreviewFrame = 0;
+  dirtyPages.clear();
+  cancelAnimationFrame(cameraFrame);
+  cameraFrame = 0;
+  cameraQueue = [];
+  cluster = null;
+  const sheet = $('neighbors');
+  sheet.style.transform = sheet.style.transformOrigin = sheet.style.willChange = '';
   for (const item of pasteboard.values()) URL.revokeObjectURL(item.url);
   pasteboard.clear();
   for (const node of nearby.values()) node.remove();
   nearby.clear();
 }
+// Reuse the scheduled frame during continuous pan/zoom. A fresh camera
+// pass supplies the latest visible queue without starving thumbnail work.
+function loadNearby() {
+  cameraFrame = 0;
+  const until = performance.now() + 4;
+  for (let count = 0; count < 6 && cameraQueue.length; count++) {
+    const { tile, image } = cameraQueue.pop();
+    if (image.isConnected) image.src = mini(tile);
+    if (performance.now() >= until) break;
+  }
+  if (cameraQueue.length) cameraFrame = requestAnimationFrame(loadNearby);
+}
 function camera() {
   const b = board();
   if (!b) return;
-  place(holder, b);
+  // Collect dimensions first. Reading layout after each thumbnail write
+  // can force a synchronous layout per visible artboard.
+  const viewportW = view.clientWidth,
+    viewportH = view.clientHeight;
+  place(holder, b, viewportW, viewportH);
   keepInView();
   const step = Math.pow(2, Math.round(Math.log2(18 / cam.z))) * cam.z;
   view.style.backgroundSize = step + 'px ' + step + 'px';
   view.style.backgroundPosition =
-    ((view.clientWidth / 2 - cam.x * cam.z) % step) +
+    ((viewportW / 2 - cam.x * cam.z) % step) +
     'px ' +
-    ((view.clientHeight / 2 - cam.y * cam.z) % step) +
+    ((viewportH / 2 - cam.y * cam.z) % step) +
     'px';
   $('fit').textContent = (cam.z < 0.1 ? (cam.z * 100).toFixed(1) : Math.round(cam.z * 100)) + '%';
   $('fit').setAttribute('aria-label', 'Fit active artboard · ' + $('fit').textContent);
@@ -144,13 +216,28 @@ function camera() {
   }
   cap.hidden = cam.z < 0.14;
   positionActions();
+  // At overview scale, keep artboard images stationary within a single moving layer.
+  // Refresh the reference scale after a substantial zoom to keep previews sharp.
+  const sheet = $('neighbors');
+  if (cam.z < 0.14) {
+    if (!cluster || cam.z / cluster.z > 1.5 || cam.z / cluster.z < 0.66)
+      cluster = { x: cam.x, y: cam.y, z: cam.z };
+    const tx = viewportW / 2 + (cluster.x - cam.x) * cam.z;
+    const ty = viewportH / 2 + (cluster.y - cam.y) * cam.z;
+    sheet.style.transformOrigin = '0 0';
+    sheet.style.willChange = 'transform';
+    sheet.style.transform = `translate3d(${tx}px,${ty}px,0) scale(${cam.z / cluster.z})`;
+  } else if (cluster) {
+    cluster = null;
+    sheet.style.transform = sheet.style.transformOrigin = sheet.style.willChange = '';
+  }
   const visible = new Set(),
     queue = [];
   for (const tile of boardMap.values()) {
     if (tile.id === b.id) continue;
-    const x = (tile.x - cam.x) * cam.z + view.clientWidth / 2,
-      y = (tile.y - cam.y) * cam.z + view.clientHeight / 2;
-    if (x + 1080 * cam.z < 0 || x > view.clientWidth || y + tile.h * cam.z < 0 || y > view.clientHeight)
+    const x = (tile.x - cam.x) * cam.z + viewportW / 2,
+      y = (tile.y - cam.y) * cam.z + viewportH / 2;
+    if (x + 1080 * cam.z < 0 || x > viewportW || y + tile.h * cam.z < 0 || y > viewportH)
       continue;
     visible.add(tile.id);
     let el = nearby.get(tile.id);
@@ -166,11 +253,32 @@ function camera() {
         if (!cam.space && cam.mode !== 'pan') go(tile.id, true);
       };
       el.style.backgroundColor = doc.scenes[tile.id]?.bg || '#ffffff';
-      $('neighbors').append(el);
+      sheet.append(el);
       nearby.set(tile.id, el);
     }
-    place(el, tile);
-    if (!el.lastChild.hasAttribute('src') && cam.z >= 0.004) queue.push([tile, el.lastChild]);
+    if (cluster) {
+      if (el.anchor !== cluster || el.tx !== tile.x || el.ty !== tile.y || el.th !== tile.h) {
+        el.anchor = cluster;
+        el.tx = tile.x;
+        el.ty = tile.y;
+        el.th = tile.h;
+        el.style.transform = 'none';
+        el.style.left = (tile.x - cluster.x) * cluster.z + 'px';
+        el.style.top = (tile.y - cluster.y) * cluster.z + 'px';
+        el.style.width = 1080 * cluster.z + 'px';
+        el.style.height = tile.h * cluster.z + 'px';
+      }
+    } else {
+      if (el.anchor) {
+        el.anchor = null;
+        el.style.left = el.style.top = '';
+      }
+      place(el, tile, viewportW, viewportH);
+    }
+    if (!el.lastChild.hasAttribute('src') && cam.z >= 0.004) {
+      const dx = tile.x + 540 - cam.x, dy = tile.y + tile.h / 2 - cam.y;
+      queue.push({ tile, image: el.lastChild, distance: dx * dx + dy * dy });
+    }
   }
   for (const [id, node] of nearby) {
     if (!visible.has(id)) {
@@ -178,16 +286,9 @@ function camera() {
       nearby.delete(id);
     }
   }
-  cancelAnimationFrame(cameraFrame);
-  let next = 0;
-  function load() {
-    for (let count = 0; count < 4 && next < queue.length; count++) {
-      const [b, img] = queue[next++];
-      if (img.isConnected) img.src = mini(b);
-    }
-    if (next < queue.length) cameraFrame = requestAnimationFrame(load);
-  }
-  if (queue.length) cameraFrame = requestAnimationFrame(load);
+  if (guestFrames.size) syncGuestFrames(viewportW, viewportH);
+  cameraQueue = queue.sort((a, b) => b.distance - a.distance);
+  if (!cameraFrame && queue.length) cameraFrame = requestAnimationFrame(loadNearby);
 }
 function go(id, focus = true) {
   const b = boardMap.get(id);
@@ -306,7 +407,7 @@ function addBoard(content, name, z) {
       a.y *= ratio;
       a.h *= ratio;
     });
-  } else if (content !== 'blank') s = TEMPLATES.find((t) => t.id === content).build(ref);
+  } else if (content !== 'blank') s = findTemplate(content).build(ref);
   Object.assign(s, {
     sku: p.sku,
     size: z,

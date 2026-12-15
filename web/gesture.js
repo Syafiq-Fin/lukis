@@ -100,8 +100,7 @@ function position(b, l) {
     transform: 'rotate(' + (l.rotation || 0) + 'deg)',
   });
 }
-function draw(scene = design()) {
-  const svg = render(scene);
+function draw(scene = design(), svg = render(scene)) {
   $('poster').innerHTML = svg;
   const warning = $('warning');
   if (warning) warning.hidden = !svg.includes('data-overflow="true"');
@@ -195,12 +194,13 @@ function drag(e, b, orig) {
   const resize = e.target.closest('.corner'),
     turn = e.target.closest('.turn'),
     r = 1 / cam.z;
-  const s = structuredClone(design()),
+  const s = copyScene(design()),
     l = s.layers.find((x) => x.id === orig.id);
   if (!selection.has(l.id)) selection = new Set([l.id]);
   selected = l.id;
   tab = 'design';
-  const rect = b.getBoundingClientRect(),
+  const deskRect = $('desk').getBoundingClientRect(),
+    rect = b.getBoundingClientRect(),
     cx = rect.x + rect.width / 2,
     cy = rect.y + rect.height / 2;
   const initial = Math.atan2(e.clientY - cy, e.clientX - cx);
@@ -208,6 +208,14 @@ function drag(e, b, orig) {
     rest = s.layers.filter((a) => !selection.has(a.id) && !a.hidden);
   const start = items.map((a) => ({ ...a })),
     buttons = items.map((a) => document.querySelector('#hit [data-id="' + CSS.escape(a.id) + '"]'));
+  // Rust puts translation first on each visible layer group. Keep the remaining
+  // transforms and contents intact while dragging, then render on commit/cancel.
+  const translations = resize || turn ? [] : items.map((a) => {
+    const group = $('poster').querySelector('svg g[data-layer="' + CSS.escape(a.id) + '"]');
+    const list = group?.transform?.baseVal;
+    const transform = list?.numberOfItems && list.getItem(0);
+    return transform?.type === SVGTransform.SVG_TRANSFORM_TRANSLATE ? { group, transform } : null;
+  });
   let moved = false;
   b.setPointerCapture(e.pointerId);
   hitDrag = b;
@@ -247,8 +255,11 @@ function drag(e, b, orig) {
         : resize
           ? Math.round(l.w) + ' × ' + Math.round(l.h)
           : 'X ' + Math.round(l.x) + '   Y ' + Math.round(l.y),
+      deskRect,
     );
-    draw(s);
+    if (translations.length && translations.every((t) => t?.group.isConnected)) {
+      translations.forEach(({ transform }, i) => transform.setTranslate(items[i].x, items[i].y));
+    } else draw(s);
   };
   b.onpointerup = () => {
     hitDrag = null;
@@ -261,7 +272,7 @@ function drag(e, b, orig) {
     if (moved)
       changeLayer((_, scene) => {
         scene.layers = s.layers;
-      });
+      }, !resize && !turn ? 'move' : 'all');
     else if (dbl && l.kind === 'image') openPhotoTools();
     else if (dbl && ['text', 'button'].includes(l.kind)) beginInline(l.id);
     else pick(l.id, dbl);
@@ -408,7 +419,7 @@ function shortcuts(e) {
           .forEach((a) => {
             a.x += delta[0] * (e.shiftKey ? 10 : 1);
             a.y += delta[1] * (e.shiftKey ? 10 : 1);
-          }),
+          }), 'move',
       );
   } else
     action = {
@@ -483,13 +494,14 @@ function resizeCorner(l, orig, corner, dx, dy, ev, rest) {
   }
   place();
 }
-function measureAt(e, value) {
-  const m = $('measure'),
-    r = $('desk').getBoundingClientRect();
+function measureAt(e, value, r = $('desk').getBoundingClientRect()) {
+  const m = $('measure');
   m.hidden = false;
   m.textContent = value;
-  m.style.left = clamp(e.clientX - r.left + 15, 4, r.width - m.offsetWidth - 6) + 'px';
-  m.style.top = clamp(e.clientY - r.top + 18, 4, r.height - 40) + 'px';
+  // A percentage translation uses the label's own width. Let CSS keep it
+  // on the desk without forcing synchronous layout on every pointer move.
+  const x = e.clientX - r.left + 15, y = clamp(e.clientY - r.top + 18, 4, r.height - 40);
+  m.style.transform = `translate(clamp(4px, ${x}px, ${r.width - 6}px - 100%), ${y}px)`;
 }
 function endMeasure() {
   $('measure').hidden = true;

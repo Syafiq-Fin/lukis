@@ -18,7 +18,7 @@ function embedDesign(bytes, type, scene, layer) {
   const data = enc.encode(
     JSON.stringify({
       format: 'lukis-editable-1',
-      scene: { sku, lang, size, price, name, cta, version, bg, accent, layers },
+      scene: { sku, lang, size, price, name, cta, version, bg, accent, dither: layer ? undefined : scene.dither, layers },
     }),
   );
   const limit = 60 * 1024 * 1024;

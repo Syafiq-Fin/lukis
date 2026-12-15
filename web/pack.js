@@ -44,6 +44,7 @@ function packSVG(item, n, padding, ink, stroke, variant) {
   let content = frame.svg
     .slice(frame.svg.indexOf('>') + 1, -6)
     .replace(/ id="/g, ' id="' + prefix)
+    .replace(/xlink:href="#/g, 'xlink:href="#' + prefix)
     .replace(/url\(#/g, 'url(#' + prefix);
   if (ink)
     content = content.replace(
@@ -137,7 +138,11 @@ function packMenu() {
         ],
         'original',
       ) +
-      '<div id="packPaints" class="packPair" hidden><label><span id="packInkLabel">Ink</span><input id="packLight" type="color" value="#221e34"></label><label id="packSecond"><span id="packDarkLabel">On dark</span><input id="packDark" type="color" value="#f4f1ff"></label></div>' +
+      '<div id="packPaints" class="packPair" hidden><label><span id="packLightLabel">Ink</span>' +
+      paintButton('packLight', '#221e34') +
+      '</label><label id="packSecond"><span id="packDarkLabel">On dark</span>' +
+      paintButton('packDark', '#f4f1ff') +
+      '</label></div>' +
       opts(
         'packWeight',
         'SVG stroke weight',
@@ -201,7 +206,7 @@ function packMenu() {
     const o = getOptions();
     $('packPaints').hidden = o.mode === 'original';
     $('packSecond').hidden = o.mode === 'tint';
-    $('packInkLabel').textContent =
+    $('packLightLabel').textContent =
       o.mode === 'pair' ? 'On light' : o.mode === 'swap' ? 'Replace' : 'Ink';
     $('packDarkLabel').textContent = o.mode === 'swap' ? 'With' : 'On dark';
     grid.replaceChildren();
@@ -230,7 +235,7 @@ function packMenu() {
     const used = new Set();
     grid.replaceChildren();
     items = [];
-    status.textContent = 'Measuring artwork…';
+    busyText(status, 'Measuring artwork');
     try {
       let bytes = 0;
       for (const [i, l] of source.entries()) {
@@ -297,7 +302,7 @@ function packMenu() {
         for (const [index, item] of items.entries()) {
           if (!current()) return;
           const { id } = item;
-          status.textContent = cap(theme) + ' · ' + (index + 1) + ' / ' + items.length;
+          busyText(status, cap(theme) + ' · ' + (index + 1) + ' / ' + items.length);
           const frame = asset(item, theme, ink, o);
           const base = id.split('-').map(cap).join('');
           let cname = base,

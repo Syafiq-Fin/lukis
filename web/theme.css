@@ -1,0 +1,27 @@
+:root,
+.themePreview {
+  /* Lukis interface only. Document colours live with each design. */
+  --ink: #10372e;
+  --muted: #4c6056;
+  --brand-loop: #d23712;
+  --action: #00624d;
+  --hover: #004b3a;
+  --soft: #d9eee1;
+  --cool: #eff2e9;
+  --cream: #fff6df;
+  --surface: #fffdf5;
+  --line: #d9d8c7;
+  --edge: #b9bdab;
+  --desk: #ddecdc;
+  --dot: #b8ceba;
+  --tick: #88a891;
+  --board: #edeee7;
+  --board-dot: #cdd2c5;
+  --warm: #ff804e;
+  --highlight: #ffd36c;
+  --night: #0d362d;
+  --deep: #07251f;
+  --on-dark: #c5ded3;
+  --dark-line: #40665a;
+  --dark-hover: #244f44;
+}

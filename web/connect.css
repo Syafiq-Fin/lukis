@@ -9,11 +9,11 @@
 }
 #connectAI.live {
   color: var(--good);
-  background: #e7f7f0;
+  background: color-mix(in srgb, var(--good) 10%, var(--paper));
 }
 #connectAI.waiting {
   background: var(--action);
-  color: white;
+  color: var(--paper);
 }
 #modal:has(#aiPanel) {
   width: min(454px, 95vw);
@@ -83,11 +83,53 @@
   color: var(--hover);
 }
 .aiScope {
-  display: grid;
-  gap: 10px;
-  padding: 13px;
+  display: flex;
+  align-items: center;
+  gap: var(--l);
+  padding: var(--l);
   border: 1px solid var(--line);
-  border-radius: var(--rr);
+  border-radius: var(--r);
+  background: radial-gradient(var(--dot) .8px, transparent 1px) center / 14px 14px, var(--desk);
+}
+.aiScope strong,
+.aiScope span {
+  display: block;
+}
+.aiScope strong {
+  font-size: 15px;
+  letter-spacing: -.02em;
+  margin-bottom: 2px;
+}
+.aiArt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.aiArt img {
+  display: block;
+  height: 84px;
+  width: auto;
+  box-shadow: var(--shadow);
+}
+.aiScope:has(img + img) {
+  flex-direction: column;
+  text-align: center;
+  gap: var(--s);
+  padding: var(--m);
+}
+.aiArt:has(img + img) {
+  width: 100%;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 2.5%;
+}
+.aiArt:has(img + img) img {
+  width: 13%;
+  height: auto;
+}
+.aiArt img:nth-child(4) {
+  margin-left: 3%;
 }
 .aiScope strong,
 .aiTitle span {
@@ -98,6 +140,9 @@
 .aiBottom span {
   color: var(--muted);
   font-size: var(--small);
+}
+.aiScope span {
+  color: var(--muted);
 }
 .aiCopy,
 .aiTitle,

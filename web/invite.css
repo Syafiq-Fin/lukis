@@ -1,0 +1,243 @@
+/* The invitation and preview live outside the rendered artboard. */
+:root {
+  --guest-codex: #195dbd;
+  --guest-claude: #ad421c;
+  --guest-travel: 380ms cubic-bezier(0.4, 0, 0.2, 1);
+  --guest-appear: 180ms cubic-bezier(0, 0, 0.2, 1);
+}
+#modal:has(#invitePanel) {
+  width: min(450px, 95vw);
+  max-height: 92dvh;
+  overflow: auto;
+}
+#modal:has(#invitePanel) .dialogHead h2,
+#modal:has(#chatReview) .dialogHead h2 {
+  font-size: 20px;
+}
+#invitePanel,
+#invitePanel section {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+#invitePanel section {
+  border: 1px solid var(--line);
+  border-radius: var(--rr);
+  padding: 14px;
+  gap: 8px;
+}
+#invitePanel button,
+.draftBar button {
+  min-height: 44px;
+  font-size: 14px;
+}
+#invitePanel h3 {
+  font-size: 21px;
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+#invitePanel p {
+  line-height: 1.55;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#invitePanel .guestStatus {
+  color: var(--good);
+  font-size: 13px;
+  font-weight: 750;
+}
+#invitePanel textarea {
+  resize: vertical;
+  min-height: 102px;
+  padding: 12px;
+  line-height: 1.5;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  background: var(--cool);
+  border-radius: var(--r);
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.guestRow,
+.guestHead {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.guestRow button {
+  flex: auto;
+}
+#invitePanel .danger,
+#chatReview .danger {
+  color: var(--bad);
+}
+.guestHead small,
+.guestScope small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.guestScope {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 12px;
+}
+.guestScope input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--action);
+  margin: 1px;
+}
+.guestScope b {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  margin: 2px 0;
+}
+#guestCheck {
+  font-size: 38px;
+  letter-spacing: 0.07em;
+  text-align: center;
+  background: var(--soft);
+  color: var(--hover);
+  padding: 14px;
+  border-radius: var(--r);
+}
+:is(.guestLabel, .guestNote, .guestCursor).codex {
+  --guest: var(--guest-codex);
+}
+:is(.guestLabel, .guestNote, .guestCursor).claude {
+  --guest: var(--guest-claude);
+}
+.guestLabel {
+  font-size: 16px;
+  color: var(--guest);
+}
+.guestLabel::before {
+  content: '';
+  display: inline-block;
+  background: currentColor;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin: 0 8px 1px 0;
+}
+.guestCursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--guest);
+  pointer-events: none;
+  z-index: 8;
+  transition:
+    transform var(--guest-travel),
+    opacity var(--guest-appear);
+  filter: drop-shadow(0 2px 2px #11122424);
+}
+.guestCursor svg {
+  display: block;
+  width: 26px;
+  height: 29px;
+}
+.guestCursor b {
+  display: block;
+  margin: -7px 0 0 15px;
+  border-radius: 3px 7px 7px 7px;
+  padding: 4px 10px;
+  background: var(--guest);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 680;
+}
+.guestCursor.resting {
+  opacity: 0.82;
+}
+#modal:has(#chatReview) {
+  width: min(1120px, 96vw);
+  max-height: 94dvh;
+  overflow: auto;
+}
+.draftStage {
+  position: relative;
+  display: flex;
+  gap: clamp(10px, 2vw, 30px);
+  padding: clamp(16px, 3vw, 46px);
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--r);
+  background:
+    radial-gradient(var(--dot) 0.85px, transparent 1px) 0 0/16px 16px,
+    var(--board);
+}
+.draftStage figure {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  max-width: 48dvh;
+}
+.draftStage figcaption {
+  color: var(--muted);
+  font-weight: 650;
+  margin-bottom: 9px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.draftStage figure > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: var(--float);
+}
+.draftStage .guestCursor {
+  transition-duration: 235ms;
+}
+#chatReview .danger:not(:empty) {
+  margin-top: 10px;
+}
+.draftBar {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.draftBar p {
+  margin-right: auto;
+}
+@media (max-width: 680px) {
+  .draftStage {
+    flex-direction: column;
+    gap: 24px;
+    max-height: 57dvh;
+    overflow: auto;
+    justify-content: flex-start;
+  }
+  .draftStage figure {
+    flex: none;
+    width: min(100%, 34dvh);
+  }
+  .draftBar p {
+    width: 100%;
+  }
+  .draftBar button {
+    flex: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guestCursor,
+  .draftStage .guestCursor,
+  .guestNote {
+    transition: none;
+    animation: none;
+  }
+}

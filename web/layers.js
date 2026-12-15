@@ -144,17 +144,16 @@ function drawLayers() {
   }
   function flip(id, action) {
     const hide = action === 'eye';
-    edit(() => {
-      const l = changeScene().layers.find((a) => a.id === id);
+    changeLayer((_, scene) => {
+      const l = scene.layers.find((a) => a.id === id);
       if (hide) {
         l.hidden = !l.hidden;
-        delete doc.approved[key()];
       } else {
         l.locked = !l.locked;
         if (l.locked && selection.delete(id) && selected === id)
           selected = [...selection].pop() || '';
       }
-    });
+    }, 'all', hide);
     refocus(id, action);
   }
   function rename(el, l) {
@@ -173,13 +172,13 @@ function drawLayers() {
       const value = input.value.trim();
       if (commit && value !== name(l) && (value || l.label)) {
         // A blur can be the first half of a click on another row. Keep its DOM intact.
-        edit(() => {
-          const target = changeScene().layers.find((a) => a.id === l.id);
+        changeLayer((_, scene) => {
+          const target = scene.layers.find((a) => a.id === l.id);
           if (value) target.label = value;
           else delete target.label;
           stack[ids.indexOf(l.id)] = target;
           updateName(el, target);
-        }, 'field');
+        }, 'field', false);
       }
       if (focus) control('inspect', el).focus();
     }
@@ -213,11 +212,9 @@ function drawLayers() {
       order.splice(index, 0, ...ids.filter((k) => moving.has(k)));
     }
     if (ids.every((k, i) => k === order[i])) return;
-    edit(() => {
-      const scene = changeScene();
+    changeLayer((_, scene) => {
       const byId = new Map(scene.layers.map((a) => [a.id, a]));
       scene.layers = [...order].reverse().map((k) => byId.get(k));
-      delete doc.approved[key()];
       selection = moving;
       selected = id;
     });

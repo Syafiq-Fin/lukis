@@ -312,6 +312,40 @@ $('more').onclick = () => {
 // An offline page offers the file-based server first. Connecting a live
 // canvas requires the hosted editor, even with a local AI client.
 const offline = location.protocol === 'file:';
+// The invitation ID only identifies a waiting room. The editor still needs
+// the owner's approval. Keep the handoff in this tab and out of URL history.
+function setupInvite() {
+  if (offline || !window.isSecureContext || !crypto.randomUUID) return;
+  const button = $('copyInvite');
+  const key = 'lukis.pendingInvite';
+  const destination = '/editor#invite';
+  let agent;
+  group($('inviteAgents'), (b) => {
+    agent = b.dataset.agent;
+    $('inviteHint').textContent = 'Paste into a new ' + b.textContent + ' chat, then approve in Lukis.';
+    $('inviteCursor').textContent = agent === 'codex' ? 'Codex' : 'Claude';
+    $('inviteHome').closest('.hero').dataset.agent = agent;
+  });
+  button.onclick = async () => {
+    if (button.disabled) return;
+    button.disabled = true;
+    const invite = { agent, id: crypto.randomUUID(), copied: false };
+    try {
+      sessionStorage.setItem(key, JSON.stringify(invite));
+      await navigator.clipboard.writeText(lukisInvitePrompt(invite.agent, invite.id));
+      invite.copied = true;
+      sessionStorage.setItem(key, JSON.stringify(invite));
+    } catch {
+      // Storage blocked: start in the editor. Clipboard blocked: copy there.
+    }
+    location.assign(destination);
+  };
+  // Back may restore the old document from the browser's page cache.
+  window.addEventListener('pageshow', () => { button.disabled = false; });
+  $('inviteOffline').hidden = true;
+  $('inviteHome').hidden = false;
+}
+setupInvite();
 const endpoint = 'https://lukis.io/mcp';
 const [firstClient, codexClient, codeClient] = $('clients').querySelectorAll('button');
 let savedFiles = offline;

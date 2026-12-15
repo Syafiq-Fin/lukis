@@ -226,6 +226,14 @@ async function exercise(browser, mode) {
     await p.goto(origin + '/editor#connect');
     await p.waitForSelector('#aiPanel');
     const before = await p.evaluate(() => serializeProject());
+    async function checkArtboards(expected) {
+      const previews = p.locator('#aiArtboards img');
+      check((await previews.count()) === expected, 'scope preview count');
+      await previews.evaluateAll((imgs) => Promise.all(imgs.map((img) => img.decode())));
+      check(await previews.evaluateAll((imgs) => imgs.every((img) =>
+        img.src.startsWith('blob:') && img.naturalWidth > 0)), 'local artboards');
+    }
+    await checkArtboards(1);
     const original = await p.evaluate(() => ({ id: key(), price: row().price_myr }));
     const price = original.price === '10.90' ? '9.90' : '10.90';
     if (capture) {
@@ -238,6 +246,10 @@ async function exercise(browser, mode) {
     if (web) await p.click('#ai-claude');
     if (pageOnly) await p.click('#ai-code');
     if (!pageOnly) await p.click('#aiProduct');
+    await checkArtboards(pageOnly ? 1 : 6);
+    const previewIds = await p.locator('#aiArtboards img').evaluateAll((imgs) =>
+      imgs.map((img) => img.alt));
+    check(await p.evaluate(() => serializeProject()) === before, 'preview keeps project intact');
     await p.click('#aiStart');
     await p.waitForSelector('#aiPair');
     await p.waitForFunction(() =>
@@ -253,6 +265,7 @@ async function exercise(browser, mode) {
     const client = await connect(context, p, pair, capture, web ? claudeCallback : loopback);
     mark(mode + ' / inspect selection');
     const selection = await client.call('lukis_get_selection');
+    check(JSON.stringify(previewIds) === JSON.stringify(selection.ids), 'preview matches grant');
     check(
       selection.design === original.id &&
         selection.scope === (pageOnly ? 'page' : 'product') &&

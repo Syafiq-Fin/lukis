@@ -4,8 +4,9 @@
 function exportFrame(scene, layer = null, transparent = false) {
   if (layer?.hidden) throw Error('Show this layer before exporting it.');
   const local = layer && { ...layer, x: 0, y: 0 };
-  const raw = render(local ? { ...scene, layers: [local] } : scene);
-  const head = /^(<svg\b[^>]*>)<rect\b[^>]*\/>/.exec(raw);
+  // Dither is an artboard finish. Standalone assets retain their original paint.
+  const raw = render(local ? { ...scene, dither: undefined, layers: [local] } : scene);
+  const head = /^(<svg\b[^>]*>(?:<g filter="url\(#lkD[\w-]+\)">)?)<rect\b[^>]*\/>/.exec(raw);
   if (!head) throw Error('Missing the rendered artboard.');
   if (head[1].includes('data-overflow="true"') && !local)
     throw Error('Check text fit in ' + key(scene, scene.lang, scene.size) + ' before exporting.');

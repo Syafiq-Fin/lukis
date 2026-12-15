@@ -15,6 +15,8 @@ function commandMenu() {
     ['New design', 'plus', () => newBoardDialog(), 'blank create artboard'],
     ['Add text', 'text', () => insert('text'), 'type heading label', 'T'],
     ['Upload images and SVGs', 'upload', () => $('image').click(), 'photo import png jpg webp vector bulk'],
+    ['Dither', 'dither', showDither, 'dithering pixel print texture artboard mono duotone effect'],
+    ['Artwork palettes', 'paletteKit', showArtworkPalettes, 'theme colour color scheme recolour design'],
     ['Preview design', 'play', () => previewDesign(), 'present', 'P'],
     ...(!standalone()
       ? [
@@ -43,7 +45,9 @@ function commandMenu() {
       },
       'lock reorder hide',
     ],
-    ...studioActions().map(([id, title, glyph, description, action]) => [title, glyph, action, description]),
+    ...studioActions().map(([id, title, glyph, description, action]) => [
+      title, glyph, action, id === 'themes' ? description + ' appearance color mode' : description,
+    ]),
     ['Keyboard shortcuts', 'help', help, 'help', '?'],
     ...rail.map(([id, title, ic]) => [title, ic, () => openSection(id), 'library browse']),
     ...(!narrow() ? [['Toggle panels', 'expand', toggleFocus, 'focus mode', 'Shift F']] : []),
@@ -111,7 +115,7 @@ function commandMenu() {
         collect(
           ph.name,
           'Photo',
-          '<img alt="" src="' + ph.src + '">',
+          '<img alt="" decoding="async" src="' + ph.preview + '">',
           () => placePhoto(ph),
           'photo ' + ph.tags,
         );

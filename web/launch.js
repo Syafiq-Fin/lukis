@@ -2,13 +2,18 @@
 // No remote files, arbitrary edits or persisted auto-applies from URL data.
 function launch() {
   if (!location.hash) return;
+  if (location.hash === '#invite') {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+    canvasInvites.launch();
+    return;
+  }
   if (location.hash === '#connect') {
     try { history.replaceState(null, '', location.pathname + location.search); } catch {}
     connectAI();
     return;
   }
   const options = new URLSearchParams(location.hash.slice(1));
-  const template = TEMPLATES.find((t) => t.id === options.get('template'));
+  const template = findTemplate(options.get('template'));
   const price = options.get('offer');
   const restaurant = RestaurantKit.parse(options);
   if (!restaurant && !template && !['12.90', '10.90', '8.90'].includes(price)) return;

@@ -1,0 +1,234 @@
+#artworkDither {
+  gap: var(--s);
+  font-weight: 650;
+}
+#artworkDither .icon:first-child {
+  color: var(--action);
+  stroke-width: 1;
+  fill: currentColor;
+}
+#artworkDither small {
+  margin: 0 0 0 auto;
+  font-size: var(--small);
+  font-weight: 550;
+  color: var(--muted);
+}
+#artworkDither .icon:last-child {
+  width: var(--m);
+}
+#modal:has(#ditherLayout) {
+  width: min(760px, 95vw);
+  max-height: 96dvh;
+}
+#modal:has(#ditherLayout) #dialogBody {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--l);
+}
+#ditherLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(276px, 42%);
+  gap: var(--xl);
+}
+#ditherStage {
+  display: grid;
+  place-items: center;
+  height: clamp(382px, 51dvh, 460px);
+  padding: var(--l);
+  border-radius: var(--rr);
+  background:
+    radial-gradient(var(--dot) 1px, transparent 1px) center / 14px 14px,
+    var(--board);
+  container-type: size;
+}
+#ditherPreview {
+  display: block;
+  max-width: 100cqw;
+  max-height: 100cqh;
+  box-shadow: var(--float);
+}
+#ditherOptions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--m);
+}
+#ditherOptions h3 {
+  font-size: var(--body);
+  margin: 0;
+}
+#ditherModes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s);
+}
+#ditherModes label {
+  min-height: 44px;
+  border-radius: var(--r);
+  padding: var(--xs);
+  gap: var(--xs);
+}
+#ditherModes label > svg {
+  display: block;
+  width: 100%;
+  border-radius: var(--xs);
+}
+#ditherModes span {
+  display: flex;
+  padding: var(--xs);
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--small);
+  font-weight: 650;
+}
+#ditherModes .icon {
+  height: var(--m);
+  width: var(--m);
+}
+#ditherInks:not([hidden]) {
+  display: flex;
+  gap: var(--s);
+}
+#ditherInks label {
+  display: flex;
+  gap: var(--s);
+  color: var(--ink);
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding-left: var(--m);
+  cursor: pointer;
+}
+#ditherInks input {
+  cursor: pointer;
+  width: 48%;
+  min-width: 44px;
+  height: 44px;
+  padding: var(--xs);
+  border: none;
+}
+.ditherRange {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+.ditherRange label {
+  color: var(--ink);
+  font-size: var(--body);
+}
+.ditherRange output {
+  font-size: var(--small);
+  font-weight: 650;
+  color: var(--action);
+  background: var(--soft);
+  padding: var(--xs) var(--s);
+  border-radius: var(--r);
+}
+.ditherRange input {
+  grid-column: 1 / -1;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  accent-color: var(--action);
+}
+#ditherOptions p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.ditherFooter {
+  display: flex;
+  gap: var(--s);
+  justify-content: flex-end;
+  align-items: center;
+}
+.ditherFooter button {
+  min-height: 44px;
+}
+#compareDither {
+  margin-right: auto;
+}
+#applyDither {
+  min-width: 92px;
+}
+#removeDither {
+  color: var(--bad);
+}
+@media (max-width: 980px) {
+  #artworkDither {
+    min-height: 44px;
+  }
+}
+@media (max-width: 650px) {
+  #modal:has(#ditherLayout) {
+    padding: var(--m);
+  }
+  #modal:has(#ditherLayout) #dialogBody {
+    gap: var(--m);
+    padding-top: var(--s);
+  }
+  #ditherLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--m);
+  }
+  #ditherStage {
+    height: clamp(146px, calc(95dvh - 540px), 340px);
+    padding: var(--m);
+  }
+  #ditherOptions {
+    gap: var(--s);
+  }
+  #ditherModes label > svg {
+    height: 38px;
+  }
+  #compareDither .icon {
+    display: none;
+  }
+  .ditherFooter button {
+    padding-inline: var(--s);
+    font-size: var(--small);
+  }
+  #applyDither {
+    min-width: 64px;
+  }
+}
+@media (max-width: 360px) {
+  #ditherModes span,
+  .ditherFooter button {
+    padding-inline: var(--xs);
+  }
+  .ditherFooter {
+    gap: var(--xs);
+  }
+}
+
+@media (max-width: 650px) and (max-height: 680px) {
+  #ditherStage {
+    height: clamp(104px, calc(94dvh - 410px), 180px);
+    padding: var(--s);
+  }
+  #ditherOptions h3 {
+    display: none;
+  }
+  .ditherRange {
+    grid-template-columns: 68px minmax(0, 1fr) 48px;
+    gap: var(--s);
+  }
+  .ditherRange input {
+    grid-area: 1 / 2;
+  }
+  .ditherRange output {
+    justify-self: end;
+  }
+  #modal:has(#ditherLayout) #dialogBody,
+  #ditherLayout,
+  #ditherOptions {
+    gap: var(--xs);
+  }
+  #ditherModes label > svg {
+    height: var(--xxl);
+  }
+}

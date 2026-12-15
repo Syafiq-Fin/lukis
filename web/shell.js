@@ -27,7 +27,10 @@ function artboardOptions(s, p) {
           '"></button>',
       )
       .join('') +
-    '</div></section>' +
+    '</div>' +
+    button('artworkPalettes', 'Artwork palettes', 'paletteKit') +
+    ditherButton(s.dither) +
+    '</section>' +
     '<section class="group guideGroup"><button id="guidesBtn" class="sectionTitle">' +
     icon('guides') +
     '<b>Alignment guides</b><small>' +
@@ -43,9 +46,12 @@ function wireBoard(s) {
     .querySelectorAll('#panel .swatch')
     .forEach((b, i) => (b.onclick = () => theme('bg', palette[i])));
   for (const k of ['bg', 'accent']) on(k, (v) => theme(k, v));
+  act('artworkPalettes', showArtworkPalettes);
+  act('artworkDither', showDither);
+  $('resetPaint').ariaLabel = $('resetPaint').title = 'Reset background and accent';
   act('resetPaint', () => {
     const base = make(row()),
-      t = TEMPLATES.find((t) => t.id === s.template),
+      t = findTemplate(s.template),
       source = t ? t.build(base) : base;
     changeLayer((_, scene) => {
       scene.bg = scene.template === 'blank' ? '#FFFFFF' : source.bg;
@@ -63,18 +69,15 @@ function decorateInspector() {
   const id = tab === 'layers' ? 'layers' : key() + '/' + selected + '/' + selection.size;
   if (panel.dataset.view !== id) panel.scrollTop = 0;
   panel.dataset.view = id;
-  for (const el of panel.querySelectorAll('input[type=color]')) {
+  for (const el of panel.querySelectorAll('.colourChip')) {
     const hex = $(el.id + 'Hex');
     if (!hex) continue;
-    hex.onfocus = () => hex.select();
     hex.onchange = () => {
-      const v = hex.value.trim().replace(/^#/, '');
-      if (!/^([a-f\d]{3}|[a-f\d]{6})$/i.test(v)) {
-        hex.value = el.value.toUpperCase();
-        toast('Enter a 3 or 6 digit hex colour.');
-        return;
-      }
-      el.value = '#' + (v.length === 3 ? [...v].map((c) => c + c).join('') : v);
+      const value = parsePaint(hex.value);
+      hex.value = (value || el.value).toUpperCase();
+      if (!value) return toast('Enter a 3 or 6 digit hex colour.');
+      if (value === el.value) return;
+      el.value = value;
       el.dispatchEvent(new Event('change', { bubbles: true }));
     };
     // Preview on the artwork, then commit the final colour to history only once.
@@ -91,7 +94,7 @@ function decorateInspector() {
       draw(scene);
     };
   }
-  panel.querySelectorAll('input:not([type=color])').forEach((input) => {
+  panel.querySelectorAll('input').forEach((input) => {
     if (input.closest('#layerPanel')) return;
     input.onfocus = () => {
       input.defaultValue = input.value;

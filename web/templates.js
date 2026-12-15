@@ -400,3 +400,8 @@ const TEMPLATES = (() => {
   );
   return presets;
 })();
+
+// Generated prints use the template workflow without changing the library.
+function findTemplate(id) {
+  return TEMPLATES.find((t) => t.id === id) || Prints.fromId(id);
+}

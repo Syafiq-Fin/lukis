@@ -1,3 +1,4 @@
+import { invitation } from './ai-invite.mjs';
 import { connector } from './ai-mcp.mjs';
 export { LukisLink } from './ai-link.mjs';
 
@@ -63,6 +64,7 @@ export default {
     }
     if (/^\/(?:mcp(?:\/|$)|oauth\/|api\/ai\/|\.well-known\/oauth-)/.test(url.pathname)) {
       try {
+        if (url.pathname.startsWith('/api/ai/invite/')) return await invitation(request, env);
         return await connector(request, env);
       } catch {
         return new Response('Connection unavailable. Try again.', {

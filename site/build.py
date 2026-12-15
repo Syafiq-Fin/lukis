@@ -66,7 +66,7 @@ def render():
                 im.save(work/'art.webp', 'WEBP', quality=92, method=4)
             images[key] = data(work/'art.webp','image/webp')
     images.update(graph['clipped'])
-    return {'restaurant':graph['restaurant'], 'images':images, 'templates':graph['manifest'], 'posters':hero_art(graph['posters'])}
+    return {'restaurant':graph['restaurant'], 'lettering':graph['lettering'], 'marks':graph['marks'], 'images':images, 'templates':graph['manifest'], 'posters':hero_art(graph['posters'])}
 
 def main():
     global OUT
@@ -91,7 +91,7 @@ def main():
         raise SystemExit('Pass --source-archive /path/to/Lukis-0.4-source.zip for an extracted build')
     cache = OUT/'site-previews.json'
     previews = json.loads(cache.read_text()) if args.reuse_previews and cache.exists() else {}
-    if 'restaurant' not in previews or 'posters' not in previews or 'clipped' not in previews.get('images',{}):
+    if 'lettering' not in previews or 'restaurant' not in previews or 'posters' not in previews or 'clipped' not in previews.get('images',{}):
         previews = render()
         cache.write_text(json.dumps(previews,separators=(',',':')))
     if not (OUT/'Lukis.html').exists():
@@ -101,7 +101,7 @@ def main():
         import re
         if not re.fullmatch(r'https://github[.]com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+',REPO):
             raise SystemExit('Use a GitHub repository URL')
-    notices = [Path('fonts/DMSans-OFL.txt'),Path('fonts/PlayfairDisplay-OFL.txt')]
+    notices = [Path('fonts/DMSans-OFL.txt'),Path('fonts/PlayfairDisplay-OFL.txt'),Path('assets/Octicons-LICENSE.txt')]
     css = Path('site/page.css').read_text().replace('__SANS__',data('fonts/DMSans.ttf','font/ttf')).replace('__ITALIC__',data('fonts/PlayfairDisplay-Italic.ttf','font/ttf'))
     from zipfile import ZipFile
     with ZipFile(ROOT/'fixtures'/'Lukis-Reactions-Pack.zip') as icons:
@@ -126,7 +126,7 @@ def main():
     for name,svg in previews.pop('posters').items():
         page = page.replace('__' + name.upper() + '__', svg)
     page = page.replace('__RESTAURANT__',Path('web/restaurant.js').read_text())
-    page = page.replace('__JAVASCRIPT__',Path('site/site.js').read_text()+'\n'+Path('site/tour.js').read_text()).replace('__MOTION__',Path('site/motion.js').read_text())
+    page = page.replace('__JAVASCRIPT__',Path('web/invite-prompt.js').read_text()+'\n'+Path('site/site.js').read_text()+'\n'+Path('site/tour.js').read_text()).replace('__MOTION__',Path('web/prints.js').read_text()+'\n'+Path('site/motion.js').read_text())
     page = page.replace('__PREVIEWS__',json.dumps(previews,separators=(',',':')))
     page = page.replace('__CSV__',data('fixtures/products.csv','text/csv'))
     page = page.replace('__NOTICES__','\n'.join(p.read_text() for p in notices).replace('--','- -'))

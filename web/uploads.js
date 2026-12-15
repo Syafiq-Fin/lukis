@@ -147,8 +147,10 @@ async function importArtwork(files, point, replace) {
     progress = $('artworkProgress');
     progress.max = files.length;
     progress.value = items.length + issues.length;
-    $('artworkStatus').textContent =
-      'Preparing ' + files.length + (files.length === 1 ? ' file' : ' files');
+    busyText(
+      $('artworkStatus'),
+      'Preparing ' + files.length + (files.length === 1 ? ' file' : ' files'),
+    );
     act('cancelUpload', closeDialog);
   }, 220);
   const current = () => (progress ? progress.isConnected && $('modal').open : !$('modal').open);
@@ -176,7 +178,7 @@ async function importArtwork(files, point, replace) {
       }
       if (progress && current()) {
         progress.value = items.length + issues.length;
-        $('artworkStatus').textContent = progress.value + ' of ' + files.length + ' files processed';
+        busyText($('artworkStatus'), progress.value + ' of ' + files.length + ' files processed');
       }
       if ((items.length + issues.length) % 5 === 0) await new Promise((r) => setTimeout(r, 0));
     }

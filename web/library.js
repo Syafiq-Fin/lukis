@@ -41,9 +41,12 @@ function appRail() {
       )
       .join('') +
     '<div class="spacer"></div>' +
+    '<button id="editorThemes" aria-label="Editor themes" aria-haspopup="dialog" title="Editor themes">' +
+    icon('swatch') + '<span>Themes</span></button>' +
     button('legal', 'Credits', 'info', '') +
     button('help', 'Help', 'help', '');
   rail.forEach(([id]) => act('rail-' + id, () => showLibrary(id)));
+  act('editorThemes', showEditorThemes);
   act('legal', credits);
   act('help', help);
   for (const id of ['legal', 'help']) {
@@ -186,7 +189,7 @@ function tiles() {
       const scene = t.build(structuredClone(ref));
       const b = card(
         t.name,
-        '<img alt=""><span class="ellipsis">' + esc(t.name) + '</span>',
+        '<img alt="" decoding="async"><span class="ellipsis">' + esc(t.name) + '</span>',
         () => applyTemplate(t),
         'template',
       );
@@ -258,11 +261,12 @@ function tiles() {
       if (!match(photo.name + ' ' + photo.tags + ' ' + photo.author)) continue;
       const b = card(
         photo.name + ' · ' + photo.author,
-        '<img alt="" loading="lazy"><span class="ellipsis">' + esc(photo.name) + '</span>',
+        '<img alt="" decoding="async" width="224" height="224"><span class="ellipsis">' +
+          esc(photo.name) + '</span>',
         (point) => placePhoto(photo, point),
         'photoCard',
       );
-      b.firstChild.src = photo.src;
+      b.firstChild.dataset.preview = photo.id;
       b.dataset.photo = photo.id;
     }
   } else if (section === 'pages') {
@@ -289,13 +293,14 @@ function tiles() {
     }
   }
   list.io?.disconnect();
-  if (section === 'pages') {
+  if (section === 'pages' || section === 'photos') {
     list.io = new IntersectionObserver(
       (entries) => {
         for (const e of entries)
           if (e.isIntersecting && e.target.isConnected) {
-            const b = boardMap.get(e.target.dataset.key);
-            if (b) e.target.src = mini(b);
+            const { preview, key } = e.target.dataset;
+            if (preview) e.target.src = PHOTOS.find((p) => p.id === preview).preview;
+            else if (boardMap.has(key)) e.target.src = mini(boardMap.get(key));
             list.io.unobserve(e.target);
           }
       },
@@ -364,12 +369,12 @@ function applyTemplate(t) {
     }
   }
   const img = $('dialogBody').querySelector('img');
-  img.src = thumbSvg(render(t.build(make(row()))));
+  let nextSize = t.preferredSize || size;
+  img.src = thumbSvg(render(t.build(make(row(), lang, nextSize))));
   const choices = document.createElement('div');
   choices.className = 'templateSizes seg lang';
-  let nextSize = size;
   choices.innerHTML = Object.keys(SIZES)
-    .map((z) => button('try-' + z, cap(z), z, z === size ? 'active' : ''))
+    .map((z) => button('try-' + z, cap(z), z, z === nextSize ? 'active' : ''))
     .join('');
   img.parentElement.after(choices);
   fitTemplate();

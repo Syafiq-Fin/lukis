@@ -1,5 +1,6 @@
 //! Lukis' portable scene, CSV import and poster layout.
 mod art;
+pub mod dither;
 mod motif;
 mod outline;
 mod symbols;
@@ -133,6 +134,8 @@ pub struct Scene {
     pub cta: String,
     pub bg: String,
     pub accent: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub dither: Option<dither::Dither>,
     pub layers: Vec<Layer>,
 }
 pub fn height(size: &str) -> u32 {
@@ -306,6 +309,7 @@ pub fn make_scene(p: &Product, lang: &str, size: &str) -> Scene {
         cta: cta.into(),
         bg: bg.into(),
         accent: accent.into(),
+        dither: None,
         layers,
     }
 }
@@ -423,15 +427,21 @@ pub fn render(s: &Scene) -> Result<String, String> {
         }
         out.push_str("</g>");
     }
+    let art = format!(
+        r#"<rect width="1080" height="{height}" fill="{}"/>{out}"#, s.bg
+    );
+    let art = match &s.dither {
+        Some(effect) => effect.wrap(&art, height)?,
+        None => art,
+    };
     Ok(format!(
-        r#"<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="{height}" viewBox="0 0 1080 {height}" data-sku="{}" data-size="{}" data-lang="{}" data-name="{}" data-price="{}" data-cta="{}" data-overflow="{overflow}"><rect width="1080" height="{height}" fill="{}"/>{out}</svg>"#,
+        r#"<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="{height}" viewBox="0 0 1080 {height}" data-sku="{}" data-size="{}" data-lang="{}" data-name="{}" data-price="{}" data-cta="{}" data-overflow="{overflow}">{art}</svg>"#,
         s.sku,
         s.size,
         s.lang,
         esc(&s.name),
         s.price,
-        esc(&s.cta),
-        s.bg
+        esc(&s.cta)
     ))
 }
 
@@ -474,6 +484,17 @@ mod web {
             }
             Request::Render { scene } => serde_json::Value::String(render(&scene)?),
         })
+    }
+    // Expose the same immutable table used by the renderer. The browser
+    // takes a fresh memory view only when the user first browses icons.
+    const ICONS: &str = include_str!("../assets/icons.json");
+    #[no_mangle]
+    pub extern "C" fn icons_ptr() -> *const u8 {
+        ICONS.as_ptr()
+    }
+    #[no_mangle]
+    pub extern "C" fn icons_len() -> usize {
+        ICONS.len()
     }
     // One synchronous call at a time. The caller borrows each buffer until the next call.
     thread_local! {

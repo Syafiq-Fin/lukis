@@ -19,7 +19,9 @@ def portable(html):
     logo = ET.parse(BRAND / "loop.svg").getroot()
     path = logo.find("{http://www.w3.org/2000/svg}path")
     mark = f'<path fill="currentColor" fill-rule="evenodd" stroke="none" d="{path.attrib["d"]}"/>'
+    theme = (BRAND.parents[1] / 'web' / 'theme.css').read_text()
     return (html.replace("__LOOP_PATH__", mark)
+            .replace("__THEME__", theme)
             .replace("__FAVICON__", favicon_data()))
 
 
@@ -32,7 +34,7 @@ def public_head(page, *, editor=False):
                    "Design posters, social posts and bilingual campaigns in a free, open-source "
                    "studio. Work offline without an account.")
     image = ORIGIN + "/lukis-share.png"
-    alt = "Lukis open-source design studio, flanked by the Stereo Nights and Flower Market posters."
+    alt = "Lukis open-source design studio beside Stereo Nights and Flower Market on a dotted canvas."
     og = {
         "type": "website", "site_name": "Lukis", "url": url, "title": title,
         "description": description, "image": image, "image:type": "image/png",

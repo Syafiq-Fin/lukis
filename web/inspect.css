@@ -12,7 +12,7 @@
 }
 #inspectorBatch {
   --ins-stage: clamp(288px, calc(93dvh - 294px), 570px);
-  --ins-note: #915007;
+  --ins-note: var(--warning);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--l);

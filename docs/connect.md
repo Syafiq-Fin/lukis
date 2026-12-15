@@ -1,5 +1,27 @@
 # Connect AI in the Lukis editor
 
+## Invite a chat
+
+Choose **Codex** or **Claude Code** on the homepage, then select **Copy prompt**. The same tab opens the editor. Send the prompt in a new chat that can use curl and reach the site. Compare the six digits the chat shows with those in Lukis. Choose **Approve chat** only if they match. A client label tells you which invitation you chose. The number confirms which chat received it.
+
+A new guest can suggest designs. Existing artwork stays private by default. **Also share the current page** gives that chat access to visible text, layers and previews of the selected design. Each guest has a separate grant. If you want to share a page after joining, open the chat count in the toolbar, select **Share current page** for that guest and check the page name. After changes, share the updated page again to continue working on it.
+
+The welcome sticker folds into the guest’s name in the corner. Use **−** or Escape to minimise it sooner. Select the name to reopen it or check a proposal. Minimising keeps the chat connected.
+
+When a guest signals work on a shared page, a blue glow for Codex or an orange glow for Claude follows that artboard. For a new design, the guest shows **Drawing** until the draft arrives. Only the draft being drawn lights up during review. These effects stay out of exports. A work signal expires after 90 seconds unless renewed.
+
+When the coloured cursor arrives, try this in your chat.
+
+> Create three different portrait posters for Kedai Pagi. Use a coffee illustration and RM 6.90 on each. Show me a cream, green and pink direction.
+
+The review animates the submitted layers. **Add to canvas** keeps the group editable. One undo removes the group. **Discard** leaves the project unchanged. To finish a review later, close the dialog and select **Review AI** in the toolbar. New designs support editable text, shapes, built-in illustrations and café presets. Use a custom layout for exact menu items and prices.
+
+Choose the chat count to invite a second assistant or disconnect one. The two guests can each leave a proposal waiting. A new invitation lasts five minutes and can be claimed once. Access stops after 30 minutes, when you disconnect, or when the editor tab closes or reloads. Keep your chat's temporary cookie file private. A new chat needs its own invitation. Never send an MCP pairing code to a chat.
+
+For local development both the editor and chat must be able to reach the same loopback server. Requests use a temporary cookie tied to one invitation path. Only the live editor can approve a matching request, render a preview or add a draft. The invitation address cannot authorize a change. Sessions do not install or change client settings.
+
+## Connect with MCP
+
 Go to [Connect AI](https://lukis.io/editor#connect) or click the link icon beside Export. Select a design and an assistant. Choose **This page** for page colours, layer position and unlinked text. For a product, choose **All 6 versions** to include price, product name and call to action. Prices affect six designs. Names and calls to action affect three sizes of the selected language. Only the active page supplies layer details and preview images.
 
 Select **Get pairing code** and keep the editor tab open. Set up one client below. Complete the approval page on the same Lukis site within five minutes. Enter the code only on that page. Never send it to the assistant. This proves access to the open tab without a permanent Lukis account. It grants the selected client up to 30 minutes to request previews and suggest changes.
@@ -43,7 +65,12 @@ Use Node 22+, Wrangler 4 and Playwright with Chromium. Remove production routes 
 ```sh
 npx wrangler dev --local --config wrangler.local.jsonc --ip 127.0.0.1 --port 18289
 # In a second terminal
-node --test tests/ai-auth.mjs
+node --test tests/ai-auth.mjs tests/ai-invite.mjs
+node tests/ai-create.cjs
+node tests/invite-home.cjs
+LUKIS_TEST_ORIGIN=http://127.0.0.1:18289 node tests/invite-web.cjs
+LUKIS_TEST_ORIGIN=http://127.0.0.1:18289 node tests/activity.cjs
+node tests/guest-hello.cjs
 node tests/ai-design.cjs
 node tests/ai-web.cjs
 ```

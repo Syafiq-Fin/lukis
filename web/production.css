@@ -144,7 +144,12 @@
   font-weight: 600;
   min-height: 36px;
 }
-#exportCheck span {
+#exportCheck[disabled] {
+  opacity: 1;
+  color: var(--hover);
+  gap: 0;
+}
+#exportCheck span:not(.waitDots) {
   flex: 1;
   text-align: left;
 }
@@ -212,9 +217,9 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s);
 }
-#packPaints input {
-  padding: 2px;
-  cursor: pointer;
+#packPaints .colourChip {
+  padding: 4px;
+  border: 1px solid var(--line);
 }
 .packTitle,
 .packOutput {

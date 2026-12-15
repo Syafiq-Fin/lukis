@@ -166,9 +166,9 @@ const errors = [];
       ).join('') +
       '</svg>';
     await upload(svg('Palette.svg', stripes));
-    assert.equal(await page.locator('#panel input[type=color]').count(), 12);
+    assert.equal(await page.locator('#panel .colourChip').count(), 12);
     await page.click('#nextColors');
-    assert.equal(await page.locator('#panel input[type=color]').count(), 2);
+    assert.equal(await page.locator('#panel .colourChip').count(), 2);
     await page.click('#prevColors');
     await page.click('#undo');
 

@@ -155,6 +155,8 @@ function file(project) {
     await p.keyboard.press('Control+k');
     await p.fill('#findAction', 'MCP');
     await p.getByRole('button', { name: /Review changes/ }).waitFor();
+    // Both Connect AI and Review changes match MCP. Choose the file action explicitly.
+    await p.fill('#findAction', 'Review changes');
     const [quick] = await Promise.all([p.waitForEvent('filechooser'), p.keyboard.press('Enter')]);
     const fewer = JSON.parse(before.content);
     fewer.products.pop();

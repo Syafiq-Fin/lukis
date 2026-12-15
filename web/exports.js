@@ -76,7 +76,12 @@ function exportInspected(ids) {
   if (!boards.length) return error('Approve at least one design first.');
   exportMenu('inspected', boards);
 }
+let exportRunning = false;
 function exportMenu(requested, ids) {
+  if (exportRunning) {
+    toast('An export is already in progress.');
+    return false;
+  }
   const choices = exportChoices();
   if (requested === 'inspected')
     choices.inspected = ['Approved selection', ids.map((id) => ({ b: boardMap.get(id) }))];
@@ -145,6 +150,8 @@ function exportMenu(requested, ids) {
       '</div>' +
       '<div id="outError" class="alert" role="alert" hidden></div>' +
       '<div id="outProgress" hidden><progress id="progress" aria-label="Files prepared"></progress>' +
+      '<span id="outStatus" hidden></span>' +
+      '<button type="button" id="outBackground" class="border">Keep editing</button>' +
       '<button type="button" id="outCancel" class="border">Cancel</button></div>' +
       '<button type="submit" id="go" class="primary"></button>' +
       '</form>',
@@ -159,15 +166,12 @@ function exportMenu(requested, ids) {
     progress = $('progress'),
     counter = $('outCount'),
     example = $('outExample');
-  let previousScope,
-    lastPreview,
-    cancelled = false;
+  let previousScope, lastPreview;
   const items = () => choices[scope.value][1];
   const types = () =>
     [...form.querySelectorAll('[name="format"]:checked')].map((input) => input.value);
   const scale = () => Number(form.elements.density.value);
   const hasAlpha = () => !transparent.disabled && transparent.checked;
-  const active = () => !cancelled && form.isConnected && $('modal').open;
   function inform(message) {
     warning.textContent = message;
     warning.hidden = !message;
@@ -211,6 +215,7 @@ function exportMenu(requested, ids) {
     $('alphaText').textContent = !alpha && sized ? 'White background' : 'Transparent background';
     $('outAlpha').classList.toggle('inactive', transparent.disabled);
     const notes = [];
+    if (pick && design().dither) notes.push('Export the full design to include Dither.');
     if (formats.includes('pdf')) notes.push('PDF saves one flattened page per file.');
     if (alpha && (formats.includes('jpg') || formats.includes('pdf')) && hasAlpha())
       notes.push('JPG and PDF use white behind transparent areas.');
@@ -250,82 +255,95 @@ function exportMenu(requested, ids) {
   fields.oninput = update;
   // Some embedded WebViews fire change without input for select controls.
   scope.onchange = update;
-  $('outCancel').onclick = () => {
-    cancelled = true;
-  };
   form.onsubmit = async (event) => {
     event.preventDefault();
-    if (fields.disabled || !types().length) return;
+    if (exportRunning || fields.disabled || !types().length) return;
     const list = items(),
       formats = types(),
-      names = exportNames(list, filename.value);
-    const editableImage = $('withRecovery').checked;
-    const density = scale(),
-      alpha = hasAlpha(),
-      files = [];
-    const total = formats.length * list.length;
-    let bytes = 0,
-      current = '';
-    const bar = $('outProgress');
-    cancelled = false;
+      pattern = filename.value,
+      names = exportNames(list, pattern),
+      total = formats.length * list.length;
+    const plan = {
+      items: list.map(({ b, layer }, i) => ({
+        name: names[i], product: b.p, lang: b.lang, size: b.size,
+        scene: doc.scenes[b.id], layer,
+      })),
+      formats,
+      density: scale(),
+      alpha: hasAlpha(),
+      editableImage: $('withRecovery').checked,
+    };
+    const controller = new AbortController(),
+      modal = $('modal'),
+      bar = $('outProgress'),
+      status = $('outStatus'),
+      minimize = $('outBackground'),
+      cancel = $('outCancel');
+    let background = false;
+    const open = () => form.isConnected && modal.open;
+    const checkDialog = () => {
+      if (!background && !open()) controller.abort();
+    };
+    modal.addEventListener('close', checkDialog);
+    cancel.onclick = () => controller.abort();
+    minimize.hidden = total === 1;
+    minimize.onclick = () => {
+      background = true;
+      minimize.hidden = true;
+      status.hidden = false;
+      document.body.append(bar);
+      closeDialog();
+      form.remove();
+    };
+    exportRunning = true;
     fields.disabled = true;
     submit.disabled = true;
     submit.setAttribute('aria-busy', 'true');
     progress.max = total;
     progress.value = 0;
     bar.hidden = false;
-    submit.textContent = 'Preparing ' + total + (total === 1 ? ' file…' : ' files…');
-    $('outCancel').focus({ preventScroll: true });
+    status.textContent = 'Exporting 0 / ' + total;
+    busyText(submit, 'Preparing ' + total + (total === 1 ? ' file' : ' files'));
+    cancel.focus({ preventScroll: true });
     inform('');
+    submit.scrollIntoView({ block: 'nearest' });
+    function report(count) {
+      checkDialog();
+      progress.value = count;
+      status.textContent = 'Exporting ' + count + ' / ' + total;
+      if (!background) busyText(submit, 'Preparing ' + count + ' of ' + total);
+    }
     try {
-      await new Promise((resolve) => setTimeout(resolve, 16));
-      for (const [i, { b, layer }] of list.entries()) {
-        if (!active()) return;
-        current = names[i];
-        const scene = design(b.p, b.lang, b.size);
-        let frame;
-        for (const type of formats) {
-          if (!active()) return;
-          let data;
-          if (type === 'json') {
-            const editable = layer ? { ...scene, layers: [layer] } : scene;
-            data = enc.encode(JSON.stringify(editable, null, 2));
-          } else {
-            frame ??= exportFrame(scene, layer, alpha);
-            data = await encodeFrame(frame, type, density);
-            if (editableImage && ['svg', 'png'].includes(type))
-              data = embedDesign(data, type, scene, layer);
-          }
-          bytes += data.length;
-          if (bytes > 300000000)
-            throw Error('This ZIP exceeds 300 MB. Choose fewer files or a lower resolution.');
-          files.push([current + '.' + type, data]);
-          progress.value = files.length;
-          submit.textContent = 'Preparing ' + files.length + ' of ' + total;
-          if (files.length % 5 === 0) await new Promise((resolve) => setTimeout(resolve, 0));
-        }
-      }
-      if (!active()) return;
-      if (files.length === 1) download(...files[0], outputTypes[formats[0]][1]);
+      const output = await prepareExport(plan, report, controller.signal);
+      if (controller.signal.aborted || (!background && !open())) return;
+      if (total === 1)
+        download(names[0] + '.' + formats[0], output, outputTypes[formats[0]][1]);
       else {
         const suffix = formats.length === 1 ? formats[0] : 'files';
-        const stem = filename.value.trim()
+        const stem = pattern.trim()
           ? outputStem(
-              filename.value
+              pattern
                 .trim()
                 .replace(/\.(png|svg|jpg|jpeg|webp|pdf|json|zip)$/i, '')
                 .replace(/\{(name|n|lang|size|sku)\}/g, '')
                 .replace(/[-_. /\\]+$/, '') || 'Lukis',
             )
           : 'Lukis';
-        download(stem + '-' + total + '-' + suffix + '.zip', zip(files), 'application/zip');
+        download(stem + '-' + total + '-' + suffix + '.zip', output, 'application/zip');
       }
-      closeDialog();
+      if (!background) closeDialog();
       toast(total === 1 ? 'File exported' : total + ' files exported');
     } catch (err) {
-      if (active()) inform(current + ' · ' + err.message);
+      if (background) toast(err.message);
+      else if (open()) inform(err.message);
     } finally {
-      if (form.isConnected && $('modal').open) {
+      exportRunning = false;
+      modal.removeEventListener('close', checkDialog);
+      const cancelled = controller.signal.aborted;
+      if (background) {
+        bar.remove();
+        if (cancelled) toast('Export cancelled. No files downloaded.');
+      } else if (open()) {
         fields.disabled = false;
         bar.hidden = true;
         submit.removeAttribute('aria-busy');
@@ -338,4 +356,5 @@ function exportMenu(requested, ids) {
   };
   update();
   scope.focus({ preventScroll: true });
+  return true;
 }

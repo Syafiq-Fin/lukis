@@ -180,14 +180,37 @@
   overflow-wrap: anywhere;
 }
 #outProgress progress {
+  flex: 1;
   min-width: 0;
+}
+#outProgress button {
+  white-space: nowrap;
+}
+body > #outProgress {
+  position: fixed;
+  z-index: 100;
+  bottom: calc(72px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(380px, 94vw);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  padding: var(--s) var(--m);
+  font-size: var(--small);
+}
+body > #outProgress #outCancel {
+  min-height: 40px;
 }
 #exportForm #go {
   min-height: 44px;
   font-size: var(--body);
 }
 #go[aria-busy='true'] {
-  opacity: 0.82;
+  scroll-margin-block-end: var(--l);
+  gap: 0;
+  opacity: 1;
   cursor: wait;
 }
 @media (max-width: 600px) {

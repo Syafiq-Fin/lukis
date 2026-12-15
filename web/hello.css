@@ -1,0 +1,212 @@
+/* Match the lettering on the built-in posters. The sticker scales as a unit. */
+@font-face {
+  font-family: LukisHello;
+  src: url(data:font/ttf;base64,__HELLO_FONT__) format('truetype');
+  font-display: swap;
+}
+.guestNote {
+  position: absolute;
+  z-index: 7;
+  top: 50%;
+  left: calc(50% + 10px);
+  width: min(466px, calc(100% - 48px), 140dvh);
+  aspect-ratio: 460/180;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  color: #201937;
+  container-type: inline-size;
+  --hello-snap: cubic-bezier(0.19, 0.86, 0.25, 1.2);
+}
+.helloPop {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-3.5deg);
+  transform-origin: 82% 72%;
+}
+.helloBase,
+.helloBuddy {
+  filter: drop-shadow(1px 5px 3px #21143b22);
+}
+.helloPop svg {
+  display: block;
+  overflow: visible;
+}
+.helloBase,
+.helloBuddy,
+.helloSparks {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+}
+.helloBuddy {
+  width: auto;
+  right: auto;
+}
+.helloWink {
+  opacity: 0;
+}
+.helloEye,
+.helloWink,
+.helloHand,
+.helloGlint,
+.helloRays {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.helloHand {
+  transform-origin: 78% 91%;
+}
+.helloText {
+  position: absolute;
+  left: 35.6%;
+  top: 17%;
+  width: 55%;
+  text-align: center;
+  white-space: nowrap;
+}
+.helloText b {
+  font:
+    400 11.8cqw/1.06 LukisHello,
+    DM,
+    sans-serif;
+  display: block;
+  letter-spacing: -0.026em;
+  color: var(--guest);
+}
+.helloText b span {
+  display: inline-block;
+  transform-origin: 50% 85%;
+}
+.helloText small {
+  display: block;
+  color: #312743;
+  margin-top: 1.15cqw;
+  line-height: 1.25;
+  font-size: 4.05cqw;
+  font-weight: 690;
+  letter-spacing: -0.036em;
+}
+.helloLine {
+  width: 82%;
+  margin: -0.1cqw auto 0;
+  fill: var(--guest);
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .helloPop {
+    animation: helloPop 450ms 140ms cubic-bezier(0.19, 0.9, 0.28, 1.06) backwards;
+  }
+  .helloBuddy {
+    animation: helloHop 500ms 190ms var(--hello-snap) backwards;
+  }
+  .helloText b span {
+    animation: helloHop 295ms calc(310ms + var(--letter) * 39ms) var(--hello-snap) backwards;
+  }
+  .helloLine {
+    animation: helloStroke 380ms 775ms cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  }
+  .helloText small {
+    animation: helloAsk 260ms 1040ms ease-out backwards;
+  }
+  .helloHand {
+    animation: helloWave 820ms 440ms ease-in-out;
+  }
+  .helloGlint,
+  .helloRays {
+    animation: helloShine 460ms 800ms var(--hello-snap) backwards;
+  }
+  .helloSparks g:nth-child(2) .helloGlint {
+    animation-delay: 910ms;
+  }
+  .helloSparks g:nth-child(3) .helloGlint {
+    animation-delay: 530ms;
+  }
+  .helloEye {
+    animation: helloBlink 380ms 1230ms ease-in-out;
+  }
+  .helloWink {
+    animation: helloWink 380ms 1230ms ease-in-out;
+  }
+  .guestNote.leaving {
+    animation: helloBye 230ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+}
+@keyframes helloPop {
+  from {
+    transform: translate(22px, 10px) scale(0.55) rotate(6deg);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  75% {
+    transform: scale(1.025) rotate(-5deg);
+  }
+}
+@keyframes helloHop {
+  from {
+    transform: scale(0.32) rotate(-14deg);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  75% {
+    transform: scale(1.045) rotate(3deg);
+  }
+}
+@keyframes helloWave {
+  20%,
+  65% {
+    transform: rotate(-19deg);
+  }
+  40%,
+  85% {
+    transform: rotate(10deg);
+  }
+}
+@keyframes helloShine {
+  from {
+    transform: scale(0.2) rotate(-40deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.24) rotate(9deg);
+    opacity: 1;
+  }
+}
+@keyframes helloStroke {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes helloAsk {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@keyframes helloBlink {
+  12%,
+  86% {
+    opacity: 0;
+    transform: scaleY(0.08);
+  }
+}
+@keyframes helloWink {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  12%,
+  86% {
+    opacity: 1;
+  }
+}
+@keyframes helloBye {
+  to {
+    opacity: 0;
+    transform: translate(-43%, -49%) scale(0.82) rotate(3deg);
+  }
+}

@@ -29,13 +29,14 @@ function versionFork(ref) {
 function versionBoot() {
   versionRecall();
   try {
-    versionLastWrite = localStorage.getItem(versionsPointer);
+    // readAutosave captured this *before* awaiting IndexedDB. Never adopt a
+    // revision another tab may have written while this tab was loading.
     const ref = JSON.parse(versionLastWrite);
     if (
       ref &&
       /^[a-z0-9]+$/.test(ref.project) &&
       /^[a-z0-9]+$/.test(ref.branch) &&
-      localStorage.getItem('lukis.v3')
+      draftLoaded && !draftFault
     ) {
       versionRecall({ project: ref.project, branch: ref.branch });
       versionStarting = true;
@@ -43,21 +44,11 @@ function versionBoot() {
   } catch {}
 }
 function versionCheckSave() {
+  if (draftFault) throw Error(draftFault);
   if (versionLastWrite !== undefined && versionLastWrite !== localStorage.getItem(versionsPointer))
     throw Error(
       'Newer work was saved in another tab. Save your work to a file and reload before merging.',
     );
-}
-function versionSaved() {
-  // Opening a second view of the same draft is not an edit. The first
-  // actual write claims the next revision, and other tabs must refresh.
-  if (versionStarting) {
-    versionStarting = false;
-    return;
-  }
-  const marker = JSON.stringify({ ...versionRef, token: uid() });
-  localStorage.setItem(versionsPointer, marker);
-  versionLastWrite = marker;
 }
 function versionDB() {
   if (!versionDatabase)
@@ -274,9 +265,10 @@ async function versionImport(file) {
 function versionMenu(selectedProject, notice = '') {
   dialog(
     'Design Git',
-    '<div id="versionDesk" aria-busy="true"><p>Reading local versions…</p></div>',
+    '<div id="versionDesk" aria-busy="true"><p role="status"></p></div>',
   );
   const root = $('versionDesk');
+  busyText(root.firstElementChild, 'Reading local versions');
   const active = () => root.isConnected && $('modal').open;
   const current = serializeProject();
   const run = async (fn) => {
@@ -562,6 +554,9 @@ function versionOperations(entry, incoming, scene) {
         { field, value: next[field], page: b },
       );
   }
+  if (!versionEqual(prev.dither, next.dither))
+    op('style', id + ':dither', 'Dither', ditherLabel(prev.dither) + ' → ' + ditherLabel(next.dither),
+      { field: 'dither', value: next.dither, page: b });
   const before = new Map(prev.layers.map((l) => [l.id, l])),
     after = new Map(next.layers.map((l) => [l.id, l]));
   const layerName = (l) => String(label(l) || cap(l.kind)).slice(0, 120);
@@ -738,6 +733,7 @@ function versionMerge(current, incoming, selected) {
 function versionProof(scene, ops, highlight) {
   const raw = render(scene);
   if (!highlight) return raw;
+  const outline = getComputedStyle(document.documentElement).getPropertyValue('--action').trim();
   const changed = new Set(ops.map((o) => o.layer));
   const guides = scene.layers
     .filter((l) => changed.has(l.id) && !l.hidden)
@@ -755,7 +751,7 @@ function versionProof(scene, ops, highlight) {
         ' ' +
         (y + h / 2) +
         ')">' +
-        ['#FFFFFF', '#6544DE']
+        ['#FFFFFF', outline]
           .map(
             (color, i) =>
               '<rect x="' +

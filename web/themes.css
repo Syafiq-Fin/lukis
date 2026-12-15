@@ -1,0 +1,302 @@
+/* The Lukis default comes from theme.css. Scope each alternative to the
+   editor or one miniature preview. Artwork uses scene colours. */
+[data-theme]:not([data-theme='lukis']) {
+  --activeToolIcon: var(--toolIcon);
+  --board-dot: var(--dot);
+  --desk: var(--board);
+  --cream: var(--paper);
+}
+[data-theme='classic'] {
+  --ink: #242429;
+  --muted: #66666f;
+  --paper: #ffffff;
+  --board: #f4f4f6;
+  --dot: #d7d7df;
+  --line: #e5e5e9;
+  --cool: #f5f5f7;
+  --action: #6544de;
+  --hover: #5030c4;
+  --soft: #f0edff;
+  --dock: #24242a;
+  --dockHover: #414149;
+  --toolbar: #7651f2;
+  --highlight: #c0abff;
+}
+[data-theme='clay'] {
+  --ink: #38251e;
+  --muted: #705950;
+  --paper: #fffbf4;
+  --board: #f4e6d8;
+  --dot: #d9c1ae;
+  --line: #e9dace;
+  --cool: #f8f0e7;
+  --action: #a23719;
+  --hover: #842910;
+  --soft: #ffe3d1;
+  --dock: #3f2822;
+  --dockHover: #603e34;
+  --toolbar: #ba4424;
+  --highlight: #ffb792;
+}
+
+:is([data-theme='midnight'], [data-theme='lagoon'], [data-theme='plum']) {
+  color-scheme: dark;
+  --brand-loop: #ff916c;
+  --good: #83dcb2;
+  --bad: #ff9caa;
+  --warning: #ffc47e;
+  --guest-codex: #97c6ff;
+  --guest-claude: #ffb98a;
+  --veil: #0605117a;
+  --guide: #ff70c2;
+  --ruler: #52c2f7;
+}
+[data-theme='midnight'] {
+  --ink: #f3f2fa;
+  --muted: #bcbccc;
+  --paper: #24252e;
+  --board: #16171d;
+  --dot: #393a49;
+  --line: #414250;
+  --cool: #31323d;
+  --action: #bfaaff;
+  --hover: #dbceff;
+  --soft: #40345f;
+  --dock: #323340;
+  --dockHover: #515366;
+  --toolbar: #7651e8;
+  --highlight: #c9b6ff;
+}
+[data-theme='lagoon'] {
+  --ink: #e7f7fb;
+  --muted: #a2c5ce;
+  --paper: #122f3b;
+  --board: #0a202c;
+  --dot: #254451;
+  --line: #315261;
+  --cool: #1e404e;
+  --action: #63e1d5;
+  --hover: #9ef9eb;
+  --soft: #174c52;
+  --dock: #224554;
+  --dockHover: #365e6e;
+  --toolbar: #077a76;
+  --highlight: #7be7d5;
+}
+[data-theme='plum'] {
+  --ink: #fff1f6;
+  --muted: #d9b7cd;
+  --paper: #342337;
+  --board: #201724;
+  --dot: #452f49;
+  --line: #563d58;
+  --cool: #452f47;
+  --action: #ffa9cf;
+  --hover: #ffd1e6;
+  --soft: #5c3050;
+  --dock: #4d344d;
+  --dockHover: #6e4a68;
+  --toolbar: #b3407a;
+  --highlight: #ffb4d7;
+}
+
+#rail #editorThemes .icon {
+  color: var(--action);
+}
+#modal:has(#themeChoices) {
+  width: min(540px, 94vw);
+}
+#modal:has(#themeChoices) #dialogBody {
+  padding-top: var(--xs);
+  gap: var(--l);
+}
+.colourChoices label {
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  cursor: pointer;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.colourChoices label:hover {
+  border-color: var(--muted);
+  background: var(--cool);
+}
+.colourChoices label:has(:checked) {
+  background: var(--soft);
+  color: var(--action);
+  border-color: var(--action);
+  box-shadow: inset 0 0 0 1px var(--action);
+}
+.colourChoices label:has(:focus-visible) {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+.colourChoices input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.colourChoices label:not(:has(:checked)) .icon {
+  visibility: hidden;
+}
+.colourChoices .icon {
+  stroke-width: 2.6;
+}
+#themeChoices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--m);
+}
+#themeChoices label {
+  padding: var(--xs);
+  border-radius: var(--rr);
+  gap: var(--xs);
+}
+.themePreview {
+  width: 100%;
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+}
+#themeChoices span,
+.themeFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--xs);
+}
+#themeChoices span {
+  padding: var(--xs) var(--s);
+  font-size: var(--body);
+  font-weight: 680;
+}
+#themeDone {
+  min-height: 44px;
+  padding-inline: var(--xxl);
+}
+@media (max-width: 520px) {
+  #themeChoices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s);
+  }
+  #themeChoices span {
+    padding-inline: var(--xs);
+  }
+  #modal:has(#themeChoices) {
+    padding: var(--l);
+  }
+}
+
+@media (max-height: 600px) {
+  #modal:has(:is(#themeChoices, #paletteLayout)) {
+    padding: var(--m);
+  }
+  #modal:has(:is(#themeChoices, #paletteLayout)) #dialogBody {
+    gap: var(--s);
+  }
+}
+
+/* Eight steps of a 4×4 Bayer screen. Each dashed, one-pixel-wide column
+   starts one more dot per cell. Keep it behind the moving grid, out of the
+   artboards, and fixed at whole pixels regardless of the camera zoom. */
+:root {
+  --desk-fade: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='96' shape-rendering='crispEdges'%3E%3Cpath stroke='black' stroke-dasharray='1 3' d='M.5 0V96M2.5 14V96M2.5 24V96M.5 38V96M1.5 49V96M3.5 63V96M3.5 73V96M1.5 87V96'/%3E%3C/svg%3E");
+  --desk-screen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='32' shape-rendering='crispEdges'%3E%3Cpath stroke='black' stroke-dasharray='1 3' d='M.5 0V32M2.5 6V32M2.5 8V32M.5 14V32M1.5 17V32M3.5 23V32M3.5 25V32M1.5 31V32'/%3E%3C/svg%3E");
+}
+[data-desk-dither='on'] #caption button,
+[data-desk-dither='on'] .nearby span {
+  color: var(--ink);
+}
+[data-desk-dither='on'] #desk::before,
+[data-desk-dither='on'] #desk::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 288px;
+  max-height: 48%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 92% 132% at 0 100%, var(--action), transparent);
+  mask: var(--desk-fade) bottom / 12px 288px repeat-x;
+  opacity: 0.25;
+}
+[data-desk-dither='on'] #desk::after {
+  top: 0;
+  bottom: auto;
+  transform: rotate(180deg);
+  opacity: 0.2;
+}
+.themeDesk {
+  display: none;
+}
+[data-desk-dither='on'] .themeDesk {
+  display: block;
+  mask: var(--desk-screen) bottom / 4px 32px repeat-x;
+  opacity: 0.48;
+}
+#deskDither {
+  justify-content: flex-start;
+  padding: var(--s);
+  gap: var(--m);
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: var(--rr);
+}
+#deskDither:hover {
+  border-color: var(--muted);
+}
+.deskSample {
+  width: 48px;
+  height: 32px;
+  border-radius: var(--r);
+  background: var(--board);
+}
+#deskDither[aria-checked='true'] .deskSample::before {
+  content: '';
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--action);
+  mask: var(--desk-screen) 0 -8px / 8px 64px repeat-x;
+}
+.deskSwitch {
+  margin-left: auto;
+  padding: 3px;
+  width: 40px;
+  border-radius: var(--rr);
+  background: var(--muted);
+}
+.deskSwitch::before {
+  content: '';
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--paper);
+}
+#deskDither[aria-checked='true'] .deskSwitch {
+  background: var(--action);
+}
+#deskDither[aria-checked='true'] .deskSwitch::before {
+  transform: translateX(16px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .deskSwitch::before {
+    transition: transform var(--speed) ease;
+  }
+}
+@media (forced-colors: active) {
+  .deskSwitch {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .deskSwitch::before {
+    background: Canvas;
+  }
+  #deskDither[aria-checked='true'] .deskSwitch {
+    background: Highlight;
+  }
+}

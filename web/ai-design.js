@@ -1,3 +1,11 @@
+// The picker and the snapshot must agree on precisely which artboards are in scope.
+function aiPageIds(scope) {
+  const product = row();
+  return scope === 'product' && !product.independent
+    ? langs.flatMap((l) => Object.keys(SIZES).map((z) => key(product, l, z)))
+    : [key(product)];
+}
+
 // The shared description and the preview pixels are the only outbound values.
 // Full documents, image originals and history stay inside the editor.
 function aiCapture(scope) {
@@ -12,10 +20,7 @@ function aiCapture(scope) {
     s = design(),
     height = SIZES[size],
     page = { p, lang, size },
-    ids =
-      scope === 'product'
-        ? langs.flatMap((l) => Object.keys(SIZES).map((z) => key(p, l, z)))
-        : [id];
+    ids = aiPageIds(scope);
   function guard() {
     versionGuard(current);
     if (write !== versionLastWrite || !versionEqual(ref, versionIdentity()))

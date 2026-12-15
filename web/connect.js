@@ -44,6 +44,8 @@ const connectAI = (() => {
     clearTimeout(s.timeout);
     s.cancel?.();
     s.socket.close();
+    if (s.cursor) $('modal').removeEventListener('close',s.cursor.welcome);
+    s.cursor?.remove();
     badge();
     if (showing()) menu(message);
     if (message) toast(message);
@@ -116,6 +118,10 @@ const connectAI = (() => {
         if (req.type === 'pair') s.pair = req.pair;
         else {
           s.authorized = true;
+          s.cursor = agentPresence(s.client === 'codex' ? 'codex' : 'claude', () => s.pending ? review(s) : menu());
+          // An OAuth approval can land while setup still covers the canvas.
+          if ($('modal').open) $('modal').addEventListener('close',s.cursor.welcome,{once:true});
+          else s.cursor.welcome();
           s.pair = null;
         }
         deadline(s, req.expiresAt);
@@ -131,6 +137,7 @@ const connectAI = (() => {
         const result = await run(s, req);
         send(result);
       } catch (e) {
+        if (!s.busy) s.cursor.idle();
         send({ error: e.message || 'The editor could not prepare that request.' });
       }
     };
@@ -158,6 +165,7 @@ const connectAI = (() => {
         s.read = true;
         redraw();
       }
+      s.cursor.point(s.cap.snapshot);
       return { data: { ...s.cap.snapshot, revision: s.revision } };
     }
     if (!s.read) throw Error('Read the shared design with lukis_get_selection first.');
@@ -169,9 +177,14 @@ const connectAI = (() => {
       s.preview = null;
       try {
         const cap = s.cap;
+        const active = s.cursor.working(cap.snapshot, 90000, 'Previewing');
         const plan = await cap.prepare(args.changes);
         current(s);
         if (cap !== s.cap) throw Error('The shared page changed. Read it again.');
+        if (active?.()) {
+          s.cursor.working(cap.snapshot, 1550, 'Previewing');
+          s.cursor.point(cap.snapshot, args.changes);
+        }
         const id = plan.changed.length ? uuid() : null;
         if (id) s.preview = { id, plan };
         return {
@@ -190,6 +203,7 @@ const connectAI = (() => {
     if (name !== 'lukis_propose' || !s.preview || args.preview_id !== s.preview.id)
       throw Error('Preview the change again and use its latest preview_id.');
     s.pending = s.preview;
+    s.cursor.pending(true);
     s.preview = null;
     redraw();
     toast('New proposal · Select Review AI to compare');
@@ -207,6 +221,7 @@ const connectAI = (() => {
         () => {
           s.cancel = null;
           s.pending = null;
+          s.cursor.pending(false);
           s.status = 'applied';
           s.preview = null;
           // Never silently widen the grant. The user can renew it in this tab.
@@ -215,6 +230,7 @@ const connectAI = (() => {
         () => {
           s.cancel = null;
           s.pending = null;
+          s.cursor.pending(false);
           s.status = 'discarded';
           badge();
         },
@@ -230,6 +246,7 @@ const connectAI = (() => {
       const cap = aiCapture(s.scope);
       if (cap.snapshot.design !== s.cap.snapshot.design)
         throw Error('Return to the shared design or disconnect to share another.');
+      s.cursor.pending(false);
       Object.assign(s, {
         cap,
         revision: uuid(),
@@ -261,7 +278,42 @@ const connectAI = (() => {
     '" class="border">' +
     noun +
     '</button></div>';
+  // Use the editor's local artwork cache. Choosing a scope never opens a connection.
+  function showArtboards() {
+    const strip = $('aiArtboards');
+    const active = board();
+    if (!active) {
+      strip.textContent = key();
+      return;
+    }
+    const pages = aiPageIds(scope);
+    const title = document.createElement('strong');
+    title.textContent = scope === 'page' ? boardTitle(active) : active.p.sku + ' · 6 versions';
+    const info = document.createElement('span');
+    info.textContent = scope === 'page'
+      ? cap(size) + ' · 1080 × ' + active.h
+      : 'English and Malay · 3 sizes each';
+    const caption = document.createElement('div');
+    caption.append(title, info);
+    strip.append(caption);
+    const images = document.createElement('div');
+    images.className = 'aiArt';
+    try {
+      for (const id of pages) {
+        const page = boardMap.get(id);
+        const image = new Image();
+        image.alt = id;
+        image.src = mini(page);
+        images.append(image);
+      }
+      strip.prepend(images);
+    } catch {
+      // A missing preview must leave the scope and page names readable.
+      info.textContent = pages.join(', ');
+    }
+  }
   function menu(message = '') {
+    if (!session && canvasInvites.active()) return canvasInvites.menu();
     if (typeof message !== 'string') message = '';
     const s = session;
     if (!s && row().independent) scope = 'page';
@@ -294,25 +346,24 @@ const connectAI = (() => {
     if (!s) {
       const independent = row().independent;
       open(
-        '<section><b>Choose an assistant</b><div class="aiChoices">' +
-          Object.keys(names)
-            .map((k) => option('ai-' + k, k, client, names[k]))
-            .join('') +
-          '</div></section>' +
-          '<section><b>Share from this canvas</b><div class="aiScope"><strong>' +
-          esc(key()) +
-          '</strong>' +
+        '<button id="chatInvite" class="border aiWide">' + icon('pointer') + 'Invite a chat with a prompt</button>' +
+        '<section><b>Share from this canvas</b>' +
           (independent
-            ? '<span>Just this page</span>'
+            ? '<p>Only this page will be shared.</p>'
             : '<div class="aiChoices">' +
               option('aiPage', 'page', scope, 'This page') +
               option('aiProduct', 'product', scope, 'All 6 versions') +
               '</div>') +
-          '<p>' +
+          '<div class="aiScope" id="aiArtboards"></div><p>' +
           (scope === 'page'
-            ? 'Allow colour, position and unlinked text changes on this page.'
-            : 'Allow linked price changes across six designs and copy edits across three sizes per language.') +
-          '</p></div></section>' +
+            ? 'Allow changes to colours, positions and unlinked text on this page.'
+            : 'A price change affects all six versions. Text edits affect three sizes in one language.') +
+          '</p></section>' +
+          '<section><b>Choose an assistant</b><div class="aiChoices">' +
+          Object.keys(names)
+            .map((k) => option('ai-' + k, k, client, names[k]))
+            .join('') +
+          '</div></section>' +
           '<p>' +
           names[client] +
           ' can read layer details, text and rendered previews for 30 minutes. Original files stay in this tab. You review each proposal before it changes the canvas.</p>' +
@@ -320,19 +371,25 @@ const connectAI = (() => {
           icon('link') +
           'Get pairing code</button>',
       );
+      $('chatInvite').onclick = () => canvasInvites.menu();
+      showArtboards();
+      const choose = (id) => {
+        menu();
+        $(id).focus({ preventScroll: true });
+      };
       for (const k of Object.keys(names))
         $('ai-' + k).onclick = () => {
           client = k;
-          menu();
+          choose('ai-' + k);
         };
       if (!independent) {
         $('aiPage').onclick = () => {
           scope = 'page';
-          menu();
+          choose('aiPage');
         };
         $('aiProduct').onclick = () => {
           scope = 'product';
-          menu();
+          choose('aiProduct');
         };
       }
       $('aiStart').onclick = start;

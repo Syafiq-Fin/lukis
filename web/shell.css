@@ -284,8 +284,8 @@ input::placeholder {
 #holder {
   box-shadow:
     0 0 0 1px #24202a0b,
-    0 2px 5px #211f2708,
-    0 12px 36px #2017400d;
+    0 2px 5px #112b2208,
+    0 12px 36px #112b220d;
 }
 #caption {
   height: 32px;
@@ -399,8 +399,8 @@ input::placeholder {
   background: var(--dock);
   border-radius: 14px;
   box-shadow:
-    0 1px 4px #0b071a21,
-    0 6px 18px #10092726;
+    0 1px 4px #112b2221,
+    0 6px 18px #112b2226;
   gap: 3px;
   padding: 5px;
   z-index: 3;
@@ -418,7 +418,7 @@ input::placeholder {
 .tools button.active,
 .tools button.active:hover:not(:disabled) {
   background: var(--toolbar);
-  color: var(--paper);
+  color: var(--activeToolIcon);
 }
 .tools .line {
   height: 20px;
@@ -433,12 +433,12 @@ input::placeholder {
   height: 20px;
 }
 .tools button:focus-visible {
-  outline: 2px solid var(--paper);
+  outline: 2px solid var(--toolIcon);
   outline-offset: -2px;
 }
 .tools #snap.active {
   background: transparent;
-  color: #c0abff;
+  color: var(--highlight);
 }
 .tools #snap.active:hover {
   background: var(--dockHover);
@@ -459,8 +459,11 @@ input::placeholder {
 }
 #measure {
   position: absolute;
+  left: 0;
+  top: 0;
   z-index: 6;
   background: var(--action);
+  color: var(--paper);
   font-size: var(--micro);
   font-weight: 640;
   padding: 4px 7px;
@@ -639,7 +642,7 @@ dialog[open] {
   width: 16px;
   height: 16px;
 }
-#panel input:not([type='color']),
+#panel input,
 #panel select,
 #panel textarea {
   background: var(--cool);
@@ -803,26 +806,6 @@ dialog[open] {
   font-weight: 570;
   letter-spacing: 0.01em;
 }
-.colour input[type='color'] {
-  width: 29px;
-  height: 29px;
-  flex: none;
-  margin-inline: -4px;
-  padding: 4px;
-  background: none;
-  cursor: pointer;
-  border: none;
-  min-height: 0;
-  border-radius: 5px;
-}
-input[type='color']::-webkit-color-swatch-wrapper {
-  padding: 0;
-}
-input[type='color']::-webkit-color-swatch {
-  border: 0;
-  box-shadow: var(--inset);
-  border-radius: 4px;
-}
 .colour:focus-within {
   outline: 2px solid var(--action);
 }
@@ -885,8 +868,8 @@ dialog {
   max-height: 92dvh;
   overscroll-behavior: contain;
   box-shadow:
-    0 12px 70px #11092e22,
-    0 2px 8px #11092e12;
+    0 12px 70px #112b2222,
+    0 2px 8px #112b2212;
 }
 dialog .dialogHead {
   gap: var(--m);
@@ -1045,7 +1028,7 @@ dialog:has(#reviewStage) {
   height: 100%;
   object-fit: contain;
   min-height: 0;
-  filter: drop-shadow(0 3px 6px #26005c12);
+  filter: drop-shadow(0 3px 6px #112b2212);
 }
 .reviewControls,
 .reviewNav {
@@ -1190,11 +1173,11 @@ dialog:has(#photoTools) #dialogBody {
   #panel .sectionTitle {
     min-height: 40px;
   }
-  #panel input:not([type='color']),
+  #panel input,
   #panel select,
   #panel textarea,
   #panel .colour input[type='text'],
-  input:not([type='color']),
+  input,
   select,
   textarea,
   label input,
@@ -1337,7 +1320,8 @@ dialog:has(#photoTools) #dialogBody {
   #panel .group {
     gap: 12px;
   }
-  #toast {
+  #toast,
+  .fileWait {
     bottom: 140px;
   }
   .keyHint {

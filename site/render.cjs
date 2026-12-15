@@ -40,6 +40,24 @@ const posters = {
   market: artwork(scenes['flower-market']),
   beats: artwork(beats),
 };
+// Bake one set of type outlines per series and the five native motifs. All
+// other layers are generated from the same seed as the editable scene.
+const prints = vm.runInNewContext(fs.readFileSync('web/prints.js', 'utf8') + '\nPrints');
+const lettering = {};
+for (const [key] of prints.groups.flat()) {
+  const scene = prints.fromId('print1-' + key + '-00000000').build(stereo);
+  const type = scene.layers.filter((layer) => layer.kind === 'text');
+  const svg = artwork({ ...scene, layers: type });
+  if (!svg.includes('data-overflow="false"')) throw Error('Type overflow in ' + key);
+  lettering[key] = svg.slice(svg.indexOf('<g data-layer='), svg.lastIndexOf('</svg>'))
+    .replaceAll(type[0].fill, 'currentColor');
+}
+const marks = {};
+for (const text of ['wave', 'spark', 'arch', 'burst', 'flower']) {
+  const layer = { ...stereo.layers[2], kind: 'motif', x: 0, y: 0, w: 100, h: 100, text };
+  const svg = artwork({ ...stereo, layers: [layer] });
+  marks[text] = svg.slice(svg.indexOf('<path '), svg.indexOf('</g>'));
+}
 // Render the precise title offset in the sample branch. SVG clips it at the artboard.
 const clipped = {};
 for (const cents of [1090, 1290]) {
@@ -77,4 +95,4 @@ for (const kind of ['menu', 'logo', 'box']) {
   mascot.kind = 'rect';
   boards[kind] = { svg: paint(artwork(scene)), w, h, px };
 }
-process.stdout.write(JSON.stringify({ scenes, manifest, posters, clipped, restaurant: { boards, faces } }));
+process.stdout.write(JSON.stringify({ scenes, manifest, posters, lettering, marks, clipped, restaurant: { boards, faces } }));

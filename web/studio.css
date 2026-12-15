@@ -1,17 +1,21 @@
 /* Studio workspace */
+:root,
+.themePreview {
+  --dock: var(--ink);
+  --toolbar: var(--warm);
+}
 :root {
   --guide: #d32597;
   --ruler: #0082b4;
   --nav: 66px;
-  --dim: #74747f;
-  --dock: #24242a;
-  --dockHover: #414149;
-  --toolbar: #7651f2;
-  --toolIcon: #f7f7f9;
+  --dim: var(--muted);
+  --dockHover: var(--dark-hover);
+  --activeToolIcon: var(--deep);
+  --toolIcon: var(--surface);
   --inset: inset 0 0 0 1px #19192b10;
   --library: clamp(304px, 23.5vw, 352px);
   --inspect: clamp(270px, 20.3vw, 308px);
-  --elevated: 0 1px 3px #1b16461a, 0 6px 24px #19153010;
+  --elevated: 0 1px 3px #112b221a, 0 6px 24px #112b2210;
   --ease: cubic-bezier(0.2, 0.75, 0.15, 1);
 }
 main {
@@ -262,7 +266,7 @@ summary {
   touch-action: none;
   user-select: none;
   padding: 0;
-  background-image: radial-gradient(var(--dot) 0.75px, transparent 0.95px);
+  background-image: radial-gradient(var(--board-dot) 0.75px, transparent 0.95px);
   cursor: grab;
 }
 #holder,

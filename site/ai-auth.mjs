@@ -299,27 +299,27 @@ function consent(p, invalid = false) {
 <title>Connect to Lukis</title>
 <style>
 *{box-sizing:border-box}
-:root{font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#242429;background:#f4f4f6}
+:root{font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#10372e;background:#fff6df}
 body{margin:0;display:grid;min-height:100svh;place-items:center;padding:24px 14px}
-main{width:min(100%,460px);padding:clamp(22px,6vw,36px);background:white;border-radius:16px;border:1px solid #e6e6eb;box-shadow:0 6px 24px #22222e08}
+main{width:min(100%,460px);padding:clamp(22px,6vw,36px);background:#fffdf5;border-radius:16px;border:1px solid #d9d8c7;box-shadow:0 6px 24px #22222e08}
 header{display:flex;align-items:center;gap:6px;font-size:22px;letter-spacing:-.05em;font-weight:750;margin-bottom:26px}
-svg{width:29px;color:#6544de}
+svg{width:29px;color:#d23712}
 h1{font-size:clamp(23px,6vw,29px);line-height:1.17;letter-spacing:-.04em;margin:0}
 p{font-size:15px;line-height:1.5;margin:12px 0 20px}
 label,button{font-size:15px;font-weight:650}
-input{width:100%;font:600 19px/1.3 ui-monospace,monospace;border:1px solid #c6c6d0;border-radius:8px;margin:9px 0;padding:13px;letter-spacing:.06em;text-transform:uppercase;color:inherit}
-input::placeholder{color:#82828c;font-weight:400}
-small{display:block;color:#56565f;font-size:13px;line-height:1.5}
-footer{font-size:12px;line-height:1.6;color:#64646d;margin-top:20px;overflow-wrap:anywhere}
-footer b{color:#242429;font-family:ui-monospace,monospace;font-weight:500}
+input{width:100%;font:600 19px/1.3 ui-monospace,monospace;border:1px solid #b9bdab;border-radius:8px;margin:9px 0;padding:13px;letter-spacing:.06em;text-transform:uppercase;color:inherit}
+input::placeholder{color:#53695d;font-weight:400}
+small{display:block;color:#4c6056;font-size:13px;line-height:1.5}
+footer{font-size:12px;line-height:1.6;color:#4c6056;margin-top:20px;overflow-wrap:anywhere}
+footer b{color:#10372e;font-family:ui-monospace,monospace;font-weight:500}
 nav{display:flex;gap:10px;margin-top:24px}
-button{cursor:pointer;border-radius:8px;background:#6544de;border:1px solid #6544de;color:white;padding:12px 14px;min-height:46px;flex:2}
-button:hover{background:#5234be}
-button.secondary{background:#fff;border-color:#dadae0;color:#242429;flex:1;order:-1}
-button.secondary:hover{background:#f4f4f6}
-:focus-visible{outline:3px solid #6544de;outline-offset:3px}
+button{cursor:pointer;border-radius:8px;background:#00624d;border:1px solid #00624d;color:white;padding:12px 14px;min-height:46px;flex:2}
+button:hover{background:#004b3a}
+button.secondary{background:#fff;border-color:#b9bdab;color:#10372e;flex:1;order:-1}
+button.secondary:hover{background:#fff6df}
+:focus-visible{outline:3px solid #00624d;outline-offset:3px}
 [role=alert]{color:#ac233b;margin-bottom:8px}
-a{color:#5032bb}
+a{color:#00624d}
 </style></head>
 <body><main>
 <header><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M2 22 12 4a7 7 0 0 1 12 7l-9 15A7 7 0 1 1 2 22ZM17 30l8-14c3-5 12-1 9 5l-4 8Q26 35 17 30Z"/></svg>Lukis</header>

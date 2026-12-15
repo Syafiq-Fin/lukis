@@ -19,7 +19,7 @@
   width: 1px;
   height: 1px;
 }
-#vectorSwatches .colour input[type='color'] {
+#vectorSwatches .colour .colourChip {
   min-height: var(--tap);
   width: var(--tap);
 }
@@ -54,7 +54,7 @@
     grid-template-columns: repeat(auto-fit, minmax(min(148px, 100%), 1fr));
     max-height: 180px;
   }
-  #vectorSwatches .colour input[type='color'],
+  #vectorSwatches .colour .colourChip,
   #panel .vectorPager button,
   #ungroupVector,
   #changePhoto,

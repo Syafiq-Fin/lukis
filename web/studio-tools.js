@@ -181,6 +181,7 @@ async function briefApp(data, wasm64) {
     try {
       if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 20000000)
         throw Error('Choose a PNG, JPG or WebP up to 20 MB.');
+      busyText(msg, 'Loading photo');
       const bitmap = await createImageBitmap(file);
       try {
         photo = flatten(bitmap, bitmap.width, bitmap.height);
@@ -276,7 +277,7 @@ async function briefApp(data, wasm64) {
     form.disabled = true;
     try {
       for (const [i, f] of batch.entries()) {
-        msg.textContent = 'Preparing file ' + (i + 1) + ' of 6…';
+        busyText(msg, 'Preparing file ' + (i + 1) + ' of 6');
         files.push([
           sku + '-' + pages[i].lang + '-' + pages[i].size + '.png',
           await encodeFrame(f, 'png'),
@@ -293,7 +294,7 @@ async function briefApp(data, wasm64) {
       form.disabled = false;
     }
   };
-  const binary = Uint8Array.from(atob(wasm64), (c) => c.charCodeAt(0));
+  const binary = await decodeWasm(wasm64);
   wasm = (await WebAssembly.instantiate(binary, {})).instance.exports;
   refresh();
 }
@@ -302,6 +303,8 @@ function briefHtml(data) {
   const config = JSON.stringify(data).replaceAll('<', '\\u003c');
   const code = [
     briefApp,
+    busyText,
+    decodeWasm,
     briefCheck,
     briefUpdate,
     briefBinding,
@@ -314,28 +317,34 @@ function briefHtml(data) {
   ].join('\n');
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
- <title>Lukis · ${esc(data.sku)}</title><style>
- *{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;color:#242429;background:#f4f4f6}
- header{background:white;padding:16px 4%;border-bottom:1px solid #ddd;display:flex;align-items:center;gap:16px}b{font-size:22px;letter-spacing:-1px;color:#6544de}
+ <title>Lukis · ${esc(data.sku)}</title>
+ ${document.querySelector('link[rel="icon"][type="image/svg+xml"]').outerHTML}
+ <style>
+ ${ $('lukisTheme').textContent }
+ *{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;color:var(--ink);background:var(--cream)}
+ header{background:var(--surface);padding:16px 4%;border-bottom:1px solid var(--edge);display:flex;align-items:center;gap:16px}header b{display:flex;align-items:center;gap:7px;font-size:22px;letter-spacing:-1px}
+ #lukisMark{width:27px;height:27px;color:var(--brand-loop)}
  main{max-width:1400px;margin:auto;padding:32px 4%;display:grid;grid-template-columns:minmax(230px,300px) 1fr;gap:4%}
- aside{padding:22px;background:white;border:1px solid #e5e5e9;border-radius:14px;align-self:start}
- h1{font-size:23px;margin:0 0 6px;letter-spacing:-.6px}p,figcaption{font-size:13px;color:#595860;margin:0 0 18px}
+ aside{padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:14px;align-self:start}
+ h1{font-size:23px;margin:0 0 6px;letter-spacing:-.6px}p,figcaption{font-size:13px;color:var(--muted);margin:0 0 18px}
  fieldset{border:0;margin:0;padding:0;min-width:0}label{display:block;font-weight:600;font-size:13px;margin-bottom:12px}
- input,button{font:inherit;font-size:15px;border:1px solid #ddd;width:100%;border-radius:8px;padding:10px;margin-top:5px;color:inherit;background:white}
+ input,button{font:inherit;font-size:15px;border:1px solid var(--edge);width:100%;border-radius:8px;padding:10px;margin-top:5px;color:inherit;background:var(--surface)}
  input{font-weight:400}button{font-weight:600;cursor:pointer;margin:0 0 10px}button:disabled{opacity:.5;cursor:default}
- #send{background:#6544de;color:white;border-color:#6544de}#message{margin:5px 0;color:#5030c4}
+ #send{background:var(--action);color:white;border-color:var(--action)}#message{margin:5px 0;color:var(--hover)}
  section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-content:start}
  figure{margin:0;display:flex;flex-direction:column;justify-content:center}img{width:100%;height:min(34vh,28vw);object-fit:contain}
- figcaption{text-align:center;margin:9px 0}footer{padding:12px 4%;font-size:12px;color:#66666f}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+ figcaption{text-align:center;margin:9px 0}footer{padding:12px 4%;font-size:12px;color:var(--muted)}pre{white-space:pre-wrap;overflow-wrap:anywhere}
  @media(max-width:760px){main{display:block;padding-top:16px}aside{margin-bottom:24px;padding:16px}section{gap:6px}figcaption{font-size:11px}input{font-size:16px}img{height:42vw}}
- </style><header><b>Lukis</b> ${esc(data.sku)} · Client copy</header><main>
+ ${$('waitStyles').textContent}
+ </style><header><b>${$('lukisMark').outerHTML}Lukis</b> ${esc(data.sku)} · Client copy</header><main>
  <aside><h1>Update your designs</h1><p>Three sizes in English and Malay. The layout stays fixed. Your edits stay on this device.</p>
  <fieldset id="fields"></fieldset><button id="send" disabled>Download changes</button>
- <button id="print" disabled>Download 6 PNGs</button><p role="status" id="message">Opening artwork…</p></aside>
+ <button id="print" disabled>Download 6 PNGs</button><p role="status" id="message">Opening artwork${waitDots.outerHTML}</p></aside>
  <section id="preview" aria-label="Artwork previews"></section></main>
  <footer>Offline editor · Changes are not saved when you close this file. <details><summary>Credits and licences</summary>
  <p>Lukis · AGPL-3.0-only · See the accompanying Lukis source ZIP for the code and licence.</p><pre>${esc(NOTICES)}</pre></details></footer>
  <script>'use strict';let wasm;const $=id=>document.getElementById(id),enc=new TextEncoder(),dec=new TextDecoder(),SIZES=${JSON.stringify(SIZES)},briefFields=${JSON.stringify(briefFields)},table=${JSON.stringify(table)};
+ const waitDots=document.querySelector('.waitDots').cloneNode(true);
  ${code}
  briefApp(${config},'${wasm64}').catch(e=>$('message').textContent=e.message);
  <\/script></html>`;
@@ -352,6 +361,7 @@ function briefPages(p) {
     );
   return sixScenes(p).map((s) => ({
     ...pick(s, 'version sku lang size name price cta bg accent'),
+    ...(s.dither ? { dither: pick(s.dither, 'mode cell amount ink paper') } : {}),
     layers: s.layers
       .filter((a) => !a.hidden && a.opacity !== 0)
       .map((a) =>
@@ -524,7 +534,7 @@ function clientMenu() {
 // approval flag or overwrite an edited property without an explicit choice.
 function studioBaseline(p, l, z, scene) {
   const base = make(p, l, z);
-  const t = TEMPLATES.find((t) => t.id === scene.template);
+  const t = findTemplate(scene.template);
   return t ? t.build(base) : base;
 }
 function studioSync(options) {

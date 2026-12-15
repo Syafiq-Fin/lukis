@@ -1,6 +1,16 @@
 import { DurableObject } from 'cloudflare:workers';
 
-// One short-lived object per editor tab. The hibernating socket holds only
+function sameHash(stored, supplied) {
+  return (
+    !!stored &&
+    crypto.subtle.timingSafeEqual(
+      new TextEncoder().encode(stored),
+      new TextEncoder().encode(supplied),
+    )
+  );
+}
+
+// One short-lived object per editor connection. The hibernating socket holds only
 // authentication metadata. Art and pending proposals live in the editor.
 export class LukisLink extends DurableObject {
   pending = new Map();
@@ -17,20 +27,36 @@ export class LukisLink extends DurableObject {
       request.headers.get('Upgrade')?.toLowerCase() !== 'websocket'
     )
       return new Response('Try again.', { status: 409 });
+    const { pathname, searchParams } = new URL(request.url);
+    const invite = pathname.startsWith('/api/ai/invite/');
     const pair = request.headers.get('X-Lukis-Link');
-    const kind = new URL(request.url).searchParams.get('kind');
-    if (!pair || !['native', 'claude'].includes(kind)) return new Response(null, { status: 400 });
+    const kind = invite ? 'invite' : searchParams.get('kind');
+    if (!invite && (!pair || !['native', 'claude'].includes(kind)))
+      return new Response(null, { status: 400 });
     const [client, ws] = Object.values(new WebSocketPair());
     const expiresAt = Date.now() + 300000;
     this.ctx.acceptWebSocket(ws);
     ws.serializeAttachment({ kind, expiresAt });
     await this.ctx.storage.setAlarm(expiresAt);
-    ws.send(JSON.stringify({ type: 'pair', pair, expiresAt }));
+    const message = invite ? { type: 'waiting', expiresAt } : { type: 'pair', pair, expiresAt };
+    ws.send(JSON.stringify(message));
     return new Response(null, { status: 101, webSocket: client });
+  }
+  // Only one chat may claim an invitation. Its cookie has no tool privileges
+  // until the owner approves the matching check on the original editor socket.
+  join(pendingHash) {
+    const s = this.socket();
+    if (s?.state.kind !== 'invite') return null;
+    if (s.state.pendingHash || s.state.tokenHash) return { used: true };
+    const check = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
+    s.ws.serializeAttachment({ ...s.state, pendingHash, check });
+    s.ws.send(JSON.stringify({ type: 'request', check }));
+    return { status: 'awaiting_approval', check, expiresAt: s.state.expiresAt };
   }
   grant({ clientId, redirect, challenge, codeHash, kind }) {
     const s = this.socket();
-    if (!s || s.state.kind !== kind || s.state.tokenHash || s.state.codeHash) return false;
+    if (!s || s.state.kind === 'invite' || s.state.kind !== kind || s.state.tokenHash || s.state.codeHash)
+      return false;
     s.ws.serializeAttachment({
       ...s.state,
       clientId,
@@ -50,10 +76,7 @@ export class LukisLink extends DurableObject {
       s.state.clientId !== clientId ||
       s.state.redirect !== redirect ||
       s.state.challenge !== challenge ||
-      !crypto.subtle.timingSafeEqual(
-        new TextEncoder().encode(s.state.codeHash),
-        new TextEncoder().encode(codeHash),
-      )
+      !sameHash(s.state.codeHash, codeHash)
     )
       return null;
     const expiresAt = Date.now() + 1800000;
@@ -65,14 +88,9 @@ export class LukisLink extends DurableObject {
   }
   async run(hash, job) {
     const s = this.socket();
-    if (
-      !s?.state.tokenHash ||
-      !crypto.subtle.timingSafeEqual(
-        new TextEncoder().encode(s.state.tokenHash),
-        new TextEncoder().encode(hash),
-      )
-    )
-      return null;
+    if (s?.state.kind === 'invite' && sameHash(s.state.pendingHash, hash))
+      return { status: 'awaiting_approval', check: s.state.check, expiresAt: s.state.expiresAt };
+    if (!sameHash(s?.state.tokenHash, hash)) return null;
     if (!job) return { ok: true };
     if (this.pending.size >= 3)
       return { error: 'Another preview is in progress. Try again shortly.' };
@@ -95,15 +113,9 @@ export class LukisLink extends DurableObject {
       }
     });
   }
-  webSocketMessage(ws, raw) {
+  async webSocketMessage(ws, raw) {
     const current = this.socket();
-    if (
-      !current ||
-      current.ws !== ws ||
-      !current.state.tokenHash ||
-      typeof raw !== 'string' ||
-      raw.length > 270000
-    )
+    if (!current || current.ws !== ws || typeof raw !== 'string' || raw.length > 270000)
       return this.stop(ws);
     let msg;
     try {
@@ -111,7 +123,15 @@ export class LukisLink extends DurableObject {
     } catch {
       return this.stop(ws);
     }
-    if (!msg || typeof msg.id !== 'string') return this.stop(ws);
+    const { kind, pendingHash, check, tokenHash } = current.state;
+    if (kind === 'invite' && pendingHash && msg?.type === 'allow' && msg.check === check) {
+      const expiresAt = Date.now() + 1800000;
+      ws.serializeAttachment({ kind, tokenHash: pendingHash, expiresAt });
+      await this.ctx.storage.setAlarm(expiresAt);
+      ws.send(JSON.stringify({ type: 'authorized', expiresAt }));
+      return;
+    }
+    if (!tokenHash || typeof msg?.id !== 'string') return this.stop(ws);
     const done = this.pending.get(msg.id);
     if (!done) return;
     done(msg.error ? { error: String(msg.error).slice(0, 260) } : { data: msg.data, png: msg.png });

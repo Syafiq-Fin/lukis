@@ -20,9 +20,11 @@ sources = ["Cargo.toml", "Cargo.lock", "LICENSE", "build.py", "fixtures/products
            "tools/icons.py", "tools/brand.cjs", "site/branding.py", "docs/MCP.md", "docs/studio.md", "docs/review.md",
            "fixtures/Campaign-review.lukis-history", "tests/versions.cjs", "tests/review.cjs",
            "tests/inspect.cjs", "tests/studio-tools.cjs", "tests/production.cjs",
-           "tests/check-production.py", "site/build.py", "site/site.js", "site/page.css", "site/motion.js",
-           "site/index.html", "site/render.cjs", "site/publish.py", "site/edge.mjs", "site/ai-auth.mjs", "site/ai-link.mjs", "site/ai-mcp.mjs", "wrangler.jsonc",
-           "tests/ai-design.cjs", "tests/ai-auth.mjs", "tests/ai-web.cjs", "docs/connect.md",
+           "tests/asset-loading.cjs", "tests/autosave.cjs", "tests/camera.cjs", "tests/fast-edit.cjs",
+           "tests/drag.cjs", "tests/worker.cjs", "tests/batch-cache.py", "tests/perf",
+           "tests/stars.cjs", "tests/picker.cjs", "tests/dither.cjs", "tests/palettes.cjs", "tests/themes.cjs", "tests/loading.cjs", "tests/motion.cjs", "tests/check-production.py", "site/build.py", "site/site.js", "site/page.css", "site/motion.js",
+           "site/index.html", "site/render.cjs", "site/publish.py", "site/edge.mjs", "site/ai-invite.mjs", "site/invite-help.mjs", "site/ai-auth.mjs", "site/ai-link.mjs", "site/ai-mcp.mjs", "wrangler.jsonc",
+           "tests/activity.cjs", "tests/guest-hello.cjs", "tests/ai-invite.mjs", "tests/ai-create.cjs", "tests/invite-web.cjs", "tests/invite-home.cjs", "tests/ai-design.cjs", "tests/ai-auth.mjs", "tests/ai-web.cjs", "docs/connect.md",
            "tests/mcp-sdk.cjs", "tests/mcp.py", "tests/assets.cjs", "tests/uploads.cjs",
            "tests/check-assets.py", "tests/export-render.cjs", "src", "assets", "fonts", "web"]
 downloads = ['Campaign-review.lukis-history', 'Lukis-Reactions-Pack.zip', 'Lukis-exports.zip']
@@ -77,7 +79,7 @@ def main():
     assert 'href="https://github.com/' not in check and "Lukis-0.4.html#" not in page
     (PUBLIC/"index.html").write_text(page)
     (PUBLIC/"editor.html").write_text(public_head((OUT/"Lukis.html").read_text(), editor=True))
-    (PUBLIC/"404.html").write_text('<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page missing · Lukis</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><body style="font:18px system-ui;padding:10vw;color:#201b29;background:#fdfcf8"><h1>Page not found</h1><a href="/">Lukis home</a> · <a href="/editor">Open editor</a></body></html>')
+    (PUBLIC/"404.html").write_text('<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page missing · Lukis</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><body style="font:18px system-ui;padding:10vw;color:#10372e;background:#fff6df"><h1>Page not found</h1><a href="/">Lukis home</a> · <a href="/editor">Open editor</a></body></html>')
     (PUBLIC/"robots.txt").write_text("User-agent: *\nAllow: /\n")
     (PUBLIC/"_headers").write_text("""/*
   X-Content-Type-Options: nosniff

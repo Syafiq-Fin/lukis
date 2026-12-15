@@ -17,6 +17,16 @@ In the sample campaign, a café dropped its latte price from RM 12.90 to RM 10.9
 
 All six K17 designs keep the promotional price. The other 174 keep their approvals. Choose **Save version** to record the fix or **New branch** to try another layout.
 
+## Choose colours and dither
+
+- **Tools → Editor themes** changes the workspace immediately. On desktop, **Themes** in the left rail opens the same picker. This browser remembers the choice when storage is available. Project files and exports keep their own colours.
+- Click a colour swatch to preview a new paint. Drag in the picker, enter a hex or RGB value, or reuse a colour from this page. Choose **Apply** to keep it or **Cancel** to restore the original.
+- **Design → Colours → Artwork palettes** previews the current design in six palettes. Deselect any layers first, or search for **Artwork palettes** in Quick actions. Choose **Original** to compare, then **Preview** to return. **Apply palette** changes only this design and clears its approval. One Undo restores the previous colours and approval.
+- **Tools → Editor themes → Dithered desk** toggles the texture around the artwork. It starts on and stays local to this browser.
+- **Design → Colours → Dither** applies an ordered pixel pattern to the current artboard. Click off any selected layers or search for **Dither** in Quick actions. Choose Colour, Mono or Duotone, set Pixel size and Strength, and use **Original** to compare. Duotone lets you choose the ink and paper colours. **Apply** or **Remove** counts as one edit. The layers stay editable.
+
+Full-design exports include the effect. Individual layer exports keep the original colours. Use the Dither dialog to check the print at a reduced size. At low zoom, small dots on the live canvas can appear uneven. Inspect measures the original flat colours, so check lettering in the finished design.
+
 ## Inspect a campaign before export
 
 [Try the layout check](https://lukis.io/#inspect) or open **Inspect** in the editor. Choose **Entire project** or **Since checkpoint**. Compare up to six previews, edit text or positions and choose **Export approved**.
@@ -67,7 +77,7 @@ python3 build.py
 cargo test --release --locked
 ```
 
-Open `dist/Lukis.html` in a browser.
+Open `dist/Lukis.html` in a browser. For older browsers without gzip decompression, build with `python3 build.py --uncompressed-wasm`. Large drafts use IndexedDB in the current browser. Use **Save project** to keep a portable copy.
 
 <details>
 <summary>Build the landing page</summary>
@@ -90,6 +100,8 @@ Open `dist/index.html`.
 </details>
 
 ## Connect Claude Code or Codex
+
+**Invite a chat.** Choose your assistant on the homepage and select **Copy prompt**. Send it from a chat with terminal and network access. Match the number and approve in Lukis. Try asking for three café posters with different colours. Review the editable drafts, add them to the canvas and undo a group in one step. To invite the other assistant, select the chat count. Existing pages stay private until you explicitly share one. A glow shows which shared page a guest is working on. Minimise the guest sticker to keep the canvas clear.
 
 **Open canvas.** In the [hosted editor](https://lukis.io/editor#connect), share the active page for up to 30 minutes. Choose **All 6 versions** to allow price changes across all six designs and copy edits across three sizes in the selected language. Only the active page supplies layer details and previews. Review proposals before applying them. Keep the tab open and enter the pairing code only on Lukis’s authorisation page. [Connect AI guide](docs/connect.md)
 

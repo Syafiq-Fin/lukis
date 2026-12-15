@@ -1,7 +1,21 @@
 // Files from a client can carry previous project metadata. The name and
 // change list are descriptive only, never proof of origin or impact.
 async function readProjectFile(file, review = false) {
-  const text = await file.text();
+  // Keep quick reads quiet, just like the artwork importer.
+  const notice = document.createElement('div');
+  const show = setTimeout(() => {
+    notice.className = 'fileWait';
+    notice.setAttribute('role', 'status');
+    busyText(notice, 'Loading project');
+    document.body.append(notice);
+  }, 220);
+  let text;
+  try {
+    text = await file.text();
+  } finally {
+    clearTimeout(show);
+    notice.remove();
+  }
   if (!text.trim()) throw Error('This file is empty. Choose a saved Lukis project.');
   let project;
   try {
@@ -85,7 +99,8 @@ function compareProjects(before, after) {
           notes.push((item.id === 'title' ? 'Title' : label(item)) + ' moved ' + movement);
         } else if (moved.length > 1) notes.push(moved.length + ' layers moved');
         if (prev.bg !== next.bg || prev.accent !== next.accent) notes.push('Colours changed');
-        if (!moved.length && prev.bg === next.bg && prev.accent === next.accent)
+        if (!equal(prev.dither, next.dither)) notes.push(next.dither ? 'Dither changed' : 'Dither removed');
+        else if (!moved.length && prev.bg === next.bg && prev.accent === next.accent)
           notes.push('Design updated');
       }
     }

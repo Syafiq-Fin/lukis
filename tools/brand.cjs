@@ -6,9 +6,10 @@ const { chromium } = require('playwright');
 const out = 'assets/brand/';
 const master = fs.readFileSync(out + 'loop.svg', 'utf8');
 const path = master.match(/<path [^>]*\/>/)[0];
-const violet = master.match(/fill="(#[a-f0-9]+)"/i)[1];
+const theme = fs.readFileSync("web/theme.css", "utf8");
+const brand = master.match(/fill="(#[a-f0-9]+)"/i)[1];
 const icon = (radius) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="white"><rect width="100" height="100" rx="${radius}" fill="${violet}"/><g transform="translate(9 9) scale(.82)">${path}</g></svg>`;
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="white"><rect width="100" height="100" rx="${radius}" fill="${brand}"/><g transform="translate(9 9) scale(.82)">${path}</g></svg>`;
 const font = (name) =>
   'url(data:font/ttf;base64,' + fs.readFileSync('fonts/' + name + '.ttf').toString('base64') + ')';
 
@@ -16,35 +17,32 @@ function card() {
   const { posters } = JSON.parse(
     execFileSync(process.execPath, ['site/render.cjs'], { maxBuffer: 16 * 1024 * 1024 }),
   );
-  const pointer = `<svg viewBox="0 0 33 36"><path d="M2 2 13 32l4-13 13-4Z" fill="currentColor" stroke="white" stroke-width="2.6" stroke-linejoin="round"/></svg>`;
   return `<!doctype html><meta charset="utf-8"><style>
+    ${theme}
     @font-face{font-family:DM;font-weight:100 1000;src:${font('DMSans')}}
-    @font-face{font-family:Play;font-style:italic;font-weight:100 1000;src:${font('PlayfairDisplay-Italic')}}
-    body{margin:0;overflow:hidden;--paper:#fdfcf8;--ink:#19181c;--loop:${violet};--orange:#ff663b;color:var(--ink);font:500 36px/1 DM;
-      background:radial-gradient(circle,#dddae7 1.3px,transparent 1.5px) 50% 50%/26px 26px,var(--paper)}
-    main{width:1200px;height:630px;display:grid;place-content:center;text-align:center;position:relative;background:radial-gradient(ellipse 410px 242px at center,var(--paper) 47%,transparent)}
-    h1{margin:0;display:flex;align-items:center;justify-content:center;gap:23px;letter-spacing:-.049em;font-size:154px;font-weight:840;line-height:1;padding-right:13px}
-    h1 svg{width:169px;height:169px}p{margin:19px 0 0;font-weight:570;font-size:39px;letter-spacing:-.03em}
-    em{font:580 italic 1.07em/.9 Play;letter-spacing:-.035em;margin:0 .055em;color:var(--loop)}
-    article{position:absolute;width:318px;height:397.5px;background:white;box-shadow:0 21px 38px -14px #241a403b}
-    article>svg:first-child{display:block;width:100%;height:100%}
-    .stereo{left:-61px;top:129px;transform:rotate(-12deg)}
-    .market{right:-62px;top:104px;transform:rotate(11deg);outline:3px solid var(--orange)}
-    .market i{width:14px;height:14px;position:absolute;box-sizing:border-box;background:white;border:3px solid var(--orange);left:-8px;top:-8px}
-    .market i:last-child{top:auto;bottom:-8px}
-    .rays,.curl,.pointer{position:absolute}
-    .rays{left:226px;top:43px;width:74px;color:var(--orange)}
-    .curl{right:172px;bottom:46px;width:181px;color:var(--loop)}
-    .pointer{width:44px;filter:drop-shadow(0 5px 4px #1c123425)}
-    .first{left:258px;top:397px;color:var(--loop);transform:rotate(4deg)}
-    .second{right:218px;top:153px;color:var(--orange);transform:scaleX(-1) rotate(-6deg)}
+    body{margin:0;background:var(--cream);color:var(--ink);font:500 36px/1.12 DM}
+    main{width:1200px;height:630px;display:grid;grid-template-columns:49% 51%}
+    header{align-self:center;padding-left:56px}
+    h1{margin:0;display:flex;align-items:center;font-size:148px;font-weight:840;gap:24px;letter-spacing:-.045em}
+    h1 svg{width:150px;height:150px}
+    p{margin:24px 0 0 8px;font-size:44px;letter-spacing:-.025em;font-weight:720}
+    p span{color:var(--action)}
+    section{display:flex;align-items:center;gap:32px;justify-content:center;position:relative;
+      background:radial-gradient(var(--dot) 1.3px,transparent 1.5px) center/18px 18px,var(--desk)}
+    section::before{content:"";position:absolute;inset:0;
+      background:repeating-linear-gradient(90deg,var(--tick) 0 1px,transparent 1px 10px) top/100% 8px no-repeat,
+      repeating-linear-gradient(var(--tick) 0 1px,transparent 1px 10px) left/8px 100% no-repeat}
+    article{width:250px;height:312.5px;box-shadow:0 12px 26px -10px #10372e36}
+    article svg{display:block;width:100%;height:100%}
+    .stereo{transform:translateY(-54px)}
+    .market{transform:translateY(54px);outline:2px solid var(--action);outline-offset:5px}
+    i{width:10px;height:10px;border:2px solid var(--action);background:white;position:absolute;top:-13px;left:-13px}
+    i:nth-of-type(even){left:auto;right:-13px}
+    i:nth-of-type(n+3){top:auto;bottom:-13px}
   </style><main>
-  <article class="stereo">${posters.stereo}</article>
-  <article class="market">${posters.market}<i></i><i></i></article>
-  <svg class="rays" viewBox="0 0 80 70"><path d="M15 51 7 17m21 35Q32 31 46 9M43 58l26-22" stroke="currentColor" fill="none" stroke-width="7" stroke-linecap="round"/></svg>
-  <svg class="curl" viewBox="0 0 190 96"><path d="M6 54Q59 30 94 38C142 48 105 87 71 84S5 26 80 20Q129 14 182 36" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg>
-  <div class="pointer first">${pointer}</div><div class="pointer second">${pointer}</div>
-  <h1>${master}Lukis</h1><p>Open-source <em>design</em> studio</p></main>`;
+  <header><h1>${master}Lukis</h1><p><span>Open-source</span><br>design studio</p></header>
+  <section><article class="stereo">${posters.stereo}</article>
+  <article class="market">${posters.market}<i></i><i></i><i></i><i></i></article></section></main>`;
 }
 
 // ICO directory with PNG payloads, one for each common browser and desktop size.

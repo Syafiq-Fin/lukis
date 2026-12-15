@@ -123,7 +123,7 @@ function inspectScene(scene, product, renderedSvg) {
         add(
           'warning',
           'contrast',
-          named(l) + ' has low contrast (' + ratio.toFixed(1) + ' to 1).',
+          named(l) + ' has low contrast' + (scene.dither ? ' before Dither' : '') + ' (' + ratio.toFixed(1) + ' to 1).',
           l,
           { fix: 'Improve contrast', fill },
         );
@@ -220,7 +220,7 @@ function inspectionInk(svg, height) {
   // are loaded. Readback happens only when two text frames actually intersect.
   const xml = new DOMParser().parseFromString(svg, 'image/svg+xml');
   const groups = new Map(
-    [...xml.documentElement.children].map((g) => [g.getAttribute('data-layer'), g]),
+    [...xml.querySelectorAll('g[data-layer]')].map((g) => [g.getAttribute('data-layer'), g]),
   );
   const masks = new Map(),
     canvas = document.createElement('canvas');
@@ -389,7 +389,7 @@ function inspectMenu(scope = 'one') {
     $('inspectExport').innerHTML =
       icon('download') + 'Export approved' + (ok ? ' (' + ok + ')' : '');
     $('inspectTotal').textContent = busy
-      ? 'Checking designs…'
+      ? 'Checking designs'
       : ok + ' of ' + results.length + ' approved in this group';
   }
   // Only the checkpoint group is a live comparison. A linked edit can add
@@ -420,7 +420,7 @@ function inspectMenu(scope = 'one') {
     counters();
     const status = $('inspectWorking').lastElementChild;
     if (current === 'checkpoint') {
-      status.textContent = 'Comparing with checkpoint…';
+      busyText(status, 'Comparing with checkpoint');
       $('inspectProgress').removeAttribute('value');
       await refreshCheckpoint();
       if (!alive() || run !== generation) return;
@@ -430,7 +430,7 @@ function inspectMenu(scope = 'one') {
     const ids = entries[current][1];
     $('inspectProgress').max = Math.max(1, ids.length);
     $('inspectProgress').value = 0;
-    status.textContent = 'Checking ' + ids.length + (ids.length === 1 ? ' design' : ' designs');
+    busyText(status, 'Checking ' + ids.length + (ids.length === 1 ? ' design' : ' designs'));
     let last = performance.now();
     for (const id of ids) {
       if (!alive() || run !== generation) return;
@@ -445,7 +445,7 @@ function inspectMenu(scope = 'one') {
       results.push({ id, issues, blocked: issues.some((i) => i.level === 'error') });
       if (performance.now() - last > 22 && results.length < ids.length) {
         $('inspectProgress').value = results.length;
-        status.textContent = 'Checked ' + results.length + ' of ' + ids.length;
+        busyText(status, 'Checked ' + results.length + ' of ' + ids.length);
         await new Promise((r) => setTimeout(r, 0));
         last = performance.now();
       }
