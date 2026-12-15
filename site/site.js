@@ -134,3 +134,30 @@ async function copy(content) {
 $('dismiss').onclick = () => $('manual').close();
 $('copy').onclick = () => copy($('cli').textContent);
 $('prompt').onclick = () => copy($('task').textContent);
+
+// The published page asks our own Worker only. Offline builds use the plain GitHub link.
+async function loadStarCount() {
+  const star = $('github-star');
+  if (star.hidden || !star.hasAttribute('data-live') || location.protocol === 'file:') return;
+  try {
+    const response = await fetch('/api/github-stars', {
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+    });
+    if (!response.ok || response.status === 204) return;
+    const { url, stars } = await response.json();
+    if (url !== star.href || !Number.isSafeInteger(stars) || stars < 1) return;
+    const count = $('star-count');
+    count.textContent = new Intl.NumberFormat('en', {
+      notation: 'compact',
+      maximumFractionDigits: 1,
+    }).format(stars);
+    const total = stars.toLocaleString('en') + (stars === 1 ? ' star' : ' stars');
+    count.title = total;
+    count.hidden = false;
+    star.setAttribute('aria-label', 'Star Lukis on GitHub, ' + total);
+  } catch {
+    // The link works even if a cached count isn't available.
+  }
+}
+loadStarCount();

@@ -107,6 +107,7 @@ def main():
     page = page.replace('__CSV__',data('fixtures/products.csv','text/csv'))
     page = page.replace('__NOTICES__','\n'.join(p.read_text() for p in notices).replace('--','- -'))
     page = page.replace('__EDITOR__', EDITOR).replace('__SOURCE__',SOURCE)
+    page = page.replace('__HIDE_STAR__','' if REPO else 'hidden')
     page = page.replace('__REPO__',REPO or SOURCE).replace('__GITHUB__','GitHub' if REPO else 'Source code')
     page = page.replace('__CODELINK__','View on GitHub' if REPO else 'Download source')
     (OUT/'index.html').write_text(page)

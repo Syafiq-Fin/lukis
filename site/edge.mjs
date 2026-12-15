@@ -1,12 +1,50 @@
+// No cookies, visitor headers or credentials go to GitHub. Only cache the public total.
+async function githubStars(request, repo, ctx) {
+  if (!repo || !/^[a-z0-9-]+\/[a-z0-9_.-]+$/i.test(repo)) {
+    return new Response(null, { status: 404 });
+  }
+  const key = new Request(new URL('/api/github-stars?repo=' + encodeURIComponent(repo), request.url));
+  const cache = caches.default;
+  let result = await cache.match(key);
+  if (!result) {
+    const url = 'https://github.com/' + repo;
+    try {
+      const response = await fetch('https://api.github.com/repos/' + repo, {
+        headers: { 'User-Agent': 'Lukis', Accept: 'application/vnd.github+json' },
+        redirect: 'error',
+        signal: AbortSignal.timeout(3000),
+      });
+      const data = response.ok ? await response.json() : null;
+      const stars = data?.stargazers_count;
+      if (
+        data?.private === false &&
+        data.html_url === url &&
+        Number.isSafeInteger(stars) &&
+        stars >= 0
+      ) {
+        result = Response.json({ url, stars }, { headers: { 'Cache-Control': 'public, max-age=900' } });
+      }
+    } catch {
+      // Retry after a short pause when the upstream service is unavailable.
+    }
+    result ??= new Response(null, { status: 204, headers: { 'Cache-Control': 'public, max-age=120' } });
+    ctx.waitUntil(cache.put(key, result.clone()));
+  }
+  return request.method === 'HEAD' ? new Response(null, result) : result;
+}
+
 // Keep the editor on one origin so that local projects survive a visit via www.
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.hostname === 'www.lukis.io' || (url.hostname === 'lukis.io' && url.protocol !== 'https:')) {
       return Response.redirect('https://lukis.io' + url.pathname + url.search, 308);
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') {
-      return new Response(null, {status: 405, headers: {Allow: 'GET, HEAD'}});
+      return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
+    }
+    if (url.pathname === '/api/github-stars') {
+      return githubStars(request, env.LUKIS_PUBLIC_REPO, ctx);
     }
     return env.ASSETS.fetch(request);
   },

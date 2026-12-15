@@ -287,6 +287,46 @@ footer a:not(.logo):hover {
   justify-content: center;
   gap: 8px;
 }
+.studio-label,
+#github-star {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  white-space: nowrap;
+}
+#github-star {
+  position: relative;
+  min-height: 34px;
+  padding: 0 3px;
+  margin: -5px 0 -5px 20px;
+  border-radius: 6px;
+  color: var(--fg);
+  font-weight: 660;
+}
+#github-star::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  height: 16px;
+  border-left: 1px solid #d6d4d0;
+}
+#github-star svg {
+  fill: #ffcf49;
+  stroke: #693d08;
+  stroke-width: 1.5;
+}
+#github-star:hover,
+#github-star:focus-visible {
+  color: var(--violet);
+}
+#star-count {
+  background: #ece9f8;
+  color: #453781;
+  font-size: 0.88em;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
 .kicker svg {
   width: 17px;
   height: 17px;
@@ -1482,6 +1522,30 @@ textarea {
   }
   .agents .frame {
     max-width: 89vw;
+  }
+}
+@media (max-width: 480px) {
+  .studio-label,
+  #github-star {
+    gap: 5px;
+  }
+  #github-star {
+    margin-left: 10px;
+  }
+  #github-star::before {
+    left: -9px;
+  }
+}
+@media (max-width: 389px) {
+  .kicker {
+    flex-direction: column;
+    gap: 7px;
+  }
+  #github-star {
+    margin: 0;
+  }
+  #github-star::before {
+    display: none;
   }
 }
 @media (max-width: 365px) {

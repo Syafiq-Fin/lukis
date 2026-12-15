@@ -21,11 +21,13 @@ MCP works with saved files in a dedicated directory. Client settings determine
 which information is sent to the model provider.
 
 For the landing page, install Node.js 22+ and Pillow with WebP support.
-Keep the original ZIP one directory above your extracted folder.
+Run the following from a Git checkout. If you extracted the source ZIP,
+keep it one directory above the folder and append
+`--source-archive ../Lukis-0.4-source.zip` to the build command.
 
 ```sh
 python3 -m pip install "Pillow>=10"
-python3 site/build.py --source-archive ../Lukis-0.4-source.zip
+python3 site/build.py
 ```
 
 Open dist/index.html. The studio, CLI, original templates and illustrations

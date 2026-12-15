@@ -1,4 +1,5 @@
 """Assemble the public site from the built editor and real poster previews."""
+import json
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -40,11 +41,13 @@ MCP works with saved files in a dedicated directory. Client settings determine
 which information is sent to the model provider.
 
 For the landing page, install Node.js 22+ and Pillow with WebP support.
-Keep the original ZIP one directory above your extracted folder.
+Run the following from a Git checkout. If you extracted the source ZIP,
+keep it one directory above the folder and append
+`--source-archive ../Lukis-0.4-source.zip` to the build command.
 
 ```sh
 python3 -m pip install "Pillow>=10"
-python3 site/build.py --source-archive ../Lukis-0.4-source.zip
+python3 site/build.py
 ```
 
 Open dist/index.html. The studio, CLI, original templates and illustrations
@@ -53,6 +56,11 @@ and assets/photos/CREDITS.md for licences and attribution. The café sample is f
 """
 
 def main():
+    # Use the same explicit public target as the Worker. Never inherit a developer's LUKIS_GITHUB.
+    settings = Path('wrangler.jsonc')
+    config = json.loads(settings.read_text()) if settings.is_file() else {}
+    slug = config.get('vars', {}).get('LUKIS_PUBLIC_REPO', '')
+    repo = 'https://github.com/' + slug if slug else ''
     PUBLIC.mkdir(exist_ok=True)
     allowed = {"index.html", "editor.html", "404.html", "robots.txt", SOURCE, "_headers"}
     extra = {p.name for p in PUBLIC.iterdir()} - allowed
@@ -76,13 +84,17 @@ def main():
             (scratch/"site-previews.json").write_bytes((OUT/"site-previews.json").read_bytes())
         subprocess.run([sys.executable, "site/build.py", "--source-archive", str(archive),
                         "--reuse-previews", "--output", str(scratch)], check=True,
-                       env={**os.environ, "LUKIS_GITHUB": ""})
+                       env={**os.environ, "LUKIS_GITHUB": repo})
         page = (scratch/"index.html").read_text()
         (PUBLIC/SOURCE).write_bytes(archive.read_bytes())
     page = page.replace('download href="' + EDITOR + '"', 'download="' + EDITOR + '" href="/editor"')
     page = page.replace('href="'+EDITOR,'href="/editor').replace("'"+EDITOR+"'", "'/editor'")
     page = page.replace('</title>', '</title><link rel="canonical" href="https://lukis.io/">',1)
-    assert 'href="https://github.com/' not in page and "Lukis-0.4.html#" not in page
+    if repo:
+        page = page.replace('id="github-star"', 'id="github-star" data-live', 1)
+        page = page.replace("default-src 'none';", "default-src 'none'; connect-src 'self';", 1)
+    check = page.replace('href="' + repo + '"','') if repo else page
+    assert 'href="https://github.com/' not in check and "Lukis-0.4.html#" not in page
     (PUBLIC/"index.html").write_text(page)
     (PUBLIC/"editor.html").write_bytes((OUT/"Lukis.html").read_bytes())
     (PUBLIC/"404.html").write_text('<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page missing · Lukis</title><body style="font:18px system-ui;padding:10vw;color:#201b29;background:#fdfcf8"><h1>Page not found</h1><a href="/">Lukis home</a> · <a href="/editor">Open editor</a></body></html>')
