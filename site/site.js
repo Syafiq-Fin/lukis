@@ -140,7 +140,7 @@ async function loadStarCount() {
   const star = $('github-star');
   if (star.hidden || !star.hasAttribute('data-live') || location.protocol === 'file:') return;
   try {
-    const response = await fetch('/api/github-stars', {
+    const response = await fetch('/api/github-stars?v=2', {
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
     });

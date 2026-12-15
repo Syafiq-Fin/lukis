@@ -3,7 +3,7 @@ async function githubStars(request, repo, ctx) {
   if (!repo || !/^[a-z0-9-]+\/[a-z0-9_.-]+$/i.test(repo)) {
     return new Response(null, { status: 404 });
   }
-  const key = new Request(new URL('/api/github-stars?repo=' + encodeURIComponent(repo), request.url));
+  const key = new Request(new URL('/api/github-stars?v=2&repo=' + encodeURIComponent(repo), request.url));
   const cache = caches.default;
   let result = await cache.match(key);
   if (!result) {
@@ -11,7 +11,8 @@ async function githubStars(request, repo, ctx) {
     try {
       const response = await fetch('https://api.github.com/repos/' + repo, {
         headers: { 'User-Agent': 'Lukis', Accept: 'application/vnd.github+json' },
-        redirect: 'error',
+        // Workers supports manual redirects. Discard 3xx responses without following them.
+        redirect: 'manual',
         signal: AbortSignal.timeout(3000),
       });
       const data = response.ok ? await response.json() : null;
@@ -30,7 +31,10 @@ async function githubStars(request, repo, ctx) {
     result ??= new Response(null, { status: 204, headers: { 'Cache-Control': 'public, max-age=120' } });
     ctx.waitUntil(cache.put(key, result.clone()));
   }
-  return request.method === 'HEAD' ? new Response(null, result) : result;
+  // Keep the TTL at the edge. Browsers should see the latest cached total on every load.
+  const headers = new Headers(result.headers);
+  headers.set('Cache-Control', 'no-store');
+  return new Response(request.method === 'HEAD' ? null : result.body, { status: result.status, headers });
 }
 
 // Keep the editor on one origin so that local projects survive a visit via www.
