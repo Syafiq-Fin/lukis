@@ -3,6 +3,7 @@ mod art;
 mod motif;
 mod outline;
 mod symbols;
+pub mod vector;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 use std::fmt::Write;
@@ -369,10 +370,11 @@ pub fn render(s: &Scene) -> Result<String, String> {
             || !(l.leading == 0. || (0.4..=5.0).contains(&l.leading))
             || !(-36000.0..=36000.0).contains(&l.rotation)
             || !(0.0..=100.0).contains(&l.opacity)
-            || (l.kind != "image" && l.text.len() > 512)
+            || (!matches!(l.kind.as_str(), "image" | "vector") && l.text.len() > 512)
         {
             return Err("Invalid layer, position or colour.".into());
         }
+        let vector = (l.kind == "vector").then(|| vector::render(l)).transpose()?;
         if l.hidden {
             continue;
         }
@@ -415,6 +417,7 @@ pub fn render(s: &Scene) -> Result<String, String> {
             "checks"=>for k in 0..40 {
                 write!(out,r#"<rect x="{}" y="{}" width="{}" height="{}"/>"#,k as f32*w/40.,(k%2) as f32*h/2.,w/40.,h/2.).unwrap()
             },
+            "vector"=>out.push_str(vector.as_deref().ok_or("Invalid vector.")?),
             "image" if photo(&l.text)=>write!(out,r#"<image width="{w}" height="{h}" preserveAspectRatio="xMidYMid meet" xlink:href="{}"/>"#,l.text).unwrap(),
             _=>return Err("Unknown layer or invalid image. Use an embedded PNG up to 3 MB.".into())
         }
@@ -439,6 +442,7 @@ mod web {
     #[derive(Deserialize)]
     #[serde(tag = "op", rename_all = "lowercase")]
     enum Request {
+        Vector { input: String },
         Csv {
             input: String,
         },
@@ -455,6 +459,7 @@ mod web {
         let req: Request = serde_json::from_slice(input)
             .map_err(|_| "Invalid file. Choose a Lukis project or design.")?;
         Ok(match req {
+            Request::Vector { input } => serde_json::Value::String(vector::import(&input)?),
             Request::Csv { input } => serde_json::json!(load_csv(&input)?),
             Request::Make {
                 product,

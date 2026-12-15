@@ -1,0 +1,519 @@
+/* Extend the existing editor toolbar. Tools is the entry point on small screens. */
+#versions,
+#inspect,
+#studioTools {
+  gap: 6px;
+}
+:is(#versions, #inspect, #studioTools) .icon {
+  width: 17px;
+}
+#studioTools {
+  background: var(--cool);
+}
+#studioTools:hover {
+  background: var(--soft);
+  color: var(--hover);
+}
+@media (min-width: 1101px) {
+  #commands {
+    width: clamp(160px, 13vw, 230px);
+  }
+}
+@media (max-width: 1230px) {
+  #createDesign span,
+  #studioTools span {
+    display: none;
+  }
+  header .project {
+    max-width: 14vw;
+  }
+}
+@media (max-width: 980px) {
+  #versions span,
+  #inspect span,
+  #save span {
+    display: none;
+  }
+  header .project {
+    max-width: 23vw !important;
+  }
+}
+@media (max-width: 780px) {
+  #versions,
+  #inspect {
+    display: none;
+  }
+}
+@media (max-width: 670px) {
+  header .project {
+    max-width: none !important;
+  }
+  #studioTools {
+    background: transparent;
+  }
+  #studioTools .icon {
+    width: 20px;
+  }
+}
+/* The plus above the canvas already opens New design on narrow phones. */
+@media (max-width: 435px) {
+  #createDesign {
+    display: none;
+  }
+}
+#modal:has(#studioList) {
+  width: min(480px, 94vw);
+}
+#studioList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--xs);
+}
+#studioList button {
+  text-align: left;
+  justify-content: flex-start;
+  padding: var(--s);
+  gap: var(--m);
+  white-space: normal;
+  min-height: 52px;
+}
+#studioList button span {
+  flex: 1;
+  min-width: 0;
+}
+#studioList small {
+  display: block;
+  font-size: var(--small);
+  color: var(--muted);
+  font-weight: 500;
+  margin: 2px 0 0;
+}
+#studioList button > i {
+  padding: var(--s);
+  border-radius: var(--r);
+  background: var(--cool);
+  color: var(--ink);
+}
+#studioList button:nth-child(-n + 2) > i,
+#studioList button:hover > i {
+  background: var(--soft);
+  color: var(--hover);
+}
+#studioList button > .icon {
+  color: var(--muted);
+  width: 16px;
+}
+#studioList button b {
+  font-size: var(--body);
+  font-weight: 700;
+}
+#exportExtras summary {
+  padding-block: 5px;
+  font-size: var(--small);
+  font-weight: 650;
+  color: var(--hover);
+}
+.presetBody {
+  padding-top: var(--s);
+  display: grid;
+  gap: var(--s);
+  grid-template-columns: minmax(0, 1fr);
+}
+.presetRow {
+  display: flex;
+  gap: var(--s);
+}
+#presetNote:empty {
+  display: none;
+}
+#recoveryToggle {
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  cursor: pointer;
+  min-height: 28px;
+}
+#recoveryToggle.inactive {
+  opacity: 0.6;
+}
+#exportCheck {
+  width: 100%;
+  padding: var(--s);
+  background: var(--cool);
+  font-size: var(--small);
+  font-weight: 600;
+  min-height: 36px;
+}
+#exportCheck span {
+  flex: 1;
+  text-align: left;
+}
+#exportCheck b {
+  color: var(--hover);
+}
+#exportCheck[data-state='warnings'] .icon:first-child {
+  color: var(--hover);
+}
+#exportCheck[data-state='errors'] {
+  color: var(--bad);
+}
+#exportCheck[data-state='clear'] .icon:first-child {
+  color: var(--good);
+}
+#exportCheck:not(:disabled):hover {
+  background: var(--soft);
+}
+#recoverView {
+  display: flex;
+  gap: var(--l);
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+#recoverView img {
+  flex: none;
+  width: 96px;
+  height: 116px;
+  background: var(--cool);
+  object-fit: contain;
+}
+#modal:has(#exportForm) {
+  scrollbar-width: thin;
+}
+@media (max-width: 670px) {
+  #exportCheck,
+  #recoveryToggle,
+  #exportExtras summary {
+    min-height: 44px;
+  }
+  #exportExtras summary {
+    padding-block: 12px;
+  }
+}
+
+#modal:has(#packStudio),
+#modal:has(#simulation) {
+  width: min(834px, 95vw);
+}
+#packStudio,
+#simulation {
+  display: grid;
+  grid-template-columns: minmax(195px, 232px) minmax(0, 1fr);
+  gap: var(--l);
+  align-items: start;
+}
+.packControls,
+#simControls {
+  display: grid;
+  gap: var(--m);
+  grid-template-columns: minmax(0, 1fr);
+}
+.packPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s);
+}
+#packPaints input {
+  padding: 2px;
+  cursor: pointer;
+}
+.packTitle,
+.packOutput {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--m);
+}
+.packOutput {
+  grid-column: 1/-1;
+  padding-top: var(--m);
+  border-top: 1px solid var(--line);
+}
+.packOutput small,
+#packHint,
+#packStatus {
+  font-size: var(--small);
+  color: var(--muted);
+}
+.packOutput button {
+  min-height: 42px;
+}
+#packGrid {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(max(86px, calc(var(--sample) + 20px)), 1fr)
+  );
+  overflow: auto;
+  min-height: 142px;
+  max-height: min(46dvh, 397px);
+  margin: var(--s) 0;
+  background: var(--line);
+  gap: 1px;
+}
+#packGrid > div {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  gap: var(--s);
+  padding: var(--m) var(--s);
+  background: var(--paper);
+  color: var(--muted);
+}
+#packGrid .onDark {
+  background: var(--ink);
+  color: var(--paper);
+}
+#packGrid img {
+  display: block;
+  width: var(--sample);
+  height: auto;
+  max-width: 100%;
+}
+#packGrid small {
+  color: inherit;
+  font-size: var(--micro);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+#simulation {
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 246px);
+}
+#simControls #simSpecific:empty {
+  display: none;
+}
+#simResults {
+  display: grid;
+  gap: var(--s);
+  font-size: var(--small);
+  overflow-wrap: anywhere;
+}
+#simResults > div {
+  border-left: 2px solid var(--action);
+  padding-left: var(--s);
+}
+#simStage {
+  height: clamp(320px, 63dvh, 580px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+  background: var(--board);
+  border-radius: var(--r);
+  isolation: isolate;
+  container-type: size;
+}
+#simStage > * {
+  box-shadow: var(--float);
+  max-width: 90%;
+  overflow: hidden;
+}
+#simStage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+#simStage b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.simFeed,
+.simChat {
+  width: min(300px, calc((100cqh - 114px) * 0.8));
+  background: var(--paper);
+  border-radius: var(--rr);
+}
+.simFeed > div,
+.simChat > div,
+.simStory > div,
+.simStory footer {
+  display: flex;
+  align-items: center;
+  gap: var(--s);
+  padding: var(--m);
+}
+.simFeed > div:first-child > i {
+  width: 22px;
+  height: 22px;
+  background: var(--action);
+  border-radius: 50%;
+}
+.simFeed > div .icon:last-child,
+.simStory .icon {
+  margin-left: auto;
+}
+.simStory {
+  background: var(--ink);
+  border-radius: var(--l);
+  width: min(50cqh, 80cqw);
+  aspect-ratio: 9/16;
+  color: var(--paper);
+  position: relative;
+}
+#simStage .simStory img {
+  height: 100%;
+}
+.simStory > div,
+.simStory footer {
+  position: absolute;
+  inset: 0 0 auto;
+  font-size: var(--small);
+  height: 14%;
+  background: linear-gradient(var(--veil), transparent);
+  text-shadow: 0 1px 4px var(--ink);
+}
+.simStory > div span {
+  position: absolute;
+  top: var(--s);
+  left: 6%;
+  width: 88%;
+  height: 2px;
+  background: var(--paper);
+}
+.simStory footer {
+  inset: auto 0 0;
+  background: linear-gradient(transparent, var(--veil));
+  font-size: var(--micro);
+}
+.simStory footer span {
+  flex: 1;
+  padding: var(--s);
+  border: 1px solid;
+  border-radius: var(--xl);
+}
+#simStage[data-mode='chat'] {
+  background: color-mix(in srgb, var(--good) 13%, var(--paper));
+}
+.simChat {
+  padding: var(--xs);
+  width: min(288px, 48cqh);
+}
+.simChat img {
+  border-radius: var(--r);
+}
+.simChat > div {
+  padding: 2px var(--xs);
+  justify-content: flex-end;
+  color: var(--good);
+  font-size: var(--micro);
+}
+.simNotice {
+  display: flex;
+  align-items: center;
+  gap: var(--m);
+  padding: var(--l);
+  width: min(300px, 90%);
+  background: var(--paper);
+  border-radius: var(--l);
+}
+.simNotice > div {
+  display: grid;
+  min-width: 0;
+  gap: var(--xs);
+}
+#simStage .simNotice img {
+  width: 54px;
+  height: 54px;
+  margin-left: auto;
+  border-radius: var(--s);
+}
+.simPaper {
+  width: min(61cqh, 84cqw);
+  background: var(--paper);
+  aspect-ratio: 210/297;
+}
+#simStage .simPaper img {
+  object-fit: contain;
+  height: 100%;
+}
+#simStage[data-mode='board'] {
+  background: linear-gradient(
+    170deg,
+    color-mix(in srgb, var(--guide, #0082b4) 33%, var(--paper)),
+    var(--board) 70%
+  );
+  border-bottom: 32px solid var(--dot);
+}
+#simStage .simSign {
+  box-sizing: content-box;
+  aspect-ratio: 2;
+  border: 3px solid var(--ink);
+  position: relative;
+  overflow: visible;
+  background: var(--paper);
+}
+#simStage .simSign img {
+  height: 100%;
+}
+.simSign:after {
+  content: '';
+  position: absolute;
+  background: var(--muted);
+  inset: 100% 47% auto;
+  height: 60cqh;
+  z-index: -1;
+}
+#simStage[data-mode='dim'] {
+  background: var(--ink);
+}
+#simStage[data-mode='dim'] img {
+  filter: brightness(0.37);
+  width: min(44cqh, 80%);
+}
+@media (max-width: 690px) {
+  #packStudio,
+  #simulation {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--m);
+  }
+  .packControls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s);
+  }
+  .packControls > * {
+    min-width: 0;
+  }
+  .packControls > p,
+  .packControls .packPair {
+    grid-column: 1/-1;
+  }
+  .packControls select,
+  #simControls select {
+    min-height: 44px;
+    font-size: var(--body);
+  }
+  .packOutput {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #packGrid {
+    max-height: 32dvh;
+  }
+  #simStage {
+    height: 40dvh;
+  }
+  #simControls {
+    gap: var(--s);
+  }
+  .simStory footer {
+    padding: var(--xs);
+  }
+  .simStory footer span {
+    padding: var(--xs);
+  }
+  .simStory > div {
+    padding: var(--xs);
+  }
+  #packZip,
+  #simInspect {
+    min-height: 44px;
+  }
+}

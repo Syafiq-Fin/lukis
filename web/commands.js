@@ -9,9 +9,11 @@ function commandMenu() {
   const query = $('findAction'),
     list = $('choices');
   const ops = [
+    ...(undo.length ? [['Undo', 'undo', () => $('undo').click(), 'back', 'Ctrl Z']] : []),
+    ...(redo.length ? [['Redo', 'redo', () => $('redo').click(), 'forward', 'Ctrl Shift Z']] : []),
     ['New design', 'plus', () => newBoardDialog(), 'blank create artboard'],
     ['Add text', 'text', () => insert('text'), 'type heading label', 'T'],
-    ['Upload image', 'upload', () => $('image').click(), 'photo import'],
+    ['Upload images and SVGs', 'upload', () => $('image').click(), 'photo import png jpg webp vector bulk'],
     ['Preview design', 'play', () => previewDesign(), 'present', 'P'],
     ...(!standalone()
       ? [
@@ -30,7 +32,7 @@ function commandMenu() {
     ['Review changes', 'pages', () => $('reviewFile').click(), 'agent mcp incoming compare lukis file'],
     ['Import CSV', 'box', () => $('csv').click(), 'campaign products'],
     ['Save project', 'save', () => $('save').click(), 'file download'],
-    ['Export', 'download', exportMenu, 'png svg zip json'],
+    ['Export', 'download', exportMenu, 'png svg zip json jpg webp pdf layers transparent'],
     [
       'Layers',
       'layers',
@@ -40,6 +42,7 @@ function commandMenu() {
       },
       'lock reorder hide',
     ],
+    ...studioActions().map(([id, title, glyph, description, action]) => [title, glyph, action, description]),
     ['Keyboard shortcuts', 'help', help, 'help', '?'],
     ...rail.map(([id, title, ic]) => [title, ic, () => openSection(id), 'library browse']),
     ...(!narrow() ? [['Toggle panels', 'expand', toggleFocus, 'focus mode', 'Shift F']] : []),

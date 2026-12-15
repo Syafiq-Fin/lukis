@@ -15,9 +15,9 @@ for photo in photos:
 notices=[*sorted((root/'fonts').glob('*-OFL.txt')),root/'assets/Phosphor-LICENSE.txt',root/'assets/photos/CREDITS.md']
 assets=dict(SYMBOLS=json.loads(read('assets/icons.json')), ICON_NAMES=json.loads(read('assets/icon-names.json')), PHOTOS=photos,
  NOTICES='\n\n'.join(p.name+'\n'+p.read_text() for p in notices))
-css='\n'.join(read('web/'+name+'.css') for name in ['editor','studio','photo-tools','layers','inline','shell','review'])
+css='\n'.join(read('web/'+name+'.css') for name in ['editor','studio','photo-tools','layers','inline','shell','review','uploads','exports','production','versions','inspect','studio-tools'])
 script='"use strict";\n'+''.join('const '+key+'='+js(obj)+';\n' for key,obj in assets.items())
-script+='\n'.join(read('web/'+name+'.js') for name in ['templates','editor','space','gesture','library','photo-tools','controls','layers','inline','shell','commands','review','launch'])
+script+='\n'.join(read('web/'+name+'.js') for name in ['templates','editor','space','gesture','library','photo-tools','controls','layers','inline','shell','commands','review','launch','vector','uploads','export-render','exports','versions','inspect','studio-tools','recovery','pack','simulate','production'])
 script+='\n'+read('web/start.js')
 for token,value in [
  ('CSS',css.replace('__FONT__',encode('fonts/DMSans.ttf'))),

@@ -949,20 +949,6 @@ dialog .dialogHead {
   border-color: var(--action);
   color: var(--action);
 }
-.exportSummary {
-  display: flex;
-  align-items: center;
-  gap: var(--m);
-  padding: var(--m);
-  background: var(--cool);
-  border-radius: var(--r);
-  overflow-wrap: anywhere;
-}
-.exportSummary img {
-  width: 55px;
-  height: 68px;
-  object-fit: contain;
-}
 dialog:has(#findAction) {
   width: min(530px, 94vw);
   padding: 14px 16px;

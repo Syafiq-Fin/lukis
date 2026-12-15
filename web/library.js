@@ -133,7 +133,9 @@ function showLibrary(id) {
     );
   }
   if (id === 'photos') {
-    options.innerHTML = button('upload', 'Upload image', 'upload', 'border full');
+    options.innerHTML =
+      button('upload', 'Upload images', 'upload', 'border full') +
+      '<p class="sub uploadHint">Select or drop multiple SVG, PNG, JPG or WebP files.</p>';
     act('upload', () => $('image').click());
   }
   if (id === 'pages') {

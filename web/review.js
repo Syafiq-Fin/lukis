@@ -20,23 +20,7 @@ async function readProjectFile(file, review = false) {
 // imported list of changes as the source of truth, including an agent's list.
 function compareProjects(before, after) {
   // JSON object key order can change when a native tool saves a project.
-  function equal(a, b, depth = 0) {
-    if (a === b) return true;
-    if (
-      depth > 48 ||
-      !a ||
-      !b ||
-      typeof a !== 'object' ||
-      typeof b !== 'object' ||
-      Array.isArray(a) !== Array.isArray(b)
-    )
-      return false;
-    const keys = Object.keys(a);
-    return (
-      keys.length === Object.keys(b).length &&
-      keys.every((k) => Object.hasOwn(b, k) && equal(a[k], b[k], depth + 1))
-    );
-  }
+  const equal = versionEqual;
   function pages(project) {
     const index = new Map();
     const add = (p, l, z) => {
@@ -120,11 +104,17 @@ function compareProjects(before, after) {
     info.push('Page order changed');
   if (!equal(before.csvChanges ?? [], after.csvChanges ?? []))
     info.push('Last import selection changed');
-  const fallback = [after.focus, key(), incoming.keys().next().value].find((id) => incoming.has(id));
+  const fallback = [after.focus, key(), incoming.keys().next().value].find((id) =>
+    incoming.has(id),
+  );
   return { entries: changed.length ? changed : [compare(fallback)], totals, info, scene, fallback };
 }
 
-function reviewProject(project, filename) {
+function reviewProject(project, filename, { local = null, proposal = false } = {}) {
+  const current = serializeProject(),
+    picked = new Map(),
+    highlights = { value: true };
+
   if (!project || project.layers) throw Error('Choose a complete .lukis project to review.');
   const next = validate(project);
   const { entries, totals, scene, info, fallback } = compareProjects(doc, next);
@@ -159,12 +149,12 @@ function reviewProject(project, filename) {
     );
   };
   dialog(
-    'Review changes',
+    local ? 'Compare versions' : 'Review changes',
     '<div id="projectReview">' +
       '<div class="changeSummary"><span class="ellipsis" id="incomingName" title="' +
       esc(filename) +
       '">' +
-      esc(filename) +
+      esc(local ? local.branch + ' · ' + filename : filename) +
       '</span>' +
       '<div id="changeCounts">' +
       counts +
@@ -182,16 +172,37 @@ function reviewProject(project, filename) {
           toolButton('reviewNext', 'next', 'Next change')
         : '<strong>' + esc(optionLabel(entries[0])) + '</strong>') +
       '</div>' +
-      '<div class="changeProofs">' +
+      '<div class="vReviewBody"><section class="vPreview"><div class="changeProofs">' +
       '<figure><figcaption>Current</figcaption><div id="currentProof"></div></figure>' +
-      '<figure><figcaption>Incoming</figcaption><div id="incomingProof"></div></figure>' +
+      '<figure><figcaption>' +
+      (local ? 'Saved version' : 'Incoming') +
+      '</figcaption><div id="incomingProof"></div></figure>' +
       '</div>' +
       '<p id="changeDetails" role="status"></p>' +
+      '<label class="vHighlights"><input type="checkbox" id="highlightChanges" checked> Highlight changed layers</label></section>' +
+      '<section class="vPick"><div class="vPickHead"><h3>Choose changes</h3>' +
+      button('pickPage', 'Select page', null, '') +
+      button('pickClear', 'Clear', null, '') +
+      '</div>' +
+      '<div id="versionEdits"></div><p>Only checked changes apply. Linked fields update all listed designs.</p>' +
+      button('pickApply', 'Apply selected', null, 'primary') +
+      '</section></div><p id="versionAlert" role="alert" hidden></p>' +
       '<div class="changeFooter">' +
-      '<p>Opening replaces the entire project. Undo restores it during this session.</p>' +
+      '<p>' +
+      (proposal
+        ? 'Apply all updates this branch with every proposed change.'
+        : local
+          ? 'Restore replaces the whole project.'
+          : 'Open replaces the whole project.') +
+      ' Your current work is backed up first.</p>' +
       button('saveCurrent', 'Save current', 'save') +
-      button('dismissReview', 'Cancel', null, '') +
-      button('openIncoming', 'Open project', 'open', 'primary') +
+      button('dismissReview', local ? 'Back' : 'Cancel', null, '') +
+      button(
+        'openIncoming',
+        proposal ? 'Apply all' : local ? 'Restore version' : 'Open project',
+        proposal ? 'check' : local ? 'reset' : 'open',
+        'border',
+      ) +
       '</div></div>',
   );
   const modal = $('modal'),
@@ -224,6 +235,8 @@ function reviewProject(project, filename) {
       revoke();
       selectedPage = (i + entries.length) % entries.length;
       const entry = entries[selectedPage];
+      const ops = versionOperations(entry, next, scene);
+      versionReviewPanel(review, picked, ops, highlights, () => show(selectedPage));
       if (navigation) {
         $('reviewPage').value = selectedPage;
         $('reviewPosition').textContent = selectedPage + 1 + ' / ' + entries.length;
@@ -239,7 +252,9 @@ function reviewProject(project, filename) {
         }
         const img = new Image();
         img.alt = side + ' · ' + optionLabel(entry);
-        img.src = URL.createObjectURL(new Blob([render(scene(b))], { type: 'image/svg+xml' }));
+        img.src = URL.createObjectURL(
+          new Blob([versionProof(scene(b), ops, highlights.value)], { type: 'image/svg+xml' }),
+        );
         urls.push(img.src);
         target.replaceChildren(img);
       }
@@ -256,16 +271,52 @@ function reviewProject(project, filename) {
     act('reviewNext', () => show(selectedPage + 1));
   }
   act('saveCurrent', () => $('save').click());
-  act('dismissReview', closeDialog);
-  act('openIncoming', () => {
-    const entry = entries[selectedPage];
-    next.focus = entry.b ? entry.id : fallback;
+  act('dismissReview', () => {
     closeDialog();
-    try {
-      loadProject(next);
-    } catch (e) {
-      error(e);
-    }
+    if (local) versionMenu(local.project);
   });
+  let processing = false;
+  async function accept(merge) {
+    if (processing || (merge && !picked.size)) return;
+    processing = true;
+    const entry = entries[selectedPage];
+    const active = () => review.isConnected && modal.open;
+    try {
+      versionGuard(current);
+      const target = merge ? versionMerge(current, next, picked) : next;
+      target.focus = entry.b ? entry.id : merge ? key() : fallback;
+      const action = merge || proposal ? 'merge' : local ? 'restore' : 'open';
+      $('versionAlert').hidden = true;
+      review.inert = true;
+      review.setAttribute('aria-busy', 'true');
+      await versionBackup(current, 'Before ' + action + ' · ' + String(filename).slice(0, 70));
+      if (!active()) return;
+      versionGuard(current);
+      closeDialog();
+      loadProject(target, merge || local || proposal ? versionIdentity() : null);
+      if (!modal.open)
+        toast(
+          merge
+            ? 'Selected changes applied · Undo available'
+            : proposal
+              ? 'All changes applied · Undo available'
+              : local
+                ? 'Version restored · Undo available'
+                : 'Project opened · Undo available',
+        );
+    } catch (e) {
+      if (active()) {
+        $('versionAlert').hidden = false;
+        $('versionAlert').textContent = e.message;
+      } else if (!modal.open) error(e);
+    } finally {
+      processing = false;
+      review.inert = false;
+      review.removeAttribute('aria-busy');
+    }
+  }
+  act('pickApply', () => accept(true));
+  act('openIncoming', () => accept(false));
   show(selectedPage);
+  modal.scrollTop = 0;
 }

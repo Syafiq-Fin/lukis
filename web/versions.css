@@ -1,0 +1,383 @@
+/* Design Git keeps the editor's primary controls and modal keyboard model. */
+dialog:has(#versionDesk) {
+  width: min(740px, 96vw);
+  max-width: 96vw;
+  max-height: 94dvh;
+}
+#versionDesk,
+#versionDesk section,
+#versionDesk label,
+.vPreview,
+.vPick,
+.vReviewBody {
+  min-width: 0;
+}
+#versionDesk {
+  display: grid;
+  gap: var(--l);
+  overflow-wrap: anywhere;
+}
+#versionDesk label {
+  display: grid;
+  gap: var(--xs);
+}
+#versionDesk input,
+#versionDesk select {
+  width: 100%;
+  min-height: 40px;
+}
+#versionDesk select {
+  padding-right: var(--m);
+}
+#versionDesk input:focus,
+#versionDesk select:focus {
+  border-color: var(--action);
+}
+#versionDesk button,
+.vPick button,
+.changeFooter button {
+  min-height: 40px;
+  justify-content: center;
+}
+.vRecord,
+.vTools,
+.vBranch,
+.vBranch > span,
+#versionList li,
+.vPickHead,
+.vHighlights {
+  display: flex;
+  gap: var(--s);
+  align-items: center;
+  min-width: 0;
+}
+.vRecord {
+  align-items: end;
+}
+.vRecord label,
+.vBranch > span,
+#versionList li > div,
+.vPickHead h3 {
+  flex: 1;
+  min-width: 0;
+}
+.vRecord button {
+  min-width: 132px;
+}
+.vPanels {
+  display: grid;
+  grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  gap: var(--l);
+  border-block: 1px solid var(--line);
+  padding-block: var(--l);
+}
+.vPanels h3 {
+  margin-bottom: var(--s);
+}
+.vPanels h3 span {
+  color: var(--muted);
+  margin-inline-start: var(--xs);
+}
+.vPanels section:first-child {
+  padding-inline-end: var(--l);
+  border-right: 1px solid var(--line);
+  max-height: 36dvh;
+  overflow: auto;
+}
+.vBranch {
+  padding-inline-start: var(--s);
+  min-height: 44px;
+  margin-bottom: var(--xs);
+}
+.vBranch svg {
+  flex: none;
+}
+.vBranch strong {
+  font-weight: 640;
+  font-size: var(--small);
+  padding-inline-end: var(--s);
+}
+.vBranch.vCurrent {
+  background: var(--soft);
+  border-radius: var(--r);
+  color: var(--action);
+}
+#branchNew,
+#branchCreate {
+  width: 100%;
+  margin-top: var(--s);
+}
+#versionList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 31dvh;
+  overflow: auto;
+}
+#versionList li {
+  position: relative;
+  padding: var(--s) var(--xs) var(--s) var(--xl);
+}
+#versionList li::before {
+  position: absolute;
+  content: '';
+  top: 0;
+  bottom: 0;
+  left: 7px;
+  width: 1px;
+  background: var(--line);
+}
+#versionList li:first-child::before {
+  top: 50%;
+}
+#versionList li:last-child::before {
+  bottom: 50%;
+}
+#versionList li::after {
+  content: '';
+  position: absolute;
+  left: var(--xs);
+  top: calc(50% - 4px);
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--muted);
+  width: 4px;
+  height: 4px;
+}
+#versionList li:first-child::after {
+  background: var(--action);
+  border-color: var(--action);
+}
+#versionList small,
+.vChange small {
+  display: block;
+  font-size: var(--small);
+  color: var(--muted);
+  margin-top: 2px;
+}
+.vEmpty {
+  padding-block: var(--m);
+}
+#versionStatus:empty {
+  display: none;
+}
+#versionStatus {
+  color: var(--good);
+  font-weight: 640;
+}
+#versionStatus.danger,
+#versionAlert {
+  color: var(--bad);
+}
+.vTools {
+  flex-wrap: wrap;
+}
+.vTools button {
+  flex: 1;
+}
+#versionDesk[aria-busy='true'],
+#projectReview[aria-busy='true'] {
+  opacity: 0.72;
+  cursor: progress;
+}
+dialog:has(#projectReview) {
+  width: min(1120px, 96vw);
+}
+.vReviewBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 31%);
+  gap: var(--l);
+}
+.vPreview {
+  display: grid;
+  align-content: start;
+  gap: var(--s);
+}
+.vPick {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s);
+  border-left: 1px solid var(--line);
+  padding-inline-start: var(--l);
+  overflow-wrap: anywhere;
+}
+.vPickHead {
+  gap: var(--xs);
+}
+.vPickHead button {
+  font-size: var(--small);
+  color: var(--action);
+  padding-inline: var(--s);
+}
+.vPick p {
+  font-size: var(--small);
+}
+#versionEdits {
+  overflow: auto;
+  max-height: clamp(150px, calc(94dvh - 448px), 340px);
+  flex: 1;
+}
+.vChange {
+  display: flex;
+  flex-direction: row;
+  gap: var(--s);
+  padding: var(--s);
+  align-items: flex-start;
+  cursor: pointer;
+  border-radius: var(--r);
+  min-height: 44px;
+}
+.vChange:hover {
+  background: var(--cool);
+}
+.vChange:has(input:checked) {
+  background: var(--soft);
+}
+.vChange:focus-within {
+  box-shadow: inset 0 0 0 2px var(--action);
+}
+.vChange b {
+  color: var(--ink);
+  font-size: var(--body);
+}
+.vChange span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.vHighlights {
+  justify-content: center;
+  flex-direction: row;
+  cursor: pointer;
+  min-height: 32px;
+}
+.vHighlights input,
+.vChange input {
+  flex: none;
+  appearance: auto;
+  accent-color: var(--action);
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  padding: 0;
+}
+#pickApply {
+  width: 100%;
+}
+#pickApply:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+  background: var(--cool);
+  color: var(--muted);
+}
+#projectReview .changeFooter {
+  flex-wrap: wrap;
+}
+#projectReview .changeFooter p {
+  max-width: 520px;
+}
+#projectReview .changeFooter button {
+  flex-shrink: 0;
+}
+#projectReview .changeNav select {
+  min-width: 0;
+}
+@media (max-width: 880px) {
+  .vReviewBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vPick {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: var(--xs) 0 0;
+  }
+  #versionEdits {
+    max-height: 180px;
+    flex: auto;
+  }
+  .changeProofs figure > div,
+  .changeProofs img {
+    max-height: 32dvh;
+  }
+  .vHighlights {
+    min-height: 40px;
+  }
+}
+@media (max-width: 620px) {
+  dialog:has(#versionDesk) {
+    padding: var(--m);
+  }
+  #versionDesk,
+  .vReviewBody {
+    gap: var(--m);
+  }
+  .vPanels {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--l);
+    padding-block: var(--m);
+  }
+  .vPanels section:first-child {
+    border-right: none;
+    padding: 0;
+    max-height: none;
+  }
+  #versionDesk button,
+  #versionDesk input,
+  #versionDesk select,
+  .vPick button,
+  .vHighlights {
+    min-height: 44px;
+  }
+  .vRecord button {
+    min-width: 0;
+    padding-inline: var(--s);
+  }
+  .vRecord button svg,
+  .vTools button svg {
+    display: none;
+  }
+  .vTools button {
+    font-size: var(--small);
+    padding-inline: var(--xs);
+    white-space: normal;
+  }
+  .vPickHead button {
+    padding-inline: var(--xs);
+  }
+  .changeProofs figure > div,
+  .changeProofs img {
+    max-height: clamp(125px, 22dvh, 52vw);
+  }
+  #projectReview .changeFooter {
+    justify-content: flex-start;
+  }
+  #projectReview .changeFooter button {
+    flex: 1;
+    min-height: 44px;
+    padding-inline: var(--xs);
+    white-space: normal;
+    line-height: 1.2;
+  }
+  #projectReview .changeFooter .icon {
+    display: none;
+  }
+  .vChange {
+    padding-inline: var(--xs);
+  }
+  .vPreview,
+  .vPick,
+  #projectReview {
+    gap: var(--xs);
+  }
+  #projectReview .changeNav {
+    padding-top: var(--s);
+  }
+  #projectReview .changeFooter p {
+    font-size: var(--small);
+  }
+  #versionEdits {
+    max-height: 146px;
+  }
+  #versionList {
+    max-height: 188px;
+  }
+}

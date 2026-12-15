@@ -1,6 +1,9 @@
 // The same operations power a single selected layer and multi-selection.
 function numeric(id, label, v, step = 1) {
-  return field(id, label, v, 'number').replace('type="number"', 'type="number" step="' + step + '"');
+  return field(id, label, v, 'number').replace(
+    'type="number"',
+    'type="number" step="' + step + '"',
+  );
 }
 function toolButton(id, ic, title, pressed = false) {
   return (
@@ -29,9 +32,14 @@ function typeUI(l) {
     ['0', 'Auto'],
     ...weights.map((w) => [
       String(w),
-      { 400: 'Regular', 500: 'Medium', 600: 'Semibold', 700: 'Bold', 800: 'Extra bold', 900: 'Black' }[
-        w
-      ] || String(w),
+      {
+        400: 'Regular',
+        500: 'Medium',
+        600: 'Semibold',
+        700: 'Bold',
+        800: 'Extra bold',
+        900: 'Black',
+      }[w] || String(w),
     ]),
   ];
   return (
@@ -83,7 +91,9 @@ function wireType(l) {
     ['tracking', -200, 500],
     ['leading', 0.4, 5],
   ])
-    on(k, (v) => changeLayer((a) => (a[k] = k === 'leading' && !Number(v) ? 0 : clamp(+v, lo, hi))));
+    on(k, (v) =>
+      changeLayer((a) => (a[k] = k === 'leading' && !Number(v) ? 0 : clamp(+v, lo, hi))),
+    );
   for (const k of ['italic', 'underline']) act(k, () => changeLayer((a) => (a[k] = !a[k])));
   for (const k of ['left', 'center', 'right'])
     act('text-' + k, () => changeLayer((a) => (a.align = k)));
@@ -128,6 +138,7 @@ function extraUI(l) {
       ],
       l.text.split('-').pop(),
     );
+  if (l.kind === 'vector') out += vectorPanel(l);
   if (l.kind === 'image') {
     out +=
       button('editPhoto', 'Edit image', 'crop', 'primary') +
@@ -138,6 +149,8 @@ function extraUI(l) {
     const p = PHOTOS.find((p) => p.id === l.photoId);
     if (p) out += photoCredit(p);
   }
+  if (['image', 'vector'].includes(l.kind))
+    out += button('exportArtwork', 'Export layer', 'download');
   return (
     out +
     '<div class="grid">' +
@@ -155,12 +168,14 @@ function wireExtra(l) {
     on('iconstyle', (v) =>
       changeLayer((a) => (a.text = a.text.slice(0, a.text.lastIndexOf('-') + 1) + v)),
     );
+  if (['image', 'vector'].includes(l.kind)) {
+    act('changePhoto', () => $('replaceImage').click());
+    if (l.hidden) $('exportArtwork').hidden = true;
+    else act('exportArtwork', () => exportMenu('layers'));
+  }
+  if (l.kind === 'vector') wireVector(l);
   if (l.kind === 'image') {
     act('editPhoto', openPhotoTools);
-    act('changePhoto', () => {
-      const input = $('replaceImage');
-      input.click();
-    });
     act('coverPage', () =>
       changeLayer((a, s) => {
         const scale = Math.max(1080 / a.w, SIZES[size] / a.h);
@@ -176,34 +191,24 @@ function wireExtra(l) {
     );
   }
 }
-fileRead('replaceImage', async (f) => {
-  if (!['image/png', 'image/jpeg', 'image/webp'].includes(f.type))
-    throw Error('Choose a PNG, JPG or WebP file.');
-  const b = await createImageBitmap(f);
-  try {
-    const url = flatten(b, b.width, b.height);
-    changeLayer((a) => {
-      if (a?.kind !== 'image') return;
-      const cy = a.y + a.h / 2;
-      a.text = url;
-      a.h = Math.min(4320, (a.w * b.height) / b.width);
-      a.y = cy - a.h / 2;
-      delete a.cover;
-      delete a.original;
-      delete a.photoId;
-      delete a.adjustments;
-    });
-  } finally {
-    b.close();
-  }
-});
+fileRead('replaceImage', (file) => importArtwork([file], undefined, layer()));
 function multiPanel() {
+  const count = design().layers.filter((a) => selection.has(a.id) && !a.hidden).length;
   $('panel').innerHTML =
     '<div class="group"><div class="row"><h3>' +
     selection.size +
     ' layers</h3>' +
     button('done', 'Done', '', '') +
     '</div>' +
+    (count
+      ? button(
+          'exportArtwork',
+          count === 1 ? 'Export layer' : 'Export layers',
+          'download',
+          'primary',
+        )
+      : '') +
+    (count < selection.size ? '<p class="sub">Hidden layers are excluded from export.</p>' : '') +
     alignUI() +
     (selection.size >= 3
       ? button('evenX', 'Space horizontally', 'middle') +
@@ -214,6 +219,7 @@ function multiPanel() {
     '<p class="sub">Shift-click objects to add or remove them. Drag any selected object to move them together.</p></div>';
   wireAlign();
   act('done', () => pick());
+  if (count) act('exportArtwork', () => exportMenu('layers'));
   act('duplicate', () => {
     copyLayers();
     pasteLayers();

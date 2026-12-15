@@ -447,7 +447,7 @@ function resizeCorner(l, orig, corner, dx, dy, ev, rest) {
     sin = Math.sin(theta);
   const sx = corner.endsWith('e') ? 1 : -1,
     sy = corner.startsWith('s') ? 1 : -1;
-  const lock = ev.shiftKey || ['image', 'icon', 'art'].includes(l.kind);
+  const lock = ev.shiftKey || ['image', 'icon', 'art', 'vector'].includes(l.kind);
   let dw = sx * (dx * cos + dy * sin),
     dh = sy * (dy * cos - dx * sin);
   if (lock) {

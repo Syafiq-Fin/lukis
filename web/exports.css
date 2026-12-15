@@ -1,0 +1,238 @@
+/* Export keeps the file estimate next to the download action. */
+#modal:has(#exportForm) {
+  width: min(472px, 94vw);
+}
+#exportForm,
+#exportFields,
+.ex-name,
+.ex-options {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  gap: var(--l);
+}
+#exportForm,
+#exportFields {
+  grid-template-columns: minmax(0, 1fr);
+}
+#exportForm {
+  gap: var(--m);
+}
+#exportFields {
+  gap: var(--m);
+}
+#exportForm :is(input[type='text'], select, #go) {
+  min-height: 40px;
+}
+.ex-options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s);
+}
+.ex-options legend {
+  padding: 0;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: var(--small);
+  font-weight: 600;
+}
+.ex-options label,
+#exportForm #outAlpha {
+  display: flex;
+  align-items: center;
+  gap: var(--s);
+  font-size: var(--body);
+  color: var(--ink);
+  min-width: 0;
+  cursor: pointer;
+}
+.ex-options label {
+  justify-content: flex-start;
+  border: 1px solid var(--line);
+  min-height: 38px;
+  padding: 0 var(--m);
+  border-radius: var(--r);
+  transition: background var(--speed) ease;
+}
+#exportForm input:is([type='checkbox'], [type='radio']) {
+  accent-color: var(--action);
+  margin: 0;
+  padding: 0;
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  flex: none;
+  cursor: pointer;
+}
+.ex-options label:hover,
+#outAlpha:hover {
+  background: var(--cool);
+}
+.ex-options label:has(:checked) {
+  color: var(--hover);
+  background: var(--soft);
+  border-color: var(--action);
+}
+.ex-options label:has(input:focus-visible),
+#outAlpha:has(input:focus-visible) {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+#exportForm :is(.ex-options, #outAlpha) input:focus-visible {
+  outline: none;
+}
+.ex-options label:active,
+#outAlpha:active {
+  background: var(--line);
+}
+#outSize:disabled,
+#outAlpha.inactive {
+  opacity: 0.54;
+}
+.ex-options:disabled label,
+#exportFields:disabled label,
+#exportForm #outAlpha.inactive {
+  cursor: not-allowed;
+}
+.ex-settings {
+  display: flex;
+  gap: var(--l);
+  align-items: flex-end;
+  justify-content: space-between;
+}
+#outSize {
+  flex: 1;
+  max-width: 49%;
+  gap: var(--xs);
+}
+#outSize label {
+  position: relative;
+  justify-content: center;
+  padding: 0;
+}
+#exportForm #outSize input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+#outAlpha {
+  min-height: 38px;
+  border-radius: var(--r);
+  padding-inline: var(--xs);
+}
+.ex-hint {
+  font-size: var(--small);
+  font-weight: 500;
+  color: var(--muted);
+}
+.ex-hint:empty {
+  display: none;
+}
+.ex-name {
+  gap: 6px;
+}
+.ex-receipt,
+#outPreview,
+#outProgress {
+  display: flex;
+  gap: var(--m);
+  align-items: center;
+  min-width: 0;
+}
+.ex-receipt {
+  border-top: 1px solid var(--line);
+  padding-top: var(--m);
+}
+#outPreview {
+  flex: none;
+  gap: var(--xs);
+}
+#outPreview img {
+  width: 42px;
+  height: 48px;
+  background: var(--cool);
+  border-radius: var(--xs);
+  object-fit: contain;
+}
+#outPreview.alpha img {
+  background: repeating-conic-gradient(var(--cool) 0 25%, var(--paper) 0 50%) 50% / 12px 12px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.ex-totals {
+  min-width: 0;
+}
+.ex-totals strong {
+  font-size: var(--body);
+}
+.ex-totals small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--small);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+#outError {
+  overflow-wrap: anywhere;
+}
+#outProgress progress {
+  min-width: 0;
+}
+#exportForm #go {
+  min-height: 44px;
+  font-size: var(--body);
+}
+#go[aria-busy='true'] {
+  opacity: 0.82;
+  cursor: wait;
+}
+@media (max-width: 600px) {
+  #modal:has(#exportForm) {
+    padding: var(--l);
+    max-height: 95dvh;
+  }
+  #modal:has(#exportForm) #close {
+    width: 44px;
+    height: 44px;
+  }
+  #exportForm :is(.ex-options label, #outAlpha, #outCancel, select, input[type='text']) {
+    min-height: 44px;
+  }
+  #exportForm .ex-options label {
+    padding-inline: var(--s);
+    gap: 6px;
+  }
+  .ex-settings {
+    gap: var(--s);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #outSize {
+    max-width: none;
+  }
+  #exportForm #outAlpha {
+    font-size: var(--small);
+  }
+  #outPreview img {
+    width: 36px;
+    height: 42px;
+  }
+}
+@media (max-width: 358px) {
+  #exportForm .ex-options label {
+    padding-inline: var(--xs);
+    font-size: var(--small);
+  }
+  #outPreview img:nth-child(3) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #exportForm * {
+    transition: none;
+  }
+}

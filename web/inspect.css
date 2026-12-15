@@ -1,0 +1,513 @@
+/* The artwork remains at its original aspect ratio. The controls and warning
+   outlines are HTML overlays and never enter the exported artwork. */
+#modal:has(#inspectorBatch) {
+  width: min(1070px, 96vw);
+  max-width: 96vw;
+  max-height: 96dvh;
+  padding: var(--l) var(--xl);
+}
+#modal:has(#inspectorBatch) #dialogBody {
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: var(--s);
+}
+#inspectorBatch {
+  --ins-stage: clamp(288px, calc(93dvh - 294px), 570px);
+  --ins-note: #915007;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--l);
+}
+#inspectorBatch :is(select, input, textarea, button) {
+  min-width: 0;
+}
+#inspectorBatch :is(input, select, textarea) {
+  min-height: 36px;
+}
+#inspectorBatch :is(label, form) {
+  min-width: 0;
+}
+#inspectorBatch
+  :is(
+    .ins-toolbar,
+    #inspectNav,
+    #inspectFilters,
+    #inspectFooter,
+    #inspectStrip,
+    #inspectWorking,
+    #inspectHealth,
+    #inspectActions,
+    #inspectCommit,
+    .ins-issue > div
+  ) {
+  display: flex;
+  gap: var(--s);
+  align-items: center;
+  min-width: 0;
+}
+.ins-toolbar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#inspectScope {
+  width: clamp(205px, 22vw, 260px);
+  font-weight: 650;
+}
+#inspectFilters {
+  gap: var(--xs);
+  border-radius: var(--r);
+}
+#inspectFilters button {
+  color: var(--muted);
+  font-size: var(--small);
+  gap: var(--xs);
+}
+#inspectFilters button[aria-pressed='true'] {
+  color: var(--hover);
+  background: var(--soft);
+}
+#inspectFilters b {
+  font-weight: 760;
+}
+#inspectMain {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(298px, 1fr);
+  gap: var(--xl);
+  align-items: start;
+}
+#inspectLeft,
+#inspectDetails,
+#inspectEditor,
+#inspectDraft,
+#inspectIssues {
+  display: grid;
+  gap: var(--m);
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+#inspectLeft {
+  gap: var(--s);
+}
+#inspectNav {
+  justify-content: space-between;
+}
+#inspectPick {
+  flex: 1;
+  font-weight: 650;
+}
+#inspectNav button {
+  flex: none;
+  min-width: var(--tap);
+}
+#inspectIndex {
+  flex: none;
+  font-size: var(--small);
+  color: var(--muted);
+}
+#inspectStage {
+  display: grid;
+  place-items: center;
+  height: var(--ins-stage);
+  padding: var(--l);
+  background: var(--board);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+#inspectPoster {
+  position: relative;
+  aspect-ratio: var(--ratio);
+  width: min(100%, calc((var(--ins-stage) - 2 * var(--l)) * var(--ratio)));
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+#inspectImage {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#inspectStage button.ins-hit {
+  display: block;
+  position: absolute;
+  padding: 0;
+  min-height: 0;
+  min-width: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+#inspectStage .ins-hit:is(:hover, :focus-visible, [aria-pressed='true']) {
+  outline: 2px solid var(--action);
+  outline-offset: 1px;
+  z-index: 1;
+  box-shadow: inset 0 0 0 1px var(--paper);
+}
+#inspectStage
+  .ins-hit[aria-pressed='true']:not([data-level], [data-level='error']):not(
+    :hover,
+    :focus-visible
+  ) {
+  outline: 1px dashed var(--action);
+  box-shadow: none;
+}
+#inspectStage .ins-hit[data-level] {
+  outline: 2px dashed var(--ins-note);
+  outline-offset: 1px;
+  box-shadow: inset 0 0 0 1px var(--paper);
+}
+#inspectStage .ins-hit[data-level='error'] {
+  outline: 2px solid var(--bad);
+}
+#inspectStage .ins-hit[data-level]:focus-visible {
+  outline: 3px solid var(--action);
+}
+#inspectStrip {
+  justify-content: center;
+  padding: var(--xs) 0;
+}
+#inspectStrip button {
+  position: relative;
+  width: min(14%, 60px);
+  height: 52px;
+  border-radius: var(--xs);
+  padding: 3px;
+  background: var(--cool);
+}
+#inspectStrip button:hover {
+  border-color: var(--dot);
+}
+#inspectStrip button[aria-current='true'] {
+  border-color: var(--action);
+  box-shadow: 0 0 0 1px var(--action);
+}
+#inspectStrip img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#inspectStrip span {
+  position: absolute;
+  right: -3px;
+  top: -3px;
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  color: var(--paper);
+  background: var(--good);
+  font-size: var(--micro);
+}
+#inspectStrip [data-state='Error'] span {
+  background: var(--bad);
+}
+#inspectStrip [data-state='Warning'] span {
+  background: var(--ins-note);
+}
+#inspectDetails {
+  padding: var(--xs) var(--xs) var(--xs) var(--xl);
+  border-left: 1px solid var(--line);
+  max-height: calc(var(--ins-stage) + 108px);
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+#inspectHealth {
+  font-size: var(--head);
+  font-weight: 720;
+  color: var(--good);
+  letter-spacing: -0.02em;
+}
+#inspectHealth.error,
+#inspectProblem,
+.ins-issue.error strong {
+  color: var(--bad);
+}
+#inspectHealth.warning,
+.ins-issue.warning strong {
+  color: var(--ins-note);
+}
+#inspectIssues {
+  max-height: clamp(125px, 24dvh, 245px);
+  overflow: auto;
+  scrollbar-width: thin;
+  padding-right: var(--xs);
+}
+.ins-issue {
+  border-left: 3px solid var(--ins-note);
+  padding-left: var(--m);
+  display: grid;
+  gap: var(--xs);
+  min-width: 0;
+}
+.ins-issue.error {
+  border-color: var(--bad);
+}
+.ins-issue p {
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.ins-issue strong {
+  font-size: var(--small);
+}
+.ins-issue .ins-jump {
+  color: var(--hover);
+  font-size: var(--small);
+  padding-inline: 0 var(--xs);
+}
+.ins-issue .ins-fix {
+  font-size: var(--small);
+}
+.ins-issue > div:empty {
+  display: none;
+}
+#inspectEditor {
+  padding-top: var(--m);
+  border-top: 1px solid var(--line);
+}
+#inspectEditor:empty,
+#inspectFeedback:empty {
+  display: none;
+}
+#inspectFeedback {
+  font-size: var(--small);
+  color: var(--good);
+}
+.ins-coords {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s);
+}
+#inspectDraft .ins-copy {
+  font-size: var(--small);
+}
+#inspectDraft {
+  gap: var(--s);
+}
+#inspectCommit,
+#inspectActions {
+  justify-content: flex-end;
+}
+#inspectActions button,
+#inspectCommit button {
+  flex: 1;
+}
+#inspectorBatch.draft :is(#inspectActions, #inspectFooter, #inspectNav, #inspectStrip) {
+  opacity: 0.5;
+}
+#inspectFooter {
+  border-top: 1px solid var(--line);
+  padding-top: var(--m);
+  justify-content: flex-end;
+}
+#inspectFooter p {
+  margin-right: auto;
+}
+#inspectFooter button {
+  min-height: 38px;
+}
+#inspectWorking,
+#inspectEmpty {
+  min-height: var(--ins-stage);
+  justify-content: center;
+  flex-direction: column;
+}
+#inspectWorking progress {
+  max-width: 320px;
+}
+#inspectEmpty {
+  display: flex;
+  align-items: center;
+  gap: var(--m);
+}
+@media (max-width: 850px) {
+  #inspectorBatch {
+    gap: var(--m);
+  }
+  #inspectMain {
+    gap: var(--m);
+  }
+  #inspectDetails {
+    padding-left: var(--m);
+  }
+  #inspectFilters {
+    flex: 1;
+    justify-content: flex-end;
+  }
+  #inspectFilters button {
+    padding-inline: var(--xs);
+  }
+}
+@media (max-width: 760px) {
+  #modal:has(#inspectorBatch) {
+    padding: var(--m);
+  }
+  #modal:has(#inspectorBatch) #close {
+    width: 44px;
+    height: 44px;
+  }
+  #inspectorBatch {
+    --ins-stage: clamp(220px, 38dvh, 380px);
+  }
+  #inspectorBatch .ins-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--xs);
+  }
+  #inspectScope {
+    width: 100%;
+  }
+  #inspectorBatch #inspectFilters {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+  }
+  #inspectFilters button {
+    min-height: 44px;
+    flex-direction: column-reverse;
+    gap: 0;
+    padding: var(--xs) 0;
+    font-size: var(--micro);
+    font-weight: 580;
+  }
+  #inspectFilters b {
+    font-size: var(--body);
+    font-weight: 700;
+  }
+  #inspectMain {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #inspectDetails {
+    max-height: none;
+    overflow: visible;
+    border-left: 0;
+    padding: var(--xs);
+  }
+  #inspectIssues {
+    max-height: none;
+  }
+  #inspectorBatch #inspectNav {
+    gap: var(--xs);
+  }
+  #inspectNav button {
+    min-width: 44px;
+  }
+  #inspectIndex {
+    font-size: var(--micro);
+  }
+  #inspectNav select {
+    font-size: var(--small);
+  }
+  #inspectScope {
+    font-size: var(--body);
+  }
+  #inspectorBatch :is(select, button:not(.ins-hit), input) {
+    min-height: 44px;
+  }
+  #inspectStrip button {
+    height: 46px;
+    min-width: 0;
+  }
+  #inspectorBatch #inspectStrip {
+    gap: 6px;
+  }
+  #inspectStage {
+    padding: var(--s);
+  }
+  #inspectPoster {
+    width: min(100%, calc((var(--ins-stage) - 2 * var(--s)) * var(--ratio)));
+  }
+  #inspectFooter {
+    flex-wrap: wrap;
+  }
+  #inspectFooter p {
+    flex-basis: 100%;
+  }
+  #inspectFooter button {
+    flex: 1;
+  }
+  #inspectorBatch :is(#inspectFooter, #inspectActions) button {
+    font-size: var(--small);
+    padding: 0 var(--xs);
+    gap: var(--xs);
+  }
+}
+@media (max-width: 410px) {
+  #inspectFooter .icon,
+  #inspectActions .icon {
+    display: none;
+  }
+}
+@media (max-width: 358px) {
+  #inspectorBatch #inspectFooter button {
+    flex-basis: 100%;
+  }
+  #inspectFilters button {
+    font-size: 10px;
+  }
+  #inspectIndex {
+    display: none;
+  }
+}
+#inspectGrid[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--hover);
+}
+#inspectLeft.comparing #inspectStage {
+  display: none;
+}
+#inspectorBatch #inspectLeft.comparing #inspectStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--m);
+  padding: var(--xs);
+}
+#inspectLeft.comparing #inspectStrip button {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  width: 100%;
+  height: calc((var(--ins-stage) + 44px) / 2);
+  gap: var(--s);
+  padding: var(--s);
+}
+#inspectLeft.comparing #inspectStrip button[aria-current='true'] {
+  background: var(--soft);
+}
+#inspectLeft.comparing #inspectStrip small {
+  min-width: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: var(--small);
+  font-weight: 650;
+}
+#inspectLeft.comparing #inspectStrip img {
+  min-width: 0;
+  min-height: 0;
+  filter: drop-shadow(0 1px 1px var(--line));
+}
+#inspectFilters button:disabled {
+  opacity: 0.78;
+}
+#inspectGrid:focus-visible {
+  outline-offset: 0;
+}
+@media (max-width: 760px) {
+  #inspectIndex {
+    display: none;
+  }
+  #inspectorBatch #inspectLeft.comparing #inspectStrip {
+    gap: var(--s);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #inspectLeft.comparing #inspectStrip button {
+    height: clamp(120px, 17dvh, 185px);
+    gap: var(--xs);
+  }
+  #inspectLeft.comparing #inspectStrip small {
+    font-size: var(--micro);
+  }
+}
+@media (max-width: 420px) {
+  #inspectorBatch #inspectNav {
+    gap: 0;
+  }
+  #inspectPick {
+    text-overflow: ellipsis;
+  }
+}

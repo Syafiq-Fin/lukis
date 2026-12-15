@@ -2,6 +2,12 @@
 const $ = (id) => document.getElementById(id),
   main = document.querySelector('main');
 const icons = {
+  historyTree:'M6 9v9m0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm12-12a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 0q0 5-6 5t-6 2',
+  checkScan:'M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5m5-3 3 3 5-6',
+  toolbox:'M3 5h10v9H3ZM3 18h10M17 3v9m-4-5h8m-4 8v5',
+  device:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm3 17h4',
+  outlet:'M5 9v11h14V9M2 9l2-6h16l2 6q-3 5-7 0-3 5-6 0-4 5-7 0Zm7 11v-6h6v6',
+  paletteKit:'M3 4h7v7H3Zm11 0h7v7h-7zM3 15h7v6H3zm10 6 4-6 5 6Z',
   sidebar: 'M3 5h18v14H3ZM10 5v14m7-10-3 3 3 3',
   panel: 'M3 5h18v14H3ZM14 5v14M7 9l3 3-3 3',
   play: 'M6 4v16L20 12Z',
@@ -170,28 +176,37 @@ function download(name, bytes, type) {
 function fresh(products) {
   return { version: 1, name: 'Kopi Club', products, scenes: {}, approved: {} };
 }
+// Never overwrite an unreadable autosave with the demo on startup.
+const rescueKey = 'lukis.unreadable.1';
+let rescueDraft = null, pauseAutosave = false;
 function save() {
   let ok = true;
+  let warning = 'Local storage is full. Use Save project to keep your work.';
   const warn = $('status').classList.contains('unsaved');
   try {
+    if (pauseAutosave) throw Error('Autosave paused. Open Project to download the unreadable draft.');
+    versionCheckSave();
     localStorage.setItem('lukis.v3', serializeProject());
+    versionSaved();
   } catch (e) {
+    if (pauseAutosave || e?.message?.startsWith('Newer work')) warning = e.message;
     ok = false;
   }
   $('status').classList.toggle('unsaved', !ok);
-  if (!ok && !warn) toast('Local storage is full. Use Save project to keep your work.');
+  if (!ok && (!warn || $('status').title !== warning)) toast(warning);
   $('status').innerHTML = ok ? icon('check') + '<span>Saved locally</span>' : 'Save to file';
   $('status').title = ok
     ? 'Saved in this browser. Save a project file to keep a portable copy.'
-    : 'Use Save to keep your edits.';
+    : warning;
   $('undo').disabled = !undo.length;
   $('redo').disabled = !redo.length;
 }
 function snapshot() {
-  return { json: JSON.stringify(doc), sku, lang, size };
+  return { json: JSON.stringify(doc), sku, lang, size, historyRef: versionIdentity() };
 }
 function restore(x) {
   doc = JSON.parse(x.json);
+  versionRecall(x.historyRef);
   sku = x.sku;
   lang = x.lang;
   size = x.size;
@@ -209,7 +224,9 @@ function edit(fn, what = 'all') {
     const next = JSON.stringify(doc);
     if (next.length > 30000000 && enc.encode(next).length > 60 * 1024 * 1024 - 512)
       throw Error('This project would exceed 60 MB. Use a smaller image or start a second project.');
-    if (next === before.json) {
+    if (next === before.json && before.historyRef.project === versionRef.project &&
+        before.historyRef.branch === versionRef.branch && before.sku === sku &&
+        before.lang === lang && before.size === size) {
       draw();
       return;
     }
@@ -569,10 +586,10 @@ function panelContent() {
   );
 }
 function reuse(source) {
-  const hasPhoto = source.layers.some((l) => l.kind === 'image');
-  if (hasPhoto && doc.products.length * JSON.stringify(source).length > 40000000)
+  const hasAsset = source.layers.some((l) => ['image', 'vector'].includes(l.kind));
+  if (hasAsset && doc.products.length * JSON.stringify(source).length > 40000000)
     return error(
-      'This layout has a large image. Remove it or use a smaller image before applying across products.',
+      'This layout contains large artwork. Remove it or use a smaller file before applying across products.',
     );
   const linked = source.layers.some((l) => ['title', 'price', 'cta'].includes(l.id));
   dialog(
@@ -690,7 +707,7 @@ function layerPanel(l, s) {
       ],
       l.text,
     );
-  if (l.kind !== 'image')
+  if (!['image', 'vector'].includes(l.kind))
     fields += color('fill', l.kind === 'button' ? 'Button colour' : 'Colour', l.fill);
   fields += extraUI(l);
   fields +=
@@ -904,7 +921,7 @@ function validate(d) {
   if (Object.keys(d.approved).some((k) => !valid.has(k))) throw Error('Invalid approvals.');
   return d;
 }
-function loadProject(d) {
+function loadProject(d, historyRef = null, recoveredName = '') {
   let initial;
   if (d.layers) {
     render(d);
@@ -918,6 +935,7 @@ function loadProject(d) {
     };
     initial = key(p, d.lang, d.size);
     const wrapper = fresh([p]);
+    if (recoveredName) wrapper.name = recoveredName.slice(0, 64);
     wrapper.scenes[initial] = d;
     wrapper.focus = initial;
     d = wrapper;
@@ -925,6 +943,7 @@ function loadProject(d) {
   const next = validate(d);
   edit(() => {
     doc = next;
+    versionRecall(historyRef);
     restoreFocus();
     tab = 'design';
     selected = '';
@@ -1004,10 +1023,32 @@ function projectMenu() {
       button('new', 'New blank project', 'plus') +
       button('read', 'Open .lukis or scene JSON', 'file') +
       button('reviewChanges', 'Review changes', 'pages') +
+      button('projectVersions', 'Design Git', 'historyTree') +
+      button('projectRecovery', 'Recover PNG or SVG', 'reset') +
       button('saveAs', 'Save project', 'save') +
+      (rescueDraft === null ? '' : button('rescueFile', 'Download unreadable draft', 'download')) +
       button('source', 'Download product CSV', 'download') +
       button('sample', 'Restore café example', 'reset'),
   );
+  if (rescueDraft !== null) act('rescueFile', () => {
+    download('Lukis-unreadable.lukis', rescueDraft, 'application/json');
+    if (!pauseAutosave) return;
+    dialog(
+      'Autosave paused',
+      '<p>Check your downloaded draft before replacing the unreadable copy in this browser. You can also keep saving separate project files.</p>' +
+      button('resumeSave', 'Replace with current project', 'save') +
+      button('stayPaused', 'Keep paused', 'close'),
+    );
+    act('stayPaused', closeDialog);
+    act('resumeSave', () => {
+      pauseAutosave = false;
+      save();
+      if ($('status').classList.contains('unsaved')) pauseAutosave = true;
+      closeDialog();
+    });
+  });
+  act('projectVersions', () => versionMenu());
+  act('projectRecovery', () => {closeDialog(); $('recoverInput').click();});
   act('rename', () => {
     const v = $('name').value.trim();
     if (v) edit(() => (doc.name = v.slice(0, 64)));
@@ -1094,18 +1135,7 @@ function addProduct() {
     $('products').querySelector('.current')?.scrollIntoView({ block: 'nearest' });
   });
 }
-async function photo(file) {
-  if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type))
-    throw Error('Choose a PNG, JPG or WebP file.');
-  const bitmap = await createImageBitmap(file);
-  try {
-    insert('image', flatten(bitmap, bitmap.width, bitmap.height), bitmap.width / bitmap.height);
-    side();
-  } finally {
-    bitmap.close();
-  }
-}
-// Stored ZIP with UTF-8 filenames. Only validated SKU codes enter archive paths.
+// Stored ZIP with UTF-8 filenames. Names are limited to unique, sanitised file stems with a known extension.
 const table = Array.from({ length: 256 }, (_, n) => {
   for (let i = 0; i < 8; i++) n = n & 1 ? (n >>> 1) ^ 0xedb88320 : n >>> 1;
   return n >>> 0;
@@ -1188,127 +1218,45 @@ function zip(files) {
     { type: 'application/zip' },
   );
 }
-async function png(svg, h) {
-  const blob = new Blob([svg], { type: 'image/svg+xml' }),
-    url = URL.createObjectURL(blob);
-  try {
-    const img = new Image();
-    img.src = url;
-    await img.decode();
-    const canvas = document.createElement('canvas');
-    canvas.width = 1080;
-    canvas.height = h;
-    canvas.getContext('2d').drawImage(img, 0, 0);
-    const file = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-    canvas.width = canvas.height = 0;
-    if (!file) throw Error('PNG export failed');
-    return new Uint8Array(await file.arrayBuffer());
-  } finally {
-    URL.revokeObjectURL(url);
-  }
-}
-let busy = false;
-function exportMenu() {
-  if (busy) return;
-  dialog(
-    'Export designs',
-    opts(
-      'scope',
-      'Designs',
-      [
-        ['one', 'Current design'],
-        ...(standalone() ? [] : [['six', 'This product · 6 designs']]),
-        ...(doc.boards?.length ? [['boards', 'Extra artboards · ' + doc.boards.length]] : []),
-        ['all', 'All products · ' + doc.products.length * 6 + ' designs'],
-        ...(Array.isArray(doc.csvChanges) && doc.csvChanges.length
-          ? [['changes', 'Last import · ' + doc.csvChanges.length + ' changed']]
-          : []),
-      ],
-      'one',
-    ) +
-      opts(
-        'format',
-        'File type',
-        [
-          ['png', 'PNG image'],
-          ['svg', 'SVG vector'],
-          ['json', 'Editable scene JSON'],
-        ],
-        'png',
-      ) +
-      '<p class="sub">Multiple files are packaged into one ZIP on this device.</p><progress id="progress" hidden></progress>' +
-      button('go', 'Download', 'download', 'primary'),
-  );
-  exportSummary();
-  act('go', async () => {
-    if (busy) return;
-    busy = true;
-    const scope = $('scope').value,
-      fmt = $('format').value,
-      list =
-        scope === 'one'
-          ? [[row(), lang, size]]
-          : scope === 'boards'
-            ? doc.boards.map((p) => [p, p.lang, p.size])
-            : (scope === 'six' ? [row()] : doc.products)
-                .flatMap((p) => langs.flatMap((l) => Object.keys(SIZES).map((z) => [p, l, z])))
-                .filter((args) => scope !== 'changes' || doc.csvChanges.includes(key(...args)));
-    const progress = $('progress'),
-      go = $('go');
-    go.disabled = $('scope').disabled = $('format').disabled = true;
-    progress.hidden = false;
-    progress.max = list.length;
-    let bytes = 0;
-    const files = [];
-    try {
-      for (const [p, l, z] of list) {
-        if (!$('modal').open || !go.isConnected) return;
-        const s = design(p, l, z),
-          svg = render(s);
-        if (fmt !== 'json' && svg.includes('data-overflow="true"'))
-          throw Error('Check text fit in ' + key(p, l, z) + ' before exporting.');
-        const data =
-          fmt === 'png'
-            ? await png(svg, SIZES[z])
-            : enc.encode(fmt === 'svg' ? svg : JSON.stringify(s, null, 2));
-        bytes += data.length;
-        if (bytes > 300000000) throw Error('Export fewer designs per archive to stay under 300 MB.');
-        files.push([key(p, l, z) + '.' + fmt, data]);
-        progress.value = files.length;
-        go.textContent = files.length + ' / ' + list.length;
-        if (files.length % 6 === 0) await new Promise((r) => setTimeout(r, 0));
-      }
-      if (!$('modal').open || !go.isConnected) return;
-      if (files.length === 1)
-        download(
-          ...files[0],
-          { png: 'image/png', svg: 'image/svg+xml', json: 'application/json' }[fmt],
-        );
-      else download('Lukis-' + files.length + '-' + fmt + '.zip', zip(files), 'application/zip');
-      closeDialog();
-      toast(files.length === 1 ? 'Design exported' : files.length + ' designs exported');
-    } catch (e) {
-      error(e);
-    } finally {
-      busy = false;
-    }
-  });
-}
 async function start() {
   const binary = Uint8Array.from(atob(wasm64), (c) => c.charCodeAt(0));
   wasm = (await WebAssembly.instantiate(binary, {})).instance.exports;
   doc = fresh(call({ op: 'csv', input: sample }));
   try {
-    const raw = localStorage.getItem('lukis.v3');
-    if (raw) doc = validate(JSON.parse(raw));
+    rescueDraft = localStorage.getItem(rescueKey);
+  } catch {}
+  let raw = null, unreadable = false;
+  try {
+    raw = localStorage.getItem('lukis.v3');
+    if (raw !== null) doc = validate(JSON.parse(raw));
   } catch {
-    toast('Saved state unavailable. Open a project file to resume.');
+    if (raw !== null) {
+      unreadable = true;
+      // Do not displace an earlier backup. If space runs out, the existing
+      // autosave stays in place until a separate copy has been made.
+      pauseAutosave = true;
+      try {
+        if (rescueDraft === null || rescueDraft === raw) {
+          localStorage.setItem(rescueKey, raw);
+          pauseAutosave = false;
+        }
+      } catch {}
+      rescueDraft = raw;
+      toast('Could not read your autosave. Download its original data from Project.');
+    }
   }
   let last;
   try {
     last = localStorage.getItem('lukis.v3.focus');
   } catch {}
+  versionBoot();
+  if (unreadable) {
+    versionRecall();
+    versionStarting = false;
+    last = null;
+  }
   restoreFocus(last || doc.focus);
+  setupProduction();
   act('undo', () => historyStep(undo, redo));
   act('redo', () => historyStep(redo, undo));
   act('close', closeDialog);
@@ -1351,7 +1299,11 @@ async function start() {
   });
   for (const k of ['text', 'rect', 'ellipse']) act(k, () => insert(k));
   act('photo', () => $('image').click());
-  fileRead('image', photo);
+  $('image').onchange = (e) => {
+    const files = Array.from(e.target.files);
+    e.target.value = '';
+    importArtwork(files);
+  };
   fileRead('reviewFile', (f) => readProjectFile(f, true));
   fileRead('open', (f) => readProjectFile(f));
   fileRead('csv', async (f) => {
@@ -1390,21 +1342,35 @@ async function start() {
       add({ x: (e.clientX - r.left) / cam.z, y: (e.clientY - r.top) / cam.z });
       return;
     }
-    const f = e.dataTransfer.files[0];
-    if (!f) return;
-    try {
-      if (f.size > 60 * 1024 * 1024) throw Error('Choose a file under 60 MB.');
-      if (/\.(lukis|json)$/i.test(f.name)) await readProjectFile(f, /\.lukis$/i.test(f.name));
-      else await photo(f);
-    } catch (e) {
-      error(e);
+    const files = Array.from(e.dataTransfer.files);
+    if (files.some(f => /\.lukis-changes$/i.test(f.name))) {
+      if (files.length !== 1) return error('Drop one client proposal at a time.');
+      try { await readClientProposal(files[0]); } catch(e) { error(e); }
+      return;
     }
+    if (files.some((f) => /\.(lukis|json)$/i.test(f.name))) {
+      if (files.length !== 1) return error('Drop one project or scene file by itself.');
+      const [f] = files;
+      try {
+        if (f.size > 60 * 1024 * 1024) throw Error('Choose a file under 60 MB.');
+        await readProjectFile(f, /\.lukis$/i.test(f.name));
+      } catch (err) {
+        error(err);
+      }
+      return;
+    }
+    const r = holder.getBoundingClientRect();
+    const point = e.clientX >= r.left && e.clientX <= r.right &&
+      e.clientY >= r.top && e.clientY <= r.bottom
+      ? { x: (e.clientX - r.left) / cam.z, y: (e.clientY - r.top) / cam.z }
+      : undefined;
+    await importArtwork(files, point);
   });
   new ResizeObserver(fit).observe($('viewport'));
   setupShell();
   paint();
   appRail();
   save();
-  if (typeof launch === 'function') await launch();
+  if (!unreadable && typeof launch === 'function') await launch();
   $('boot').remove();
 }

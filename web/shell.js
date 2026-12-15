@@ -81,7 +81,10 @@ function decorateInspector() {
     el.oninput = () => {
       hex.value = el.value.toUpperCase();
       const scene = structuredClone(design());
-      if (el.id === 'fill') {
+      if (el.dataset.vectorColor) {
+        const l = scene.layers.find((a) => a.id === selected);
+        if (l?.kind === 'vector') recolorVector(l, el.dataset.vectorColor, el.value);
+      } else if (el.id === 'fill') {
         const l = scene.layers.find((a) => a.id === selected);
         if (l) l.fill = el.value;
       } else scene[el.id] = el.value;
@@ -313,43 +316,6 @@ function decorateNewBoard() {
   };
   $('boardName').focus();
   $('boardName').select();
-}
-function exportSummary() {
-  const row = document.createElement('div');
-  row.className = 'exportSummary';
-  $('dialogBody').prepend(row);
-  function update() {
-    const scope = $('scope').value,
-      fmt = $('format').value;
-    const n = {
-      one: 1,
-      six: 6,
-      boards: doc.boards?.length,
-      changes: doc.csvChanges?.length,
-      all: doc.products.length * 6,
-    }[scope];
-    row.innerHTML =
-      '<img alt=""><div><b>' +
-      esc(scope === 'one' ? boardTitle(board()) : $('scope').selectedOptions[0].text) +
-      '</b><small>' +
-      (scope === 'one' ? '1080 × ' + SIZES[size] + ' px' : n + ' files') +
-      ' · ' +
-      fmt.toUpperCase() +
-      (n > 1 ? ' · ZIP' : '') +
-      '</small></div>';
-    const p =
-      scope === 'boards'
-        ? boardMap.get(key(doc.boards[0], doc.boards[0].lang, doc.boards[0].size))
-        : scope === 'changes'
-          ? boardMap.get(doc.csvChanges[0])
-          : scope === 'all'
-            ? boardMap.get(key(doc.products[0], 'en', 'square'))
-            : board();
-    row.firstChild.src = mini(p || board());
-    $('go').innerHTML = icon('download') + 'Download ' + (n > 1 ? 'ZIP' : fmt.toUpperCase());
-  }
-  $('scope').onchange = $('format').onchange = update;
-  update();
 }
 let draggedAsset = null;
 function finishDrop() {

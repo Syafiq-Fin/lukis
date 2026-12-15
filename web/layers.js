@@ -23,6 +23,7 @@ function drawLayers() {
     ellipse: 'ellipse',
     art: 'photo',
     image: 'photo',
+    vector: 'shapes',
     motif: 'star',
     icon: 'shapes',
     checks: 'library',

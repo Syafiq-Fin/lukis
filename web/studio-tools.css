@@ -1,0 +1,132 @@
+dialog:has(.st-tools) {
+  width: min(650px, 94vw);
+}
+.st-tools {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.st-tools :is(p, figure) {
+  margin: 0;
+}
+.st-tools :is(small, p) {
+  color: var(--muted);
+  line-height: 1.5;
+}
+.st-tools p.danger,
+.st-tools .danger {
+  color: var(--bad);
+}
+.st-tools .danger:empty {
+  display: none;
+}
+.st-tools label:not(.st-check) {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  min-width: 0;
+}
+.st-tools :is(select, input:not([type='checkbox'])) {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  font-weight: 500;
+  min-height: 38px;
+}
+.st-tools button {
+  min-height: 40px;
+}
+.st-tools .seg button {
+  flex: 1;
+}
+.st-strip,
+.st-pair,
+.st-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+}
+.st-strip {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--board);
+  padding: 12px;
+  border-radius: var(--rr);
+}
+.st-strip img,
+.st-pair img {
+  width: 100%;
+  height: clamp(78px, 13vh, 145px);
+  display: block;
+  object-fit: contain;
+}
+.st-pair img {
+  height: min(25vh, 230px);
+  background: var(--board);
+  border-radius: var(--r);
+  padding: 10px;
+}
+.st-tools figcaption {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 6px;
+}
+.st-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 11px;
+  cursor: pointer;
+  min-width: 0;
+}
+.st-check:has(input:checked) {
+  border-color: var(--action);
+  background: var(--soft);
+}
+.st-check small {
+  display: block;
+  margin-top: 2px;
+}
+.st-check input[type='checkbox'] {
+  accent-color: var(--action);
+  padding: 0;
+  width: 17px;
+  height: 17px;
+  flex: none;
+  margin: 0;
+  appearance: auto;
+}
+.st-tools [role='status'] {
+  font-weight: 500;
+}
+.st-tools [role='status']:empty {
+  display: none;
+}
+@media (max-width: 500px) {
+  .st-tools {
+    gap: 12px;
+  }
+  .st-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .st-tools :is(select, input:not([type='checkbox']), button) {
+    min-height: 44px;
+  }
+  .st-tools :is(select, input:not([type='checkbox'])) {
+    font-size: 16px;
+  }
+  .st-strip {
+    padding: 8px;
+    gap: 8px;
+  }
+  .st-tools figcaption {
+    font-size: 10px;
+  }
+  .st-tools .seg button {
+    font-size: 12px;
+  }
+}

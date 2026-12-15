@@ -12,8 +12,11 @@
  <span class="spacer"></span>
  <button id="commands" aria-label="Search actions and assets"><i data-icon="search"></i><span>Quick actions</span><kbd id="cmdHint">⌘ K</kbd></button>
  <span class="spacer wide"></span>
+ <button id="studioTools" aria-label="Studio tools" title="Studio tools"><i data-icon="toolbox"></i><span>Tools</span></button>
  <button id="createDesign" title="Create a new artboard" aria-label="New design"><i data-icon="plus"></i><span>New design</span></button>
  <i class="line wide"></i>
+ <button id="versions" title="Design Git · versions and branches" aria-label="Design Git"><i data-icon="historyTree"></i><span>Design Git</span></button>
+ <button id="inspect" aria-label="Inspect designs" title="Inspect designs and review issues"><i data-icon="checkScan"></i><span>Inspect</span></button>
  <button id="preview" title="Preview (P)" aria-label="Preview" data-icon="play"></button>
  <button id="save" title="Save project to file (Ctrl/⌘ S)" aria-label="Save project"><i data-icon="save"></i><span>Save</span></button>
  <button class="primary" id="export"><i data-icon="download"></i>Export</button>
@@ -48,7 +51,7 @@
    <button id="rect" data-icon="rect" aria-label="Add rectangle" title="Rectangle (R)"></button>
    <button id="ellipse" data-icon="ellipse" aria-label="Add ellipse" title="Ellipse (O)"></button>
    <button id="mobileShape" class="mobile" aria-label="Shapes"><i data-icon="shapes"></i><span>Shapes</span></button>
-   <button id="photo" aria-label="Add image" title="Upload an image"><i data-icon="photo"></i><span>Upload</span></button>
+   <button id="photo" aria-label="Upload images and SVGs" title="Upload one or more SVG, PNG, JPG or WebP files"><i data-icon="photo"></i><span>Upload</span></button>
    <i class="line"></i>
    <button id="snap" data-icon="magnet" aria-label="Snap to objects and guides" title="Snap (S) · Hold Alt to suspend"></button>
    <button id="showLayers" data-icon="layers" aria-label="Show layers" title="Layers"></button>
@@ -69,8 +72,10 @@
 <div id="tip" role="tooltip" hidden></div>
 <dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogHead"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close" data-icon="close"></button></div><div id="dialogBody"></div></dialog>
 <div id="toast" role="status"></div>
+<input type="file" id="recoverInput" accept=".svg,.png,image/svg+xml,image/png" hidden>
 <input type="file" id="reviewFile" accept=".lukis" hidden>
-<input type="file" id="csv" accept=".csv,text/csv" hidden><input type="file" id="open" accept=".lukis,.json" hidden><input id="replaceImage" type="file" accept="image/png,image/jpeg,image/webp" hidden><input id="image" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<input type="file" id="csv" accept=".csv,text/csv" hidden><input type="file" id="open" accept=".lukis,.json" hidden><input id="replaceImage" type="file" accept=".svg,image/svg+xml,image/png,image/jpeg,image/webp" hidden>
+<input id="image" type="file" accept=".svg,image/svg+xml,image/png,image/jpeg,image/webp" multiple hidden>
 <div id="boot" role="status">Opening Lukis…</div>
 <script>const wasm64="__WASM__",sample=__SAMPLE__;
 __SCRIPT__</script>
