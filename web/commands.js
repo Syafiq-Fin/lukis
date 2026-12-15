@@ -11,6 +11,7 @@ function commandMenu() {
   const ops = [
     ...(undo.length ? [['Undo', 'undo', () => $('undo').click(), 'back', 'Ctrl Z']] : []),
     ...(redo.length ? [['Redo', 'redo', () => $('redo').click(), 'forward', 'Ctrl Shift Z']] : []),
+    ['Connect AI', 'link', () => connectAI(), 'claude codex mcp assistant pair disconnect'],
     ['New design', 'plus', () => newBoardDialog(), 'blank create artboard'],
     ['Add text', 'text', () => insert('text'), 'type heading label', 'T'],
     ['Upload images and SVGs', 'upload', () => $('image').click(), 'photo import png jpg webp vector bulk'],

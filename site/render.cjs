@@ -18,7 +18,9 @@ const get = (sku) => products.find((p) => p.sku === sku);
 const scenes = {};
 const manifest = [];
 for (const t of templates) {
-  scenes[t.id] = t.build(request({ op: 'make', product: get('K01'), lang: 'en', size: 'portrait' }));
+  scenes[t.id] = t.build(
+    request({ op: 'make', product: get('K01'), lang: 'en', size: 'portrait' }),
+  );
   manifest.push({ id: t.id, name: t.name, category: t.category });
 }
 for (const cents of [1290, 1090, 890]) {
@@ -38,4 +40,41 @@ const posters = {
   market: artwork(scenes['flower-market']),
   beats: artwork(beats),
 };
-process.stdout.write(JSON.stringify({ scenes, manifest, posters }));
+// Render the precise title offset in the sample branch. SVG clips it at the artboard.
+const clipped = {};
+for (const cents of [1090, 1290]) {
+  const story = structuredClone(scenes[cents + '-ms-story']);
+  story.layers.find(l => l.id === 'title').x = -180;
+  clipped[cents === 1090 ? 'clipped' : 'clipped-main'] =
+    'data:image/svg+xml;base64,' + Buffer.from(artwork(story)).toString('base64');
+}
+// Pre-render immutable outlines with the same native scene used by the editor.
+// Keep the wordmark box and mascot transform so the site needs no Wasm download.
+const kit = vm.runInNewContext(fs.readFileSync('web/restaurant.js', 'utf8') + '\nRestaurantKit');
+const boards = {},
+  faces = {};
+const base = kit.palettes[kit.defaults.palette];
+const paint = (svg) => base.reduce((s, c, i) => s.replaceAll(c, 'var(--paint' + i + ')'), svg);
+for (const kind of ['menu', 'logo', 'box']) {
+  const ref = request({
+    op: 'make',
+    product: get('K01'),
+    lang: 'en',
+    size: kind === 'menu' ? 'portrait' : 'square',
+  });
+  const scene = kit.build(ref, kit.defaults, kind);
+  const label = scene.layers.find((l) => l.id === 'restaurant-name');
+  const mascot = scene.layers.find((l) => l.id === 'mascot');
+  if (kind === 'logo') {
+    for (const id of Object.keys(kit.mascots)) {
+      const layer = { ...mascot, x: 0, y: 0, rotation: 0, w: 600, h: 420, text: id };
+      const svg = paint(artwork({ ...scene, layers: [layer] }));
+      faces[id] = svg.slice(svg.indexOf('<g data-layer='), svg.lastIndexOf('</svg>'));
+    }
+  }
+  const { w, h, px } = label;
+  label.kind = 'rect';
+  mascot.kind = 'rect';
+  boards[kind] = { svg: paint(artwork(scene)), w, h, px };
+}
+process.stdout.write(JSON.stringify({ scenes, manifest, posters, clipped, restaurant: { boards, faces } }));

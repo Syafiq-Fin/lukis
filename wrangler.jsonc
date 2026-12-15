@@ -1,0 +1,61 @@
+{
+  "name": "lukis-io",
+  "main": "site/edge.mjs",
+  "compatibility_date": "2026-12-15",
+  "vars": {
+    "LUKIS_PUBLIC_REPO": "enonforetsam/lukis-community"
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "lukis.io",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.lukis.io",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./dist/public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "LUKIS_LINK",
+        "class_name": "LukisLink"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "lukis-link-v1",
+      "new_sqlite_classes": [
+        "LukisLink"
+      ]
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "PAIR_LIMIT",
+      "namespace_id": "61520261",
+      "simple": {
+        "limit": 25,
+        "period": 60
+      }
+    },
+    {
+      "name": "REQUEST_LIMIT",
+      "namespace_id": "61520262",
+      "simple": {
+        "limit": 180,
+        "period": 60
+      }
+    }
+  ]
+}

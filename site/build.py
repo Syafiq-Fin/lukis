@@ -8,6 +8,7 @@ import subprocess
 from xml.etree import ElementTree as ET
 from tempfile import TemporaryDirectory
 from PIL import Image
+from branding import portable
 
 ROOT = Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
@@ -64,7 +65,8 @@ def render():
                 im.thumbnail((700, 880) if key[0].isalpha() else (410, 520), Image.Resampling.LANCZOS)
                 im.save(work/'art.webp', 'WEBP', quality=92, method=4)
             images[key] = data(work/'art.webp','image/webp')
-    return {'images':images, 'templates':graph['manifest'], 'posters':hero_art(graph['posters'])}
+    images.update(graph['clipped'])
+    return {'restaurant':graph['restaurant'], 'images':images, 'templates':graph['manifest'], 'posters':hero_art(graph['posters'])}
 
 def main():
     global OUT
@@ -73,6 +75,8 @@ def main():
     parser.add_argument('--reuse-previews', action='store_true', help='Local CSS iteration only')
     parser.add_argument('--source-archive',type=Path,help='Original Lukis source ZIP for a checkout without .git')
     parser.add_argument('--output',type=Path,default=OUT,help='Directory containing the built Lukis.html')
+    parser.add_argument('--hosted-samples', action='store_true',
+                        help='Serve fixture downloads from a web origin instead of embedding them')
     args = parser.parse_args()
     OUT = args.output
     if args.source_archive:
@@ -87,7 +91,7 @@ def main():
         raise SystemExit('Pass --source-archive /path/to/Lukis-0.4-source.zip for an extracted build')
     cache = OUT/'site-previews.json'
     previews = json.loads(cache.read_text()) if args.reuse_previews and cache.exists() else {}
-    if 'posters' not in previews:
+    if 'restaurant' not in previews or 'posters' not in previews or 'clipped' not in previews.get('images',{}):
         previews = render()
         cache.write_text(json.dumps(previews,separators=(',',':')))
     if not (OUT/'Lukis.html').exists():
@@ -99,10 +103,30 @@ def main():
             raise SystemExit('Use a GitHub repository URL')
     notices = [Path('fonts/DMSans-OFL.txt'),Path('fonts/PlayfairDisplay-OFL.txt')]
     css = Path('site/page.css').read_text().replace('__SANS__',data('fonts/DMSans.ttf','font/ttf')).replace('__ITALIC__',data('fonts/PlayfairDisplay-Italic.ttf','font/ttf'))
-    page = Path('site/index.html').read_text().replace('__STYLE__', css)
+    from zipfile import ZipFile
+    with ZipFile(ROOT/'fixtures'/'Lukis-Reactions-Pack.zip') as icons:
+        previews['icons'] = []
+        entries = json.loads(icons.read('manifest.json'))
+        for index in [0, 11, 22, 33, 44, 35, 46, 7, 18, 29, 13, 24, 31, 42, 5]:
+            item = entries[index]
+            src = 'data:image/svg+xml;base64,' + base64.b64encode(icons.read(item['svg'])).decode()
+            previews['icons'].append({'name':item['id'][5:].replace('-',' '), 'src':src})
+    css += '\n' + Path('site/tour.css').read_text()
+    notices.append(Path('fonts/LilitaOne-OFL.txt'))
+    css = css.replace('__LILITA__',data('fonts/LilitaOne.ttf','font/ttf'))
+    page = portable(Path('site/index.html').read_text()).replace('__STYLE__', css)
+    page = page.replace('__STUDIO__',Path('site/tour.html').read_text())
+    # Local file links can open the raw history instead of saving it. Keep the
+    # offline example self-contained and the public page light.
+    if not args.hosted_samples:
+        for filename in ['Campaign-review.lukis-history', 'Lukis-Reactions-Pack.zip', 'Lukis-exports.zip']:
+            mime = 'application/zip' if filename.endswith('.zip') else 'application/octet-stream'
+            sample = data(ROOT / 'fixtures' / filename, mime)
+            page = page.replace(f'href="{filename}" download', f'href="{sample}" download="{filename}"')
     for name,svg in previews.pop('posters').items():
         page = page.replace('__' + name.upper() + '__', svg)
-    page = page.replace('__JAVASCRIPT__',Path('site/site.js').read_text()).replace('__MOTION__',Path('site/motion.js').read_text())
+    page = page.replace('__RESTAURANT__',Path('web/restaurant.js').read_text())
+    page = page.replace('__JAVASCRIPT__',Path('site/site.js').read_text()+'\n'+Path('site/tour.js').read_text()).replace('__MOTION__',Path('site/motion.js').read_text())
     page = page.replace('__PREVIEWS__',json.dumps(previews,separators=(',',':')))
     page = page.replace('__CSV__',data('fixtures/products.csv','text/csv'))
     page = page.replace('__NOTICES__','\n'.join(p.read_text() for p in notices).replace('--','- -'))

@@ -180,6 +180,37 @@ main {
   background: var(--soft);
   color: var(--action);
 }
+dialog:has(.kitPreview) {
+  width: min(616px, 94vw);
+}
+.kitPreview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--m);
+  padding: var(--l);
+  border-radius: var(--r);
+  background: var(--cool);
+}
+.kitPreview figure {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--small);
+  font-weight: 600;
+}
+.kitPreview img {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--m);
+  box-shadow: var(--shadow);
+}
+@media (max-width: 420px) {
+  .kitPreview {
+    gap: var(--s);
+    padding: var(--s);
+  }
+}
 .templatePreview {
   display: flex;
   align-items: center;

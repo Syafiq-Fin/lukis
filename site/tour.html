@@ -1,0 +1,126 @@
+<section class="frame" id="studio" aria-label="Interactive studio tour">
+  <div class="workspace">
+    <div role="tablist" class="tour-tabs" aria-label="Try a studio tool">
+      <button type="button" role="tab" id="tab-versions" aria-selected="true" aria-controls="design-git"><svg viewBox="0 0 24 24"><path d="M6 6v12M6 14c0-6 12-1 12-8"/><circle cx="6" cy="4" r="2.5"/><circle cx="6" cy="20" r="2.5"/><circle cx="18" cy="4" r="2.5"/></svg>Design Git</button>
+      <button type="button" role="tab" id="tab-inspect" aria-selected="false" tabindex="-1" aria-controls="inspect"><svg viewBox="0 0 24 24"><path d="M3 8V4a1 1 0 011-1h4m8 0h4a1 1 0 011 1v4m0 8v4a1 1 0 01-1 1h-4M8 21H4a1 1 0 01-1-1v-4m4-4 3 3 7-7"/></svg>Inspect</button>
+      <button type="button" role="tab" id="tab-campaign" aria-selected="false" tabindex="-1" aria-controls="bilingual"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Campaigns</button>
+      <button type="button" role="tab" id="tab-handoff" aria-selected="false" tabindex="-1" aria-controls="client-editor"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a6 5 0 016-5h2a6 5 0 016 5v2m1-15a3 3 0 010 6m2 3a5 5 0 013 5"/></svg>Client editor</button>
+      <button type="button" role="tab" id="tab-pack" aria-selected="false" tabindex="-1" aria-controls="asset-packs"><svg viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Asset packs</button>
+      <button type="button" role="tab" id="tab-view" aria-selected="false" tabindex="-1" aria-controls="previews"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/></svg>Previews</button>
+      <button type="button" role="tab" id="tab-export" aria-selected="false" tabindex="-1" aria-controls="export"><svg><use href="#down"/></svg>Export</button>
+    </div>
+    <div id="design-git" class="inside" role="tabpanel" aria-labelledby="tab-versions">
+      <aside>
+        <div class="eyeline">DESIGN GIT</div>
+        <h2>Fix the title. <br>Keep the <em>price.</em></h2>
+        <p>Save a version, try a new branch and compare them side by side. Choose what to restore from the approved design.</p>
+        <fieldset class="restore-picks">
+          <legend>Restore from Main</legend>
+          <label><input type="checkbox" id="fix-title" checked>Headline position</label>
+          <label><input type="checkbox" id="fix-price">Price across six designs</label>
+        </fieldset>
+        <a class="inline tour-link" href="Campaign-review.lukis-history" download>Download sample history <svg><use href="#down"/></svg></a>
+      </aside>
+      <div class="proofs tour-board">
+        <div class="story-pair">
+          <div><strong>Main <span>Approved</span></strong><img data-preview="1290-ms-story" alt="Approved Malay latte story at RM 12.90"></div>
+          <div><strong>Weekend promo</strong><div class="proof-page" id="branch-page"><img id="branch-poster" data-preview="1090-ms-story" alt="Malay story with its title restored at RM 10.90"><i class="ink-box"></i><i class="price-box"></i></div></div>
+        </div>
+        <div class="proof-state" id="branch-state" role="status">Title restored · RM 10.90 kept</div>
+      </div>
+    </div>
+    <div id="inspect" class="inside" role="tabpanel" aria-labelledby="tab-inspect" hidden>
+      <aside>
+        <div class="eyeline">AUTOMATIC INSPECTION</div>
+        <h2>Catch a <em>clipped</em> headline.</h2>
+        <p>Check a design or the entire campaign for text overlap, spacing, low contrast, missing artwork and mismatched prices.</p>
+        <p>Fix issues in the preview grid. Approve the designs you want to export.</p>
+        <a class="inline tour-link" href="__EDITOR__">Open the editor <svg><use href="#arr"/></svg></a>
+      </aside>
+      <div class="proofs tour-board">
+        <div class="scan-layout">
+          <div class="proof-page is-clipped" id="inspect-page"><img data-preview="clipped" id="scan-poster" alt="Malay story with part of its title outside the page"><i class="ink-box"></i></div>
+          <div class="scan-pop"><div role="status"><strong id="issue-title">1 issue to review</strong><p id="issue-body">The product name extends beyond the left edge.</p></div>
+            <button type="button" class="btn ink" id="scan-fix">Move inside</button></div>
+        </div>
+      </div>
+    </div>
+    <div id="bilingual" class="inside" role="tabpanel" aria-labelledby="tab-campaign" hidden>
+      <aside>
+        <div class="eyeline">LINKED CAMPAIGNS</div>
+        <h2>One price. <br>Six <em>designs.</em></h2>
+        <p>Change the price across three sizes in English and Malay. Sync master layouts, keep local edits and review offline glossary suggestions.</p>
+        <fieldset><legend>Price in RM</legend><div class="choices" id="prices">
+         <button aria-pressed="false" data-price="1290">12.90</button><button aria-pressed="true" data-price="1090">10.90</button><button aria-pressed="false" data-price="890">8.90</button></div></fieldset>
+        <div id="change" aria-live="polite"></div>
+        <a href="__EDITOR__#offer=10.90" id="review" class="inline tour-link">Review in editor <svg><use href="#arr"/></svg></a>
+      </aside>
+      <div class="proofs" aria-label="Campaign thumbnails"><div id="gallery"></div></div>
+    </div>
+    <div id="client-editor" class="inside" role="tabpanel" aria-labelledby="tab-handoff" hidden>
+      <aside>
+        <div class="eyeline">OFFLINE CLIENT EDITOR</div>
+        <h2>Choose what clients can <em>edit.</em></h2>
+        <p>Send an offline form for a name, price, photo, date or location. Clients can download six PNGs or return their edits for review.</p>
+        <p>Try a price-only form here. The layout stays fixed.</p>
+        <a class="inline tour-link" href="__EDITOR__">Open the editor <svg><use href="#arr"/></svg></a>
+      </aside>
+      <div class="proofs tour-board">
+        <div class="form-sample">
+          <div class="sample-fields"><span>Kopi Club</span><label for="sample-price">Offer price</label>
+            <select id="sample-price"><option value="1290">RM 12.90</option><option value="1090" selected>RM 10.90</option><option value="890">RM 8.90</option></select><div class="form-hint">English &amp; Malay<br>Portrait preview</div>
+          </div>
+          <div class="client-sheets"><img id="client-en" data-preview="1090-en-portrait" alt="English latte poster at RM 10.90"><img id="client-ms" data-preview="1090-ms-portrait" alt="Malay latte poster at RM 10.90"></div>
+        </div>
+      </div>
+    </div>
+    <div id="asset-packs" class="inside" role="tabpanel" aria-labelledby="tab-pack" hidden>
+      <aside>
+        <div class="eyeline">ASSET PACK STUDIO</div>
+        <h2>One upload. <br>A full <em>icon set.</em></h2>
+        <p>Drop in multiple SVGs. Ungroup paths, change colours and set common padding and stroke widths. Make light and dark variants.</p>
+        <p>Get SVGs, PNGs, a sprite, React components and a JSON manifest in one ZIP.</p>
+        <a class="inline tour-link" href="Lukis-Reactions-Pack.zip" download>Download 50 icons <svg><use href="#down"/></svg></a>
+      </aside>
+      <div class="proofs tour-board">
+        <div class="pack-sample">
+          <div class="pack-head"><b>Reactions</b><div role="group" aria-label="Preview background" class="choices" id="demo-background"><button aria-pressed="true">Light</button><button aria-pressed="false">Dark</button></div></div>
+          <div id="icon-samples" aria-label="A selection from the 50-icon pack"></div>
+        </div>
+      </div>
+    </div>
+    <div id="previews" class="inside" role="tabpanel" aria-labelledby="tab-view" hidden>
+      <aside>
+        <div class="eyeline">REAL-WORLD PREVIEWS</div>
+        <h2>Try a <em>story</em> crop.</h2>
+        <p>Check the crop in a feed or story. Test low light, colour vision, message compression, print sizes and billboard distance in the editor.</p>
+        <fieldset><legend>Preview the Flower Market poster</legend>
+          <div class="choices tour-modes" role="group" id="demo-mode" aria-label="Preview mode"><button aria-pressed="true">Feed</button><button aria-pressed="false">Story</button><button aria-pressed="false">Dim</button></div>
+        </fieldset>
+        <a class="inline tour-link" href="__EDITOR__#template=flower-market">Edit this poster <svg><use href="#arr"/></svg></a>
+      </aside>
+      <div class="proofs tour-board" id="scene-preview">
+        <div class="phone-preview"><div class="screen-head"><b></b>Flower Market</div>
+        <img data-preview="flower-market" alt="Flower Market poster with its current simulated crop">
+        <div class="screen-tail"><span>♡</span><span>Send a message</span></div></div>
+        <div id="preview-note" class="proof-state" role="status">Feed · 4∶5 portrait</div>
+      </div>
+    </div>
+    <div id="export" class="inside" role="tabpanel" aria-labelledby="tab-export" hidden>
+      <aside>
+        <div class="eyeline">BATCH EXPORT</div>
+        <h2>Six formats. <br>One <em>ZIP.</em></h2>
+        <p>Export whole designs or selected layers to multiple formats. Save names, sizes and transparency as a preset.</p>
+        <p>Opt in to editable PNG or SVG copies and recover layers from the original file.</p>
+        <a class="inline tour-link" href="Lukis-exports.zip" download>Download all six formats <svg><use href="#down"/></svg></a>
+      </aside>
+      <div class="proofs tour-board">
+        <div class="export-demo"><img data-preview="1290-ms-story" alt="K17 Malay story at RM 12.90, the design inside the example ZIP">
+          <div class="file-sheet"><strong>K17 · Malay story</strong><span>1080 × 1920 px</span>
+            <ul><li>PNG <span>Artwork</span></li><li>SVG <span>Vector</span></li><li>JPG <span>Image</span></li><li>WebP <span>Web</span></li><li>PDF <span>Flattened</span></li><li>JSON <span>Editable</span></li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

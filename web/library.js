@@ -215,7 +215,21 @@ function tiles() {
       b.firstChild.src = thumbSvg(render(s));
     }
     sub('Café illustrations');
-    for (const k of ['cup', 'cold', 'fruit', 'bake', 'pie', 'pastry', 'cookie', 'cake']) {
+    for (const k of [
+      'cup',
+      'cold',
+      'fruit',
+      'bake',
+      'pie',
+      'pastry',
+      'cookie',
+      'cake',
+      'bao',
+      'kopi',
+      'toast',
+      'breakfast',
+      'carton',
+    ]) {
       const s = make(doc.products[0], 'en', 'square');
       s.bg = '#FFF3DB';
       s.layers = [shape('art', k, '#271913', 0, 162, 1080, 756)];
@@ -442,7 +456,16 @@ function credits() {
 function studioPanel() {
   const p = row(),
     s = design();
+  const wordmark =
+    p.restaurantKit && s.layers.find((l) => l.id === 'restaurant-name' && l.kind === 'text');
   $('panel').innerHTML =
+    (wordmark
+      ? '<section class="group">' +
+        field('kitName', 'Restaurant name', wordmark.text) +
+        '<p class="sub linkedHint">' +
+        icon('link') +
+        'Updates the menu, logo and takeaway box.</p></section>'
+      : '') +
     artboardOptions(s, p) +
     '<section class="group"><h3>Artboard</h3>' +
     field('pageRename', 'Name', p.name_en) +
@@ -451,6 +474,10 @@ function studioPanel() {
     button('dropBoard', 'Delete artboard', 'trash', 'danger border') +
     '</section>';
   wireBoard(s);
+  if (wordmark) {
+    $('kitName').maxLength = 20;
+    on('kitName', renameRestaurant);
+  }
   on('pageRename', (v) =>
     edit(() => {
       if (v.trim()) {

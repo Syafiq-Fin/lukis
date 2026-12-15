@@ -664,7 +664,34 @@ function syncProduct(old, p, changes = []) {
     }
   return affected;
 }
+// Only the original lettering belongs to the set. Copied boards and new text
+// layers stay independent. Respect manual artboard titles and layer locks.
+function renameRestaurant(value) {
+  const kit = row().restaurantKit;
+  if (!kit) return;
+  edit(() => {
+    const name = value.normalize('NFC').trim().replace(/\s+/g, ' ');
+    if (!name || name.length > 20) throw Error('Enter a restaurant name of up to 20 characters.');
+    for (const p of doc.boards) {
+      if (p.restaurantKit !== kit) continue;
+      const id = key(p, p.lang, p.size);
+      const scene = doc.scenes[id];
+      const text = scene.layers.find((l) => l.kind === 'text' && l.id === 'restaurant-name');
+      if (!text || text.text === name) continue;
+      if (text.locked)
+        throw Error('Unlock the restaurant name on ' + p.name_en + ' before renaming this set.');
+      const prefix = text.text + ' · ';
+      if (p.name_en.startsWith(prefix))
+        p.name_en = p.name_ms = name + p.name_en.slice(text.text.length);
+      text.text = name;
+      scene.name = name;
+      render(scene);
+      delete doc.approved[id];
+    }
+  });
+}
 function layerPanel(l, s) {
+  const kitName = l.id === 'restaurant-name' && row().restaurantKit;
   const type = ['text', 'button'].includes(l.kind),
     linked = ['title', 'price', 'cta'].includes(l.id);
   const idx = s.layers.indexOf(l);
@@ -677,10 +704,15 @@ function layerPanel(l, s) {
   if (type) {
     fields +=
       '<label>' +
-      (linked ? 'Linked product field' : 'Text') +
+      (kitName ? 'Restaurant name' : linked ? 'Linked product field' : 'Text') +
       '<textarea id="copyText" rows="2" maxlength="240">' +
       esc(l.id === 'price' ? s.price : l.text) +
       '</textarea></label>';
+    if (kitName)
+      fields +=
+        '<p class="sub linkedHint">' +
+        icon('link') +
+        'Updates the menu, logo and takeaway box.</p>';
     fields += typeUI(l);
     if (linked)
       fields +=
@@ -704,6 +736,11 @@ function layerPanel(l, s) {
         ['cookie', 'Cookie'],
         ['pie', 'Pastry pie'],
         ['pastry', 'Croissant'],
+        ['bao', 'Bao mascot'],
+        ['kopi', 'Kopi mascot'],
+        ['toast', 'Toast mascot'],
+        ['breakfast', 'Kopi and kaya toast'],
+        ['carton', 'Takeaway box'],
       ],
       l.text,
     );
@@ -739,6 +776,7 @@ function layerPanel(l, s) {
   });
   if (type) {
     const copyInput = $('copyText');
+    if (kitName) copyInput.maxLength = 20;
     // Render a draft while typing. Blur or Cmd/Ctrl+Enter commits one undo step.
     copyInput.oninput = () => {
       const draft = design();
@@ -762,6 +800,7 @@ function layerPanel(l, s) {
       }
     };
     on('copyText', (v) => {
+      if (kitName) return renameRestaurant(v);
       if (!linked) {
         changeLayer((a) => (a.text = v), 'field');
         if ($('copyText')) $('panel').querySelector('h3').textContent = label(layer());

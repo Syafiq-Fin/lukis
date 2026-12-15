@@ -729,7 +729,8 @@ dialog[open] {
   padding-top: 10px;
   gap: 10px;
 }
-#panel .layerProps .linkedHint {
+#panel .layerProps .linkedHint,
+#panel .group:has(#kitName) .linkedHint {
   display: flex;
   gap: 6px;
 }

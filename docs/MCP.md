@@ -1,5 +1,7 @@
 # Lukis from Claude Code or Codex
 
+For a live editor tab, see [Connect AI](connect.md). This guide covers the separate saved-file server.
+
 Use the same native Rust renderer as the editor. Each MCP call reads a named file from a dedicated local directory or uses the built-in example. You can inspect the artwork, check one preview and see which pages an edit affects before saving anything.
 
 ## Set up a workspace

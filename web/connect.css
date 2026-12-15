@@ -1,0 +1,223 @@
+#connectAI {
+  background: var(--soft);
+  color: var(--hover);
+  gap: 6px;
+  white-space: nowrap;
+}
+#connectAI .icon {
+  width: 17px;
+}
+#connectAI.live {
+  color: var(--good);
+  background: #e7f7f0;
+}
+#connectAI.waiting {
+  background: var(--action);
+  color: white;
+}
+#modal:has(#aiPanel) {
+  width: min(454px, 95vw);
+  max-height: min(92dvh, 790px);
+  overflow-y: auto;
+}
+#modal:has(#aiPanel) .dialogHead h2 {
+  font-size: 19px;
+}
+#aiPanel {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: 4px;
+  line-height: 1.48;
+}
+#aiPanel section {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+}
+#aiPanel p {
+  font-size: var(--body);
+  color: var(--muted);
+  line-height: 1.52;
+  margin: 0;
+}
+#aiPanel b {
+  font-size: 14px;
+  letter-spacing: -0.02em;
+}
+#aiPanel .danger {
+  color: var(--bad);
+}
+#aiPanel button {
+  font-size: var(--body);
+  min-height: 38px;
+  font-weight: 650;
+}
+#aiPanel a {
+  color: var(--hover);
+  font-weight: 700;
+}
+#aiPanel .aiWide {
+  min-height: 44px;
+  font-size: 14px;
+  justify-content: center;
+  width: 100%;
+}
+.aiChoices {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--cool);
+  border-radius: 10px;
+}
+.aiChoices button {
+  flex: 1;
+  white-space: nowrap;
+  justify-content: center;
+  color: var(--muted);
+  padding: 0 5px;
+}
+.aiChoices button[aria-pressed='true'] {
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  color: var(--hover);
+}
+.aiScope {
+  display: grid;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--rr);
+}
+.aiScope strong,
+.aiTitle span {
+  overflow-wrap: anywhere;
+}
+.aiScope span,
+.aiTitle span,
+.aiBottom span {
+  color: var(--muted);
+  font-size: var(--small);
+}
+.aiCopy,
+.aiTitle,
+.aiBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.aiCopy {
+  background: var(--cool);
+  padding: 10px;
+  border-radius: var(--rr);
+}
+.aiCopy code {
+  white-space: pre-wrap;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  user-select: all;
+  line-height: 1.5;
+}
+.aiCopy button {
+  background: var(--paper);
+  flex-shrink: 0;
+}
+.aiBottom {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+#aiPair {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--hover);
+  letter-spacing: 0.03em;
+}
+#aiPromptText {
+  font: inherit;
+  user-select: text;
+}
+#aiPanel .aiState {
+  color: var(--good);
+  font-weight: 650;
+}
+#aiDisconnect {
+  color: var(--bad);
+}
+@media (max-width: 1380px) {
+  #connectAI span {
+    display: none;
+  }
+  #connectAI.waiting {
+    outline: 2px solid var(--soft);
+  }
+}
+@media (max-width: 1280px) {
+  header #commands {
+    min-width: 0;
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+  header #commands span,
+  header #commands kbd {
+    display: none;
+  }
+}
+@media (max-width: 1090px) {
+  header :is(#versions, #inspect, #save) span {
+    display: none;
+  }
+}
+@media (max-width: 755px) {
+  #connectAI {
+    min-width: 34px;
+    padding-inline: 7px;
+  }
+  #aiPanel button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 480px) {
+  #aiPanel {
+    gap: 14px;
+  }
+  .aiCopy {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #aiPair {
+    text-align: center;
+  }
+  #modal:has(#aiPanel) {
+    max-height: 94dvh;
+  }
+}
+@media (max-width: 374px) {
+  header .logo {
+    display: none;
+  }
+  #aiPanel .aiChoices button {
+    font-size: 12px;
+  }
+}
+#aiPanel summary {
+  cursor: pointer;
+  color: var(--hover);
+  font-weight: 650;
+  padding: 4px 0;
+}
+#aiPanel details[open] .aiCopy {
+  margin: 6px 0;
+}
+@media (min-width: 375px) and (max-width: 435px) {
+  header {
+    gap: 2px;
+  }
+  header :is(#undo, #redo, #commands, #studioTools, #connectAI) {
+    width: 36px;
+    min-width: 36px;
+    padding-inline: 6px;
+  }
+}

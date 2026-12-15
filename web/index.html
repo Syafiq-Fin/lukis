@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; img-src data: blob:; style-src 'unsafe-inline'; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>Lukis · Kopi Club</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; img-src data: blob:; style-src 'unsafe-inline'; font-src data:; connect-src 'self' wss://lukis.io; form-action 'none'; base-uri 'none'">
+<title>Lukis — Design editor</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="__FAVICON__">
 <style>__CSS__</style></head><body>
 <header>
- <div class="logo"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M2 22 12 4a7 7 0 0 1 12 7l-9 15A7 7 0 1 1 2 22ZM17 30l8-14c3-5 12-1 9 5l-4 8Q26 35 17 30Z"/></svg>Lukis</div>
+ <div class="logo"><svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true">__LOOP_PATH__</svg>Lukis</div>
  <i class="line"></i><button id="project" class="project" aria-label="Project menu"><span id="projectName">Kopi Club</span><i data-icon="down"></i></button>
  <div id="status" role="status"></div>
  <i class="line wide"></i>
@@ -19,6 +20,7 @@
  <button id="inspect" aria-label="Inspect designs" title="Inspect designs and review issues"><i data-icon="checkScan"></i><span>Inspect</span></button>
  <button id="preview" title="Preview (P)" aria-label="Preview" data-icon="play"></button>
  <button id="save" title="Save project to file (Ctrl/⌘ S)" aria-label="Save project"><i data-icon="save"></i><span>Save</span></button>
+ <button id="connectAI" title="Connect AI" aria-label="Connect AI"><i data-icon="link"></i><span>Connect AI</span></button>
  <button class="primary" id="export"><i data-icon="download"></i>Export</button>
 </header>
 <main>

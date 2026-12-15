@@ -11,6 +11,7 @@
   --board: #f4f4f6;
   --dot: #d7d7df;
   --paper: #fff;
+  --brand-loop: #5c3cdb;
   --action: #6544de;
   --hover: #5030c4;
   --soft: #f0edff;
@@ -154,7 +155,7 @@ i {
   line-height: 1;
 }
 .logo svg {
-  color: var(--action);
+  color: var(--brand-loop);
 }
 .line {
   height: 24px;

@@ -58,7 +58,9 @@ function fit() {
   else camera();
 }
 function overview() {
-  const a = [...boardMap.values()];
+  frameBoards([...boardMap.values()]);
+}
+function frameBoards(a) {
   const x1 = Math.min(...a.map((b) => b.x)),
     x2 = Math.max(...a.map((b) => b.x + 1080)),
     y1 = Math.min(...a.map((b) => b.y)),
@@ -256,12 +258,45 @@ function newBoardDialog(tpl) {
     addBoard(id, n, z);
   });
 }
+// Reserve a clear strip of canvas for the set. One edit keeps undo and redo atomic.
+function addRestaurantKit(pieces) {
+  if ((doc.boards?.length || 0) + pieces.length > 1000)
+    return error('This project needs room for three more artboards. The limit is 1,000.');
+  const stride = 1350;
+  const strip = stride * (pieces.length + 1);
+  let start = -strip;
+  for (const { x } of [...boardMap.values()].sort((a, b) => b.x - a.x)) {
+    if (x + 2 * stride <= start) break;
+    if (x < start + strip) start = Math.floor(x) - strip;
+  }
+  const ids = pieces.map(({ product: p }) => key(p, p.lang, p.size));
+  edit(() => {
+    pieces.forEach(({ product, scene }, i) => {
+      (doc.boards ??= []).push(product);
+      doc.scenes[ids[i]] = scene;
+      (doc.layout ??= {})[ids[i]] = { x: start + i * stride, y: 0 };
+    });
+    const menu = pieces[0].product;
+    sku = menu.sku;
+    size = menu.size;
+    lang = menu.lang;
+    selected = '';
+    selection.clear();
+    tab = 'design';
+    cam.auto = true;
+  });
+  if (key() !== ids[0]) return;
+  side();
+  frameBoards(ids.map((id) => boardMap.get(id)));
+}
 function addBoard(content, name, z) {
   if (doc.boards?.length >= 1000)
     return error('This project has reached its limit of 1,000 extra artboards.');
   const current = board(),
     source = design(),
     p = { ...row(), sku: 'L' + uid(), name_en: name, name_ms: name, independent: true, lang, size: z };
+  // Ordinary new boards and copies are independent of their source kit.
+  delete p.restaurantKit;
   const ref = make(row(), lang, z);
   let s = { ...ref, bg: '#FFFFFF', layers: [] };
   if (content === 'copy') {

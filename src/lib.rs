@@ -407,7 +407,7 @@ pub fn render(s: &Scene) -> Result<String, String> {
             "rect"=>write!(out,r#"<rect width="{w}" height="{h}"/>"#).unwrap(),
             "ellipse"=>write!(out,r#"<ellipse cx="{0}" cy="{1}" rx="{0}" ry="{1}"/>"#,w/2.,h/2.).unwrap(),
             "art"=>{
-                if !matches!(l.text.as_str(),"cup"|"cold"|"bake"|"fruit"|"pastry"|"pie"|"cookie"|"cake") {
+                if !matches!(l.text.as_str(),"cup"|"cold"|"bake"|"fruit"|"pastry"|"pie"|"cookie"|"cake"|"bao"|"toast"|"kopi"|"breakfast"|"carton") {
                     return Err("Unknown illustration.".into())
                 }
                 write!(out,r#"<g transform="scale({} {})">{}</g>"#,w/600.,h/420.,art::draw(&l.text,fill,&s.accent,PAPER)).unwrap()

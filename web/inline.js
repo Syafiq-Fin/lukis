@@ -91,7 +91,8 @@ function beginInline(id) {
   pick(id);
   const copy = $('copyText');
   if (!copy) return;
-  const linked = ['title', 'cta', 'price'].includes(id);
+  const linked =
+    ['title', 'cta', 'price'].includes(id) || (id === 'restaurant-name' && !!row().restaurantKit);
   const prefix = id === 'price' ? 'RM ' : '';
   const editor = document.createElement('div');
   editor.id = 'inlineEditor';
