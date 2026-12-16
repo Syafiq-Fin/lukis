@@ -1,8 +1,10 @@
 # Self-hosted copy of Lukis
 
 This repository is a copy of [Lukis](https://github.com/enonforetsam/lukis-community)
-0.4.0 (AGPL-3.0-only), built from source and served with GitHub Pages from the
-`gh-pages` branch. The full source is on `main`.
+0.4.0 (AGPL-3.0-only), built from source and served with GitHub Pages. The built site
+(`index.html`, `Lukis-Starter.html`, `cutout-v1/`, `.nojekyll`) sits at the root of
+`main` next to the full source, and a copy is also on the `gh-pages` branch, so
+Pages works from either branch.
 
 ## Changes from the original (16 December 2026)
 
@@ -12,7 +14,7 @@ This repository is a copy of [Lukis](https://github.com/enonforetsam/lukis-commu
 - Added `.github/workflows/cutout-model.yml`, which downloads the MagicTouch model,
   checks its SHA-256 and adds it to `gh-pages`.
 
-## What's on the site (gh-pages)
+## What's on the site
 
 - `index.html` — the full editor (`python3 build.py` output, `dist/Lukis.html`)
 - `Lukis-Starter.html` — the smaller editor with 358 built-in elements
@@ -33,5 +35,5 @@ python3 build.py
 cargo test --release --locked
 ```
 
-Then copy `dist/Lukis.html` to `index.html` and `dist/Lukis-Starter.html` on the
-`gh-pages` branch.
+Then copy `dist/Lukis.html` to `index.html` and `dist/Lukis-Starter.html` to the
+root of `main` (and `gh-pages` if you serve from there).
