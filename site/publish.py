@@ -35,6 +35,9 @@ sources.extend(['tools/cutout.py','site/cutout-worker.js','tests/cutout.cjs',
                 'tests/icon-categories.cjs','tests/layer-groups.cjs','tests/layer-hover.cjs','tests/sidebars.cjs'])
 sources.extend(['site/community.md', 'site/tour.html', 'site/tour.css', 'site/tour.js',
                 'docs/showcase/compare.png', 'docs/showcase/inspect.png', 'docs/showcase/pack.png',
+                'docs/showcase/hero.png', 'docs/showcase/ai-studio.png', 'docs/showcase/dither.png',
+                *[f'docs/showcase/button-{b}.png' for b in ('editor', 'tour', 'ai', 'source')],
+                *[f'docs/showcase/tile-{t}.png' for t in ('campaign', 'versions', 'inspect', 'ai', 'elements', 'export')],
                 'fixtures/Lukis-Reactions-Pack.zip', 'fixtures/Lukis-exports.zip', 'tests/tour.cjs'])
 readme = Path('site/community.md').read_text()
 
