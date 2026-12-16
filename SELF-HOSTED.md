@@ -11,6 +11,13 @@ Pages works from either branch.
 - `web/cutout.js`: the background-removal worker loads from
   `cutout-v1/worker.js` (relative) instead of `/cutout-v1/worker.js`, so it works
   when the site lives under a sub-path such as `/lukis/`.
+- Added a **Sunset** editor theme and made it the default (`web/themes.css`,
+  `web/themes.js`, `web/index.html`, `web/shell.css`, `tests/themes.cjs`):
+  burnt orange `#e76f51`, coral `#f4a261`, warm sand `#e9c46a` and deep teal
+  `#264653`, with DejaVu Sans for the interface and DejaVu Serif Bold for
+  headings. The fonts are subset to Latin characters (`fonts/DejaVu*.ttf`,
+  licence in `fonts/DejaVu-LICENSE.txt`) and embedded by `build.py`. The other
+  nine themes are still in the Themes picker.
 - Added `.github/workflows/cutout-model.yml`, which downloads the MagicTouch model,
   checks its SHA-256 and adds it to `gh-pages`.
 
