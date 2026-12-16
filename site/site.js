@@ -552,13 +552,13 @@ async function loadStarCount() {
   const star = $('github-star');
   if (star.hidden || !star.hasAttribute('data-live') || location.protocol === 'file:') return;
   try {
-    const response = await fetch('/api/github-stars?v=2', {
+    const response = await fetch('/api/github-stars?v=3', {
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
     });
     if (!response.ok || response.status === 204) return;
     const { url, stars } = await response.json();
-    if (url !== star.href || !Number.isSafeInteger(stars) || stars < 1) return;
+    if (url !== star.href || !Number.isSafeInteger(stars) || stars < 0) return;
     const count = $('star-count');
     count.textContent = new Intl.NumberFormat('en', {
       notation: 'compact',

@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const repo = 'example/project';
 const url = 'https://github.com/' + repo;
 const site = 'https://example.test/';
-const endpoint = site + 'api/github-stars?v=2';
+const endpoint = site + 'api/github-stars?v=3';
 async function workerTests() {
   // Node has no Workers runtime. Only the unrelated AI route needs a Durable Object.
   const hooks = require('node:module').registerHooks({
@@ -20,12 +20,17 @@ async function workerTests() {
   const ctx = { waitUntil: (promise) => promise };
   global.caches = {
     default: {
+      delete: async (key) => entries.delete(key.url),
       match: async (key) => entries.get(key.url)?.clone(),
       put: async (key, value) => entries.set(key.url, value),
     },
   };
   const request = (slug = repo, method = 'GET') =>
-    worker.fetch(new Request(endpoint + '&name=ignored', { method }), { LUKIS_PUBLIC_REPO: slug }, ctx);
+    worker.fetch(
+      new Request(endpoint + '&name=ignored', { method }),
+      { LUKIS_PUBLIC_REPO: slug },
+      ctx,
+    );
   let hits = 0;
   try {
     assert.equal((await request('')).status, 404);
@@ -35,7 +40,7 @@ async function workerTests() {
       hits = 0;
       global.fetch = async (target, init) => {
         hits++;
-        assert.equal(target, 'https://api.github.com/repos/' + repo);
+        assert.equal(target, hits === 1 ? 'https://api.github.com/repos/' + repo : url);
         assert.equal(init.redirect, 'manual');
         assert.equal(init.headers.Authorization, undefined);
         if (value === 'timeout') throw Error('unavailable');
@@ -53,8 +58,75 @@ async function workerTests() {
       assert.equal(result.headers.get('Cache-Control'), 'no-store');
       if (ok) assert.deepEqual(await result.json(), { url, stars: value });
       assert.equal((await request(repo, 'HEAD')).body, null);
-      assert.equal(hits, 1);
+      assert.equal(hits, ['bad', 'timeout'].includes(value) ? 2 : 1);
     }
+    // Quota exhaustion or a timeout may affect the API but leave the public
+    // repository page available. Never read totals from unrelated page text.
+    const page = (
+      count,
+      { name = 'project', isPublic = true, path = '/' + repo + '/stargazers' } = {},
+    ) => {
+      const payload = {
+        codeViewLayoutRoute: {
+          repo: { name, ownerLogin: 'example', public: isPublic, private: !isPublic },
+        },
+        sidebarAbout: { stargazerCount: count, stargazersPath: path },
+      };
+      return new Response(
+        '<p>123 stars</p><script type="application/json" data-target="react-app.embeddedData">' +
+          JSON.stringify({ payload }) +
+          '</script>',
+      );
+    };
+    for (const [html, expected] of [
+      [page(0), 0],
+      [page(12), 12],
+      [page(7, { name: 'other' }), null],
+      [page(3, { isPublic: false }), null],
+      [page(9, { path: '/other/stargazers' }), null],
+      [page(-1), null],
+      [page('13'), null],
+      [new Response('unavailable'), null],
+    ]) {
+      entries.clear();
+      const calls = [];
+      global.fetch = async (target, init) => {
+        calls.push([target, init.redirect, Object.keys(init.headers).sort()]);
+        return target === url ? html : new Response(null, { status: 429 });
+      };
+      const response = await request();
+      assert.deepEqual(
+        calls,
+        ['https://api.github.com/repos/' + repo, url].map((target) => [
+          target,
+          'manual',
+          ['Accept', 'User-Agent'],
+        ]),
+      );
+      assert.equal(response.status, expected === null ? 204 : 200);
+      if (expected !== null) assert.deepEqual(await response.json(), { url, stars: expected });
+    }
+    entries.clear();
+    global.fetch = async () =>
+      Response.json({ html_url: url, private: false, stargazers_count: 9 });
+    assert.equal((await (await request()).json()).stars, 9);
+    const fresh = [...entries.keys()].find((key) => !key.endsWith('&last=1'));
+    const backup = fresh + '&last=1';
+    assert.equal(entries.get(fresh).headers.get('Cache-Control'), 'public, max-age=900');
+    const original = entries.get(backup);
+    assert.equal(original.headers.get('Cache-Control'), 'public, max-age=86400');
+    entries.delete(fresh);
+    global.fetch = async () => {
+      throw Error('offline');
+    };
+    assert.equal((await (await request()).json()).stars, 9);
+    assert.equal(entries.get(fresh).headers.get('Cache-Control'), 'public, max-age=120');
+    assert.equal(entries.get(backup), original);
+    assert.equal((await request('other/repo')).status, 204);
+    entries.delete(fresh);
+    global.fetch = async () => new Response(null, { status: 404 });
+    assert.equal((await request()).status, 204);
+    assert(!entries.has(backup));
   } finally {
     global.fetch = saved;
     delete global.caches;
@@ -78,7 +150,9 @@ async function browserTests() {
       const path = r.request().url();
       if (path === site) return r.fulfill({ contentType: 'text/html', body: html });
       if (path === endpoint)
-        return total === null ? r.fulfill({ status: 204 }) : r.fulfill({ json: { url, stars: total } });
+        return total === null
+          ? r.fulfill({ status: 204 })
+          : r.fulfill({ json: { url, stars: total } });
       errors.push(path);
       return r.abort();
     });
@@ -95,9 +169,10 @@ async function browserTests() {
         assert(await glyph.isVisible());
       }
       const count = p.locator('#star-count');
-      await count.waitFor({ state: total ? 'visible' : 'hidden' });
+      await count.waitFor({ state: total === null ? 'hidden' : 'visible' });
       if (total === 1287) assert.equal(await count.textContent(), '1.3K');
-      if (total)
+      if (total === 0) assert.equal(await count.textContent(), '0');
+      if (total !== null)
         assert.match(
           await star.getAttribute('aria-label'),
           new RegExp(total.toLocaleString('en') + ' star'),
@@ -111,7 +186,9 @@ async function browserTests() {
         assert(
           await star.evaluate((a) => {
             const r = a.getBoundingClientRect();
-            return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('a') === a;
+            return (
+              document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('a') === a
+            );
           }),
         );
       }
@@ -125,7 +202,7 @@ async function browserTests() {
   await workerTests();
   await browserTests();
   console.log(
-    'GitHub star badge passed. Cache, zero, one, large totals, failure, privacy and 11 widths.',
+    'GitHub star badge passed. API, fallback, cache expiry, zero, one, large totals, privacy and 11 widths.',
   );
 })().catch((e) => {
   console.error(e);

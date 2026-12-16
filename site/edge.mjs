@@ -2,40 +2,79 @@ import { invitation } from './ai-invite.mjs';
 import { connector } from './ai-mcp.mjs';
 export { LukisLink } from './ai-link.mjs';
 
-// No cookies, visitor headers or credentials go to GitHub. Only cache the public total.
+// The Worker never passes through cookies, visitor headers or credentials.
+async function githubRequest(url, accept) {
+  const response = await fetch(url, {
+    headers: { 'User-Agent': 'Lukis', Accept: accept },
+    redirect: 'manual',
+    signal: AbortSignal.timeout(3000),
+  });
+  if ([403, 429].includes(response.status) || response.status >= 500) {
+    throw new Error('GitHub temporarily unavailable');
+  }
+  return response;
+}
+
+// Only a temporary failure permits another source or a previously verified total.
+// A repository that moved, disappeared or became private must not show a count.
+async function publicStars(repo, url) {
+  try {
+    const response = await githubRequest(
+      'https://api.github.com/repos/' + repo,
+      'application/vnd.github+json',
+    );
+    if (!response.ok) return null;
+    const data = await response.json();
+    return data.private === false && data.html_url === url ? data.stargazers_count : null;
+  } catch {
+    // The anonymous API quota can be shared by many Workers. GitHub also includes
+    // the exact integer (even zero) in the public repository page's JSON.
+    const page = await githubRequest(url, 'text/html');
+    if (!page.ok) return null;
+    const script = (await page.text()).match(
+      /<script\b[^>]*\bdata-target="react-app\.embeddedData"[^>]*>([^<]*)<\/script>/,
+    );
+    if (!script) throw new Error('GitHub repository data unavailable');
+    const { payload } = JSON.parse(script[1]);
+    const info = payload?.codeViewLayoutRoute?.repo;
+    const about = payload?.sidebarAbout ?? payload?.codeViewRepoRoute?.overview?.sidebarAboutData;
+    if (
+      info?.public !== true ||
+      info.private !== false ||
+      info.ownerLogin + '/' + info.name !== repo ||
+      about?.stargazersPath !== '/' + repo + '/stargazers'
+    )
+      return null;
+    return about.stargazerCount;
+  }
+}
+
 async function githubStars(request, repo, ctx) {
   if (!repo || !/^[a-z0-9-]+\/[a-z0-9_.-]+$/i.test(repo)) {
     return new Response(null, { status: 404 });
   }
   const key = new Request(
-    new URL('/api/github-stars?v=2&repo=' + encodeURIComponent(repo), request.url),
+    new URL('/api/github-stars?v=3&repo=' + encodeURIComponent(repo), request.url),
   );
   const cache = caches.default;
   let result = await cache.match(key);
   if (!result) {
     const url = 'https://github.com/' + repo;
+    const backup = new Request(key.url + '&last=1');
+    const total = (stars, seconds) =>
+      Response.json({ url, stars }, { headers: { 'Cache-Control': 'public, max-age=' + seconds } });
     try {
-      const response = await fetch('https://api.github.com/repos/' + repo, {
-        headers: { 'User-Agent': 'Lukis', Accept: 'application/vnd.github+json' },
-        // Workers supports manual redirects. Discard 3xx responses without following them.
-        redirect: 'manual',
-        signal: AbortSignal.timeout(3000),
-      });
-      const data = response.ok ? await response.json() : null;
-      const stars = data?.stargazers_count;
-      if (
-        data?.private === false &&
-        data.html_url === url &&
-        Number.isSafeInteger(stars) &&
-        stars >= 0
-      ) {
-        result = Response.json(
-          { url, stars },
-          { headers: { 'Cache-Control': 'public, max-age=900' } },
-        );
+      const stars = await publicStars(repo, url);
+      if (Number.isSafeInteger(stars) && stars >= 0) {
+        result = total(stars, 900);
+        ctx.waitUntil(cache.put(backup, total(stars, 86400)));
+      } else {
+        ctx.waitUntil(cache.delete(backup));
       }
     } catch {
-      // Retry after a short pause when the upstream service is unavailable.
+      // Retry in two minutes. Never extend the lifetime of the last good reading.
+      const saved = await cache.match(backup);
+      if (saved) result = total((await saved.json()).stars, 120);
     }
     result ??= new Response(null, {
       status: 204,
