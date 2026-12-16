@@ -7,43 +7,50 @@ const out = 'assets/brand/';
 const master = fs.readFileSync(out + 'loop.svg', 'utf8');
 const wordmark = fs.readFileSync(out + 'wordmark.svg', 'utf8');
 const path = master.match(/<path [^>]*\/>/)[0];
-const ground = '#1532db';
+const home = fs.readFileSync('site/index.html', 'utf8');
+const styles = fs.readFileSync('site/page.css', 'utf8');
+const volt = styles.match(/:root\[data-colour="volt"\]\s*\{([^}]+)\}/)[1];
+const ground = volt.match(/--cream:\s*(#[a-f0-9]+)/i)[1];
 const brand = master.match(/fill="(#[a-f0-9]+)"/i)[1];
-const icon = (radius) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="${brand}"><rect width="100" height="100" rx="${radius}" fill="${ground}"/><g transform="translate(9 9) scale(.82)">${path}</g></svg>`;
+// Let the single Loop fill a tab at 16 px, with extra safe area under iOS corner masks.
+const icon = (touch) => {
+  const fit = touch ? 'translate(9.5 9.5) scale(.84)' : 'translate(6.5 6.5) scale(.90)';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="${brand}"><rect width="100" height="100" rx="${touch ? 0 : 23}" fill="${ground}"/><g transform="${fit}">${path}</g></svg>`;
+};
 const font = (name) =>
-  'url(data:font/ttf;base64,' + fs.readFileSync('fonts/' + name + '.ttf').toString('base64') + ')';
+  'data:font/ttf;base64,' + fs.readFileSync('fonts/' + name + '.ttf').toString('base64');
 
 function card() {
   const { posters } = JSON.parse(
     execFileSync(process.execPath, ['site/render.cjs'], { maxBuffer: 16 * 1024 * 1024 }),
   );
-  return `<!doctype html><meta charset="utf-8"><style>
-    :root{--action:${brand};--desk:#11145e;--dot:#4147ae;--tick:#8b8be6}
-    @font-face{font-family:DM;font-weight:100 1000;src:${font('DMSans')}}
-    body{margin:0;background:${ground};color:#fffef7;font:500 36px/1.12 DM}
-    main{width:1200px;height:630px;display:grid;grid-template-columns:49% 51%}
-    header{align-self:center;padding-left:56px}
-    h1{margin:0;display:flex;align-items:center;font-size:148px;font-weight:840;gap:24px;letter-spacing:-.045em}
-    h1 svg{width:436px;height:auto}
-    p{margin:24px 0 0 8px;font-size:44px;letter-spacing:-.025em;font-weight:720}
-    p span{color:#d6d0ff}
-    section{display:flex;align-items:center;gap:32px;justify-content:center;position:relative;
-      background:radial-gradient(var(--dot) 1.3px,transparent 1.5px) center/18px 18px,var(--desk)}
-    section::before{content:"";position:absolute;inset:0;
-      background:repeating-linear-gradient(90deg,var(--tick) 0 1px,transparent 1px 10px) top/100% 8px no-repeat,
-      repeating-linear-gradient(var(--tick) 0 1px,transparent 1px 10px) left/8px 100% no-repeat}
-    article{width:250px;height:312.5px;box-shadow:0 12px 26px -10px #0509339c}
-    article svg{display:block;width:100%;height:100%}
-    .stereo{transform:translateY(-54px);outline:1px solid #d6d0ff85}
-    .market{transform:translateY(54px);outline:2px solid var(--action);outline-offset:5px}
-    i{width:10px;height:10px;border:2px solid var(--action);background:var(--desk);position:absolute;top:-13px;left:-13px}
-    i:nth-of-type(even){left:auto;right:-13px}
-    i:nth-of-type(n+3){top:auto;bottom:-13px}
-  </style><main>
-  <header><h1>${wordmark}</h1><p><span>Open-source</span><br>design studio</p></header>
-  <section><article class="stereo">${posters.stereo}</article>
-  <article class="market">${posters.market}<i></i><i></i><i></i><i></i></article></section></main>`;
+  // Use the same colours, flourishes and selection handles as the homepage.
+  // The wordmark and product description fit the centre 630 px for square crops.
+  const css = styles.replace('__SANS__', font('DMSans')).replace('__ITALIC__', font('PlayfairDisplay-Italic'));
+  const rays = home.match(/<svg class="rays".*?<\/svg>/s)[0];
+  const curl = home.match(/<svg class="curl".*?<\/svg>/s)[0];
+  const mouse = home.match(/<symbol id="mouse".*?<\/symbol>/s)[0];
+  const art = (name) => posters[name].replace('<svg ', '<svg class="art" ');
+  return `<!doctype html><html lang="en" data-colour="volt"><meta charset="utf-8">
+  <style>${css}
+    body{margin:0;overflow:hidden;background:var(--cream)}
+    .hero{position:relative;isolation:isolate;display:grid;place-items:center;padding:0;
+      margin:0;width:1200px;max-width:none;height:630px;min-height:0}
+    .paper{width:224px;position:absolute}
+    .paper.left{top:159px;left:64px}
+    .paper.right{top:187px;right:71px}
+    .paper.left .cursor{top:95%;left:81%;font:700 21px/1.15 DM;transform:rotate(-8deg)}
+    .copy{text-align:center;transform:translateY(-4px)}
+    .copy svg{display:block;width:510px;height:auto;fill:var(--brand-loop);stroke:none;margin:auto}
+    .copy p{font:650 39px/1.1 DM;letter-spacing:-.024em;margin-top:22px;color:var(--ink)}
+  </style><body>
+  <svg width="0" height="0" style="display:none">${mouse}</svg>
+  <main class="hero">
+    <div class="paper left"><div class="print">${art('stereo')}</div>${rays}
+      <div class="cursor"><svg><use href="#mouse"/></svg><span>You</span></div></div>
+    <div class="copy">${wordmark}<p>Open-source design studio</p></div>
+    <div class="paper right"><div class="print">${art('market')}<i></i><i></i><i></i><i></i></div>${curl}</div>
+  </main></body></html>`;
 }
 
 // ICO directory with PNG payloads, one for each common browser and desktop size.
@@ -69,15 +76,20 @@ function ico(images) {
   try {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
     await page.setContent(card());
-    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      const title = document.querySelector('.copy').getBoundingClientRect();
+      if (!document.fonts.check('650 39px DM') || title.left < 285 || title.right > 915)
+        throw new Error('The Lukis wordmark and description must fit a square crop');
+    });
     await page.screenshot({ path: out + 'lukis-share.png' });
     if (process.argv.includes('--card-only')) return;
-    fs.writeFileSync(out + 'favicon.svg', icon(23) + '\n');
+    fs.writeFileSync(out + 'favicon.svg', icon(false) + '\n');
     const images = [];
     for (const size of [16, 32, 48, 180]) {
       await page.setViewportSize({ width: size, height: size });
       await page.setContent(
-        '<style>body{margin:0}svg{width:100%;display:block}</style>' + icon(size === 180 ? 0 : 23),
+        '<style>body{margin:0}svg{width:100%;display:block}</style>' + icon(size === 180),
       );
       const png = await page.screenshot({ omitBackground: true });
       if (size === 180) fs.writeFileSync(out + 'apple-touch-icon.png', png);

@@ -1,5 +1,6 @@
 """Loop icon and connected wordmark for the portable studio and the public Lukis pages."""
 import base64
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -7,6 +8,12 @@ from xml.etree import ElementTree as ET
 BRAND = Path(__file__).resolve().parents[1] / "assets/brand"
 FILES = ("favicon.svg", "favicon.ico", "apple-touch-icon.png", "lukis-share.png")
 ORIGIN = "https://lukis.io"
+
+
+def asset_url(filename):
+    """New content gets a fresh URL even when shared by a crawler with a cached preview."""
+    digest = sha256((BRAND / filename).read_bytes()).hexdigest()[:12]
+    return f"/{filename}?v={digest}"
 
 
 def favicon_data():
@@ -38,8 +45,8 @@ def public_head(page, *, editor=False):
                    "Work offline and save your designs on your device." if editor else
                    "Design posters, social posts and bilingual campaigns in a free, open-source "
                    "studio. Work offline without an account.")
-    image = ORIGIN + "/lukis-share.png"
-    alt = "Lukis open-source design studio beside Stereo Nights and Flower Market on a dotted canvas."
+    image = ORIGIN + asset_url("lukis-share.png")
+    alt = "Lukis open-source design studio in lime on blue, between the Stereo Nights and Flower Market posters."
     og = {
         "type": "website", "site_name": "Lukis", "url": url, "title": title,
         "description": description, "image": image, "image:type": "image/png",
@@ -55,7 +62,7 @@ def public_head(page, *, editor=False):
         tags.append(f'<meta name="description" content="{escape(description)}">')
     else:
         page = page.replace("img-src data:", "img-src 'self' data:", 1)
-        page = page.replace(favicon_data(), "/favicon.svg", 1)
-        tags.extend(['<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">',
-                     '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'])
+        page = page.replace(favicon_data(), asset_url("favicon.svg"), 1)
+        tags.extend([f'<link rel="icon" href="{asset_url("favicon.ico")}" sizes="16x16 32x32 48x48">',
+                     f'<link rel="apple-touch-icon" sizes="180x180" href="{asset_url("apple-touch-icon.png")}">'])
     return page.replace("</title>", "</title>\n" + "\n".join(tags), 1)

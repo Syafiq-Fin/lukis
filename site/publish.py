@@ -7,7 +7,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 import subprocess
 import sys
 
-from branding import BRAND, FILES, public_head
+from branding import BRAND, FILES, asset_url, public_head
 
 ROOT = Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
@@ -87,7 +87,7 @@ def main():
     assert 'href="https://github.com/' not in check and "Lukis-0.4.html#" not in page
     (PUBLIC/"index.html").write_text(page)
     (PUBLIC/"editor.html").write_text(public_head((OUT/"Lukis.html").read_text(), editor=True))
-    (PUBLIC/"404.html").write_text('<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page missing · Lukis</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><body style="font:18px system-ui;padding:10vw;color:#10372e;background:#fff6df"><h1>Page not found</h1><a href="/">Lukis home</a> · <a href="/editor">Open editor</a></body></html>')
+    (PUBLIC/"404.html").write_text(f'<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page missing · Lukis</title><link rel="icon" type="image/svg+xml" href="{asset_url("favicon.svg")}"><body style="font:18px system-ui;padding:10vw;color:#10372e;background:#fff6df"><h1>Page not found</h1><a href="/">Lukis home</a> · <a href="/editor">Open editor</a></body></html>')
     (PUBLIC/"robots.txt").write_text("User-agent: *\nAllow: /\n")
     (PUBLIC/"_headers").write_text("""/*
   X-Content-Type-Options: nosniff
