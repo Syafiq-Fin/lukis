@@ -393,7 +393,7 @@ input::placeholder {
     0 12px 36px #112b220d;
 }
 /* Keep the page edge visible when the artwork and workspace share a hue. */
-:root:is([data-theme="sorbet"],[data-theme="ember"],[data-theme="volt"]) #holder {
+:root:is([data-theme="sunset"],[data-theme="sorbet"],[data-theme="ember"],[data-theme="volt"]) #holder {
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 28%, transparent),
     0 8px 24px -8px #1d061d42;
 }

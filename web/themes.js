@@ -1,10 +1,10 @@
 'use strict';
 // Loaded in the head so the opening screen uses the same colours as the editor.
-const editorThemeNames = ['Volt', 'Sorbet', 'Ember', 'Lukis', 'Classic', 'Clay', 'Midnight', 'Lagoon', 'Plum'];
+const editorThemeNames = ['Sunset', 'Volt', 'Sorbet', 'Ember', 'Lukis', 'Classic', 'Clay', 'Midnight', 'Lagoon', 'Plum'];
 const themeKey = 'lukis.theme';
 const deskDitherKey = 'lukis.deskDither';
 const themeRoot = document.documentElement;
-themeRoot.dataset.theme = 'volt';
+themeRoot.dataset.theme = 'sunset';
 themeRoot.dataset.deskDither = 'on';
 try {
   const saved = localStorage.getItem(themeKey);

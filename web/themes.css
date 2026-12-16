@@ -100,6 +100,67 @@
   --highlight: #ffb4d7;
 }
 
+/* Sunset Boulevard: burnt orange, coral and warm sand on cream, with deep
+   teal ink. DejaVu Sans for the interface and DejaVu Serif Bold for headings. */
+@font-face {
+  font-family: SunsetSans;
+  src: url(data:font/ttf;base64,__DEJAVU_SANS__) format('truetype');
+  font-weight: 100 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: SunsetSans;
+  src: url(data:font/ttf;base64,__DEJAVU_SANS_BOLD__) format('truetype');
+  font-weight: 601 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: SunsetSerif;
+  src: url(data:font/ttf;base64,__DEJAVU_SERIF_BOLD__) format('truetype');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+[data-theme='sunset'] {
+  --ink: #264653;
+  --muted: #445a63;
+  --paper: #fffaf0;
+  --board: #f2d58c;
+  --dot: #d4ad55;
+  --line: #efdcc0;
+  --cool: #fdf0dc;
+  --action: #963718;
+  --hover: #7a2c13;
+  --soft: #fde0d3;
+  --good: #1a6045;
+  --warning: #7a4205;
+  --bad: #a3203a;
+  --dock: #264653;
+  --dockHover: #3a6270;
+  --toolbar: #f4a261;
+  --selectedInk: #264653;
+  --highlight: #f4a261;
+  --brand-loop: #963718;
+  --veil: #26465359;
+  --guide: #c2185b;
+  --ruler: #1f6f8b;
+  --themeTop: #f9cba1;
+  --themeRail: #fde6cc;
+  --themeExport: #e76f51;
+  --themeSpot: #e76f51;
+  --spotInk: #13252c;
+  --themePrint: #e76f51;
+  --themePrintAlt: #e9c46a;
+}
+:root[data-theme='sunset'] body,
+:root[data-theme='sunset'] :is(.guestStrip button, #viewMenu, .editorDropdown, kbd) {
+  font-family: SunsetSans, DM, system-ui, sans-serif;
+}
+:root[data-theme='sunset'] :is(h2, h3, #boardtitle) {
+  font-family: SunsetSerif, Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
 /* Bright colour stays in the workspace. Ink and controls remain readable
    on paper, the desk, hover surfaces and the tinted header. */
 [data-theme='sorbet'] {
@@ -184,21 +245,32 @@
   --themePrint: #cdff24;
   --themePrintAlt: #d6d0ff;
 }
-:is([data-theme='sorbet'], [data-theme='ember'], [data-theme='volt']) body > header {
+:is([data-theme='sunset'], [data-theme='sorbet'], [data-theme='ember'], [data-theme='volt']) body > header {
   background: var(--themeTop);
 }
-:is([data-theme='sorbet'], [data-theme='ember'], [data-theme='volt']) #rail {
+:is([data-theme='sunset'], [data-theme='sorbet'], [data-theme='ember'], [data-theme='volt']) #rail {
   background: var(--themeRail);
 }
-:is([data-theme='sorbet'], [data-theme='ember'], [data-theme='volt']) #rail button.active {
+:is([data-theme='sunset'], [data-theme='sorbet'], [data-theme='ember'], [data-theme='volt']) #rail button.active {
   background: var(--themeSpot);
   color: var(--spotInk);
 }
-:is([data-theme='sorbet'], [data-theme='ember'], [data-theme='volt']) .tools button.active:focus-visible {
+:is([data-theme='sunset'], [data-theme='sorbet'], [data-theme='ember'], [data-theme='volt']) .tools button.active:focus-visible {
   outline-color: var(--activeToolIcon);
 }
 :root[data-theme='sorbet'] body > header .line {
   background: #cf6597;
+}
+:root[data-theme='sunset'] body > header .line {
+  background: #d9824f;
+}
+:root[data-theme='sunset'] #export {
+  background: var(--themeSpot);
+  color: var(--spotInk);
+  border-color: var(--spotInk);
+}
+:root[data-theme='sunset'] #export:hover {
+  background: #f08a6f;
 }
 :root[data-theme='sorbet'] #export {
   background: var(--themeSpot);

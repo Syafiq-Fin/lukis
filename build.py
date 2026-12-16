@@ -28,7 +28,7 @@ wasm=(root/'target/wasm32-unknown-unknown/release/lukis.wasm').read_bytes()
 if not args.uncompressed_wasm:
  wasm=gzip.compress(wasm,compresslevel=9,mtime=0)
 from tools.catalogue import catalogue
-notices=[*sorted((root/'fonts').glob('*-OFL.txt')),root/'assets/MagicTouch-LICENSE.txt',root/'assets/Phosphor-LICENSE.txt',root/'assets/Fluent-LICENSE.txt',root/'assets/Tabler-LICENSE.txt',root/'assets/photos/CREDITS.md']
+notices=[*sorted((root/'fonts').glob('*-OFL.txt')),root/'fonts/DejaVu-LICENSE.txt',root/'assets/MagicTouch-LICENSE.txt',root/'assets/Phosphor-LICENSE.txt',root/'assets/Fluent-LICENSE.txt',root/'assets/Tabler-LICENSE.txt',root/'assets/photos/CREDITS.md']
 elements={file.stem:json.loads(file.read_text(encoding='utf-8'))
           for file in sorted((root/'assets/elements').glob('*.json'))}
 art_notices={key:read(filename) for key,filename in {
@@ -42,7 +42,7 @@ script+='\n'.join(read('web/'+name+'.js') for name in ['assets-runtime','brand-a
 script+='\n'+read('web/start.js')
 for token,value in [
  ('THEMES',read('web/themes.js')),
- ('CSS',css.replace('__FONT__',encode('fonts/DMSans.ttf')).replace('__HELLO_FONT__',encode('fonts/LilitaOne.ttf'))),
+ ('CSS',css.replace('__FONT__',encode('fonts/DMSans.ttf')).replace('__HELLO_FONT__',encode('fonts/LilitaOne.ttf')).replace('__DEJAVU_SANS__',encode('fonts/DejaVuSans.ttf')).replace('__DEJAVU_SANS_BOLD__',encode('fonts/DejaVuSans-Bold.ttf')).replace('__DEJAVU_SERIF_BOLD__',encode('fonts/DejaVuSerif-Bold.ttf'))),
  ('WAIT_CSS',read('web/wait.css')),
  ('WASM',base64.b64encode(wasm).decode('ascii')),
  ('PHOTO_DATA','\n'.join(originals)+'\n__PACK_BLOCKS__'),

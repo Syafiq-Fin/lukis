@@ -5,7 +5,7 @@ const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 
 const app = pathToFileURL(process.argv[2] || 'dist/Lukis.html').href;
-const themes = ['volt', 'sorbet', 'ember', 'lukis', 'classic', 'clay', 'midnight', 'lagoon', 'plum'];
+const themes = ['sunset', 'volt', 'sorbet', 'ember', 'lukis', 'classic', 'clay', 'midnight', 'lagoon', 'plum'];
 const errors = [];
 const current = (p) => p.locator('html').getAttribute('data-theme');
 const choice = (id) => '#themeChoices input[value="' + id + '"]';
@@ -61,12 +61,12 @@ async function shot(p, name) {
     await p.goto(app);
     await p.waitForSelector('#poster svg');
     await p.evaluate(() => document.fonts.ready);
-    assert.equal(await current(p), 'volt');
+    assert.equal(await current(p), 'sunset');
     return p;
   }
   try {
     const p = await open();
-    await shot(p, 'volt-default');
+    await shot(p, 'sunset-default');
     // Keep an actual edit in history to catch accidental history resets.
     await p.fill('#price', '6.50');
     await p.keyboard.press('Tab');
@@ -76,10 +76,10 @@ async function shot(p, name) {
     await p.waitForSelector('#themeChoices');
     await shot(p, 'picker');
     assert.equal(await p.locator('#themeChoices input[type=radio]').count(), themes.length);
-    assert(await p.isChecked(choice('volt')));
-    await p.focus(choice('volt'));
+    assert(await p.isChecked(choice('sunset')));
+    await p.focus(choice('sunset'));
     await p.keyboard.press('ArrowRight');
-    assert.equal(await current(p), 'sorbet');
+    assert.equal(await current(p), 'volt');
     await p.keyboard.press('Escape');
     assert(await p.isHidden('#modal'));
 
@@ -129,7 +129,7 @@ async function shot(p, name) {
       assert.deepEqual(lowContrast, [], 'Low contrast in ' + id);
       await p.click('#themeDone');
       assert(await p.isHidden('#modal'));
-      if (['classic', 'midnight', 'sorbet', 'ember', 'volt'].includes(id)) await shot(p, id);
+      if (['sunset', 'classic', 'midnight', 'sorbet', 'ember', 'volt'].includes(id)) await shot(p, id);
       assert.deepEqual(await snapshot(p), before, id + ' changed design, history or exports');
     }
     assert.equal(palettes.size, themes.length);
@@ -139,7 +139,7 @@ async function shot(p, name) {
     await p.evaluate(() => localStorage.setItem('lukis.theme', 'unknown'));
     await p.reload();
     await p.waitForSelector('#poster svg');
-    assert.equal(await current(p), 'volt');
+    assert.equal(await current(p), 'sunset');
     await p.close();
 
     const phone = await open(true);
