@@ -1,0 +1,38 @@
+# Self-hosted copy: fetch the optional MagicTouch model (Apache 2.0) for
+# "Remove background", check its SHA-256, split it like tools/cutout.py,
+# and add the two parts to the gh-pages branch that GitHub Pages serves.
+name: Add cutout model to site
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/cutout-model.yml]
+permissions:
+  contents: write
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+      - name: Download, verify and split
+        run: |
+          set -euo pipefail
+          if [ -f cutout-v1/model-1.bin ] && [ -f cutout-v1/model-2.bin ]; then
+            echo "Model already present"; exit 0; fi
+          curl -fsSL -o /tmp/magic.task \
+            https://huggingface.co/litert-community/MediaPipe-InteractiveSegmenter-MagicTouch/resolve/main/interactive_segmentation.task
+          echo "38431bc66b883404e8397f74c3579404315b9b52b04a46c6346fe906a7309b03  /tmp/magic.task" | sha256sum -c -
+          python3 - <<'PY'
+          from pathlib import Path
+          data = Path('/tmp/magic.task').read_bytes()
+          mid = len(data) // 2
+          Path('cutout-v1/model-1.bin').write_bytes(data[:mid])
+          Path('cutout-v1/model-2.bin').write_bytes(data[mid:])
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cutout-v1/model-1.bin cutout-v1/model-2.bin
+          git commit -m "Add MagicTouch model parts for Remove background"
+          git push

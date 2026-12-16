@@ -232,7 +232,7 @@ function editCutout({ photo, savedMask, root, onFinish, direct }) {
           bitmap.close();
           return;
         }
-        worker = new Worker('/cutout-v1/worker.js');
+        worker = new Worker('cutout-v1/worker.js');
       }
       worker.onerror = failure;
       worker.onmessage = ({ data }) => {
