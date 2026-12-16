@@ -1,6 +1,5 @@
 // One scene per piece, shared by the browser editor and the landing page build.
 const RestaurantKit = (() => {
-  const defaults = { restaurant: 'Kedai Pagi', mascot: 'bao', palette: 'cherry' };
   const mascots = { bao: 'Bao', kopi: 'Kopi', toast: 'Toast' };
   // Cream, type and outlines, accent, logo background
   const palettes = {
@@ -10,21 +9,93 @@ const RestaurantKit = (() => {
     ocean: ['#F5F7DC', '#12284B', '#174BBA', '#A1E0F6'],
     plum: ['#FFF5E8', '#351753', '#6334BF', '#DBCAFF'],
   };
+  // Keep the original three slots and URL keys for existing café links and
+  // saved projects. Each set owns its vocabulary, layouts and default colours.
+  function colourways(name, colours) {
+    return {
+      [name]: colours,
+      cherry: palettes.cherry,
+      pandan: palettes.pandan,
+      ocean: palettes.ocean,
+      plum: palettes.plum,
+    };
+  }
+  const examples = {
+    restaurant: {
+      title: 'Restaurant',
+      tab: 'Café',
+      names: [
+        'Kedai Pagi',
+        'Kopi Kawan',
+        'Bao Club',
+        'Rumah Kaya',
+        'Kopi Oyen',
+        'Roti Ria',
+        'Kedai Kita',
+        'Kopi & Co',
+      ],
+      pieces: { menu: 'Menu', logo: 'Logo', box: 'Takeaway box' },
+      marks: mascots,
+      palettes,
+    },
+    barber: {
+      title: 'Barbershop',
+      tab: 'Barber',
+      names: ['Sikat Club', 'Potong Co.', 'Gunting KL', 'The Fade Room', 'Kedai Rambut'],
+      pieces: { menu: 'Service poster', logo: 'Barber badge', box: 'Loyalty card' },
+      marks: { scissors: 'Shears', crown: 'Crown', diamond: 'Gem' },
+      palettes: colourways('classic', ['#FFF1CF', '#14283D', '#D64327', '#9FD9CD']),
+    },
+    school: {
+      title: 'School',
+      tab: 'School',
+      names: ['Sekolah Ria', 'Tunas Academy', 'Bintang School', 'Pintar Junior', 'Little Oaks'],
+      pieces: { menu: 'Open day poster', logo: 'School emblem', box: 'Notebook' },
+      marks: { 'book-open': 'Book', 'pencil-ruler': 'Pencil', planet: 'Planet' },
+      palettes: colourways('pine', ['#FFFADE', '#0D3544', '#086651', '#FFCB43']),
+    },
+    event: {
+      title: 'Event',
+      tab: 'Event',
+      names: ['Gema Fest', 'Malam Nada', 'Ritma Live', 'Warna Week', 'Neon Nights'],
+      pieces: { menu: 'Festival poster', logo: 'Event logo', box: 'Ticket' },
+      marks: { 'vinyl-record': 'Vinyl', lightning: 'Bolt', 'music-notes': 'Music' },
+      palettes: colourways('disco', ['#FFF4DC', '#1A1038', '#5320D6', '#FF85C4']),
+    },
+  };
+  function initial(kit) {
+    const { names, marks, palettes } = examples[kit];
+    return {
+      restaurant: names[0],
+      mascot: Object.keys(marks)[0],
+      palette: Object.keys(palettes)[0],
+      ...(kit === 'restaurant' ? {} : { kit }),
+    };
+  }
+  const defaults = initial('restaurant');
+  function nameLabel(template) {
+    const kit = (template || '').split('-')[0];
+    return (Object.hasOwn(examples, kit) ? examples[kit].title : 'Brand') + ' name';
+  }
+
   function parse(params) {
+    const kit = params.get('kit') ?? 'restaurant';
+    if (!Object.hasOwn(examples, kit)) return null;
+    const example = examples[kit];
     const restaurant = (params.get('restaurant') || '').normalize('NFC').trim().replace(/ +/g, ' ');
     const mascot = params.get('mascot'),
       palette = params.get('palette');
     if (
-      !Object.hasOwn(mascots, mascot) ||
-      !Object.hasOwn(palettes, palette) ||
+      !Object.hasOwn(example.marks, mascot) ||
+      !Object.hasOwn(example.palettes, palette) ||
       !/^[a-zA-Z0-9À-ÖØ-öø-ÿ &.!?()+,'’/-]{1,20}$/.test(restaurant)
     )
       return null;
-    return { restaurant, mascot, palette };
+    return { restaurant, mascot, palette, ...(kit === 'restaurant' ? {} : { kit }) };
   }
   function build(source, config, kind) {
-    const { restaurant, mascot, palette } = config;
-    const [paper, ink, accent, tint] = palettes[palette];
+    const { restaurant, mascot, palette, kit = 'restaurant' } = config;
+    const [paper, ink, accent, tint] = examples[kit].palettes[palette];
     const layers = [];
     const unit = 1080 / 500;
     function put(id, kind, fill, x, y, w, h, extra = {}) {
@@ -80,7 +151,16 @@ const RestaurantKit = (() => {
         rotation: angle,
       });
     }
-    if (kind === 'menu') {
+    function mark(cx, cy, diameter, fill, rotation = 0) {
+      put('mascot', 'icon', fill, cx - diameter / 2, cy - diameter / 2, diameter, diameter, {
+        text: mascot + '-fill',
+        rotation,
+      });
+    }
+    let bg = { menu: paper, logo: tint, box: accent }[kind];
+    if (kit !== 'restaurant') {
+      bg = BrandArt[kit]({ kind, restaurant, paper, ink, accent, tint, put, text, star, mark });
+    } else if (kind === 'menu') {
       put('checks-top', 'checks', accent, 0, 0, 500, 21);
       put('checks-bottom', 'checks', accent, 0, 604, 500, 21);
       text('category', 'KOPITIAM', 27, 29, 163, 19, 14.5, 'mono', ink, 'left', 800, 1.2);
@@ -111,20 +191,7 @@ const RestaurantKit = (() => {
         text('description-' + i, desc, 33, y + 29, 436, 17, 16.8, 'sans', ink, 'left', 585);
         put('line-' + i, 'rect', ink, 32, y + 53, 436, 1.2);
       }
-      text(
-        'hours',
-        'EVERY DAY    7 AM – 11 AM',
-        30,
-        576,
-        440,
-        18,
-        15,
-        'mono',
-        ink,
-        'center',
-        800,
-        1.3,
-      );
+      text('hours', 'EVERY DAY    7 AM – 11 AM', 30, 576, 440, 18, 15, 'mono', ink, 'center', 800, 1.3);
     } else if (kind === 'logo') {
       face(250, 177, 265, -6);
       star('left', 82, 176, 36, ink);
@@ -147,13 +214,13 @@ const RestaurantKit = (() => {
     } else throw Error('Unknown restaurant design.');
     return {
       ...source,
-      template: 'restaurant-' + kind,
+      template: kit + '-' + kind,
       size: kind === 'menu' ? 'portrait' : 'square',
       name: restaurant,
-      bg: { menu: paper, logo: tint, box: accent }[kind],
+      bg,
       accent,
       layers,
     };
   }
-  return { defaults, mascots, palettes, parse, build };
+  return { examples, initial, nameLabel, defaults, mascots, palettes, parse, build };
 })();

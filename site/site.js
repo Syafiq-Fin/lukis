@@ -24,19 +24,86 @@ function group(box, onChange) {
   });
   onChange(buttons.find((b) => b.getAttribute('aria-pressed') === 'true'));
 }
-function setupRestaurant() {
-  const { boards, faces } = DATA.restaurant;
-  const state = { ...RestaurantKit.defaults };
-  const titles = { menu: 'Menu', logo: 'Logo', box: 'Takeaway box' };
+function setupBrandDemo() {
+  const section = $('campaign'),
+    field = $('restaurant'),
+    preview = $('proof');
   const measure = document.createElement('canvas').getContext('2d');
   const ns = 'http://www.w3.org/2000/svg';
-  const field = $('restaurant');
-  const preview = $('proof');
-  let previous;
+  const keys = Object.keys(RestaurantKit.examples);
+  const drafts = new Map(keys.map((id) => [id, RestaurantKit.initial(id)]));
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const roots = {};
-  for (const [kind, board] of Object.entries(boards)) {
+  let current, example, state, boards, faces, titles, previous;
+  let inView = false,
+    playing = !reduced.matches,
+    timer;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (!inView || !playing || document.hidden || preview.open) return;
+    timer = setTimeout(() => {
+      select(keys[(keys.indexOf(current) + 1) % keys.length]);
+      schedule();
+    }, 5000);
+  }
+  function play(value) {
+    playing = value;
+    const label = playing ? 'Pause rotation' : 'Play rotation';
+    $('kitPlay').setAttribute('aria-label', label);
+    $('kitPlay').title = label;
+    $('kitPlay').dataset.playing = String(playing);
+    schedule();
+  }
+  function choose(id) {
+    play(false);
+    if (id !== current) select(id);
+    announce();
+  }
+  for (const key of keys) {
+    const item = RestaurantKit.examples[key];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.kit = key;
+    button.textContent = item.tab;
+    button.title = item.title;
+    button.onclick = () => choose(key);
+    $('kitTabs').append(button);
+  }
+  $('kitPlay').onclick = () => play(!playing);
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) play(false);
+  });
+  document.addEventListener('visibilitychange', schedule);
+  if (window.IntersectionObserver) {
+    const observer = new IntersectionObserver((entries) => {
+      // Opening #campaign can queue both the initial layout and the anchor jump.
+      inView = entries.at(-1).isIntersecting;
+      schedule();
+    });
+    observer.observe($('kitStage'));
+  } else inView = true;
+  for (const area of [section.querySelector('.kit-tools'), $('kitStage')]) {
+    area.addEventListener('focusin', () => play(false));
+    area.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'touch' && e.target.closest('button, a, input')) play(false);
+    });
+    area.addEventListener('click', () => play(false), true);
+  }
+  $('dismissProof').onclick = () => preview.close();
+  preview.addEventListener('click', (e) => {
+    const r = preview.getBoundingClientRect();
+    if (
+      e.target === preview &&
+      (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+    )
+      preview.close();
+  });
+
+  function mount(kind, board) {
     const button = $(kind + 'Art');
     button.title = 'Preview and save ' + titles[kind].toLowerCase();
+    button.setAttribute('aria-label', 'Enlarge ' + titles[kind].toLowerCase());
     button.innerHTML = board.svg;
     const svg = button.firstElementChild;
     svg.setAttribute('aria-hidden', 'true');
@@ -55,6 +122,7 @@ function setupRestaurant() {
     svg.querySelector('g[data-layer="restaurant-name"]').replaceChildren(name);
     roots[kind] = { svg, name, shape };
     button.onclick = () => {
+      play(false);
       $('proofTitle').textContent = titles[kind];
       $('proofArt').replaceChildren(svg.cloneNode(true));
       $('proofError').hidden = true;
@@ -62,19 +130,8 @@ function setupRestaurant() {
       preview.showModal();
     };
   }
-  $('dismissProof').onclick = () => preview.close();
-  preview.addEventListener('click', (e) => {
-    const box = preview.getBoundingClientRect();
-    if (
-      e.target === preview &&
-      (e.clientX < box.left ||
-        e.clientX > box.right ||
-        e.clientY < box.top ||
-        e.clientY > box.bottom)
-    )
-      preview.close();
-  });
-  function addChoice(container, key, id, label) {
+
+  function choice(container, key, id, label) {
     const button = document.createElement('button');
     button.type = 'button';
     button.title = label;
@@ -83,55 +140,106 @@ function setupRestaurant() {
     button.onclick = () => {
       state[key] = id;
       update();
+      announce();
     };
     $(container).append(button);
     return button;
   }
-  for (const [id, label] of Object.entries(RestaurantKit.mascots)) {
-    const b = addChoice('mascots', 'mascot', id, label);
-    b.innerHTML =
-      '<svg aria-hidden="true" viewBox="0 0 600 420" preserveAspectRatio="none">' +
-      faces[id] +
-      '</svg>';
-    b.append(label);
+
+  function select(id) {
+    const animate = current && !reduced.matches;
+    current = id;
+    section.dataset.kit = id;
+    example = RestaurantKit.examples[id];
+    state = drafts.get(id);
+    previous = null;
+    titles = example.pieces;
+    ({ boards, faces } = DATA.brandSets[id]);
+    const title = example.title.toLowerCase();
+    $('kitTitle').textContent = title + '.';
+    $('restaurantLabel').textContent = example.title + ' name';
+    $('markLabel').textContent = id === 'restaurant' ? 'Mascot' : 'Symbol';
+    field.placeholder = 'Your ' + title;
+    field.value = state.restaurant;
+    for (const button of $('kitTabs').children)
+      button.setAttribute('aria-pressed', String(button.dataset.kit === id));
+    for (const [kind, board] of Object.entries(boards)) mount(kind, board);
+    $('mascots').replaceChildren();
+    for (const [key, label] of Object.entries(example.marks)) {
+      const b = choice('mascots', 'mascot', key, label);
+      b.innerHTML =
+        '<svg aria-hidden="true" viewBox="0 0 600 420" preserveAspectRatio="none">' +
+        faces[key] +
+        '</svg>';
+      b.append(label);
+    }
+    $('paint').replaceChildren();
+    for (const [key, colors] of Object.entries(example.palettes)) {
+      const b = choice('paint', 'palette', key, key[0].toUpperCase() + key.slice(1));
+      b.style.setProperty('--a', colors[3]);
+      b.style.setProperty('--b', colors[2]);
+    }
+    update();
+    if (animate && $('kitTitle').animate) {
+      $('kitTitle').animate(
+        [
+          { opacity: 0, transform: 'translateY(8px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: 240, easing: 'ease-out' },
+      );
+      Object.values(roots).forEach(({ svg }, i) =>
+        svg.animate(
+          [
+            { opacity: 0, transform: 'translateY(9px) scale(.97)' },
+            { opacity: 1, transform: 'none' },
+          ],
+          { duration: 280, delay: i * 45, easing: 'ease-out', fill: 'backwards' },
+        ),
+      );
+    }
   }
-  for (const [key, colors] of Object.entries(RestaurantKit.palettes)) {
-    const b = addChoice('paint', 'palette', key, key[0].toUpperCase() + key.slice(1));
-    b.style.setProperty('--a', colors[3]);
-    b.style.setProperty('--b', colors[2]);
-  }
+
   function different(options, value) {
     const list = options.filter((item) => item !== value);
     return list[Math.floor(Math.random() * list.length)];
   }
   $('roll').onclick = () => {
-    field.value = different(
-      [
-        'Kedai Pagi',
-        'Kopi Kawan',
-        'Bao Club',
-        'Rumah Kaya',
-        'Kopi Oyen',
-        'Roti Ria',
-        'Kedai Kita',
-        'Kopi & Co',
-      ],
-      state.restaurant,
-    );
+    field.value = different(example.names, state.restaurant);
     update();
+    announce();
   };
   $('mix').onclick = () => {
-    state.mascot = different(Object.keys(RestaurantKit.mascots), state.mascot);
-    state.palette = different(Object.keys(RestaurantKit.palettes), state.palette);
+    state.mascot = different(Object.keys(example.marks), state.mascot);
+    state.palette = different(Object.keys(example.palettes), state.palette);
     update();
+    announce();
   };
+  function announce() {
+    $('kitStatus').textContent =
+      example.title +
+      '. ' +
+      Object.values(titles).join(', ') +
+      ' for ' +
+      (state.restaurant || field.placeholder) +
+      '. ' +
+      example.marks[state.mascot] +
+      ', ' +
+      state.palette +
+      '.';
+  }
+
   function fitNames() {
+    const display =
+      field.getAttribute('aria-invalid') === 'true'
+        ? field.placeholder
+        : state.restaurant.normalize('NFC').trim().replace(/ +/g, ' ');
     for (const [kind, { name }] of Object.entries(roots)) {
       const { px, w, h } = boards[kind];
       measure.font = px + 'px Lilita';
       measure.fontKerning = 'none';
-      name.textContent = state.restaurant;
-      const metrics = measure.measureText(state.restaurant);
+      name.textContent = display;
+      const metrics = measure.measureText(display);
       const width = metrics.actualBoundingBoxRight + metrics.actualBoundingBoxLeft;
       const height = metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent;
       const scale = Math.min(1, (w * 0.995) / width, (h * 0.995) / height);
@@ -144,8 +252,8 @@ function setupRestaurant() {
     }
   }
   function update() {
-    const config = RestaurantKit.parse(new URLSearchParams({ ...state, restaurant: field.value }));
-    state.restaurant = config ? config.restaurant : 'Your café';
+    state.restaurant = field.value;
+    const config = RestaurantKit.parse(new URLSearchParams(state));
     const link = $('createKit');
     field.setAttribute('aria-invalid', String(!config));
     $('nameHint').hidden = !!config;
@@ -165,7 +273,7 @@ function setupRestaurant() {
       for (const { shape } of Object.values(roots)) shape.innerHTML = faces[state.mascot];
       previous = state.mascot;
     }
-    RestaurantKit.palettes[state.palette].forEach((c, i) =>
+    example.palettes[state.palette].forEach((c, i) =>
       $('campaign').style.setProperty('--paint' + i, c),
     );
     for (const [container, key] of [
@@ -175,34 +283,28 @@ function setupRestaurant() {
       for (const b of $(container).children)
         b.setAttribute('aria-pressed', String(b.dataset[key] === state[key]));
     fitNames();
-    $('kitStatus').textContent =
-      'Menu, logo and takeaway box for ' +
-      state.restaurant +
-      ' with the ' +
-      RestaurantKit.mascots[state.mascot] +
-      ' mascot in ' +
-      state.palette +
-      '.';
   }
-  field.addEventListener('input', update);
+  field.addEventListener('input', () => {
+    play(false);
+    update();
+  });
   field.addEventListener('focus', () => field.select());
   window.addEventListener('pageshow', update);
-  update();
+  select(keys[0]);
+  play(playing);
   document.fonts.load('90px Lilita').then(fitNames);
   async function savePiece(kind) {
     $('saveProof').disabled = true;
     try {
       await document.fonts.load('90px Lilita');
       const svg = roots[kind].svg.cloneNode(true);
-      const face = Array.from(document.styleSheets[0].cssRules).find(
-        (r) => r.type === CSSRule.FONT_FACE_RULE && r.style.fontFamily.includes('Lilita'),
-      );
+      const face = [...document.styleSheets]
+        .flatMap((sheet) => [...sheet.cssRules])
+        .find((r) => r.type === CSSRule.FONT_FACE_RULE && r.style.fontFamily.includes('Lilita'));
       const style = document.createElementNS(ns, 'style');
       style.textContent = face.cssText + ' text{font-family:Lilita;font-kerning:none}';
       svg.prepend(style);
-      RestaurantKit.palettes[state.palette].forEach((c, i) =>
-        svg.style.setProperty('--paint' + i, c),
-      );
+      example.palettes[state.palette].forEach((c, i) => svg.style.setProperty('--paint' + i, c));
       const img = new Image();
       img.src =
         'data:image/svg+xml;charset=utf-8,' +
@@ -225,7 +327,7 @@ function setupRestaurant() {
     }
   }
 }
-setupRestaurant();
+setupBrandDemo();
 function price(button) {
   const cents = button.dataset.price;
   const amount = (Number(cents) / 100).toFixed(2);
@@ -312,10 +414,35 @@ $('more').onclick = () => {
 // An offline page offers the file-based server first. Connecting a live
 // canvas requires the hosted editor, even with a local AI client.
 const offline = location.protocol === 'file:';
+const hosted = editor === '/editor' && !offline && window.isSecureContext;
+const endpoint = hosted ? location.origin + '/mcp' : $('mcpUrl').defaultValue;
+
+// Copying the public endpoint never starts a session. Only the online
+// editor can approve pairing with an assistant.
+function setupMcpBar() {
+  const field = $('mcpUrl'), button = $('copyMcp');
+  field.defaultValue = endpoint;
+  if (hosted) $('pairEditor').href = '/editor#connect';
+  field.onclick = () => field.select();
+  let reset;
+  button.onclick = async () => {
+    clearTimeout(reset);
+    button.removeAttribute('data-copied');
+    try {
+      await navigator.clipboard.writeText(endpoint);
+      button.setAttribute('data-copied', '');
+      notifyCopy('MCP URL copied');
+      reset = setTimeout(() => button.removeAttribute('data-copied'), 2200);
+    } catch {
+      field.focus();
+      field.select();
+      notifyCopy('Copy the selected URL manually.');
+    }
+  };
+}
 // The invitation ID only identifies a waiting room. The editor still needs
 // the owner's approval. Keep the handoff in this tab and out of URL history.
 function setupInvite() {
-  if (offline || !window.isSecureContext || !crypto.randomUUID) return;
   const button = $('copyInvite');
   const key = 'lukis.pendingInvite';
   const destination = '/editor#invite';
@@ -323,8 +450,6 @@ function setupInvite() {
   group($('inviteAgents'), (b) => {
     agent = b.dataset.agent;
     $('inviteHint').textContent = 'Paste into a new ' + b.textContent + ' chat, then approve in Lukis.';
-    $('inviteCursor').textContent = agent === 'codex' ? 'Codex' : 'Claude';
-    $('inviteHome').closest('.hero').dataset.agent = agent;
   });
   button.onclick = async () => {
     if (button.disabled) return;
@@ -342,11 +467,13 @@ function setupInvite() {
   };
   // Back may restore the old document from the browser's page cache.
   window.addEventListener('pageshow', () => { button.disabled = false; });
-  $('inviteOffline').hidden = true;
-  $('inviteHome').hidden = false;
 }
-setupInvite();
-const endpoint = 'https://lukis.io/mcp';
+setupMcpBar();
+if (hosted && crypto.randomUUID) {
+  $('promptOnline').hidden = true;
+  $('inviteHome').hidden = false;
+  setupInvite();
+}
 const [firstClient, codexClient, codeClient] = $('clients').querySelectorAll('button');
 let savedFiles = offline;
 function showSetup(button) {
@@ -399,14 +526,17 @@ $('changeSetup').onclick = () => {
   (keepCodex ? codexClient : firstClient).click();
 };
 let timeout;
+function notifyCopy(message) {
+  $('toast').textContent = message;
+  clearTimeout(timeout);
+  timeout = setTimeout(() => {
+    $('toast').textContent = '';
+  }, 2200);
+}
 async function copy(content) {
   try {
     await navigator.clipboard.writeText(content);
-    $('toast').textContent = 'Copied to clipboard';
-    clearTimeout(timeout);
-    timeout = setTimeout(() => {
-      $('toast').textContent = '';
-    }, 2200);
+    notifyCopy('Copied to clipboard');
   } catch {
     $('fallback').value = content;
     $('manual').showModal();
@@ -443,3 +573,52 @@ async function loadStarCount() {
   }
 }
 loadStarCount();
+
+// Only an explicit choice here should replace a personal editor theme.
+(() => {
+  const root = document.documentElement;
+  const group = $('homeColours');
+  let handoff = null;
+  function sync(id) {
+    root.dataset.colour = id;
+    group.querySelector('input[value="' + id + '"]').checked = true;
+  }
+  function choose(event) {
+    if (event.target.name !== 'colour') return;
+    handoff = event.target.value;
+    sync(handoff);
+    try { localStorage.setItem('lukis.theme', handoff); } catch {}
+  }
+  group.addEventListener('click', choose);
+  function restore() {
+    try {
+      const saved = localStorage.getItem('lukis.theme');
+      handoff = saved === 'volt' || saved === 'sorbet' ? saved : null;
+      sync(handoff || 'volt');
+    } catch {
+      sync(handoff || 'volt');
+    }
+  }
+  restore();
+  addEventListener('pageshow', restore);
+  addEventListener('storage', (event) => {
+    if (event.key === 'lukis.theme' || event.key === null) restore();
+  });
+
+  // Each file URL can have its own storage. Pass the chosen mode on editor
+  // links, leaving downloads, unrelated URLs and template fragments intact.
+  if (location.protocol === 'file:') {
+    const target = new URL(editor, document.baseURI);
+    function passChoice(e) {
+      const a = e.target.closest('a[href]');
+      if (!a || a.hasAttribute('download')) return;
+      const url = new URL(a.href);
+      if (url.protocol !== 'file:' || url.pathname !== target.pathname) return;
+      if (handoff) url.searchParams.set('theme', handoff);
+      else url.searchParams.delete('theme');
+      a.href = url;
+    }
+    document.addEventListener('click', passChoice, true);
+    document.addEventListener('auxclick', passChoice, true);
+  }
+})();

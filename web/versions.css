@@ -24,7 +24,7 @@ dialog:has(#versionDesk) {
 #versionDesk input,
 #versionDesk select {
   width: 100%;
-  min-height: 40px;
+  min-height: max(40px, var(--ui-control));
 }
 #versionDesk select {
   padding-right: var(--m);
@@ -34,9 +34,8 @@ dialog:has(#versionDesk) {
   border-color: var(--action);
 }
 #versionDesk button,
-.vPick button,
-.changeFooter button {
-  min-height: 40px;
+.vPick button {
+  min-height: max(40px, var(--ui-control));
   justify-content: center;
 }
 .vRecord,
@@ -248,15 +247,16 @@ dialog:has(#projectReview) {
   justify-content: center;
   flex-direction: row;
   cursor: pointer;
-  min-height: 32px;
+  min-height: var(--ui-control);
 }
 .vHighlights input,
 .vChange input {
   flex: none;
   appearance: auto;
   accent-color: var(--action);
-  width: 16px;
-  height: 16px;
+  width: var(--ui-4);
+  height: var(--ui-4);
+  min-height: 0;
   margin: 2px 0 0;
   padding: 0;
 }
@@ -299,7 +299,7 @@ dialog:has(#projectReview) {
     max-height: 32dvh;
   }
   .vHighlights {
-    min-height: 40px;
+    min-height: var(--ui-hit);
   }
 }
 @media (max-width: 620px) {
@@ -336,6 +336,8 @@ dialog:has(#projectReview) {
     display: none;
   }
   .vTools button {
+    line-height: 1.25;
+    text-wrap: balance;
     font-size: var(--small);
     padding-inline: var(--xs);
     white-space: normal;
@@ -366,7 +368,7 @@ dialog:has(#projectReview) {
   .vPreview,
   .vPick,
   #projectReview {
-    gap: var(--xs);
+    gap: var(--ui-2);
   }
   #projectReview .changeNav {
     padding-top: var(--s);

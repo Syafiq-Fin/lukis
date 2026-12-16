@@ -1,0 +1,411 @@
+{
+  "id": "decor-pens",
+  "name": "Ink accents",
+  "category": "Graphics",
+  "style": "Hand-drawn",
+  "author": "Lukis",
+  "license": "AGPL-3.0-only",
+  "tags": "doodle highlight highlighter handwriting brushstroke sketch calligraphy mark scribble conteng tulisan tangan berus pen",
+  "items": [
+    {
+      "id": "decor-pens-rising-underline",
+      "name": "Rising underline",
+      "tags": "emphasis bawah garis",
+      "w": 160,
+      "h": 46,
+      "body": "<path fill=\"#322D42\" d=\"M3 23Q64 -2 157 5Q65 7 4 34Z\"/>"
+    },
+    {
+      "id": "decor-pens-roller-swash",
+      "name": "Roller swash",
+      "tags": "paint brush strip sapuan cat",
+      "w": 160,
+      "h": 62,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20.1 6Q80 6.07 148.4 5.27\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6.43 14.33Q80 15.16 149.3 13.84\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.02 22.67Q80 23 143.16 21.8\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7.68 31Q80 30.23 147.8 31.82\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.75 39.33Q80 37.33 146.15 39.13\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19.77 47.67Q80 46.61 141.76 47.31\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M11.22 56Q80 58.06 143.54 55.39\"/>"
+    },
+    {
+      "id": "decor-pens-round-loop",
+      "name": "Round loop",
+      "tags": "highlight circle bulat bujur",
+      "w": 86,
+      "h": 86,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M17.51 21.81L21.54 18.09L26.21 14.88L31.62 12.67L37.21 10.29L43.37 10.35L49.46 10.71L55.14 12.68L60.35 15.29L64.89 18.61L68.78 22.41L71.81 26.7L75.03 30.9L77.2 35.65L78.83 40.69L78.59 45.93L78.65 51.33L77.42 56.73L74.17 61.42L69.83 65.3L65.28 68.87L59.85 71.22L53.97 72.22L48.45 73.77L42.66 73.19L36.97 73.13L31.34 72.13L25.66 70.71L20.41 68.17L15.15 65.25L11.89 60.61L8.35 56.09L6.92 50.75L6.42 45.36L7.96 40.12L9.31 35.13L11.12 30.29L14.1 25.92L17.2 21.55L21.77 18.36L25.89 14.34\"/>"
+    },
+    {
+      "id": "decor-pens-swing-scribble",
+      "name": "Swing scribble",
+      "tags": "highlight cross out pembatalan",
+      "w": 164,
+      "h": 69,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M11.87 12.09L14.07 51.24L45.16 21.19L45.96 56.03L64.84 14.86L73.7 58.5L92.76 13.09L96.99 52.28L124.99 17.29L126.76 48.44L152.22 13.7\"/>"
+    },
+    {
+      "id": "decor-pens-glide-ripple",
+      "name": "Glide ripple",
+      "tags": "wave underline ombak",
+      "w": 160,
+      "h": 38,
+      "body": "<g transform=\"translate(0 -5)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 24L12.5 28.9L20 31.99L27.5 32.18L35 29.45L42.5 24.91L50 20.35L57.5 17.58L65 17.69L72.5 20.68L80 25.45L87.5 30.19L95 33.11L102.5 33.1L110 30.16L117.5 25.39L125 20.61L132.5 17.6L140 17.47L147.5 20.23L155 24.77\"/></g>"
+    },
+    {
+      "id": "decor-pens-double-underline",
+      "name": "Double underline",
+      "tags": "emphasis bawah garis",
+      "w": 160,
+      "h": 46,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 24Q40 7 157 14M23 32Q110 15 141 23\"/>"
+    },
+    {
+      "id": "decor-pens-streak-swash",
+      "name": "Streak swash",
+      "tags": "paint brush strip sapuan cat",
+      "w": 160,
+      "h": 26,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M14.79 6Q80 6 142.4 5.54\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19.27 9.5Q80 13.81 141.23 10.41\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15.46 13Q80 20.57 147.38 13.64\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7.68 16.5Q80 25.48 144.97 15.77\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M17.81 20Q80 28.18 144.77 20.56\"/>"
+    },
+    {
+      "id": "decor-pens-tall-loop",
+      "name": "Tall loop",
+      "tags": "highlight circle bulat bujur",
+      "w": 78,
+      "h": 108,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M66.61 38.07L68.73 43.74L70.92 49.71L71.85 56.27L71.3 62.92L71.12 70.04L68.93 76.6L65.36 82.2L61.31 87.27L56.53 91.3L50.86 92.94L45.44 94.62L39.87 94.07L34.53 93.22L29.56 90.86L24.98 87.86L21.36 83.35L16.98 80.2L14.38 74.88L10.83 70.24L8.63 64.48L7.54 58.22L6.3 51.74L5.72 44.81L6.76 37.9L9.39 31.64L12.32 25.46L16.43 20.34L21.82 17.43L27.18 15.19L32.58 13.48L38.13 13.66L43.36 15.78L48.41 17.29L52.67 20.97L57.28 23.59L60.55 28.36L64.31 32.54L66.31 38.25L69.36 43.52L70.74 49.74L71.32 56.23L72.1 63.14L71.26 70.11L68.74 76.46L65.78 82.65L60.98 86.78\"/>"
+    },
+    {
+      "id": "decor-pens-double-scribble",
+      "name": "Double scribble",
+      "tags": "highlight cross out pembatalan",
+      "w": 164,
+      "h": 58,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.55 17.05L23.9 47.89L56.96 8.73L63.81 41.36L92.6 8.01L104.88 41.15L131.23 7.13L146.9 42.76\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.55 40.95L23.9 10.11L56.96 49.27L63.81 16.64L92.6 49.99L104.88 16.85L131.23 50.87L146.9 15.24\"/>"
+    },
+    {
+      "id": "decor-pens-pen-ripple",
+      "name": "Pen ripple",
+      "tags": "wave underline ombak",
+      "w": 160,
+      "h": 38,
+      "body": "<g transform=\"translate(0 -5)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 24L7.5 31.84L10 36.75L12.5 36.93L15 32.39L17.5 24.91L20 17.41L22.5 12.82L25 12.93L27.5 17.74L30 25.45L32.5 33.13L35 37.86L37.5 37.85L40 33.09L42.5 25.39L45 17.67L47.5 12.84L50 12.71L52.5 17.29L55 24.77L57.5 32.24L60 36.78L62.5 36.59L65 31.67L67.5 23.84L70 16L72.5 11.1L75 10.92L77.5 15.48L80 22.97L82.5 30.48L85 35.09L87.5 35L90 30.2L92.5 22.52L95 14.86L97.5 10.14L100 10.17L102.5 14.95L105 22.67L107.5 30.42L110 35.26L112.5 35.41L115 30.84L117.5 23.37L120 15.91L122.5 11.38L125 11.57L127.5 16.49L130 24.32L132.5 32.15L135 37.05L137.5 37.22L140 32.65L142.5 25.14L145 17.62L147.5 12.99L150 13.06L152.5 17.83L155 25.5\"/></g>"
+    },
+    {
+      "id": "decor-pens-chalk-underline",
+      "name": "Chalk underline",
+      "tags": "emphasis bawah garis",
+      "w": 160,
+      "h": 26,
+      "body": "<g transform=\"translate(0 -8)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 12L155 19M3 21L150 20M16 29L143 22\"/></g>"
+    },
+    {
+      "id": "decor-pens-wash-swash",
+      "name": "Wash swash",
+      "tags": "paint brush strip sapuan cat",
+      "w": 160,
+      "h": 50,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.8 6Q80 7.44 147.99 6.6\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15.71 10.75Q80 9.19 150.76 10.43\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20.65 15.5Q80 15.67 143.76 15.84\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7.58 20.25Q80 21.17 143.48 19.67\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M11.38 25Q80 27.74 146.44 24.74\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6.41 29.75Q80 31.94 142.04 29.43\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.89 34.5Q80 33.86 140.22 34.83\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M14.21 39.25Q80 39.48 144.97 39.94\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19.81 44Q80 41.78 140.76 44.71\"/>"
+    },
+    {
+      "id": "decor-pens-tilt-loop",
+      "name": "Tilt loop",
+      "tags": "highlight circle bulat bujur",
+      "w": 140,
+      "h": 76,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M73.57 65.3L64.3 64.55L54.66 64.73L45.72 63.26L37.17 61.64L28.96 59.95L21.43 58.01L16.4 55.41L13.26 52.65L11.66 49.84L12.22 46.93L12.6 43.79L15.83 40.46L20.01 36.79L25.62 32.87L32.5 28.8L38.81 23.51L47.48 19.08L56.26 13.89L66.14 9.73L76.2 7.07L86.06 4.83L94.89 4.39L103.1 4.74L110.09 6.41L115.86 9.25L119.82 13.28L124.22 17.85L128.01 23.28L128.05 29.48L128.9 36.01L126.96 42.56L122.55 48.59L116.14 53.72L109.53 58.35L101.64 61.94L92.42 63.97L83.03 65.09L73.56 65.23L64.18 65.12L54.79 64.51\"/>"
+    },
+    {
+      "id": "decor-pens-fast-scribble",
+      "name": "Fast scribble",
+      "tags": "highlight cross out pembatalan",
+      "w": 164,
+      "h": 42,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M11.73 12.65L20.01 31.97L52.57 6.25L51.13 33.59L85.3 12.67L92.49 28.02L115.18 15.63L126.29 26.44L148.1 12.84\"/>"
+    },
+    {
+      "id": "decor-pens-bold-ripple",
+      "name": "Bold ripple",
+      "tags": "wave underline ombak",
+      "w": 160,
+      "h": 38,
+      "body": "<g transform=\"translate(0 -5)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 24L8.75 31.25L12.5 35.8L16.25 35.98L20 31.8L23.75 24.91L27.5 18L31.25 13.77L35 13.88L38.75 18.33L42.5 25.45L46.25 32.54L50 36.91L53.75 36.9L57.5 32.51L61.25 25.39L65 18.26L68.75 13.79L72.5 13.67L76.25 17.88L80 24.77L83.75 31.65L87.5 35.83L91.25 35.64L95 31.09L98.75 23.84L102.5 16.59L106.25 12.05L110 11.87L113.75 16.06L117.5 22.97L121.25 29.89L125 34.14L128.75 34.04L132.5 29.62L136.25 22.52L140 15.45L143.75 11.09L147.5 11.13L151.25 15.54L155 22.67\"/></g>"
+    },
+    {
+      "id": "decor-pens-flare-underline",
+      "name": "Flare underline",
+      "tags": "emphasis bawah garis",
+      "w": 160,
+      "h": 46,
+      "body": "<path fill=\"#322D42\" d=\"M2 29Q74 -8 158 17Q68 7 2 38Z\"/>"
+    },
+    {
+      "id": "decor-pens-chisel-swash",
+      "name": "Chisel swash",
+      "tags": "paint brush strip sapuan cat",
+      "w": 160,
+      "h": 46,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8.4 6Q80 4.89 134.4 6.54\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9.64 9.09Q80 6.62 135.64 8.66\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.87 12.18Q80 11.52 136.87 12.97\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12.11 15.27Q80 14.36 138.11 15.46\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.35 18.36Q80 15.97 139.35 17.71\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M14.58 21.45Q80 22.65 140.58 21.56\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15.82 24.55Q80 25.87 141.82 24.43\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M17.05 27.64Q80 27.57 143.05 27.04\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M18.29 30.73Q80 29.07 144.29 29.83\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19.53 33.82Q80 31.83 145.53 33.72\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20.76 36.91Q80 37.46 146.76 37.38\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M22 40Q80 40.86 148 40.63\"/>"
+    },
+    {
+      "id": "decor-pens-bean-loop",
+      "name": "Bean loop",
+      "tags": "highlight circle bulat bujur",
+      "w": 128,
+      "h": 66,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.28 29.71L13.1 26.47L19.62 23.75L26.87 21.1L35.39 19.03L43.56 16.9L51.12 14.1L58.8 10.26L67.61 7.42L77.13 5.12L86.51 4.5L94.25 5.95L100.55 8.44L103.85 12.35L106.89 16.31L111.32 20.3L114.25 25.06L117.22 30.26L118.78 35.86L117.99 41.5L115.34 46.83L108.74 50.82L100.07 53.17L92.16 54.83L85.02 56.34L77.25 56.97L69.07 56.92L60.36 57.66L51.11 56.5L41.67 55.04L33.34 52.42L27.68 48.71L24.25 45.03L20.47 42.34L17.17 39.99L14.25 37.77L10.61 35.46L8.56 32.67L9.09 29.53L12.56 26.34L19.29 23.63\"/>"
+    },
+    {
+      "id": "decor-pens-bold-scribble",
+      "name": "Bold scribble",
+      "tags": "highlight cross out pembatalan",
+      "w": 164,
+      "h": 72,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.64 6.66L23.31 52.84L56.25 10.43L69.07 64.19L107.94 7.44L121.38 59.1L148.77 20.55\"/>"
+    },
+    {
+      "id": "decor-pens-surf-ripple",
+      "name": "Surf ripple",
+      "tags": "wave underline ombak",
+      "w": 160,
+      "h": 38,
+      "body": "<g transform=\"translate(0 -5)\"><g transform=\"translate(0 -7)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 24L6.88 26.55L8.75 28.19L10.62 28.37L12.5 27.1L14.38 24.91L16.25 22.7L18.12 21.38L20 21.49L21.88 23.03L23.75 25.45L25.62 27.84L27.5 29.3L29.38 29.29L31.25 27.8L33.12 25.39L35 22.96L36.88 21.4L38.75 21.27L40.62 22.58L42.5 24.77L44.38 26.95L46.25 28.22L48.12 28.03L50 26.38L51.88 23.84L53.75 21.29L55.62 19.66L57.5 19.48L59.38 20.77L61.25 22.97L63.12 25.19L65 26.53L66.88 26.44L68.75 24.91L70.62 22.52L72.5 20.15L74.38 18.7L76.25 18.73L78.12 20.24L80 22.67L81.88 25.13L83.75 26.7L85.62 26.85L87.5 25.55L89.38 23.37L91.25 21.2L93.12 19.94L95 20.13L96.88 21.78L98.75 24.32L100.62 26.86L102.5 28.49L104.38 28.66L106.25 27.36L108.12 25.14L110 22.91L111.88 21.55L113.75 21.62L115.62 23.12L117.5 25.5L119.38 27.85L121.25 29.27L123.12 29.22L125 27.69L126.88 25.24L128.75 22.77L130.62 21.18L132.5 21.02L134.38 22.31L136.25 24.48L138.12 26.64L140 27.9L141.88 27.71L143.75 26.06L145.62 23.52L147.5 20.99L149.38 19.37L151.25 19.21L153.12 20.53L155 22.76\"/></g><g transform=\"translate(0 7)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 24L6.88 26.55L8.75 28.19L10.62 28.37L12.5 27.1L14.38 24.91L16.25 22.7L18.12 21.38L20 21.49L21.88 23.03L23.75 25.45L25.62 27.84L27.5 29.3L29.38 29.29L31.25 27.8L33.12 25.39L35 22.96L36.88 21.4L38.75 21.27L40.62 22.58L42.5 24.77L44.38 26.95L46.25 28.22L48.12 28.03L50 26.38L51.88 23.84L53.75 21.29L55.62 19.66L57.5 19.48L59.38 20.77L61.25 22.97L63.12 25.19L65 26.53L66.88 26.44L68.75 24.91L70.62 22.52L72.5 20.15L74.38 18.7L76.25 18.73L78.12 20.24L80 22.67L81.88 25.13L83.75 26.7L85.62 26.85L87.5 25.55L89.38 23.37L91.25 21.2L93.12 19.94L95 20.13L96.88 21.78L98.75 24.32L100.62 26.86L102.5 28.49L104.38 28.66L106.25 27.36L108.12 25.14L110 22.91L111.88 21.55L113.75 21.62L115.62 23.12L117.5 25.5L119.38 27.85L121.25 29.27L123.12 29.22L125 27.69L126.88 25.24L128.75 22.77L130.62 21.18L132.5 21.02L134.38 22.31L136.25 24.48L138.12 26.64L140 27.9L141.88 27.71L143.75 26.06L145.62 23.52L147.5 20.99L149.38 19.37L151.25 19.21L153.12 20.53L155 22.76\"/></g></g>"
+    },
+    {
+      "id": "decor-pens-short-underline",
+      "name": "Short underline",
+      "tags": "emphasis bawah garis",
+      "w": 160,
+      "h": 27,
+      "body": "<g transform=\"translate(0 -5)\"><path fill=\"#322D42\" d=\"M20 8Q45 26 134 12Q79 42 20 8Z\"/></g>"
+    },
+    {
+      "id": "decor-pens-striped-swash",
+      "name": "Striped swash",
+      "tags": "paint brush strip sapuan cat",
+      "w": 160,
+      "h": 48,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12.19 6Q80 8.39 146.52 6.8\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.61 11.14Q80 13.89 141.67 11.81\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6.37 16.29Q80 14.84 140.22 16.88\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8.56 21.43Q80 20.84 144.66 21.81\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M17.53 26.57Q80 28.56 141.71 27.32\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15.3 31.71Q80 33.41 145.15 31.96\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M17.93 36.86Q80 39.59 146.8 37.64\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8.94 42Q80 42.29 142.25 42.21\"/>"
+    },
+    {
+      "id": "decor-pens-box-loop",
+      "name": "Box loop",
+      "tags": "highlight circle bulat bujur",
+      "w": 160,
+      "h": 67,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M131.97 12.32L137.29 13.73L139.76 16.18L142.31 18.83L145.11 22.14L146.71 27.81L146.94 41.84L147.1 46.78L145.22 50.15L143.58 53.17L137.18 54.45L132.82 56.39L124.16 56.58L115.96 57.43L104.02 57.6L68.95 57.23L51.37 57.37L40.8 57.16L32.37 56.68L25.94 55.53L19.51 54.38L15.4 52.23L13.81 49.09L12.09 45.35L12.29 39.28L13.57 25.23L16.41 20.91L18.13 17.7L21.15 15.29L24.71 13.24L29.62 11.67L34.68 9.82L42.48 8.54L54.26 7.67L91.85 8.04L110.27 8.26L120.67 8.94L126.59 10.83L132.44 12.13L137.3 13.72L139.84 16.15L143.39 18.57L145.63 22.04L147.47 27.74L146.73 41.81L148.22 47L146.23 50.41\"/>"
+    },
+    {
+      "id": "decor-pens-saw-scribble",
+      "name": "Saw scribble",
+      "tags": "highlight cross out pembatalan",
+      "w": 164,
+      "h": 52,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12.82 10.41L15.06 36.21L31.18 6.99L37.71 41.6L55.02 15.11L55.11 45.14L74.11 15.57L79.78 37.31L94.44 17.39L95.98 41.55L118.79 10.05L123.12 44.42L138.92 16.01L146.26 34.4\"/>"
+    },
+    {
+      "id": "decor-pens-surge-ripple",
+      "name": "Surge ripple",
+      "tags": "wave underline ombak",
+      "w": 160,
+      "h": 38,
+      "body": "<g transform=\"translate(0 -5)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 24L7.14 29.48L9.29 32.95L11.43 33.13L13.57 30.04L15.71 24.91L17.86 19.76L20 16.62L22.14 16.73L24.29 20.09L26.43 25.45L28.57 30.78L30.71 34.06L32.86 34.05L35 30.74L37.14 25.39L39.29 20.02L41.43 16.64L43.57 16.52L45.71 19.64L47.86 24.77L50 29.89L52.14 32.98L54.29 32.79L56.43 29.32L58.57 23.84L60.71 18.36L62.86 14.9L65 14.72L67.14 17.83L69.29 22.97L71.43 28.13L73.57 31.28L75.71 31.19L77.86 27.85L80 22.52L82.14 17.21L84.29 13.95L86.43 13.98L88.57 17.3L90.71 22.67L92.86 28.07L95 31.46L97.14 31.6L99.29 28.49L101.43 23.37L103.57 18.26L105.71 15.18L107.86 15.38L110 18.84L112.14 24.32L114.29 29.8L116.43 33.25L118.57 33.41L120.71 30.3L122.86 25.14L125 19.97L127.14 16.8L129.29 16.87L131.43 20.18L133.57 25.5L135.71 30.79L137.86 34.03L140 33.98L142.14 30.63L144.29 25.24L146.43 19.83L148.57 16.42L150.71 16.27L152.86 19.37L155 24.48\"/></g>"
+    },
+    {
+      "id": "decor-pens-long-underline",
+      "name": "Long underline",
+      "tags": "emphasis bawah garis",
+      "w": 160,
+      "h": 46,
+      "body": "<path fill=\"#322D42\" d=\"M2 15Q60 36 158 8Q47 48 2 15Z\"/>"
+    },
+    {
+      "id": "decor-pens-wide-swash",
+      "name": "Wide swash",
+      "tags": "paint brush strip sapuan cat",
+      "w": 160,
+      "h": 74,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.41 6Q80 7.61 145.69 6.62\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M11.08 9.88Q80 10.6 145 10.29\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20.25 13.75Q80 15.99 142.82 14.08\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9.96 17.62Q80 14.67 147.86 17.63\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8.37 21.5Q80 19.4 147.86 20.51\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M17.53 25.38Q80 26.29 147.44 26.19\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.36 29.25Q80 27.02 144.65 28.48\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.52 33.12Q80 36.05 150.06 32.63\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19.17 37Q80 34.43 140.39 36.8\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.43 40.88Q80 39.39 148.45 40.66\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.11 44.75Q80 45.38 148.05 44.84\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M14.24 48.62Q80 51.09 150.6 48.42\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12.04 52.5Q80 51.17 149.01 52.69\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12.38 56.38Q80 56.18 140.82 56.11\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M18.58 60.25Q80 63.04 142.05 60.96\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M14.6 64.12Q80 61.99 141.87 63.33\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6.09 68Q80 69.77 143.65 67.4\"/>"
+    },
+    {
+      "id": "decor-pens-wave-loop",
+      "name": "Wave loop",
+      "tags": "highlight circle bulat bujur",
+      "w": 155,
+      "h": 47,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M108.5 40.52L98.45 40.97L87.74 40.11L77.89 39.34L67.83 38.99L57.67 37.95L46.97 37.02L36.55 35.74L27.75 33.98L19.57 32.23L14.64 30.13L12.21 28.05L12.21 26.07L14.82 24.25L18.62 22.58L22.74 20.88L26.72 18.89L32.53 16.81L37.97 14.07L45.92 11.48L55.17 8.88L65.62 6.46L77.04 5.08L88.45 3.92L99.19 3.78L108.14 4.73L115.78 6.14L122.48 7.97L128.4 10.26L132.13 13.19L136.77 16.32L141.71 19.84L144.06 23.78L144.06 27.83L141.43 31.73L136.03 35.15L128.73 37.95L119.49 39.86L108.46 40.51L97.75 40.44L87.91 40.38\"/>"
+    },
+    {
+      "id": "decor-pens-thin-scribble",
+      "name": "Thin scribble",
+      "tags": "highlight cross out pembatalan",
+      "w": 164,
+      "h": 38,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12.01 11.57L9.98 28.37L25.63 10.12L23.15 30.84L40.84 8.13L42.19 31.55L57.29 12.51L58.59 30.73L78.94 12.67L69 25.55L86.71 12.85L87.03 26.86L103.03 11.06L103.93 24.02L124.07 12.79L119.79 30.67L132.77 14.36L132.15 29.43L147.75 7.76\"/>"
+    },
+    {
+      "id": "decor-pens-double-ripple",
+      "name": "Double ripple",
+      "tags": "wave underline ombak",
+      "w": 160,
+      "h": 38,
+      "body": "<g transform=\"translate(0 -5)\"><g transform=\"translate(0 -7)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 24L8 26.55L11 28.19L14 28.37L17 27.1L20 24.91L23 22.7L26 21.38L29 21.49L32 23.03L35 25.45L38 27.84L41 29.3L44 29.29L47 27.8L50 25.39L53 22.96L56 21.4L59 21.27L62 22.58L65 24.77L68 26.95L71 28.22L74 28.03L77 26.38L80 23.84L83 21.29L86 19.66L89 19.48L92 20.77L95 22.97L98 25.19L101 26.53L104 26.44L107 24.91L110 22.52L113 20.15L116 18.7L119 18.73L122 20.24L125 22.67L128 25.13L131 26.7L134 26.85L137 25.55L140 23.37L143 21.2L146 19.94L149 20.13L152 21.78L155 24.32\"/></g><g transform=\"translate(0 7)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 24L8 26.55L11 28.19L14 28.37L17 27.1L20 24.91L23 22.7L26 21.38L29 21.49L32 23.03L35 25.45L38 27.84L41 29.3L44 29.29L47 27.8L50 25.39L53 22.96L56 21.4L59 21.27L62 22.58L65 24.77L68 26.95L71 28.22L74 28.03L77 26.38L80 23.84L83 21.29L86 19.66L89 19.48L92 20.77L95 22.97L98 25.19L101 26.53L104 26.44L107 24.91L110 22.52L113 20.15L116 18.7L119 18.73L122 20.24L125 22.67L128 25.13L131 26.7L134 26.85L137 25.55L140 23.37L143 21.2L146 19.94L149 20.13L152 21.78L155 24.32\"/></g></g>"
+    },
+    {
+      "id": "decor-pens-skating-underline",
+      "name": "Skating underline",
+      "tags": "emphasis bawah garis",
+      "w": 160,
+      "h": 46,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 27Q46 10 139 7Q30 22 25 30Q111 15 157 24\"/>"
+    },
+    {
+      "id": "decor-pens-rough-swash",
+      "name": "Rough swash",
+      "tags": "paint brush strip sapuan cat",
+      "w": 160,
+      "h": 56,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.26 6Q80 6 148.81 6.97\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19.67 10.89Q80 15.2 142.79 11.56\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6.4 15.78Q80 23.35 142.61 15\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M11.82 20.67Q80 29.64 145.6 20.16\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M14.19 25.56Q80 33.74 145.99 24.62\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.31 30.44Q80 35.83 145.32 31.03\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.88 35.33Q80 36.6 147.97 36.15\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M17.2 40.22Q80 37.07 143.41 39.75\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19.09 45.11Q80 38.3 140.87 44.87\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.69 50Q80 41.2 140.89 50.84\"/>"
+    },
+    {
+      "id": "decor-pens-orbit-loop",
+      "name": "Orbit loop",
+      "tags": "highlight circle bulat bujur",
+      "w": 119,
+      "h": 76,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9.83 41.55L9.95 36.89L11.84 32.4L14.8 28.19L18.46 24.23L22.99 20.58L28.41 17.32L33.95 13.85L40.79 11.03L48.82 9.43L57.31 9.25L65.73 9.35L73.96 10.38L81.21 12.79L88.5 14.96L94.08 18.39L98.6 22.16L102.97 25.93L106.67 30.01L108.1 34.53L108.68 39.1L109.83 43.92L108.1 48.67L103.47 52.75L98.5 56.61L92.23 59.77L85.27 62.36L77.65 64.17L69.6 65.02L61.57 65.17L53.55 65.37L45.84 64.09L38.05 62.91L30.6 60.96L23.94 58.17L17.98 54.82L12.75 50.97L10.6 46.28L9.55 41.57L9.51 36.88L11.51 32.36\"/>"
+    },
+    {
+      "id": "decor-pens-scrawl-scribble",
+      "name": "Scrawl scribble",
+      "tags": "highlight cross out pembatalan",
+      "w": 164,
+      "h": 74,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M11.4 7.51L12.17 51.28L35.99 14.73L35.66 55.09L51.4 16.51L47.48 64.33L64.09 7.49L69.83 56.31L86.94 11.29L89.69 66.78L107.18 13.46L107.95 51.73L127.56 17.06L121.91 61.57L139.96 16.41L141.68 54.34\"/>"
+    },
+    {
+      "id": "decor-pens-soft-ripple",
+      "name": "Soft ripple",
+      "tags": "wave underline ombak",
+      "w": 160,
+      "h": 38,
+      "body": "<g transform=\"translate(0 -5)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 24L10 30.07L15 33.9L20 34.08L25 30.62L30 24.91L35 19.18L40 15.67L45 15.78L50 19.5L55 25.45L60 31.36L65 35.01L70 35L75 31.33L80 25.39L85 19.43L90 15.69L95 15.57L100 19.06L105 24.77L110 30.48L115 33.93L120 33.74L125 29.91L130 23.84L135 17.77L140 13.95L145 13.77L150 17.24L155 22.97\"/></g>"
+    },
+    {
+      "id": "decor-pens-ribbon-underline",
+      "name": "Ribbon underline",
+      "tags": "emphasis bawah garis",
+      "w": 160,
+      "h": 46,
+      "body": "<path fill=\"#322D42\" d=\"M3 29C75 -35 95 68 157 10C96 88 76 -20 3 29Z\"/>"
+    },
+    {
+      "id": "decor-pens-spring-swash",
+      "name": "Spring swash",
+      "tags": "paint brush strip sapuan cat",
+      "w": 160,
+      "h": 46,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.04 6Q80 6 144.12 6.17\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.32 10.86Q80 15.17 141.97 10.1\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.24 15.71Q80 23.29 144.47 15.02\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15.54 20.57Q80 29.55 147.03 21.25\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.08 25.43Q80 33.61 141.79 26.29\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.22 30.29Q80 35.67 148.16 29.35\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.25 35.14Q80 36.41 148.22 35.19\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20.68 40Q80 36.84 147.75 40.44\"/>"
+    },
+    {
+      "id": "decor-pens-loose-loop",
+      "name": "Loose loop",
+      "tags": "highlight circle bulat bujur",
+      "w": 149,
+      "h": 106,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M89.56 16.07L98.59 18.73L106.92 21.98L114.24 26L120.08 30.81L126.14 35.54L131.34 40.85L134.97 46.78L136.04 53.13L137.3 59.73L136.55 66.56L131.7 72.65L127.13 78.97L119.31 83.86L110.85 88.29L100.8 91.1L90.33 92.93L79.51 92.63L69.24 91.46L59.5 89.8L50.63 86.96L42.81 83.32L35.86 79.25L28.4 75.44L23.42 70.27L17.33 65.23L15.27 59.1L12.54 52.87L10.91 46.18L12.26 39.4L15.52 32.74L22.45 27.31L29.64 22.11L38.81 18.35L47.91 14.47L59.02 13.97L69.43 12.82L79.83 14.04L89.52 16.15L97.94 19.65L106.29 22.58L113.5 26.5L120.61 30.56L126.62 35.38L129.87 41.16L135.16 46.76L137.81 53.13\"/>"
+    },
+    {
+      "id": "decor-pens-cross-scribble",
+      "name": "Cross scribble",
+      "tags": "highlight cross out pembatalan",
+      "w": 164,
+      "h": 54,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.88 18.09L54.06 36.93L103.5 8.65L143.82 40.68\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.88 35.91L54.06 17.07L103.5 45.35L143.82 13.32\"/>"
+    },
+    {
+      "id": "decor-pens-offset-ripple",
+      "name": "Offset ripple",
+      "tags": "wave underline ombak",
+      "w": 160,
+      "h": 38,
+      "body": "<g transform=\"translate(0 -5)\"><g transform=\"translate(0 -7)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 24L8.75 28.31L12.5 31.04L16.25 31.23L20 28.86L23.75 24.91L27.5 20.94L31.25 18.53L35 18.64L38.75 21.27L42.5 25.45L46.25 29.6L50 32.16L53.75 32.15L57.5 29.57L61.25 25.39L65 21.2L68.75 18.55L72.5 18.42L76.25 20.82L80 24.77L83.75 28.71L87.5 31.07L91.25 30.88L95 28.15L98.75 23.84L102.5 19.53L106.25 16.8L110 16.63L113.75 19L117.5 22.97L121.25 26.95L125 29.38L128.75 29.29L132.5 26.68L136.25 22.52L140 18.39L143.75 15.85L147.5 15.88L151.25 18.48L155 22.67\"/></g><g transform=\"translate(0 7)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 24L8.75 28.31L12.5 31.04L16.25 31.23L20 28.86L23.75 24.91L27.5 20.94L31.25 18.53L35 18.64L38.75 21.27L42.5 25.45L46.25 29.6L50 32.16L53.75 32.15L57.5 29.57L61.25 25.39L65 21.2L68.75 18.55L72.5 18.42L76.25 20.82L80 24.77L83.75 28.71L87.5 31.07L91.25 30.88L95 28.15L98.75 23.84L102.5 19.53L106.25 16.8L110 16.63L113.75 19L117.5 22.97L121.25 26.95L125 29.38L128.75 29.29L132.5 26.68L136.25 22.52L140 18.39L143.75 15.85L147.5 15.88L151.25 18.48L155 22.67\"/></g></g>"
+    },
+    {
+      "id": "decor-pens-needle-underline",
+      "name": "Needle underline",
+      "tags": "emphasis bawah garis",
+      "w": 160,
+      "h": 15,
+      "body": "<g transform=\"translate(0 -7)\"><path fill=\"#322D42\" d=\"M3 20Q66 3 158 14Q135 8 3 20Z\"/></g>"
+    },
+    {
+      "id": "decor-pens-split-swash",
+      "name": "Split swash",
+      "tags": "paint brush strip sapuan cat",
+      "w": 160,
+      "h": 65,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M14.64 6Q80 5.6 145.19 6.53\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12.34 11.89Q80 12.71 149.46 10.98\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20.93 17.78Q80 15.09 143.24 17.17\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7.08 35.44Q80 34 142.6 35.97\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6.47 41.33Q80 39.41 142.32 42.11\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20.34 47.22Q80 45.45 145.38 46.73\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19.12 53.11Q80 54.59 143.65 53.73\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9.92 59Q80 56.38 143.97 59.07\"/>"
+    },
+    {
+      "id": "decor-pens-apple-loop",
+      "name": "Apple loop",
+      "tags": "highlight circle bulat bujur",
+      "w": 110,
+      "h": 86,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M100.78 43L100.72 48.28L100 53.69L96.46 58.53L92.72 63.32L87.03 67.08L80.14 69.63L73.25 71.79L66.03 73.14L58.63 73.28L51.39 73.12L44.17 72.6L36.51 72.17L29.41 70.11L23.04 67.02L17.28 63.32L13.67 58.48L10.47 53.58L8.84 48.33L9.75 43L10.57 37.87L12.94 33.01L15.78 28.31L19.62 23.94L24.79 20.29L30.22 16.75L36.29 13.49L43.44 11.42L51.01 9.69L58.98 9.73L66.46 11.69L73.59 13.68L80.08 16.43L85.76 19.88L90.09 24.1L94.66 28.15L96.54 33.13L99.9 37.81L101.43 43L101.71 48.39L99.59 53.59L96.78 58.65L92.82 63.37L86.87 66.96L80.27 69.77L73.57 72.3L65.87 72.71\"/>"
+    },
+    {
+      "id": "decor-pens-diagonal-scribble",
+      "name": "Diagonal scribble",
+      "tags": "highlight cross out pembatalan",
+      "w": 164,
+      "h": 60,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8.34 7.9L28.91 43.46L57.69 16.67L72.61 41.38L102.34 10.67L115.08 44.13L151.12 9.02\"/>"
+    },
+    {
+      "id": "decor-pens-ocean-ripple",
+      "name": "Ocean ripple",
+      "tags": "wave underline ombak",
+      "w": 160,
+      "h": 38,
+      "body": "<g transform=\"translate(0 -5)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 24L8 30.66L11 34.85L14 35.03L17 31.21L20 24.91L23 18.59L26 14.72L29 14.83L32 18.92L35 25.45L38 31.95L41 35.96L44 35.95L47 31.92L50 25.39L53 18.84L56 14.74L59 14.62L62 18.47L65 24.77L68 31.07L71 34.88L74 34.69L77 30.5L80 23.84L83 17.18L86 13L89 12.82L92 16.65L95 22.97L98 29.3L101 33.18L104 33.09L107 29.03L110 22.52L113 16.04L116 12.05L119 12.08L122 16.13L125 22.67L128 29.24L131 33.36L134 33.5L137 29.66L140 23.37L143 17.09L146 13.28L149 13.47L152 17.66L155 24.32\"/></g>"
+    },
+    {
+      "id": "decor-pens-swoosh-underline",
+      "name": "Swoosh underline",
+      "tags": "emphasis bawah garis",
+      "w": 160,
+      "h": 46,
+      "body": "<path fill=\"#322D42\" d=\"M4 30Q96 -10 156 20L151 27Q105 6 4 30Z\"/>"
+    },
+    {
+      "id": "decor-pens-dry-swash",
+      "name": "Dry swash",
+      "tags": "paint brush strip sapuan cat",
+      "w": 160,
+      "h": 36,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6.67 6Q80 6 144.14 6.13\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7.47 7.85Q80 12.16 150.67 8.73\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12.12 9.69Q80 17.27 147.71 10.03\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20.01 11.54Q80 20.52 147.59 12.44\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.69 13.38Q80 21.57 140.43 13.8\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7.86 15.23Q80 20.62 140.85 14.45\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7.35 17.08Q80 18.35 144.49 18.03\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6.32 18.92Q80 15.77 140.54 19.39\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.67 20.77Q80 13.96 146.9 20.52\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.24 22.62Q80 13.82 145.44 22.13\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7.45 24.46Q80 15.83 146.93 23.58\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.77 26.31Q80 19.96 148.75 25.87\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12.45 28.15Q80 25.64 143.07 28.82\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M18.39 30Q80 31.94 148.22 30.63\"/>"
+    },
+    {
+      "id": "decor-pens-peanut-loop",
+      "name": "Peanut loop",
+      "tags": "highlight circle bulat bujur",
+      "w": 160,
+      "h": 68,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M56.54 56.29L45.17 55.74L34.38 54.06L26.21 50.97L17.09 47.94L13.17 43.67L12.51 39.19L12.2 34.93L15.41 30.85L19.96 27.15L24.9 23.74L29.75 20.36L35.91 17.25L42.05 13.79L50.63 11.11L60.08 8.37L71.49 7.23L83.31 7.13L95.06 7.63L105.71 9.57L114.02 12.76L121.8 15.62L127.63 18.98L133.72 22.09L137.5 25.68L142.09 29.22L146.49 33.09L147.91 37.31L147.1 41.65L145.28 46.16L137.98 49.74L129.1 52.65L118.8 54.66L108.64 56.32L97.93 57.08L87.49 57.57L77.18 56.94L66.9 56.94L55.98 56.82L45.46 55.56L35.25 53.68\"/>"
+    },
+    {
+      "id": "decor-pens-graphite-scribble",
+      "name": "Graphite scribble",
+      "tags": "highlight cross out pembatalan",
+      "w": 164,
+      "h": 42,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M11.1 11.13L15.24 31.36L33.2 15.66L31.07 34.06L50.93 12.77L41.6 33.36L69.34 13.82L67.71 35.94L84.9 11.81L80.44 32.4L100.66 9.23L102.7 30.52L117.22 7.67L119.05 28.61L131.66 6.56L137.95 32.38L149.82 7.71\"/>"
+    },
+    {
+      "id": "decor-pens-tight-ripple",
+      "name": "Tight ripple",
+      "tags": "wave underline ombak",
+      "w": 160,
+      "h": 38,
+      "body": "<g transform=\"translate(0 -5)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 24L6.67 28.9L8.33 31.99L10 32.18L11.67 29.45L13.33 24.91L15 20.35L16.67 17.58L18.33 17.69L20 20.68L21.67 25.45L23.33 30.19L25 33.11L26.67 33.1L28.33 30.16L30 25.39L31.67 20.61L33.33 17.6L35 17.47L36.67 20.23L38.33 24.77L40 29.3L41.67 32.03L43.33 31.83L45 28.73L46.67 23.84L48.33 18.94L50 15.85L51.67 15.67L53.33 18.42L55 22.97L56.67 27.54L58.33 30.33L60 30.24L61.67 27.27L63.33 22.52L65 17.8L66.67 14.9L68.33 14.93L70 17.89L71.67 22.67L73.33 27.48L75 30.51L76.67 30.65L78.33 27.9L80 23.37L81.67 18.85L83.33 16.13L85 16.33L86.67 19.43L88.33 24.32L90 29.21L91.67 32.3L93.33 32.46L95 29.71L96.67 25.14L98.33 20.56L100 17.75L101.67 17.82L103.33 20.77L105 25.5L106.67 30.2L108.33 33.08L110 33.02L111.67 30.04L113.33 25.24L115 20.42L116.67 17.37L118.33 17.22L120 19.96L121.67 24.48L123.33 28.99L125 31.71L126.67 31.51L128.33 28.41L130 23.52L131.67 18.64L133.33 15.56L135 15.41L136.67 18.18L138.33 22.76L140 27.36L141.67 30.19L143.33 30.14L145 27.21L146.67 22.5L148.33 17.82L150 14.97L151.67 15.04L153.33 18.04L155 22.86\"/></g>"
+    }
+  ]
+}

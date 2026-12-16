@@ -8,11 +8,14 @@ const connectAI = (() => {
   const online =
     location.protocol === 'https:' ||
     (['127.0.0.1', 'localhost'].includes(location.hostname) && location.protocol === 'http:');
-  const names = { codex: 'Codex', claude: 'Claude', code: 'Claude Code' };
+  const names = { codex: 'Codex', claude: 'Claude', code: 'Claude Code', mcp: 'Other MCP' };
   const btn = $('connectAI');
   const showing = () => $('modal').open && $('aiPanel');
   const valid = (s) => s === session && s.socket.readyState === 1 && Date.now() < s.expiresAt;
   const url = location.origin + '/mcp';
+  const localServer = ['127.0.0.1', 'localhost'].includes(location.hostname);
+  const serverName = localServer ? 'lukis-studio' : 'lukis-web';
+  const codexSetup = 'codex mcp add ' + serverName + ' --url ' + url;
   const promptText = (s) =>
     'Use Lukis Web to read ' +
     s.cap.snapshot.design +
@@ -41,6 +44,7 @@ const connectAI = (() => {
   function clear(s, message) {
     if (s !== session) return;
     session = null;
+    s.stopDraft?.();
     clearTimeout(s.timeout);
     s.cancel?.();
     s.socket.close();
@@ -99,7 +103,8 @@ const connectAI = (() => {
       menu('Open the hosted editor to pair with an assistant.');
       return;
     }
-    const s = { cap, scope, client, socket, revision: uuid(), status: 'shared' };
+    const s = { cap, scope, client, socket, revision: uuid(), status: 'shared',
+      shareBrand: !!$('aiShareKit')?.checked, catalogue: scope==='product' && !!$('aiCatalogue')?.checked };
     session = s;
     deadline(s, Date.now() + 16000);
     badge();
@@ -118,7 +123,7 @@ const connectAI = (() => {
         if (req.type === 'pair') s.pair = req.pair;
         else {
           s.authorized = true;
-          s.cursor = agentPresence(s.client === 'codex' ? 'codex' : 'claude', () => s.pending ? review(s) : menu());
+          s.cursor = agentPresence(s.client === 'mcp' ? 'mcp' : s.client === 'codex' ? 'codex' : 'claude', () => s.pending ? review(s) : menu());
           // An OAuth approval can land while setup still covers the canvas.
           if ($('modal').open) $('modal').addEventListener('close',s.cursor.welcome,{once:true});
           else s.cursor.welcome();
@@ -166,12 +171,33 @@ const connectAI = (() => {
         redraw();
       }
       s.cursor.point(s.cap.snapshot);
-      return { data: { ...s.cap.snapshot, revision: s.revision } };
+      return { data: { ...s.cap.snapshot, revision: s.revision, brand_kit: s.shareBrand, catalogue: s.catalogue } };
     }
     if (!s.read) throw Error('Read the shared design with lukis_get_selection first.');
     if (s.pending) throw Error('Wait until the designer applies or discards the pending changes.');
     if (s.busy) throw Error('Wait for the active preview to finish.');
+    if (name !== 'lukis_preview' && name !== 'lukis_propose') {
+      s.busy = true;
+      const cap = s.cap, prior = s.preview;
+      const drawing = !['lukis_search_assets', 'lukis_get_brand_kit'].includes(name);
+      try {
+        if (drawing) {
+          s.stopDraft?.();
+          s.cursor.working(cap.snapshot, 90000, name === 'lukis_critique_design' ? 'Checking' : 'Designing');
+        }
+        const result = await studioTool(s, name, args, names[s.client]);
+        current(s);
+        if (s.cap !== cap) throw Error('The shared version changed. Read the design again.');
+        if (prior !== s.preview && s.preview?.plan?.items?.length)
+          s.stopDraft = studioLivePreview(s.preview.plan, names[s.client]);
+        return result;
+      } finally {
+        if (drawing) s.cursor.idle();
+        s.busy = false;
+      }
+    }
     if (name === 'lukis_preview') {
+      s.stopDraft?.();
       if (args.revision !== s.revision) throw Error('Stale revision. Read the design again.');
       s.busy = true;
       s.preview = null;
@@ -217,6 +243,7 @@ const connectAI = (() => {
   function review(s) {
     try {
       current(s);
+      s.stopDraft?.();
       s.cancel = s.pending.plan.review(
         () => {
           s.cancel = null;
@@ -243,6 +270,7 @@ const connectAI = (() => {
   function renew(s) {
     if (!valid(s)) return;
     try {
+      s.stopDraft?.();
       const cap = aiCapture(s.scope);
       if (cap.snapshot.design !== s.cap.snapshot.design)
         throw Error('Return to the shared design or disconnect to share another.');
@@ -359,14 +387,17 @@ const connectAI = (() => {
             ? 'Allow changes to colours, positions and unlinked text on this page.'
             : 'A price change affects all six versions. Text edits affect three sizes in one language.') +
           '</p></section>' +
-          '<section><b>Choose an assistant</b><div class="aiChoices">' +
+          '<div class="studioGrants">' +
+          '<label><input type="checkbox" id="aiShareKit">Share Brand Kit styles, names and text variables</label>' +
+          (scope === 'product' ? '<label><input type="checkbox" id="aiCatalogue">Allow local drafts for all '+doc.products.length+' products</label>' : '') +
+          '</div><section><b>Choose an assistant</b><div class="aiChoices aiClientChoices">' +
           Object.keys(names)
             .map((k) => option('ai-' + k, k, client, names[k]))
             .join('') +
           '</div></section>' +
           '<p>' +
           names[client] +
-          ' can read layer details, text and rendered previews for 30 minutes. Original files stay in this tab. You review each proposal before it changes the canvas.</p>' +
+          ' can see the active design and request new drafts for 30 minutes. Catalogue drafts stay local. Review every change before applying.</p>' +
           '<button class="primary aiWide" id="aiStart">' +
           icon('link') +
           'Get pairing code</button>',
@@ -402,6 +433,7 @@ const connectAI = (() => {
       esc(s.cap.snapshot.design) +
       ' · ' +
       (s.scope === 'page' ? '1 page' : '6 versions') +
+      (s.shareBrand ? ' · Brand Kit' : '') + (s.catalogue ? ' · Catalogue drafts' : '') +
       '</span></div>';
     const footer =
       '<div class="aiBottom"><span>Keep this tab open</span><button class="border" id="aiDisconnect">' +
@@ -409,11 +441,11 @@ const connectAI = (() => {
       '</button></div>';
     if (!s.authorized) {
       const web = s.client === 'claude',
-        cli = s.client === 'code' ? 'claude' : 'codex';
+        cli = s.client === 'code' ? 'claude' : 'codex', generic = s.client === 'mcp';
       const setup =
         web || cli === 'codex'
           ? url
-          : 'claude mcp add --transport http lukis-web ' + url + '\nclaude mcp login lukis-web';
+          : 'claude mcp add --transport http ' + serverName + ' ' + url + '\nclaude mcp login ' + serverName;
       open(
         title +
           (!s.pair
@@ -421,18 +453,20 @@ const connectAI = (() => {
             : '<section><b>1. Add Lukis to ' +
               names[s.client] +
               '</b>' +
-              (web
-                ? '<p>Open <a target="_blank" rel="noopener noreferrer" href="https://claude.ai/customize/connectors">Claude connectors ↗</a> and add a custom connector. Choose OAuth and Automatic registration (DCR).</p>'
+              (web && localServer
+                ? '<p>Claude web cannot reach this private address. Cancel pairing and select Claude Code on this computer, or use an HTTPS deployment for Claude web.</p>'
+                : web ? '<p>Open <a target="_blank" rel="noopener noreferrer" href="https://claude.ai/customize/connectors">Claude connectors ↗</a> and add a custom connector. Choose OAuth and Automatic registration (DCR).</p>'
+                : generic ? '<p>Add this Streamable HTTP endpoint in an MCP client with OAuth and a local callback. Connect, then approve the pairing in Lukis.</p>'
                 : cli === 'codex'
                   ? '<p>In the desktop app, open Settings → MCP servers → Add server. Select Streamable HTTP, add this URL, then choose Authenticate.</p>'
                   : '<p>Run this in Terminal. Already added Lukis? Run <code>' +
                     cli +
-                    ' mcp login lukis-web</code> to pair again.</p>') +
+                    ' mcp login ' + serverName + '</code> to pair again.</p>') +
               block('aiSetup', setup, web || cli === 'codex' ? 'Copy URL' : 'Copy') +
-              (!web && cli === 'codex'
+              (!web && !generic && cli === 'codex'
                 ? '<details><summary>Use Codex CLI</summary>' +
-                  block('aiTerminal', 'codex mcp add lukis-web --url ' + url, 'Copy') +
-                  '<p>To pair again, run <code>codex mcp login lukis-web</code>.</p></details>'
+                  block('aiTerminal', codexSetup, 'Copy') +
+                  '<p>To pair again, run <code>codex mcp login ' + serverName + '</code>.</p></details>'
                 : '') +
               '</section>' +
               '<section><b>2. Authorize on Lukis</b><div class="aiCopy aiCode"><code id="aiPair">' +
@@ -443,7 +477,7 @@ const connectAI = (() => {
       );
       if (s.pair) {
         copy('aiSetup', setup, web || cli === 'codex' ? 'Copy URL' : 'Copy');
-        if ($('aiTerminal')) copy('aiTerminal', 'codex mcp add lukis-web --url ' + url, 'Copy');
+        if ($('aiTerminal')) copy('aiTerminal', codexSetup, 'Copy');
         copy('aiCopyPair', s.pair, 'Copy code');
       }
     } else {
@@ -463,20 +497,23 @@ const connectAI = (() => {
           (stale
             ? '<p>The canvas has changed. New requests are paused. Share the updated version to keep working on this page.</p><button class="primary aiWide" id="aiRenew">Share current version</button>'
             : s.pending
-              ? '<p>Your assistant proposed changes to ' +
-                s.pending.plan.changed.length +
-                (s.pending.plan.changed.length === 1 ? ' design.' : ' designs.') +
-                ' Compare both versions before applying.</p><button id="aiReview" class="primary aiWide">Review changes</button>'
+              ? '<p>' + (s.pending.plan.exportOnly ? 'Review the requested local download.' :
+                s.pending.plan.mode === 'create' ? 'Choose from '+s.pending.plan.items.length+' editable options.' :
+                s.pending.plan.mode === 'campaign' ? esc(s.pending.plan.summary) :
+                'Review proposed changes to '+s.pending.plan.changed.length+' design(s).') +
+                '</p><button id="aiReview" class="primary aiWide">Review changes</button>'
               : '<section><b>Try this in ' +
                 names[s.client] +
                 '</b>' +
                 block('aiPrompt', prompt, 'Copy prompt') +
+                block('aiCreatePrompt','Use Lukis to make three poster directions for Kopi Pagi, RM 6.90. Add the call to action “Order now”. Inspect the images, check legibility and propose the designs for my review.', 'Copy brief') +
                 '</section><p>Ask for a proposal and check it here before applying.</p>') +
           footer,
       );
       if ($('aiRenew')) $('aiRenew').onclick = () => renew(s);
       if ($('aiReview')) $('aiReview').onclick = () => review(s);
       if ($('aiPrompt')) copy('aiPrompt', prompt, 'Copy prompt');
+      if ($('aiCreatePrompt')) copy('aiCreatePrompt',$('aiCreatePromptText').textContent,'Copy brief');
     }
     $('aiDisconnect').onclick = () => clear(s, 'Sharing stopped.');
   }

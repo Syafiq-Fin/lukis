@@ -43,7 +43,9 @@ function typeUI(l) {
     ]),
   ];
   return (
+    '<div class="fontChoice">' +
     opts('font', 'Typeface', typefaces, l.font) +
+    '<button id="browseFonts" type="button" aria-label="Preview fonts" title="Preview fonts" class="border">Aa</button></div>' +
     '<div class="grid">' +
     opts('weight', 'Weight', choices, String(l.weight || 0)) +
     numeric('px', 'Max size (px)', Math.round(l.px)) +
@@ -73,18 +75,8 @@ function typeUI(l) {
   );
 }
 function wireType(l) {
-  on('font', (v) =>
-    changeLayer((a) => {
-      a.font = v;
-      if (['poster', 'condensed'].includes(v)) a.weight = a.weight >= 600 ? 700 : 400;
-      else if (a.weight)
-        a.weight = clamp(
-          a.weight,
-          v === 'serif' ? 400 : 100,
-          v === 'mono' ? 800 : v === 'serif' ? 900 : 1000,
-        );
-    }),
-  );
+  on('font', (v) => changeLayer((a) => setTypeface(a, v)));
+  act('browseFonts', fontDialog);
   on('weight', (v) => changeLayer((a) => (a.weight = Number(v))));
   for (const [k, lo, hi] of [
     ['px', 12, 1600],
@@ -142,6 +134,7 @@ function extraUI(l) {
   if (l.kind === 'image') {
     out +=
       button('editPhoto', 'Edit image', 'crop', 'primary') +
+      button('cutPhoto', l.adjustments?.cutout ? 'Edit cutout' : 'Remove background', 'photo') +
       '<div class="grid">' +
       button('changePhoto', 'Replace', 'upload') +
       button('coverPage', 'Cover page', 'fit') +
@@ -175,7 +168,8 @@ function wireExtra(l) {
   }
   if (l.kind === 'vector') wireVector(l);
   if (l.kind === 'image') {
-    act('editPhoto', openPhotoTools);
+    act('editPhoto', () => openPhotoTools());
+    act('cutPhoto', () => openPhotoTools(true));
     act('coverPage', () =>
       changeLayer((a, s) => {
         const scale = Math.max(1080 / a.w, SIZES[size] / a.h);
@@ -193,13 +187,16 @@ function wireExtra(l) {
 }
 fileRead('replaceImage', (file) => importArtwork([file], undefined, layer()));
 function multiPanel() {
-  const count = design().layers.filter((a) => selection.has(a.id) && !a.hidden).length;
+  const layers = design().layers;
+  const grouping = layerGroupAction(layers);
+  const count = layers.filter((a) => selection.has(a.id) && !a.hidden).length;
   $('panel').innerHTML =
     '<div class="group"><div class="row"><h3>' +
     selection.size +
     ' layers</h3>' +
     button('done', 'Done', '', '') +
     '</div>' +
+    (grouping ? button('groupLayers', grouping, 'layerFolder') : '') +
     (count
       ? button(
           'exportArtwork',
@@ -219,6 +216,7 @@ function multiPanel() {
     '<p class="sub">Shift-click objects to add or remove them. Drag any selected object to move them together.</p></div>';
   wireAlign();
   act('done', () => pick());
+  if (grouping) act('groupLayers', grouping === 'Ungroup' ? ungroupLayers : groupLayers);
   if (count) act('exportArtwork', () => exportMenu('layers'));
   act('duplicate', () => {
     copyLayers();

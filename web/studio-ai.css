@@ -1,0 +1,99 @@
+#rail #launchStudio {
+  color: var(--action);
+}
+#rail #launchStudio .icon {
+  stroke-width: 1.8;
+}
+#rail #launchStudio:hover {
+  background: var(--soft);
+}
+#rail #launchStudio span {
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+#rail {
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+#rail > button {
+  flex-shrink: 0;
+}
+
+.studioGrants {
+  display: grid;
+  gap: 6px;
+}
+#aiPanel .studioGrants label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 32px;
+  font-size: 12px;
+}
+#aiPanel .studioGrants input {
+  appearance: auto;
+  accent-color: var(--action);
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+#aiPanel .aiClientChoices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#studioExport p {
+  margin-bottom: 16px;
+}
+#studioExport button {
+  margin-right: 6px;
+}
+.studioLive {
+  pointer-events: none;
+  position: absolute;
+  z-index: 4;
+  right: 14px;
+  top: 68px;
+  width: min(30%, 188px);
+  box-shadow: var(--elevated);
+  outline: 2px solid var(--action);
+}
+.studioLive.onBoard {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.studioLive svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.studioLive b {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  padding: 5px 10px;
+  background: var(--action);
+  color: var(--paper);
+  border-radius: 8px 8px 0 0;
+  font-size: 12px;
+}
+.studioLive i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 15px;
+  height: 20px;
+  background: var(--action);
+  clip-path: polygon(0 0, 100% 60%, 55% 64%, 30% 100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studioLive i {
+    transition: transform 0.14s ease-out;
+  }
+}
+@media (max-width: 980px) {
+  #aiPanel .studioGrants label {
+    min-height: 44px;
+  }
+}

@@ -1,0 +1,318 @@
+#modal:has(#bkTabs) {
+  width: min(646px, 94vw);
+}
+#modal:has(#bkTabs) #dialogBody {
+  grid-template-columns: minmax(0, 1fr);
+}
+#bkTabs,
+#bkActions,
+#bkConfirm,
+.bkChecks,
+.bkSummary,
+.bkSamples {
+  display: flex;
+  align-items: center;
+  gap: var(--s);
+}
+#bkTabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--xs);
+  background: var(--cool);
+  padding: var(--xs);
+  border-radius: var(--rr);
+}
+#bkTabs button {
+  color: var(--muted);
+}
+#bkTabs [aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+#bkPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  gap: var(--l);
+}
+#bkLibrary {
+  border-right: 1px solid var(--line);
+  padding-right: var(--l);
+}
+#bkNew {
+  width: 100%;
+  font-weight: 650;
+  min-height: 40px;
+}
+#bkList {
+  display: grid;
+  align-content: start;
+  gap: var(--xs);
+  margin-top: var(--s);
+  max-height: min(32dvh, 288px);
+  grid-template-columns: minmax(0, 1fr);
+  overflow: auto;
+}
+#bkList button {
+  min-width: 0;
+  justify-content: start;
+  padding: var(--s);
+  text-align: left;
+  min-height: 50px;
+}
+#bkList button:focus-visible {
+  outline-offset: -3px;
+}
+#bkList button span,
+#bkList button b,
+#bkList button small {
+  min-width: 0;
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#bkList button span {
+  flex: 1;
+}
+#bkList button small {
+  font-weight: 500;
+  font-size: var(--small);
+  color: var(--muted);
+  margin-top: 2px;
+}
+#bkList button i {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r);
+  box-shadow: inset 0 0 0 1px #152e451f;
+}
+#bkList button[aria-pressed='true'] {
+  color: var(--action);
+  background: var(--soft);
+}
+#bkForm {
+  display: grid;
+  gap: var(--m);
+  grid-template-columns: minmax(0, 1fr);
+}
+#bkPanel p {
+  color: var(--muted);
+  line-height: 1.45;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#bkLibrary p {
+  margin: var(--s) var(--xs);
+}
+#bkPreview {
+  margin-bottom: var(--m);
+  height: clamp(160px, 26dvh, 240px);
+  background:
+    radial-gradient(var(--dot) 1px, transparent 1px) center / 13px 13px,
+    var(--board);
+  padding: var(--m);
+  border-radius: var(--rr);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#bkPreview img {
+  height: 100%;
+  max-width: 100%;
+  box-shadow: var(--float);
+}
+#bkPreview span {
+  font-size: var(--small);
+  color: var(--muted);
+  text-align: center;
+}
+#bkForm label,
+#bkForm input,
+#bkForm select,
+#bkForm textarea {
+  min-width: 0;
+}
+#bkForm input:not([type='checkbox']),
+#bkForm select,
+#bkForm textarea {
+  width: 100%;
+  min-height: 38px;
+}
+#bkForm textarea {
+  resize: vertical;
+}
+#bkForm .colour input {
+  font-weight: 650;
+  background: transparent;
+  border: none;
+  letter-spacing: 0.03em;
+}
+#bkForm .colourChip {
+  min-width: 36px;
+  width: 36px;
+  min-height: 36px;
+}
+.bkSamples {
+  gap: 0;
+  margin-top: calc(-1 * var(--s));
+}
+.bkSamples button {
+  min-width: 0;
+  padding: var(--xs);
+  flex: 1;
+  max-width: 44px;
+}
+.bkSamples button::before {
+  content: '';
+  display: block;
+  height: 24px;
+  width: 100%;
+  border-radius: 5px;
+  background: var(--sample);
+  box-shadow: inset 0 0 0 1px #1624451f;
+}
+.bkPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s);
+}
+.bkChecks label {
+  flex: 1;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: var(--s);
+}
+.bkChecks input {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--action);
+}
+.bkSummary {
+  border-top: 1px solid var(--line);
+  padding-top: var(--m);
+  font-size: var(--small);
+}
+.bkSummary div {
+  flex: 1;
+  min-width: 0;
+}
+.bkSummary b {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bkSummary svg {
+  color: var(--action);
+  flex: none;
+}
+#bkActions {
+  justify-content: flex-end;
+}
+#bkActions button,
+#bkConfirm button,
+#bkChoose {
+  min-height: 40px;
+}
+#bkRemove {
+  color: var(--bad);
+  margin-right: auto;
+}
+#bkConfirm {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+#bkPanel #bkError {
+  color: var(--bad);
+}
+@media (max-width: 620px) {
+  #modal:has(#bkTabs) {
+    padding: var(--l);
+  }
+  #bkPanel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--m);
+  }
+  #bkLibrary {
+    padding: 0;
+    border: none;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s);
+  }
+  #bkList:empty {
+    display: none;
+  }
+  #bkLibrary p {
+    grid-column: 1 / -1;
+  }
+  #bkLibrary p {
+    margin: 0;
+  }
+  #bkList {
+    display: flex;
+    margin: 0;
+    max-height: unset;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+  #bkList button {
+    flex: none;
+    max-width: 160px;
+    scroll-snap-align: start;
+  }
+  #bkNew {
+    width: auto;
+    flex: none;
+    padding-inline: var(--s);
+  }
+  #bkTabs button {
+    padding-inline: var(--xs);
+  }
+  #bkPanel button,
+  #bkTabs button,
+  #bkForm input:not([type='checkbox']),
+  #bkForm select,
+  .bkChecks label {
+    min-height: 44px;
+  }
+  #bkForm {
+    gap: var(--s);
+  }
+  #bkPreview {
+    grid-area: 2/1/3/-1;
+    margin: 0;
+    height: clamp(72px, 11dvh, 130px);
+    padding: var(--s);
+  }
+  #bkForm .colourChip {
+    width: 44px;
+  }
+  #bkActions button,
+  #bkConfirm button {
+    padding-inline: var(--s);
+  }
+  .bkSamples {
+    margin-top: 0;
+  }
+}
+@media (max-width: 390px) {
+  #bkTabs button {
+    font-size: var(--small);
+  }
+  #bkNew {
+    font-size: var(--small);
+    max-width: 118px;
+    white-space: normal;
+  }
+  #bkActions .icon:not(#bkRemove .icon) {
+    display: none;
+  }
+}

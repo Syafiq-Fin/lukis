@@ -27,22 +27,30 @@ for index,photo in enumerate(photos):
 wasm=(root/'target/wasm32-unknown-unknown/release/lukis.wasm').read_bytes()
 if not args.uncompressed_wasm:
  wasm=gzip.compress(wasm,compresslevel=9,mtime=0)
-notices=[*sorted((root/'fonts').glob('*-OFL.txt')),root/'assets/Phosphor-LICENSE.txt',root/'assets/photos/CREDITS.md']
-assets=dict(ICON_NAMES=json.loads(read('assets/icon-names.json')), PHOTOS=photos,
+from tools.catalogue import catalogue
+notices=[*sorted((root/'fonts').glob('*-OFL.txt')),root/'assets/MagicTouch-LICENSE.txt',root/'assets/Phosphor-LICENSE.txt',root/'assets/Fluent-LICENSE.txt',root/'assets/Tabler-LICENSE.txt',root/'assets/photos/CREDITS.md']
+elements={file.stem:json.loads(file.read_text(encoding='utf-8'))
+          for file in sorted((root/'assets/elements').glob('*.json'))}
+art_notices={key:read(filename) for key,filename in {
+ 'lukis':'LICENSE','phosphor':'assets/Phosphor-LICENSE.txt','tabler':'assets/Tabler-LICENSE.txt',
+ 'fluent':'assets/Fluent-LICENSE.txt'}.items()}
+assets=dict(ART_NOTICES=art_notices, ELEMENTS=elements, ICON_NAMES=json.loads(read('assets/icon-names.json')), PHOTOS=photos,
  NOTICES='\n\n'.join(p.name+'\n'+p.read_text() for p in notices))
-css='\n'.join(read('web/'+name+'.css') for name in ['editor','studio','photo-tools','layers','inline','shell','review','uploads','exports','production','versions','inspect','studio-tools','connect','invite','hello','activity','themes','palettes','dither','picker'])
+css='\n'.join(read('web/'+name+'.css') for name in ['editor','studio','photo-tools','cutout','layers','layer-hover','inline','shell','review','uploads','exports','production','versions','inspect','studio-tools','connect','invite','hello','activity','themes','palettes','dither','picker','catalogue','precision','components','brand-kit','resize','gallery','studio-ai','panels','dropdowns'])
 script='"use strict";\n'+''.join('const '+key+'='+js(obj)+';\n' for key,obj in assets.items())
-script+='\n'.join(read('web/'+name+'.js') for name in ['assets-runtime','restaurant','prints','templates','editor','fast-edit','space','gesture','library','photo-tools','controls','layers','inline','shell','commands','review','launch','vector','uploads','export-render','export-worker','exports','versions','autosave','inspect','studio-tools','recovery','pack','simulate','production','ai-design','ai-create','invite-prompt','hello','activity','presence','invite','connect','palettes','dither','picker'])
+script+='\n'.join(read('web/'+name+'.js') for name in ['assets-runtime','brand-art','restaurant','prints','templates','editor','fast-edit','space','gesture','library','dropdowns','elements','catalogue','community','cutout','photo-tools','controls','layer-groups','layers','layer-hover','inline','shell','commands','review','launch','vector','uploads','export-render','export-worker','exports','versions','autosave','inspect','studio-tools','recovery','pack','simulate','production','ai-design','ai-create','invite-prompt','hello','activity','presence','invite','connect','palettes','dither','picker','precision','components','brand-kit','resize','directions','ai-proof','studio-ai','studio-tools-api','gallery'])
 script+='\n'+read('web/start.js')
 for token,value in [
  ('THEMES',read('web/themes.js')),
  ('CSS',css.replace('__FONT__',encode('fonts/DMSans.ttf')).replace('__HELLO_FONT__',encode('fonts/LilitaOne.ttf'))),
  ('WAIT_CSS',read('web/wait.css')),
  ('WASM',base64.b64encode(wasm).decode('ascii')),
- ('PHOTO_DATA','\n'.join(originals)),
+ ('PHOTO_DATA','\n'.join(originals)+'\n__PACK_BLOCKS__'),
  ('SAMPLE',json.dumps((root/'fixtures/products.csv').read_text()).replace('<','\\u003c')),
  ('SCRIPT',script)]:
  page=page.replace('__'+token+'__',value)
 (root/'dist').mkdir(exist_ok=True)
+(root/'dist/Lukis-Starter.html').write_text(page.replace('__PACK_BLOCKS__',''),encoding='utf-8')
+page=page.replace('__PACK_BLOCKS__',catalogue(args.uncompressed_wasm))
 (root/'dist/Lukis.html').write_text(page,encoding='utf-8')
 print('dist/Lukis.html',len(page),'characters')

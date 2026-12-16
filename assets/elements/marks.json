@@ -1,0 +1,130 @@
+[
+  {
+    "id": "block-arrow",
+    "name": "Block arrow",
+    "tags": "right kanan arah next seterusnya bold",
+    "w": 120,
+    "h": 84,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M1 25H67V1L119 42L67 83V59H1Z\"/>"
+  },
+  {
+    "id": "diagonal-arrow",
+    "name": "Diagonal arrow",
+    "tags": "up right atas kanan naik growth northeast",
+    "w": 100,
+    "h": 100,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M11 1H99V89H76V40L17 99L1 83L60 24H11Z\"/>"
+  },
+  {
+    "id": "double-arrow",
+    "name": "Double arrow",
+    "tags": "left right kiri kanan width both panjang",
+    "w": 130,
+    "h": 64,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M1 32L37 1V21H93V1L129 32L93 63V43H37V63Z\"/>"
+  },
+  {
+    "id": "chevrons",
+    "name": "Chevrons",
+    "tags": "fast forward next kanan laju",
+    "w": 109,
+    "h": 84,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M1 1H29L61 42L29 83H1L33 42ZM48 1H76L108 42L76 83H48L80 42Z\"/>"
+  },
+  {
+    "id": "curved-arrow",
+    "name": "Curved arrow",
+    "tags": "right belok turn curve kanan",
+    "w": 120,
+    "h": 98,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M1 97Q2 24 68 22V1L119 37L68 73V51Q21 48 1 97Z\"/>"
+  },
+  {
+    "id": "loop-arrow",
+    "name": "Loop arrow",
+    "tags": "hand drawn curl swoop circle pusing gelung kanan",
+    "w": 142,
+    "h": 86,
+    "body": "<path stroke=\"#322D42\" fill=\"none\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 78C90 91 90 8 57 15S37 95 134 13M101 9Q110 8 137 6L132 38\"/>"
+  },
+  {
+    "id": "sketch-arrow",
+    "name": "Sketch arrow",
+    "tags": "doodle drawn tulisan tangan right kanan",
+    "w": 138,
+    "h": 60,
+    "body": "<path stroke=\"#322D42\" fill=\"none\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 42Q75 32 129 26M103 5L133 26L104 54M10 53L75 41\"/>"
+  },
+  {
+    "id": "arch-arrow",
+    "name": "Arch arrow",
+    "tags": "over curve curved left kiri lengkung",
+    "w": 135,
+    "h": 75,
+    "body": "<path stroke=\"#322D42\" fill=\"none\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M130 70C109 -16 31 -16 10 63M4 30L8 68L44 54\"/>"
+  },
+  {
+    "id": "double-underline",
+    "name": "Double underline",
+    "tags": "emphasis brush highlight garis bawah penanda",
+    "w": 162,
+    "h": 42,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M1 18Q43 -3 160 3C105 5 42 18 5 28ZM36 33Q77 12 148 14Q68 28 43 41Z\"/>"
+  },
+  {
+    "id": "scribble",
+    "name": "Scribble",
+    "tags": "scribble highlight brush conteng pen marker",
+    "w": 155,
+    "h": 65,
+    "body": "<path stroke=\"#322D42\" fill=\"none\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 36L82 6L24 46L125 10L52 57L142 29L103 59L149 53\"/>"
+  },
+  {
+    "id": "hand-drawn-oval",
+    "name": "Hand drawn oval",
+    "tags": "circle highlight bulat bujur conteng",
+    "w": 150,
+    "h": 82,
+    "body": "<path stroke=\"#322D42\" fill=\"none\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M105 13C32 1 -20 46 16 67S152 70 145 33C139 3 83 -2 52 13\"/>"
+  },
+  {
+    "id": "wavy-underline",
+    "name": "Wavy underline",
+    "tags": "zigzag squiggle underline garisan bawah ombak",
+    "w": 154,
+    "h": 44,
+    "body": "<path stroke=\"#322D42\" fill=\"none\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 22Q17 -9 29 22T53 22T77 22T101 22T125 22T149 22\"/>"
+  },
+  {
+    "id": "tick",
+    "name": "Tick",
+    "tags": "correct check mark betul tanda semak",
+    "w": 100,
+    "h": 86,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M1 44L13 34L39 54Q66 20 97 1L99 6Q66 44 43 85Z\"/>"
+  },
+  {
+    "id": "rays",
+    "name": "Rays",
+    "tags": "accent strokes lines perhatian sinar cahaya",
+    "w": 100,
+    "h": 84,
+    "body": "<path stroke=\"#322D42\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 38L16 5M35 51L72 11M51 78L94 65\"/>"
+  },
+  {
+    "id": "twinkles",
+    "name": "Twinkles",
+    "tags": "sparkles magic stars bintang kilau cahaya",
+    "w": 100,
+    "h": 100,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M37 19Q41 55 73 59Q41 63 37 99Q33 63 1 59Q33 55 37 19ZM79 1Q81 20 99 22Q81 24 79 43Q77 24 59 22Q77 20 79 1ZM83 65Q84 78 96 79Q84 80 83 93Q82 80 70 79Q82 78 83 65Z\"/>"
+  },
+  {
+    "id": "flourish",
+    "name": "Flourish",
+    "tags": "divider line vintage pemisah garis hiasan",
+    "w": 160,
+    "h": 52,
+    "body": "<path stroke=\"#322D42\" fill=\"none\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 26H41C68 26 63 4 51 9C38 14 54 50 80 26C106 2 122 38 109 43C97 48 92 26 119 26H157\"/>"
+  }
+]

@@ -1,0 +1,210 @@
+dialog:has(.cpBody) {
+  width: min(450px, 94vw);
+}
+.cpBody,
+.cpIntro,
+#cpLibrary {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--m);
+}
+.cpIntro {
+  padding: var(--m);
+  background: var(--cool);
+  border-radius: var(--rr);
+}
+.cpIntro h3 {
+  overflow-wrap: anywhere;
+}
+.cpIntro h3 span,
+.cpJump span {
+  color: var(--muted);
+  font-weight: 500;
+}
+.cpCreate,
+.cpCard {
+  display: grid;
+  gap: var(--s);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+.cpCreate input,
+.cpBody label,
+.cpBody input {
+  min-width: 0;
+}
+.cpBody input {
+  width: 100%;
+}
+.cpBody .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cpBody p {
+  font-size: var(--small);
+}
+.cpActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--s);
+  flex-wrap: wrap;
+}
+.cpBody button,
+.cpBody input:not([type='radio']),
+.cpOptions span {
+  min-height: 38px;
+}
+.cpCard {
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  align-items: center;
+}
+.cpThumb {
+  height: 48px;
+  border: 1px solid var(--line);
+  padding: 4px;
+  border-radius: var(--r);
+  background: var(--cool);
+}
+.cpThumb img,
+#flowPreview img {
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
+.cpJump {
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 2px;
+  min-height: 48px;
+}
+.cpJump b,
+.cpJump span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cpJump span {
+  font-size: var(--small);
+}
+#cpSearch {
+  width: 50%;
+}
+.cpOptions {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.cpOptions legend {
+  color: var(--muted);
+  padding: 0 0 6px;
+  font-size: var(--small);
+  font-weight: 600;
+}
+.cpOptions > div {
+  display: flex;
+  gap: 4px;
+  background: var(--cool);
+  border-radius: var(--r);
+  padding: 3px;
+}
+.cpOptions label {
+  position: relative;
+  flex: 1;
+  cursor: pointer;
+}
+.cpOptions input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  height: 100%;
+  cursor: pointer;
+}
+.cpOptions span {
+  border-radius: var(--r);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.cpOptions label:hover span {
+  color: var(--ink);
+}
+.cpOptions input:checked + span {
+  color: var(--action);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.cpOptions input:focus-visible + span,
+.cpBody :is(button, input):focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+.cpPreview {
+  --previewHeight: 152px;
+  height: calc(var(--previewHeight) + 32px);
+  padding: 16px;
+  border-radius: var(--r);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(var(--board-dot) 1px, transparent 1px) 0 0 / 12px 12px,
+    var(--board);
+}
+#flowPreview {
+  min-width: 1px;
+  min-height: 1px;
+  max-height: var(--previewHeight);
+  position: relative;
+  outline: 1px dashed var(--action);
+  outline-offset: 3px;
+  box-shadow: var(--shadow);
+}
+#flowPreview img {
+  position: absolute;
+  inset: 0;
+}
+
+@media (pointer: coarse), (max-width: 600px) {
+  .cpBody button,
+  .cpBody input:not([type='radio']),
+  .cpOptions span {
+    min-height: 44px;
+  }
+  .cpBody input:not([type='radio']) {
+    font-size: 16px;
+  }
+  .cpCard {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 4px;
+  }
+  .cpThumb {
+    height: 36px;
+  }
+  .cpCreate {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #flowPanel {
+    gap: var(--s);
+  }
+  #flowPanel .cpActions button {
+    flex: 1;
+    padding: 0 5px;
+  }
+  #flowPanel .cpActions .icon {
+    display: none;
+  }
+}
+@media (max-height: 820px) {
+  .cpPreview {
+    --previewHeight: 112px;
+  }
+}
+@media (max-height: 700px) {
+  .cpPreview {
+    --previewHeight: 78px;
+  }
+}

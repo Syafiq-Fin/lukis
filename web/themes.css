@@ -1,7 +1,7 @@
-/* The Lukis default comes from theme.css. Scope each alternative to the
+/* The original Lukis colours come from theme.css. Scope every theme to the
    editor or one miniature preview. Artwork uses scene colours. */
 [data-theme]:not([data-theme='lukis']) {
-  --activeToolIcon: var(--toolIcon);
+  --activeToolIcon: var(--selectedInk, var(--toolIcon));
   --board-dot: var(--dot);
   --desk: var(--board);
   --cream: var(--paper);
@@ -39,7 +39,7 @@
   --highlight: #ffb792;
 }
 
-:is([data-theme='midnight'], [data-theme='lagoon'], [data-theme='plum']) {
+:is([data-theme='midnight'], [data-theme='lagoon'], [data-theme='plum'], [data-theme='ember'], [data-theme='volt']) {
   color-scheme: dark;
   --brand-loop: #ff916c;
   --good: #83dcb2;
@@ -99,6 +99,126 @@
   --toolbar: #b3407a;
   --highlight: #ffb4d7;
 }
+
+/* Bright colour stays in the workspace. Ink and controls remain readable
+   on paper, the desk, hover surfaces and the tinted header. */
+[data-theme='sorbet'] {
+  --ink: #410b26;
+  --muted: #6d254a;
+  --paper: #fff1f4;
+  --board: #ffb4d5;
+  --dot: #d66b9f;
+  --line: #e6b7cb;
+  --cool: #ffdfeb;
+  --action: #77133d;
+  --hover: #4b0d27;
+  --soft: #ffc5df;
+  --good: #004d39;
+  --warning: #692404;
+  --bad: #880022;
+  --dock: #410b26;
+  --dockHover: #72274b;
+  --toolbar: #ff5a19;
+  --selectedInk: #410b26;
+  --highlight: #ff92c5;
+  --brand-loop: #410b26;
+  --veil: #48092255;
+  --guide: #a00062;
+  --ruler: #0047b4;
+  --themeTop: #ff92c5;
+  --themeRail: #ffcee4;
+  --themeExport: #ff5a19;
+  --themeSpot: #ff5a19;
+  --spotInk: #410b26;
+  --themePrint: #e51a76;
+  --themePrintAlt: #ff5a19;
+}
+[data-theme='ember'] {
+  --ink: #fff2ea;
+  --muted: #d6beca;
+  --paper: #21191e;
+  --board: #150f13;
+  --dot: #503342;
+  --line: #4d3741;
+  --cool: #33232c;
+  --action: #ff692d;
+  --hover: #ff9965;
+  --soft: #412322;
+  --dock: #402232;
+  --dockHover: #62344e;
+  --toolbar: #ff4694;
+  --selectedInk: #150f13;
+  --highlight: #ff9965;
+  --brand-loop: #ff692d;
+  --themeTop: #150f13;
+  --themeRail: #1b1217;
+  --themeSpot: #ff4694;
+  --spotInk: #150f13;
+  --themePrint: #ff4694;
+  --themePrintAlt: #ff692d;
+}
+[data-theme='volt'] {
+  --ink: #faf8ff;
+  --muted: #d6d0ff;
+  --paper: #11248b;
+  --board: #1532db;
+  --dot: #5069ea;
+  --line: #4054b8;
+  --cool: #2337a5;
+  --action: #cdff24;
+  --hover: #e1ff8c;
+  --soft: #3346af;
+  --dock: #0d1154;
+  --dockHover: #343e96;
+  --toolbar: #cdff24;
+  --selectedInk: #11145e;
+  --highlight: #d6d0ff;
+  --brand-loop: #cdff24;
+  --good: #98f4ef;
+  --bad: #ffbddc;
+  --warning: #ffdb99;
+  --themeTop: #11145e;
+  --themeRail: #101a72;
+  --themeSpot: #cdff24;
+  --spotInk: #11145e;
+  --themePrint: #cdff24;
+  --themePrintAlt: #d6d0ff;
+}
+:is([data-theme='sorbet'], [data-theme='ember'], [data-theme='volt']) body > header {
+  background: var(--themeTop);
+}
+:is([data-theme='sorbet'], [data-theme='ember'], [data-theme='volt']) #rail {
+  background: var(--themeRail);
+}
+:is([data-theme='sorbet'], [data-theme='ember'], [data-theme='volt']) #rail button.active {
+  background: var(--themeSpot);
+  color: var(--spotInk);
+}
+:is([data-theme='sorbet'], [data-theme='ember'], [data-theme='volt']) .tools button.active:focus-visible {
+  outline-color: var(--activeToolIcon);
+}
+:root[data-theme='sorbet'] body > header .line {
+  background: #cf6597;
+}
+:root[data-theme='sorbet'] #export {
+  background: var(--themeSpot);
+  color: var(--spotInk);
+  border-color: var(--spotInk);
+}
+:root[data-theme='sorbet'] #export:hover {
+  background: #ff8145;
+}
+:where(.themePreview) {
+  --toolIcon: var(--surface);
+  --selectedInk: initial;
+  --themeTop: initial;
+  --themeRail: initial;
+  --themeSpot: initial;
+  --themePrint: initial;
+  --themePrintAlt: initial;
+  --themeExport: initial;
+}
+
 
 #rail #editorThemes .icon {
   color: var(--action);
@@ -179,14 +299,38 @@
 }
 @media (max-width: 520px) {
   #themeChoices {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--s);
   }
   #themeChoices span {
-    padding-inline: var(--xs);
+    padding-inline: 2px;
+    font-size: var(--small);
+  }
+  #themeChoices .icon {
+    width: 14px;
+    height: 14px;
   }
   #modal:has(#themeChoices) {
-    padding: var(--l);
+    padding: var(--m);
+  }
+}
+@media (max-width: 359px) {
+  #themeChoices {
+    gap: var(--xs);
+  }
+  #themeChoices span {
+    padding-inline: 0;
+    gap: 1px;
+  }
+}
+@media (max-height: 700px) {
+  #themeChoices .themePreview {
+    max-height: 10dvh;
+  }
+  #modal:has(#themeChoices) #dialogBody {
+    gap: var(--s);
+  }
+  #themeChoices span {
+    padding-block: 2px;
   }
 }
 
@@ -219,7 +363,7 @@
   max-height: 48%;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(ellipse 92% 132% at 0 100%, var(--action), transparent);
+  background: radial-gradient(ellipse 92% 132% at 0 100%, var(--themePrint, var(--action)), transparent);
   mask: var(--desk-fade) bottom / 12px 288px repeat-x;
   opacity: 0.25;
 }
@@ -227,6 +371,7 @@
   top: 0;
   bottom: auto;
   transform: rotate(180deg);
+  background: radial-gradient(ellipse 92% 132% at 0 100%, var(--themePrintAlt, var(--action)), transparent);
   opacity: 0.2;
 }
 .themeDesk {
@@ -259,7 +404,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--action);
+  background: var(--themePrint, var(--action));
   mask: var(--desk-screen) 0 -8px / 8px 64px repeat-x;
 }
 .deskSwitch {

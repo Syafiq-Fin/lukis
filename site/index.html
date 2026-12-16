@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-colour="volt">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,6 +7,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Lukis — Open-source design studio</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="__FAVICON__">
+<script>
+try {
+  if (localStorage.getItem('lukis.theme') === 'sorbet')
+    document.documentElement.dataset.colour = 'sorbet';
+} catch {}
+</script>
 <style id="lukisTheme">__THEME__</style>
 <style>__STYLE__</style>
 </head>
@@ -24,9 +30,20 @@
 </defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="frame" id="top">
- <a class="logo" href="#top" aria-label="Lukis home"><svg><use href="#mark"/></svg>Lukis</a>
- <nav aria-label="Primary" id="nav"><a href="#campaign">Café demo</a><a href="#studio">Studio tools</a><a href="#templates">Templates</a><a href="#mcp">Connect AI</a><a href="#faq">FAQ</a></nav>
- <div class="navend"><a class="src" href="__REPO__"><svg><use href="#code"/></svg>__GITHUB__</a><a class="btn ink" href="__EDITOR__">Open editor <svg><use href="#link"/></svg></a>
+ <a class="logo" href="#top" aria-label="Lukis home">__WORDMARK__</a>
+ <nav aria-label="Primary" id="nav"><a href="#campaign">Brand demo</a><a href="#studio">Studio tools</a><a href="#templates">Templates</a><a href="#mcp">Connect AI</a><a href="#faq">FAQ</a></nav>
+ <div class="navend"><a class="src" href="__REPO__"><svg><use href="#code"/></svg>__GITHUB__</a>
+  <div id="homeColours" role="radiogroup" aria-label="Colour mode">
+   <label data-chip="volt" title="Volt mode">
+    <input type="radio" name="colour" value="volt" aria-label="Volt" checked>
+    <span class="modeSample" aria-hidden="true"></span><span class="modeName">Volt</span>
+   </label>
+   <label data-chip="sorbet" title="Sorbet mode">
+    <input type="radio" name="colour" value="sorbet" aria-label="Sorbet">
+    <span class="modeSample" aria-hidden="true"></span><span class="modeName">Sorbet</span>
+   </label>
+  </div>
+  <a class="btn ink" href="__EDITOR__" aria-label="Open editor"><span>Open<span class="editorText"> editor</span></span> <svg><use href="#link"/></svg></a>
  <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button></div>
 </header>
 <main id="main">
@@ -45,7 +62,7 @@
     <a href="__EDITOR__#template=flower-market" class="print" aria-label="Edit the Flower Market template">__MARKET__<i></i><i></i><i></i><i></i>
      <span aria-hidden="true" class="selection flower-box"><b></b><b></b><b></b><b></b></span>
      <span class="palette" aria-hidden="true"><b></b><b></b><b></b><em></em></span>
-     <span class="track" aria-hidden="true"><span class="pulse"></span><span class="cursor"><svg><use href="#mouse"/></svg><span id="inviteCursor">AI</span></span></span>
+     <span class="track" aria-hidden="true"><span class="pulse"></span><span class="cursor"><svg><use href="#mouse"/></svg><span class="assistantMarks" id="inviteCursor"><img alt="ChatGPT" src="__CHATGPT__"><img alt="Claude" src="__CLAUDE__"><img alt="DeepSeek" src="__DEEPSEEK__"></span></span></span>
     </a>
     <svg class="curl" viewBox="0 0 190 96" aria-hidden="true"><path d="M6 54Q59 30 94 38C142 48 105 87 71 84S5 26 80 20Q129 14 182 36" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg>
    </div>
@@ -61,19 +78,14 @@
     </div>
     <h1>One design.<br><em>Every</em> version.</h1>
     <p>Describe a poster in chat. Watch it take shape in Lukis, then fine-tune each layer.</p>
-    <div id="inviteHome" hidden>
-     <div class="buttons">
-      <div id="inviteAgents" role="group" aria-label="Choose your assistant">
-       <button type="button" aria-pressed="true" data-agent="codex"><svg aria-hidden="true"><use href="#mouse"/></svg>Codex</button>
-       <button type="button" aria-pressed="false" data-agent="claude"><svg aria-hidden="true"><use href="#mouse"/></svg>Claude Code</button>
-      </div>
-      <button type="button" class="btn" id="copyInvite" aria-describedby="inviteHint"><svg aria-hidden="true"><use href="#icon-copy"/></svg>Copy prompt</button>
-     </div>
-     <p class="free" id="inviteHint" aria-live="polite"></p>
-    </div>
-    <div id="inviteOffline">
-     <div class="buttons"><a class="btn primary" href="https://lukis.io/editor#invite">Invite AI online <svg aria-hidden="true"><use href="#link"/></svg></a><a class="btn outline" href="#campaign">Brand a café <svg aria-hidden="true"><use href="#down"/></svg></a></div>
-     <p class="free">Free to use <span>·</span> No account <span>·</span> Edit offline</p>
+    <div id="mcpBar" role="group" aria-label="Connect with MCP">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2v5m5-5v5m-8 0h11v3a5.5 5.5 0 0 1-11 0zM15.5 16v1.5A4.5 4.5 0 0 1 11 22H8a5 5 0 0 1-5-5v-4"/></svg>
+     <div class="mcpText"><input id="mcpUrl" type="text" value="https://lukis.io/mcp" readonly aria-label="MCP server URL" spellcheck="false"></div>
+     <button type="button" id="copyMcp" aria-label="Copy MCP server URL" title="Copy MCP server URL">
+      <svg aria-hidden="true"><use href="#icon-copy"/></svg>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 5 5 10-11"/></svg>
+     </button>
+     <a id="pairEditor" href="https://lukis.io/editor#connect" target="_blank" rel="noopener" aria-label="Pair in editor"><span>Pair<span class="pairLabel"> in editor</span></span><svg aria-hidden="true"><use href="#link"/></svg></a>
     </div>
    </div>
  </section>
@@ -105,7 +117,13 @@
  </section>
  <section id="campaign" class="frame demo" aria-labelledby="demotitle">
   <div class="kit-heading">
-   <h2 id="demotitle">Brand your <em>restaurant.</em></h2>
+   <h2 id="demotitle">Brand your <em id="kitTitle">restaurant.</em></h2>
+   <div class="kit-switch">
+    <div id="kitTabs" role="group" aria-label="Choose a brand example"></div>
+    <button id="kitPlay" type="button" aria-label="Pause rotation" data-playing="true">
+     <svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/><path class="play" d="M3 1l12 7-12 7z"/></svg>
+    </button>
+   </div>
   </div>
   <div class="kit-stage" id="kitStage" role="group" aria-label="Preview the three designs">
    <div class="kit-scene">
@@ -118,12 +136,12 @@
    <label for="restaurant" id="restaurantLabel">Restaurant name</label>
    <div class="name-field">
     <input id="restaurant" maxlength="20" value="Kedai Pagi" autocomplete="off" spellcheck="false" placeholder="Your restaurant" aria-labelledby="restaurantLabel" aria-describedby="nameHint">
-    <button type="button" id="roll" aria-label="Suggest a restaurant name" title="Suggest a restaurant name">
+    <button type="button" id="roll" aria-label="Suggest a name" title="Suggest a name">
      <svg aria-hidden="true" viewBox="0 0 24 24"><g transform="rotate(13 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.01M16 8h.01M8 16h.01M16 16h.01M12 12h.01"/></g></svg>
     </button>
    </div>
    <p id="nameHint" aria-live="polite" hidden></p>
-   <fieldset><legend>Mascot</legend><div class="mascot-picks" id="mascots"></div></fieldset>
+   <fieldset><legend id="markLabel">Mascot</legend><div class="mascot-picks" id="mascots"></div></fieldset>
    <fieldset><legend>Colours</legend><div class="paint-picks" id="paint"></div></fieldset>
    <div class="mix-actions">
     <a class="btn primary" id="createKit" href="__EDITOR__#restaurant=Kedai+Pagi&amp;mascot=bao&amp;palette=cherry">Open in editor <svg aria-hidden="true"><use href="#link"/></svg></a>
@@ -158,6 +176,7 @@
      <p>Save a .lukis file in a dedicated folder. Ask Claude Code or Codex to make a copy, then drag it onto the original in Lukis to compare.</p>
      <a class="btn inverse" href="__SOURCE__" download>Get the Rust source <svg aria-hidden="true"><use href="#down"/></svg></a>
    </div>
+   <a class="textlink" id="promptOnline" href="https://lukis.io/editor#invite">Invite via prompt <svg aria-hidden="true"><use href="#link"/></svg></a>
    <button type="button" class="textlink" id="changeSetup">Use saved files instead</button>
    <a class="textlink" id="onlineSetup" href="https://lukis.io/editor#connect" target="_blank" rel="noopener" hidden>Connect online <svg aria-hidden="true"><use href="#link"/></svg></a>
  </div>
@@ -171,24 +190,37 @@
  <div class="sampleHeader"><span>Try this prompt</span><button type="button" id="prompt" aria-label="Copy sample prompt"><svg aria-hidden="true"><use href="#icon-copy"/></svg> Copy prompt</button></div>
  <blockquote id="task"></blockquote>
  <p class="caption privacy" id="agentPrivacy"></p>
- </div></div></section>
+ </div></div>
+    <div id="inviteHome" class="frame" hidden>
+     <h3>Invite via prompt</h3>
+     <div class="buttons">
+      <div id="inviteAgents" role="group" aria-label="Choose your assistant">
+       <button type="button" aria-pressed="true" data-agent="codex"><svg aria-hidden="true"><use href="#mouse"/></svg>Codex</button>
+       <button type="button" aria-pressed="false" data-agent="claude"><svg aria-hidden="true"><use href="#mouse"/></svg>Claude Code</button>
+      </div>
+      <button type="button" class="btn" id="copyInvite" aria-describedby="inviteHint"><svg aria-hidden="true"><use href="#icon-copy"/></svg>Copy prompt</button>
+     </div>
+     <p class="free" id="inviteHint" aria-live="polite"></p>
+    </div>
+ </section>
  <section id="faq" class="frame block questions" aria-labelledby="faqtitle">
   <h2 id="faqtitle">Good to <em>know.</em></h2>
   <div>
   <details><summary>Can I use Lukis without an account?</summary><p>Yes. Open the editor in a modern browser with WebAssembly. Your work stays in your browser unless you choose to share it. Use Save to keep a portable .lukis project before switching devices or clearing storage.</p><a class="inline" download href="__EDITOR__">Download the offline editor <svg><use href="#down"/></svg></a></details>
   <details><summary>Can I use my own products?</summary><p>Open Products, choose Import CSV and follow the example columns. Lukis uses one price across three formats and two languages. Keep your product codes stable to preserve layout edits when you import again.</p><a id="csv" class="inline" download="lukis-products.csv" href="__CSV__">Download the 30-product CSV <svg><use href="#down"/></svg></a></details>
-  <details><summary>How do I invite my AI?</summary><p>On the Lukis website, choose Codex or Claude Code and copy the prompt. Keep the editor open. Paste the prompt into a new chat that can run terminal commands and access the web. Compare the numbers in both windows before you approve. You can review each design before adding it. For Claude in the browser, use <a class="inline" href="#mcp">Connect AI</a>.</p></details>
+  <details><summary>How do I invite my AI?</summary><p>In the <a class="inline" href="#mcp">Connect AI</a> section, find Invite via prompt. Select Codex or Claude Code and copy the prompt. Keep the editor open. Paste the prompt into a new chat that can run terminal commands and access the web. Compare the numbers in both windows before you approve. You can review each design before adding it. For Claude in the browser, use <a class="inline" href="#mcp">Connect AI</a>.</p></details>
   <details><summary>Can an agent overwrite my project?</summary><p>The live connector sends proposals to the editor. You can apply or discard them and disconnect at any time. The local file tools save a new copy and refuse to overwrite files. Other tools your agent uses may have separate permissions.</p></details>
   <details><summary>Does everyone need an AI subscription?</summary><p>No. The editor, included assets and exports work offline. Connect AI requires the online editor and your own AI client. Your provider’s usage limits and charges may apply.</p></details>
   <details><summary>How do I try Design Git?</summary><p>Download the sample below. Open Design Git in the editor, choose Import history and switch to Weekend promo. Inspect highlights a clipped title on the Malay story. Compare with the approved version and restore only Product name to keep the new price.</p><p>On phones, look under Tools. Versions stay in this browser. Use Export history to back up branches separately from your .lukis file.</p><a class="inline" href="Campaign-review.lukis-history" download>Download sample history <svg><use href="#down"/></svg></a></details>
   <details><summary>What does Inspect check?</summary><p>Look for overlapping or clipped text, uneven spacing, invalid artwork and prices that differ from your product list. Review a single design, a whole campaign or changes since the last checkpoint. Contrast estimates work best on solid colours. Check text over photos yourself.</p></details>
   <details><summary>Can a client change just the price?</summary><p>Choose Client editor under Tools. Allow only the price, download the form and save your designer project. Share the offline HTML and source ZIP with your client. Review their returned .lukis-changes file in the same project. Anyone with the form can inspect its included artwork.</p></details>
+  <details><summary>How do I remove a photo background?</summary><p>Select the photo in the editor and choose Remove background. Tap Keep or Remove to guide the selection, then use Erase and Restore for fine details. MagicTouch downloads on first use and runs on your device. The brushes also work offline.</p></details>
   <details><summary>What can I export and share?</summary><p>Upload SVG, PNG, JPG or WebP files. Export a whole design or individual layers as PNG, SVG, JPG, WebP, flattened PDF or editable JSON. Choose several formats to download one ZIP. Send the full .lukis project to another designer. Editable PNGs and SVGs include layer data. Projects can include originals behind crops. To share only the finished artwork, export a PNG with editing data off.</p></details>
   <details><summary>Is Lukis open source?</summary><p>The editor, command line and local MCP tools are available under AGPL-3.0-only. The source includes build steps and separate font, icon and image credits.</p><a class="inline" href="__REPO__">__CODELINK__ <svg><use href="#link"/></svg></a></details>
   </div>
  </section>
 </main>
-<footer><div class="frame"><a class="logo" href="#top"><svg><use href="#mark"/></svg>Lukis</a><p>Made with Rust &amp; WebAssembly</p><a href="__SOURCE__">Source ZIP</a><a href="__EDITOR__">Open editor <svg><use href="#link"/></svg></a></div></footer>
+<footer><div class="frame"><a class="logo" href="#top" aria-label="Lukis home">__WORDMARK__</a><p>Made with Rust &amp; WebAssembly</p><a href="__SOURCE__">Source ZIP</a><a href="__EDITOR__">Open editor <svg><use href="#link"/></svg></a></div></footer>
 <div id="toast" role="status"></div>
 <dialog id="manual"><div class="row"><strong>Copy this text</strong><button id="dismiss" class="btn ink">Done</button></div><textarea id="fallback" aria-label="Text to copy" rows="7" readonly></textarea></dialog>
 <script>const DATA=__PREVIEWS__;__RESTAURANT__

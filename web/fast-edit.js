@@ -145,7 +145,7 @@ function pageHistory(src, dst) {
       }
   }
   pushHistory(dst, inverse);
-  const switched = step.rows.length || step.csv || previous !== key() || ids[0] !== key();
+  const switched = ids.length > 1 || step.rows.length || step.csv || previous !== key() || ids[0] !== key();
   const keep =
     !switched && selection.size === 1 && selected && layer() && !layer().hidden && !layer().locked;
   if (!keep) {
@@ -280,6 +280,7 @@ function refreshPage(before, after, what, patch = patchRender(before, after)) {
   refreshPortrait(key());
   if (
     what === 'move' &&
+    patch.changed?.size === 1 &&
     selection.size === 1 &&
     $('panel').dataset.selected === selected &&
     $('dimx') &&
@@ -322,7 +323,11 @@ function changeLayer(fn, what = 'all', clearApproval = true) {
       after.layers.find((l) => l.id === selected),
       after,
     );
-    if (sameValues(after, before) && (!clearApproval || !doc.approved[id])) {
+    if (before.layers.some(l => l.layerGroup) || after.layers.some(l => l.layerGroup))
+      syncLayerGroups(before, after);
+    detachBrandOverrides(after);
+    syncComponents(before, after, step);
+    if (step.pages.length === 1 && sameValues(after, before) && (!clearApproval || !doc.approved[id])) {
       draw(before);
       hit();
       return;
@@ -342,7 +347,11 @@ function changeLayer(fn, what = 'all', clearApproval = true) {
   }
   pushHistory(undo, step);
   redo = [];
-  invalidateBoards([id]);
+  invalidateBoards(step.pages.map((page) => page.id));
+  if (step.pages.length > 1) {
+    productList();
+    camera();
+  }
   save();
   refreshPage(before, after, what, patch);
 }

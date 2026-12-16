@@ -1,0 +1,411 @@
+{
+  "id": "decor-solids",
+  "name": "Pop objects",
+  "category": "Graphics",
+  "style": "3D",
+  "author": "Lukis",
+  "license": "AGPL-3.0-only",
+  "tags": "3d extruded geometric shadow shape block objek bentuk geometri bayang",
+  "items": [
+    {
+      "id": "decor-solids-diamond-block",
+      "name": "Diamond block",
+      "tags": "depth solid",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(9 11.25)\"><path fill=\"#113D34\" stroke=\"#113D34\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L88 48L48 88L8 48Z\"/></g><g transform=\"translate(8 10)\"><path fill=\"#ED492C\" stroke=\"#ED492C\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L88 48L48 88L8 48Z\"/></g><g transform=\"translate(7 8.75)\"><path fill=\"#ED492C\" stroke=\"#ED492C\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L88 48L48 88L8 48Z\"/></g><g transform=\"translate(6 7.5)\"><path fill=\"#ED492C\" stroke=\"#ED492C\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L88 48L48 88L8 48Z\"/></g><g transform=\"translate(5 6.25)\"><path fill=\"#ED492C\" stroke=\"#ED492C\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L88 48L48 88L8 48Z\"/></g><g transform=\"translate(4 5)\"><path fill=\"#ED492C\" stroke=\"#ED492C\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L88 48L48 88L8 48Z\"/></g><g transform=\"translate(3 3.75)\"><path fill=\"#ED492C\" stroke=\"#ED492C\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L88 48L48 88L8 48Z\"/></g><g transform=\"translate(2 2.5)\"><path fill=\"#ED492C\" stroke=\"#ED492C\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L88 48L48 88L8 48Z\"/></g><g transform=\"translate(1 1.25)\"><path fill=\"#ED492C\" stroke=\"#ED492C\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L88 48L48 88L8 48Z\"/></g><path fill=\"#FFB82E\" stroke=\"#113D34\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L88 48L48 88L8 48Z\"/>"
+    },
+    {
+      "id": "decor-solids-disc-tube",
+      "name": "Disc tube",
+      "tags": "hollow outline neon",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(4 6)\"><path fill=\"none\" stroke=\"#1B2852\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/></g><path fill=\"none\" stroke=\"#1B2852\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/><path fill=\"none\" stroke=\"#4262BE\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/><g transform=\"translate(-1 -1)\"><path fill=\"none\" stroke=\"#FFEBD0\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-spark-prism",
+      "name": "Spark prism",
+      "tags": "offset print",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(5 9)\"><path fill=\"#2B9783\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/></g><g transform=\"translate(2 4)\"><path fill=\"#ACE17C\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/></g><path fill=\"#EB635D\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/><g transform=\"translate(11.04 10.58)scale(.77 .77)\"><path fill=\"none\" stroke=\"#FFEECD\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-star-facet",
+      "name": "Star facet",
+      "tags": "gem jewel permata",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(5 7)\"><path fill=\"#40254C\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/></g><path fill=\"#D24565\" stroke=\"#40254C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/><g transform=\"translate(12 11.5)scale(.75 .75)\"><path fill=\"#FFC962\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/></g><g transform=\"translate(24.48 23.46)scale(.49 .49)\"><path fill=\"#FBDFE3\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/></g><g transform=\"translate(32.16 30.82)scale(.33 .33)\"><path fill=\"#9382D3\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-square-stack",
+      "name": "Square stack",
+      "tags": "layered lapisan",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(-11.5 -11.5)scale(1.23 1.23)\"><g transform=\"translate(0 37)scale(1 .66)\"><path fill=\"#1D3057\" stroke=\"#1D3057\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M35.57 21.92H64.43q13.65 0 13.65 13.65V64.43q0 13.65 -13.65 13.65H35.57q-13.65 0 -13.65 -13.65V35.57q0 -13.65 13.65 -13.65Z\"/></g><g transform=\"translate(0 26)scale(1 .66)\"><path fill=\"#68B0BF\" stroke=\"#1D3057\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M35.57 21.92H64.43q13.65 0 13.65 13.65V64.43q0 13.65 -13.65 13.65H35.57q-13.65 0 -13.65 -13.65V35.57q0 -13.65 13.65 -13.65Z\"/></g><g transform=\"translate(0 15)scale(1 .66)\"><path fill=\"#E29DB7\" stroke=\"#1D3057\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M35.57 21.92H64.43q13.65 0 13.65 13.65V64.43q0 13.65 -13.65 13.65H35.57q-13.65 0 -13.65 -13.65V35.57q0 -13.65 13.65 -13.65Z\"/></g><g transform=\"translate(0 4)scale(1 .66)\"><path fill=\"#FFF0C2\" stroke=\"#1D3057\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M35.57 21.92H64.43q13.65 0 13.65 13.65V64.43q0 13.65 -13.65 13.65H35.57q-13.65 0 -13.65 -13.65V35.57q0 -13.65 13.65 -13.65Z\"/></g></g>"
+    },
+    {
+      "id": "decor-solids-disc-block",
+      "name": "Disc block",
+      "tags": "depth solid",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(9 11.25)\"><path fill=\"#1B2852\" stroke=\"#1B2852\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/></g><g transform=\"translate(8 10)\"><path fill=\"#EBAAC7\" stroke=\"#EBAAC7\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/></g><g transform=\"translate(7 8.75)\"><path fill=\"#EBAAC7\" stroke=\"#EBAAC7\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/></g><g transform=\"translate(6 7.5)\"><path fill=\"#EBAAC7\" stroke=\"#EBAAC7\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/></g><g transform=\"translate(5 6.25)\"><path fill=\"#EBAAC7\" stroke=\"#EBAAC7\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/></g><g transform=\"translate(4 5)\"><path fill=\"#EBAAC7\" stroke=\"#EBAAC7\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/></g><g transform=\"translate(3 3.75)\"><path fill=\"#EBAAC7\" stroke=\"#EBAAC7\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/></g><g transform=\"translate(2 2.5)\"><path fill=\"#EBAAC7\" stroke=\"#EBAAC7\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/></g><g transform=\"translate(1 1.25)\"><path fill=\"#EBAAC7\" stroke=\"#EBAAC7\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/></g><path fill=\"#FF8261\" stroke=\"#1B2852\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/>"
+    },
+    {
+      "id": "decor-solids-spark-tube",
+      "name": "Spark tube",
+      "tags": "hollow outline neon",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(4 6)\"><path fill=\"none\" stroke=\"#274038\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/></g><path fill=\"none\" stroke=\"#274038\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/><path fill=\"none\" stroke=\"#EB635D\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/><g transform=\"translate(-1 -1)\"><path fill=\"none\" stroke=\"#FFEECD\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-star-prism",
+      "name": "Star prism",
+      "tags": "offset print",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(5 9)\"><path fill=\"#D24565\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/></g><g transform=\"translate(2 4)\"><path fill=\"#FFC962\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/></g><path fill=\"#9382D3\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/><g transform=\"translate(11.04 10.58)scale(.77 .77)\"><path fill=\"none\" stroke=\"#FBDFE3\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-square-facet",
+      "name": "Square facet",
+      "tags": "gem jewel permata",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(5 7)\"><path fill=\"#1D3057\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/></g><path fill=\"#446CBE\" stroke=\"#1D3057\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/><g transform=\"translate(12 11.5)scale(.75 .75)\"><path fill=\"#E29DB7\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/></g><g transform=\"translate(24.48 23.46)scale(.49 .49)\"><path fill=\"#FFF0C2\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/></g><g transform=\"translate(32.16 30.82)scale(.33 .33)\"><path fill=\"#68B0BF\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-hexagon-stack",
+      "name": "Hexagon stack",
+      "tags": "layered lapisan",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(0 37)scale(1 .66)\"><path fill=\"#172B38\" stroke=\"#172B38\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11L83.77 30.5L83.77 69.5L50 89L16.23 69.5L16.23 30.5Z\"/></g><g transform=\"translate(0 26)scale(1 .66)\"><path fill=\"#579D96\" stroke=\"#172B38\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11L83.77 30.5L83.77 69.5L50 89L16.23 69.5L16.23 30.5Z\"/></g><g transform=\"translate(0 15)scale(1 .66)\"><path fill=\"#EF6B3E\" stroke=\"#172B38\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11L83.77 30.5L83.77 69.5L50 89L16.23 69.5L16.23 30.5Z\"/></g><g transform=\"translate(0 4)scale(1 .66)\"><path fill=\"#FFE7B9\" stroke=\"#172B38\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11L83.77 30.5L83.77 69.5L50 89L16.23 69.5L16.23 30.5Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-spark-block",
+      "name": "Spark block",
+      "tags": "depth solid",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(9 11.25)\"><path fill=\"#274038\" stroke=\"#274038\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/></g><g transform=\"translate(8 10)\"><path fill=\"#2B9783\" stroke=\"#2B9783\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/></g><g transform=\"translate(7 8.75)\"><path fill=\"#2B9783\" stroke=\"#2B9783\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/></g><g transform=\"translate(6 7.5)\"><path fill=\"#2B9783\" stroke=\"#2B9783\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/></g><g transform=\"translate(5 6.25)\"><path fill=\"#2B9783\" stroke=\"#2B9783\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/></g><g transform=\"translate(4 5)\"><path fill=\"#2B9783\" stroke=\"#2B9783\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/></g><g transform=\"translate(3 3.75)\"><path fill=\"#2B9783\" stroke=\"#2B9783\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/></g><g transform=\"translate(2 2.5)\"><path fill=\"#2B9783\" stroke=\"#2B9783\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/></g><g transform=\"translate(1 1.25)\"><path fill=\"#2B9783\" stroke=\"#2B9783\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/></g><path fill=\"#ACE17C\" stroke=\"#274038\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/>"
+    },
+    {
+      "id": "decor-solids-star-tube",
+      "name": "Star tube",
+      "tags": "hollow outline neon",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(4 6)\"><path fill=\"none\" stroke=\"#40254C\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/></g><path fill=\"none\" stroke=\"#40254C\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/><path fill=\"none\" stroke=\"#9382D3\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/><g transform=\"translate(-1 -1)\"><path fill=\"none\" stroke=\"#FBDFE3\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-square-prism",
+      "name": "Square prism",
+      "tags": "offset print",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(5 9)\"><path fill=\"#446CBE\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/></g><g transform=\"translate(2 4)\"><path fill=\"#E29DB7\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/></g><path fill=\"#68B0BF\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/><g transform=\"translate(11.04 10.58)scale(.77 .77)\"><path fill=\"none\" stroke=\"#FFF0C2\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-hexagon-facet",
+      "name": "Hexagon facet",
+      "tags": "gem jewel permata",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(5 7)\"><path fill=\"#172B38\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/></g><path fill=\"#A23545\" stroke=\"#172B38\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/><g transform=\"translate(12 11.5)scale(.75 .75)\"><path fill=\"#EF6B3E\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/></g><g transform=\"translate(24.48 23.46)scale(.49 .49)\"><path fill=\"#FFE7B9\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/></g><g transform=\"translate(32.16 30.82)scale(.33 .33)\"><path fill=\"#579D96\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-shine-stack",
+      "name": "Shine stack",
+      "tags": "layered lapisan",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(0 37)scale(1 .66)\"><path fill=\"#4B2422\" stroke=\"#4B2422\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11Q56.43 36.65 80.49 25.68Q64.45 46.7 88.02 58.68Q61.59 59.24 66.92 85.14Q50 64.82 33.08 85.14Q38.41 59.24 11.98 58.68Q35.55 46.7 19.51 25.68Q43.57 36.65 50 11Z\"/></g><g transform=\"translate(0 26)scale(1 .66)\"><path fill=\"#E57054\" stroke=\"#4B2422\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11Q56.43 36.65 80.49 25.68Q64.45 46.7 88.02 58.68Q61.59 59.24 66.92 85.14Q50 64.82 33.08 85.14Q38.41 59.24 11.98 58.68Q35.55 46.7 19.51 25.68Q43.57 36.65 50 11Z\"/></g><g transform=\"translate(0 15)scale(1 .66)\"><path fill=\"#F9B647\" stroke=\"#4B2422\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11Q56.43 36.65 80.49 25.68Q64.45 46.7 88.02 58.68Q61.59 59.24 66.92 85.14Q50 64.82 33.08 85.14Q38.41 59.24 11.98 58.68Q35.55 46.7 19.51 25.68Q43.57 36.65 50 11Z\"/></g><g transform=\"translate(0 4)scale(1 .66)\"><path fill=\"#FDF5D6\" stroke=\"#4B2422\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11Q56.43 36.65 80.49 25.68Q64.45 46.7 88.02 58.68Q61.59 59.24 66.92 85.14Q50 64.82 33.08 85.14Q38.41 59.24 11.98 58.68Q35.55 46.7 19.51 25.68Q43.57 36.65 50 11Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-star-block",
+      "name": "Star block",
+      "tags": "depth solid",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(9 11.25)\"><path fill=\"#40254C\" stroke=\"#40254C\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/></g><g transform=\"translate(8 10)\"><path fill=\"#D24565\" stroke=\"#D24565\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/></g><g transform=\"translate(7 8.75)\"><path fill=\"#D24565\" stroke=\"#D24565\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/></g><g transform=\"translate(6 7.5)\"><path fill=\"#D24565\" stroke=\"#D24565\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/></g><g transform=\"translate(5 6.25)\"><path fill=\"#D24565\" stroke=\"#D24565\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/></g><g transform=\"translate(4 5)\"><path fill=\"#D24565\" stroke=\"#D24565\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/></g><g transform=\"translate(3 3.75)\"><path fill=\"#D24565\" stroke=\"#D24565\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/></g><g transform=\"translate(2 2.5)\"><path fill=\"#D24565\" stroke=\"#D24565\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/></g><g transform=\"translate(1 1.25)\"><path fill=\"#D24565\" stroke=\"#D24565\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/></g><path fill=\"#FFC962\" stroke=\"#40254C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L60.23 31.17L86.04 35.64L67.78 54.43L71.51 80.36L48 68.8L24.49 80.36L28.22 54.43L9.96 35.64L35.77 31.17Z\"/>"
+    },
+    {
+      "id": "decor-solids-square-tube",
+      "name": "Square tube",
+      "tags": "hollow outline neon",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(4 6)\"><path fill=\"none\" stroke=\"#1D3057\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/></g><path fill=\"none\" stroke=\"#1D3057\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/><path fill=\"none\" stroke=\"#68B0BF\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/><g transform=\"translate(-1 -1)\"><path fill=\"none\" stroke=\"#FFF0C2\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-hexagon-prism",
+      "name": "Hexagon prism",
+      "tags": "offset print",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(5 9)\"><path fill=\"#A23545\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/></g><g transform=\"translate(2 4)\"><path fill=\"#EF6B3E\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/></g><path fill=\"#579D96\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/><g transform=\"translate(11.04 10.58)scale(.77 .77)\"><path fill=\"none\" stroke=\"#FFE7B9\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-shine-facet",
+      "name": "Shine facet",
+      "tags": "gem jewel permata",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(5 7)\"><path fill=\"#4B2422\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/></g><path fill=\"#971C33\" stroke=\"#4B2422\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/><g transform=\"translate(12 11.5)scale(.75 .75)\"><path fill=\"#F9B647\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/></g><g transform=\"translate(24.48 23.46)scale(.49 .49)\"><path fill=\"#FDF5D6\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/></g><g transform=\"translate(32.16 30.82)scale(.33 .33)\"><path fill=\"#E57054\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-triangle-stack",
+      "name": "Triangle stack",
+      "tags": "layered lapisan",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(0 37)scale(1 .66)\"><path fill=\"#14453D\" stroke=\"#14453D\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11L83.77 69.5L16.23 69.5Z\"/></g><g transform=\"translate(0 26)scale(1 .66)\"><path fill=\"#A2C663\" stroke=\"#14453D\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11L83.77 69.5L16.23 69.5Z\"/></g><g transform=\"translate(0 15)scale(1 .66)\"><path fill=\"#F77849\" stroke=\"#14453D\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11L83.77 69.5L16.23 69.5Z\"/></g><g transform=\"translate(0 4)scale(1 .66)\"><path fill=\"#FFFFD5\" stroke=\"#14453D\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11L83.77 69.5L16.23 69.5Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-square-block",
+      "name": "Square block",
+      "tags": "depth solid",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(9 11.25)\"><path fill=\"#1D3057\" stroke=\"#1D3057\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/></g><g transform=\"translate(8 10)\"><path fill=\"#446CBE\" stroke=\"#446CBE\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/></g><g transform=\"translate(7 8.75)\"><path fill=\"#446CBE\" stroke=\"#446CBE\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/></g><g transform=\"translate(6 7.5)\"><path fill=\"#446CBE\" stroke=\"#446CBE\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/></g><g transform=\"translate(5 6.25)\"><path fill=\"#446CBE\" stroke=\"#446CBE\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/></g><g transform=\"translate(4 5)\"><path fill=\"#446CBE\" stroke=\"#446CBE\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/></g><g transform=\"translate(3 3.75)\"><path fill=\"#446CBE\" stroke=\"#446CBE\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/></g><g transform=\"translate(2 2.5)\"><path fill=\"#446CBE\" stroke=\"#446CBE\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/></g><g transform=\"translate(1 1.25)\"><path fill=\"#446CBE\" stroke=\"#446CBE\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/></g><path fill=\"#E29DB7\" stroke=\"#1D3057\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M33.2 19.2H62.8q14 0 14 14V62.8q0 14 -14 14H33.2q-14 0 -14 -14V33.2q0 -14 14 -14Z\"/>"
+    },
+    {
+      "id": "decor-solids-hexagon-tube",
+      "name": "Hexagon tube",
+      "tags": "hollow outline neon",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(4 6)\"><path fill=\"none\" stroke=\"#172B38\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/></g><path fill=\"none\" stroke=\"#172B38\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/><path fill=\"none\" stroke=\"#579D96\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/><g transform=\"translate(-1 -1)\"><path fill=\"none\" stroke=\"#FFE7B9\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-shine-prism",
+      "name": "Shine prism",
+      "tags": "offset print",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(5 9)\"><path fill=\"#971C33\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/></g><g transform=\"translate(2 4)\"><path fill=\"#F9B647\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/></g><path fill=\"#E57054\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/><g transform=\"translate(11.04 10.58)scale(.77 .77)\"><path fill=\"none\" stroke=\"#FDF5D6\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-triangle-facet",
+      "name": "Triangle facet",
+      "tags": "gem jewel permata",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(5 7)\"><path fill=\"#14453D\" d=\"M48 8L82.64 68L13.36 68Z\"/></g><path fill=\"#3A8A61\" stroke=\"#14453D\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 68L13.36 68Z\"/><g transform=\"translate(12 11.5)scale(.75 .75)\"><path fill=\"#F77849\" d=\"M48 8L82.64 68L13.36 68Z\"/></g><g transform=\"translate(24.48 23.46)scale(.49 .49)\"><path fill=\"#FFFFD5\" d=\"M48 8L82.64 68L13.36 68Z\"/></g><g transform=\"translate(32.16 30.82)scale(.33 .33)\"><path fill=\"#A2C663\" d=\"M48 8L82.64 68L13.36 68Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-asterisk-stack",
+      "name": "Asterisk stack",
+      "tags": "layered lapisan",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(0 37)scale(1 .66)\"><path fill=\"#41336D\" stroke=\"#41336D\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11L58.21 30.18L77.58 22.42L69.82 41.79L89 50L69.82 58.21L77.58 77.58L58.21 69.82L50 89L41.79 69.82L22.42 77.58L30.18 58.21L11 50L30.18 41.79L22.42 22.42L41.79 30.18Z\"/></g><g transform=\"translate(0 26)scale(1 .66)\"><path fill=\"#6B93C3\" stroke=\"#41336D\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11L58.21 30.18L77.58 22.42L69.82 41.79L89 50L69.82 58.21L77.58 77.58L58.21 69.82L50 89L41.79 69.82L22.42 77.58L30.18 58.21L11 50L30.18 41.79L22.42 22.42L41.79 30.18Z\"/></g><g transform=\"translate(0 15)scale(1 .66)\"><path fill=\"#FF9475\" stroke=\"#41336D\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11L58.21 30.18L77.58 22.42L69.82 41.79L89 50L69.82 58.21L77.58 77.58L58.21 69.82L50 89L41.79 69.82L22.42 77.58L30.18 58.21L11 50L30.18 41.79L22.42 22.42L41.79 30.18Z\"/></g><g transform=\"translate(0 4)scale(1 .66)\"><path fill=\"#FEF1C1\" stroke=\"#41336D\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11L58.21 30.18L77.58 22.42L69.82 41.79L89 50L69.82 58.21L77.58 77.58L58.21 69.82L50 89L41.79 69.82L22.42 77.58L30.18 58.21L11 50L30.18 41.79L22.42 22.42L41.79 30.18Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-hexagon-block",
+      "name": "Hexagon block",
+      "tags": "depth solid",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(9 11.25)\"><path fill=\"#172B38\" stroke=\"#172B38\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/></g><g transform=\"translate(8 10)\"><path fill=\"#A23545\" stroke=\"#A23545\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/></g><g transform=\"translate(7 8.75)\"><path fill=\"#A23545\" stroke=\"#A23545\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/></g><g transform=\"translate(6 7.5)\"><path fill=\"#A23545\" stroke=\"#A23545\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/></g><g transform=\"translate(5 6.25)\"><path fill=\"#A23545\" stroke=\"#A23545\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/></g><g transform=\"translate(4 5)\"><path fill=\"#A23545\" stroke=\"#A23545\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/></g><g transform=\"translate(3 3.75)\"><path fill=\"#A23545\" stroke=\"#A23545\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/></g><g transform=\"translate(2 2.5)\"><path fill=\"#A23545\" stroke=\"#A23545\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/></g><g transform=\"translate(1 1.25)\"><path fill=\"#A23545\" stroke=\"#A23545\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/></g><path fill=\"#EF6B3E\" stroke=\"#172B38\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 28L82.64 68L48 88L13.36 68L13.36 28Z\"/>"
+    },
+    {
+      "id": "decor-solids-shine-tube",
+      "name": "Shine tube",
+      "tags": "hollow outline neon",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(4 6)\"><path fill=\"none\" stroke=\"#4B2422\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/></g><path fill=\"none\" stroke=\"#4B2422\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/><path fill=\"none\" stroke=\"#E57054\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/><g transform=\"translate(-1 -1)\"><path fill=\"none\" stroke=\"#FDF5D6\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-triangle-prism",
+      "name": "Triangle prism",
+      "tags": "offset print",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(5 9)\"><path fill=\"#3A8A61\" d=\"M48 8L82.64 68L13.36 68Z\"/></g><g transform=\"translate(2 4)\"><path fill=\"#F77849\" d=\"M48 8L82.64 68L13.36 68Z\"/></g><path fill=\"#A2C663\" d=\"M48 8L82.64 68L13.36 68Z\"/><g transform=\"translate(11.04 10.58)scale(.77 .77)\"><path fill=\"none\" stroke=\"#FFFFD5\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 68L13.36 68Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-asterisk-facet",
+      "name": "Asterisk facet",
+      "tags": "gem jewel permata",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(5 7)\"><path fill=\"#41336D\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/></g><path fill=\"#FF5352\" stroke=\"#41336D\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/><g transform=\"translate(12 11.5)scale(.75 .75)\"><path fill=\"#FF9475\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/></g><g transform=\"translate(24.48 23.46)scale(.49 .49)\"><path fill=\"#FEF1C1\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/></g><g transform=\"translate(32.16 30.82)scale(.33 .33)\"><path fill=\"#6B93C3\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-oval-stack",
+      "name": "Oval stack",
+      "tags": "layered lapisan",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(0 37)scale(1 .66)\"><path fill=\"#102459\" stroke=\"#102459\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M11 50a39 21.06 0 1 0 78 0a39 21.06 0 1 0 -78 0Z\"/></g><g transform=\"translate(0 26)scale(1 .66)\"><path fill=\"#335DC2\" stroke=\"#102459\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M11 50a39 21.06 0 1 0 78 0a39 21.06 0 1 0 -78 0Z\"/></g><g transform=\"translate(0 15)scale(1 .66)\"><path fill=\"#E1E37A\" stroke=\"#102459\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M11 50a39 21.06 0 1 0 78 0a39 21.06 0 1 0 -78 0Z\"/></g><g transform=\"translate(0 4)scale(1 .66)\"><path fill=\"#E6F4F5\" stroke=\"#102459\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M11 50a39 21.06 0 1 0 78 0a39 21.06 0 1 0 -78 0Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-shine-block",
+      "name": "Shine block",
+      "tags": "depth solid",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(9 11.25)\"><path fill=\"#4B2422\" stroke=\"#4B2422\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/></g><g transform=\"translate(8 10)\"><path fill=\"#971C33\" stroke=\"#971C33\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/></g><g transform=\"translate(7 8.75)\"><path fill=\"#971C33\" stroke=\"#971C33\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/></g><g transform=\"translate(6 7.5)\"><path fill=\"#971C33\" stroke=\"#971C33\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/></g><g transform=\"translate(5 6.25)\"><path fill=\"#971C33\" stroke=\"#971C33\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/></g><g transform=\"translate(4 5)\"><path fill=\"#971C33\" stroke=\"#971C33\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/></g><g transform=\"translate(3 3.75)\"><path fill=\"#971C33\" stroke=\"#971C33\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/></g><g transform=\"translate(2 2.5)\"><path fill=\"#971C33\" stroke=\"#971C33\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/></g><g transform=\"translate(1 1.25)\"><path fill=\"#971C33\" stroke=\"#971C33\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/></g><path fill=\"#F9B647\" stroke=\"#4B2422\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q54.6 34.31 79.27 23.06Q62.82 44.62 87 56.9Q59.88 57.48 65.36 84.04Q48 63.2 30.64 84.04Q36.12 57.48 9 56.9Q33.18 44.62 16.73 23.06Q41.4 34.31 48 8Z\"/>"
+    },
+    {
+      "id": "decor-solids-triangle-tube",
+      "name": "Triangle tube",
+      "tags": "hollow outline neon",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(4 6)\"><path fill=\"none\" stroke=\"#14453D\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 68L13.36 68Z\"/></g><path fill=\"none\" stroke=\"#14453D\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 68L13.36 68Z\"/><path fill=\"none\" stroke=\"#A2C663\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 68L13.36 68Z\"/><g transform=\"translate(-1 -1)\"><path fill=\"none\" stroke=\"#FFFFD5\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 68L13.36 68Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-asterisk-prism",
+      "name": "Asterisk prism",
+      "tags": "offset print",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(5 9)\"><path fill=\"#FF5352\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/></g><g transform=\"translate(2 4)\"><path fill=\"#FF9475\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/></g><path fill=\"#6B93C3\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/><g transform=\"translate(11.04 10.58)scale(.77 .77)\"><path fill=\"none\" stroke=\"#FEF1C1\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-oval-facet",
+      "name": "Oval facet",
+      "tags": "gem jewel permata",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(5 7)\"><path fill=\"#102459\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/></g><path fill=\"#49AEB2\" stroke=\"#102459\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/><g transform=\"translate(12 11.5)scale(.75 .75)\"><path fill=\"#E1E37A\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/></g><g transform=\"translate(24.48 23.46)scale(.49 .49)\"><path fill=\"#E6F4F5\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/></g><g transform=\"translate(32.16 30.82)scale(.33 .33)\"><path fill=\"#335DC2\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-diamond-stack",
+      "name": "Diamond stack",
+      "tags": "layered lapisan",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(0 37)scale(1 .66)\"><path fill=\"#113D34\" stroke=\"#113D34\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11L89 50L50 89L11 50Z\"/></g><g transform=\"translate(0 26)scale(1 .66)\"><path fill=\"#64AE81\" stroke=\"#113D34\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11L89 50L50 89L11 50Z\"/></g><g transform=\"translate(0 15)scale(1 .66)\"><path fill=\"#FFB82E\" stroke=\"#113D34\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11L89 50L50 89L11 50Z\"/></g><g transform=\"translate(0 4)scale(1 .66)\"><path fill=\"#FCF1CD\" stroke=\"#113D34\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11L89 50L50 89L11 50Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-triangle-block",
+      "name": "Triangle block",
+      "tags": "depth solid",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(9 11.25)\"><path fill=\"#14453D\" stroke=\"#14453D\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 68L13.36 68Z\"/></g><g transform=\"translate(8 10)\"><path fill=\"#3A8A61\" stroke=\"#3A8A61\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 68L13.36 68Z\"/></g><g transform=\"translate(7 8.75)\"><path fill=\"#3A8A61\" stroke=\"#3A8A61\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 68L13.36 68Z\"/></g><g transform=\"translate(6 7.5)\"><path fill=\"#3A8A61\" stroke=\"#3A8A61\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 68L13.36 68Z\"/></g><g transform=\"translate(5 6.25)\"><path fill=\"#3A8A61\" stroke=\"#3A8A61\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 68L13.36 68Z\"/></g><g transform=\"translate(4 5)\"><path fill=\"#3A8A61\" stroke=\"#3A8A61\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 68L13.36 68Z\"/></g><g transform=\"translate(3 3.75)\"><path fill=\"#3A8A61\" stroke=\"#3A8A61\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 68L13.36 68Z\"/></g><g transform=\"translate(2 2.5)\"><path fill=\"#3A8A61\" stroke=\"#3A8A61\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 68L13.36 68Z\"/></g><g transform=\"translate(1 1.25)\"><path fill=\"#3A8A61\" stroke=\"#3A8A61\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 68L13.36 68Z\"/></g><path fill=\"#F77849\" stroke=\"#14453D\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L82.64 68L13.36 68Z\"/>"
+    },
+    {
+      "id": "decor-solids-asterisk-tube",
+      "name": "Asterisk tube",
+      "tags": "hollow outline neon",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(4 6)\"><path fill=\"none\" stroke=\"#41336D\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/></g><path fill=\"none\" stroke=\"#41336D\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/><path fill=\"none\" stroke=\"#6B93C3\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/><g transform=\"translate(-1 -1)\"><path fill=\"none\" stroke=\"#FEF1C1\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-oval-prism",
+      "name": "Oval prism",
+      "tags": "offset print",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(5 9)\"><path fill=\"#49AEB2\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/></g><g transform=\"translate(2 4)\"><path fill=\"#E1E37A\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/></g><path fill=\"#335DC2\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/><g transform=\"translate(11.04 10.58)scale(.77 .77)\"><path fill=\"none\" stroke=\"#E6F4F5\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-diamond-facet",
+      "name": "Diamond facet",
+      "tags": "gem jewel permata",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(5 7)\"><path fill=\"#113D34\" d=\"M48 8L88 48L48 88L8 48Z\"/></g><path fill=\"#ED492C\" stroke=\"#113D34\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L88 48L48 88L8 48Z\"/><g transform=\"translate(12 11.5)scale(.75 .75)\"><path fill=\"#FFB82E\" d=\"M48 8L88 48L48 88L8 48Z\"/></g><g transform=\"translate(24.48 23.46)scale(.49 .49)\"><path fill=\"#FCF1CD\" d=\"M48 8L88 48L48 88L8 48Z\"/></g><g transform=\"translate(32.16 30.82)scale(.33 .33)\"><path fill=\"#64AE81\" d=\"M48 8L88 48L48 88L8 48Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-disc-stack",
+      "name": "Disc stack",
+      "tags": "layered lapisan",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(0 37)scale(1 .66)\"><path fill=\"#1B2852\" stroke=\"#1B2852\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19.58 50a30.42 30.42 0 1 0 60.84 0a30.42 30.42 0 1 0 -60.84 0Z\"/></g><g transform=\"translate(0 26)scale(1 .66)\"><path fill=\"#4262BE\" stroke=\"#1B2852\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19.58 50a30.42 30.42 0 1 0 60.84 0a30.42 30.42 0 1 0 -60.84 0Z\"/></g><g transform=\"translate(0 15)scale(1 .66)\"><path fill=\"#FF8261\" stroke=\"#1B2852\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19.58 50a30.42 30.42 0 1 0 60.84 0a30.42 30.42 0 1 0 -60.84 0Z\"/></g><g transform=\"translate(0 4)scale(1 .66)\"><path fill=\"#FFEBD0\" stroke=\"#1B2852\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19.58 50a30.42 30.42 0 1 0 60.84 0a30.42 30.42 0 1 0 -60.84 0Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-asterisk-block",
+      "name": "Asterisk block",
+      "tags": "depth solid",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(9 11.25)\"><path fill=\"#41336D\" stroke=\"#41336D\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/></g><g transform=\"translate(8 10)\"><path fill=\"#FF5352\" stroke=\"#FF5352\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/></g><g transform=\"translate(7 8.75)\"><path fill=\"#FF5352\" stroke=\"#FF5352\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/></g><g transform=\"translate(6 7.5)\"><path fill=\"#FF5352\" stroke=\"#FF5352\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/></g><g transform=\"translate(5 6.25)\"><path fill=\"#FF5352\" stroke=\"#FF5352\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/></g><g transform=\"translate(4 5)\"><path fill=\"#FF5352\" stroke=\"#FF5352\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/></g><g transform=\"translate(3 3.75)\"><path fill=\"#FF5352\" stroke=\"#FF5352\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/></g><g transform=\"translate(2 2.5)\"><path fill=\"#FF5352\" stroke=\"#FF5352\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/></g><g transform=\"translate(1 1.25)\"><path fill=\"#FF5352\" stroke=\"#FF5352\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/></g><path fill=\"#FF9475\" stroke=\"#41336D\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L56.42 27.67L76.28 19.72L68.33 39.58L88 48L68.33 56.42L76.28 76.28L56.42 68.33L48 88L39.58 68.33L19.72 76.28L27.67 56.42L8 48L27.67 39.58L19.72 19.72L39.58 27.67Z\"/>"
+    },
+    {
+      "id": "decor-solids-oval-tube",
+      "name": "Oval tube",
+      "tags": "hollow outline neon",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(4 6)\"><path fill=\"none\" stroke=\"#102459\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/></g><path fill=\"none\" stroke=\"#102459\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/><path fill=\"none\" stroke=\"#335DC2\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/><g transform=\"translate(-1 -1)\"><path fill=\"none\" stroke=\"#E6F4F5\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-diamond-prism",
+      "name": "Diamond prism",
+      "tags": "offset print",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(5 9)\"><path fill=\"#ED492C\" d=\"M48 8L88 48L48 88L8 48Z\"/></g><g transform=\"translate(2 4)\"><path fill=\"#FFB82E\" d=\"M48 8L88 48L48 88L8 48Z\"/></g><path fill=\"#64AE81\" d=\"M48 8L88 48L48 88L8 48Z\"/><g transform=\"translate(11.04 10.58)scale(.77 .77)\"><path fill=\"none\" stroke=\"#FCF1CD\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L88 48L48 88L8 48Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-disc-facet",
+      "name": "Disc facet",
+      "tags": "gem jewel permata",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(5 7)\"><path fill=\"#1B2852\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/></g><path fill=\"#EBAAC7\" stroke=\"#1B2852\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/><g transform=\"translate(12 11.5)scale(.75 .75)\"><path fill=\"#FF8261\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/></g><g transform=\"translate(24.48 23.46)scale(.49 .49)\"><path fill=\"#FFEBD0\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/></g><g transform=\"translate(32.16 30.82)scale(.33 .33)\"><path fill=\"#4262BE\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-spark-stack",
+      "name": "Spark stack",
+      "tags": "layered lapisan",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(0 37)scale(1 .66)\"><path fill=\"#274038\" stroke=\"#274038\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11Q54.96 45.04 89 50Q54.96 54.96 50 89Q45.04 54.96 11 50Q45.04 45.04 50 11Z\"/></g><g transform=\"translate(0 26)scale(1 .66)\"><path fill=\"#EB635D\" stroke=\"#274038\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11Q54.96 45.04 89 50Q54.96 54.96 50 89Q45.04 54.96 11 50Q45.04 45.04 50 11Z\"/></g><g transform=\"translate(0 15)scale(1 .66)\"><path fill=\"#ACE17C\" stroke=\"#274038\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11Q54.96 45.04 89 50Q54.96 54.96 50 89Q45.04 54.96 11 50Q45.04 45.04 50 11Z\"/></g><g transform=\"translate(0 4)scale(1 .66)\"><path fill=\"#FFEECD\" stroke=\"#274038\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11Q54.96 45.04 89 50Q54.96 54.96 50 89Q45.04 54.96 11 50Q45.04 45.04 50 11Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-oval-block",
+      "name": "Oval block",
+      "tags": "depth solid",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(9 11.25)\"><path fill=\"#102459\" stroke=\"#102459\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/></g><g transform=\"translate(8 10)\"><path fill=\"#49AEB2\" stroke=\"#49AEB2\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/></g><g transform=\"translate(7 8.75)\"><path fill=\"#49AEB2\" stroke=\"#49AEB2\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/></g><g transform=\"translate(6 7.5)\"><path fill=\"#49AEB2\" stroke=\"#49AEB2\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/></g><g transform=\"translate(5 6.25)\"><path fill=\"#49AEB2\" stroke=\"#49AEB2\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/></g><g transform=\"translate(4 5)\"><path fill=\"#49AEB2\" stroke=\"#49AEB2\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/></g><g transform=\"translate(3 3.75)\"><path fill=\"#49AEB2\" stroke=\"#49AEB2\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/></g><g transform=\"translate(2 2.5)\"><path fill=\"#49AEB2\" stroke=\"#49AEB2\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/></g><g transform=\"translate(1 1.25)\"><path fill=\"#49AEB2\" stroke=\"#49AEB2\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/></g><path fill=\"#E1E37A\" stroke=\"#102459\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 48a40 21.6 0 1 0 80 0a40 21.6 0 1 0 -80 0Z\"/>"
+    },
+    {
+      "id": "decor-solids-diamond-tube",
+      "name": "Diamond tube",
+      "tags": "hollow outline neon",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(4 6)\"><path fill=\"none\" stroke=\"#113D34\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L88 48L48 88L8 48Z\"/></g><path fill=\"none\" stroke=\"#113D34\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L88 48L48 88L8 48Z\"/><path fill=\"none\" stroke=\"#64AE81\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L88 48L48 88L8 48Z\"/><g transform=\"translate(-1 -1)\"><path fill=\"none\" stroke=\"#FCF1CD\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8L88 48L48 88L8 48Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-disc-prism",
+      "name": "Disc prism",
+      "tags": "offset print",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(5 9)\"><path fill=\"#EBAAC7\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/></g><g transform=\"translate(2 4)\"><path fill=\"#FF8261\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/></g><path fill=\"#4262BE\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/><g transform=\"translate(11.04 10.58)scale(.77 .77)\"><path fill=\"none\" stroke=\"#FFEBD0\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16.8 48a31.2 31.2 0 1 0 62.4 0a31.2 31.2 0 1 0 -62.4 0Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-spark-facet",
+      "name": "Spark facet",
+      "tags": "gem jewel permata",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(5 7)\"><path fill=\"#274038\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/></g><path fill=\"#2B9783\" stroke=\"#274038\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/><g transform=\"translate(12 11.5)scale(.75 .75)\"><path fill=\"#ACE17C\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/></g><g transform=\"translate(24.48 23.46)scale(.49 .49)\"><path fill=\"#FFEECD\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/></g><g transform=\"translate(32.16 30.82)scale(.33 .33)\"><path fill=\"#EB635D\" d=\"M48 8Q53.09 42.91 88 48Q53.09 53.09 48 88Q42.91 53.09 8 48Q42.91 42.91 48 8Z\"/></g>"
+    },
+    {
+      "id": "decor-solids-star-stack",
+      "name": "Star stack",
+      "tags": "layered lapisan",
+      "w": 101,
+      "h": 103,
+      "body": "<g transform=\"translate(0 37)scale(1 .66)\"><path fill=\"#40254C\" stroke=\"#40254C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11L61.92 33.59L87.09 37.95L69.29 56.27L72.92 81.55L50 70.28L27.08 81.55L30.71 56.27L12.91 37.95L38.08 33.59Z\"/></g><g transform=\"translate(0 26)scale(1 .66)\"><path fill=\"#9382D3\" stroke=\"#40254C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11L61.92 33.59L87.09 37.95L69.29 56.27L72.92 81.55L50 70.28L27.08 81.55L30.71 56.27L12.91 37.95L38.08 33.59Z\"/></g><g transform=\"translate(0 15)scale(1 .66)\"><path fill=\"#FFC962\" stroke=\"#40254C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11L61.92 33.59L87.09 37.95L69.29 56.27L72.92 81.55L50 70.28L27.08 81.55L30.71 56.27L12.91 37.95L38.08 33.59Z\"/></g><g transform=\"translate(0 4)scale(1 .66)\"><path fill=\"#FBDFE3\" stroke=\"#40254C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 11L61.92 33.59L87.09 37.95L69.29 56.27L72.92 81.55L50 70.28L27.08 81.55L30.71 56.27L12.91 37.95L38.08 33.59Z\"/></g>"
+    }
+  ]
+}

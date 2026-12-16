@@ -1,0 +1,30 @@
+/* A temporary dashed edge follows the layer, leaving solid selection handles
+   untouched. The paper backing keeps the edge visible on matching artwork. */
+#hit .ly-outline {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  outline: 2px dashed var(--action);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 3px var(--paper);
+}
+/* On a dense stack of circles, let the cursor reach the next ring through
+   the empty corners of the front one. Selected handles stay rectangular. */
+@media (min-width: 981px) and (hover: hover) and (pointer: fine) {
+  body:has(#layerPanel) #hit .ellipse-target:not(.selected) {
+    border-radius: 50%;
+  }
+}
+#hit .ly-outline.ly-oval {
+  border-radius: 50%;
+}
+#hit:has(.ly-outline) .target:hover:not(.selected, :focus-visible) {
+  outline: none;
+}
+#layerStack .ly-row.ly-hover:not(:has(:focus-visible)) {
+  outline: 1px solid var(--action);
+  outline-offset: -1px;
+}
+#layerStack .ly-row.ly-hover:not(.ly-selected) {
+  background: var(--cool);
+}

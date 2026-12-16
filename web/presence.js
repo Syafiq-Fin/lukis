@@ -1,6 +1,6 @@
 // Presence is local UI. Neither the cursor nor its message enters the document.
 function agentPresence(agent, manage) {
-  const name = agent === 'codex' ? 'Codex' : 'Claude';
+  const name = agent === 'mcp' ? 'MCP' : agent === 'codex' ? 'Codex' : 'Claude';
   const desk = $('desk');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const cursor = document.createElement('div');

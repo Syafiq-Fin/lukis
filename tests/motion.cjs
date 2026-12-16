@@ -96,7 +96,9 @@ const url = process.argv[2] === 'live' ? 'https://lukis.io/' : pathToFileURL('di
       assert.deepEqual(issues, [], 'width ' + width + ' ' + JSON.stringify(issues));
     }
 
-    await p.locator('.intro a.primary').focus();
+    const intro = p.locator('#copyMcp');
+    await intro.focus();
+    assert(await intro.evaluate(el => el === document.activeElement));
     await state('running');
     await poster.hover();
     await state('paused');

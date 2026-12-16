@@ -1,0 +1,461 @@
+{
+  "id": "decor-gradients",
+  "name": "Colour studies",
+  "category": "Backgrounds",
+  "style": "Flat",
+  "author": "Lukis",
+  "license": "AGPL-3.0-only",
+  "tags": "gradient mesh glow abstract backdrop banner cover ambient wallpaper latar gradasi warna abstrak cahaya",
+  "items": [
+    {
+      "id": "decor-gradients-mango-aurora",
+      "name": "Mango aurora",
+      "tags": "light sky langit",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><radialGradient cx=\".5\" cy=\".94\" r=\".87\" id=\"base\"><stop offset=\"0\" stop-color=\"#FCF1CD\"/><stop offset=\".25\" stop-color=\"#FFB82E\"/><stop offset=\".5\" stop-color=\"#ED492C\"/><stop offset=\".75\" stop-color=\"#64AE81\"/><stop offset=\"1\" stop-color=\"#113D34\"/></radialGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"#FCF1CD\" opacity=\"0.1\" d=\"M0 22 Q20 -5 120 37V120H0Z\"/><path fill=\"#FCF1CD\" opacity=\"0.1\" d=\"M0 33 Q28 6 120 48V120H0Z\"/><path fill=\"#FCF1CD\" opacity=\"0.1\" d=\"M0 44 Q36 17 120 59V120H0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-sorbet-arch",
+      "name": "Sorbet arch",
+      "tags": "arch window gerbang",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\" id=\"base\"><stop offset=\"0\" stop-color=\"#1B2852\"/><stop offset=\".5\" stop-color=\"#4262BE\"/><stop offset=\"1\" stop-color=\"#FFEBD0\"/></linearGradient><linearGradient x1=\"1\" y1=\"1\" x2=\"0\" y2=\"0\" id=\"arc\"><stop offset=\"0\" stop-color=\"#EBAAC7\"/><stop offset=\".5\" stop-color=\"#FF8261\"/><stop offset=\"1\" stop-color=\"#FFEBD0\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#arc)\" d=\"M5 120V60Q5 15 60 15Q115 15 115 60V120Z\"/><path fill=\"url(#base)\" d=\"M12 120V62Q12 22 60 22Q108 22 108 62V120Z\"/><path fill=\"url(#arc)\" d=\"M19 120V64Q19 29 60 29Q101 29 101 64V120Z\"/><path fill=\"url(#base)\" d=\"M26 120V66Q26 36 60 36Q94 36 94 66V120Z\"/><path fill=\"url(#arc)\" d=\"M33 120V68Q33 43 60 43Q87 43 87 68V120Z\"/><path fill=\"#FFEBD0\" d=\"M49.47 85a10.53 10.53 0 1 0 21.06 0a10.53 10.53 0 1 0 -21.06 0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-mint-pool",
+      "name": "Mint pool",
+      "tags": "sphere ball bola",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\" id=\"base\"><stop offset=\"0\" stop-color=\"#274038\"/><stop offset=\".5\" stop-color=\"#EB635D\"/><stop offset=\"1\" stop-color=\"#ACE17C\"/></linearGradient><radialGradient cx=\".29\" cy=\".24\" r=\".93\" id=\"ball\"><stop offset=\"0\" stop-color=\"#FFEECD\"/><stop offset=\".33\" stop-color=\"#ACE17C\"/><stop offset=\".67\" stop-color=\"#2B9783\"/><stop offset=\"1\" stop-color=\"#274038\"/></radialGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#ball)\" d=\"M92 95a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\"/><path fill=\"url(#ball)\" d=\"M33 94a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\"/><path fill=\"url(#ball)\" d=\"M41 80a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z\"/><path fill=\"url(#ball)\" d=\"M3 60a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\"/><path fill=\"url(#ball)\" d=\"M9 25a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z\"/><path fill=\"url(#ball)\" d=\"M40 68a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\"/><path fill=\"url(#ball)\" d=\"M31.92 65.04a22.8 22.8 0 1 0 45.6 0a22.8 22.8 0 1 0 -45.6 0Z\"/>",
+      "style": "3D"
+    },
+    {
+      "id": "decor-gradients-berry-silk",
+      "name": "Berry silk",
+      "tags": "wave curve ombak",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\".38\" y1=\"0\" x2=\".1\" y2=\"1\" id=\"base\"><stop offset=\"0\" stop-color=\"#FBDFE3\"/><stop offset=\".5\" stop-color=\"#9382D3\"/><stop offset=\"1\" stop-color=\"#40254C\"/></linearGradient><linearGradient x1=\"0\" y1=\".1\" x2=\"1\" y2=\".38\" id=\"veil\"><stop offset=\"0\" stop-color=\"#D24565\"/><stop offset=\".5\" stop-color=\"#FFC962\"/><stop offset=\"1\" stop-color=\"#FBDFE3\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#base)\" d=\"M0 14C36 53 91 -17 120 32V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 26C36 65 91 -5 120 44V120H0Z\"/><path fill=\"url(#base)\" d=\"M0 38C36 77 91 7 120 56V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 50C36 89 91 19 120 68V120H0Z\"/><path fill=\"url(#base)\" d=\"M0 62C36 101 91 31 120 80V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 74C36 113 91 43 120 92V120H0Z\"/><path fill=\"url(#base)\" d=\"M0 86C36 125 91 55 120 104V120H0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-ocean-glass",
+      "name": "Ocean glass",
+      "tags": "glass gem kaca",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\".94\" y1=\"0\" x2=\".87\" y2=\"1\" id=\"base\"><stop offset=\"0\" stop-color=\"#1D3057\"/><stop offset=\".25\" stop-color=\"#68B0BF\"/><stop offset=\".5\" stop-color=\"#446CBE\"/><stop offset=\".75\" stop-color=\"#E29DB7\"/><stop offset=\"1\" stop-color=\"#FFF0C2\"/></linearGradient><linearGradient x1=\"0\" y1=\".87\" x2=\"1\" y2=\".94\" id=\"etch\"><stop offset=\"0\" stop-color=\"#FFF0C2\"/><stop offset=\".25\" stop-color=\"#446CBE\"/><stop offset=\".5\" stop-color=\"#E29DB7\"/><stop offset=\".75\" stop-color=\"#68B0BF\"/><stop offset=\"1\" stop-color=\"#1D3057\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#etch)\" d=\"M38.54 18.24H81.46q20.3 0 20.3 20.3V81.46q0 20.3 -20.3 20.3H38.54q-20.3 0 -20.3 -20.3V38.54q0 -20.3 20.3 -20.3Z\"/><path fill=\"url(#base)\" d=\"M42.24 25.44H77.76q16.8 0 16.8 16.8V77.76q0 16.8 -16.8 16.8H42.24q-16.8 0 -16.8 -16.8V42.24q0 -16.8 16.8 -16.8Z\"/><path fill=\"url(#etch)\" d=\"M45.94 32.64H74.06q13.3 0 13.3 13.3V74.06q0 13.3 -13.3 13.3H45.94q-13.3 0 -13.3 -13.3V45.94q0 -13.3 13.3 -13.3Z\"/><path fill=\"url(#base)\" d=\"M49.64 39.84H70.36q9.8 0 9.8 9.8V70.36q0 9.8 -9.8 9.8H49.64q-9.8 0 -9.8 -9.8V49.64q0 -9.8 9.8 -9.8Z\"/><path fill=\"url(#etch)\" d=\"M53.34 47.04H66.66q6.3 0 6.3 6.3V66.66q0 6.3 -6.3 6.3H53.34q-6.3 0 -6.3 -6.3V53.34q0 -6.3 6.3 -6.3Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-sorbet-aurora",
+      "name": "Sorbet aurora",
+      "tags": "light sky langit",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><radialGradient cx=\".9\" cy=\".06\" r=\".89\" id=\"base\"><stop offset=\"0\" stop-color=\"#FF8261\"/><stop offset=\".25\" stop-color=\"#FFEBD0\"/><stop offset=\".5\" stop-color=\"#4262BE\"/><stop offset=\".75\" stop-color=\"#EBAAC7\"/><stop offset=\"1\" stop-color=\"#1B2852\"/></radialGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"#FFEBD0\" opacity=\"0.1\" d=\"M0 22 Q20 -5 120 37V120H0Z\"/><path fill=\"#FFEBD0\" opacity=\"0.1\" d=\"M0 33 Q28 6 120 48V120H0Z\"/><path fill=\"#FFEBD0\" opacity=\"0.1\" d=\"M0 44 Q36 17 120 59V120H0Z\"/><path fill=\"#FFEBD0\" opacity=\"0.1\" d=\"M0 55 Q44 28 120 70V120H0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-mint-arch",
+      "name": "Mint arch",
+      "tags": "arch window gerbang",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\" id=\"base\"><stop offset=\"0\" stop-color=\"#274038\"/><stop offset=\".5\" stop-color=\"#EB635D\"/><stop offset=\"1\" stop-color=\"#FFEECD\"/></linearGradient><linearGradient x1=\"1\" y1=\"1\" x2=\"0\" y2=\"0\" id=\"arc\"><stop offset=\"0\" stop-color=\"#2B9783\"/><stop offset=\".5\" stop-color=\"#ACE17C\"/><stop offset=\"1\" stop-color=\"#FFEECD\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#arc)\" d=\"M5 120V60Q5 15 60 15Q115 15 115 60V120Z\"/><path fill=\"url(#base)\" d=\"M12 120V62Q12 22 60 22Q108 22 108 62V120Z\"/><path fill=\"url(#arc)\" d=\"M19 120V64Q19 29 60 29Q101 29 101 64V120Z\"/><path fill=\"url(#base)\" d=\"M26 120V66Q26 36 60 36Q94 36 94 66V120Z\"/><path fill=\"url(#arc)\" d=\"M33 120V68Q33 43 60 43Q87 43 87 68V120Z\"/><path fill=\"url(#base)\" d=\"M40 120V70Q40 50 60 50Q80 50 80 70V120Z\"/><path fill=\"#FFEECD\" d=\"M48.94 85a11.06 11.06 0 1 0 22.12 0a11.06 11.06 0 1 0 -22.12 0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-berry-pool",
+      "name": "Berry pool",
+      "tags": "sphere ball bola",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\" id=\"base\"><stop offset=\"0\" stop-color=\"#40254C\"/><stop offset=\".5\" stop-color=\"#9382D3\"/><stop offset=\"1\" stop-color=\"#FFC962\"/></linearGradient><radialGradient cx=\".29\" cy=\".24\" r=\".93\" id=\"ball\"><stop offset=\"0\" stop-color=\"#FBDFE3\"/><stop offset=\".33\" stop-color=\"#FFC962\"/><stop offset=\".67\" stop-color=\"#D24565\"/><stop offset=\"1\" stop-color=\"#40254C\"/></radialGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#ball)\" d=\"M21 61a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\"/><path fill=\"url(#ball)\" d=\"M81 48a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z\"/><path fill=\"url(#ball)\" d=\"M27 73a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z\"/><path fill=\"url(#ball)\" d=\"M23 78a14 14 0 1 0 28 0a14 14 0 1 0 -28 0Z\"/><path fill=\"url(#ball)\" d=\"M30 14a14 14 0 1 0 28 0a14 14 0 1 0 -28 0Z\"/><path fill=\"url(#ball)\" d=\"M47 80a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><path fill=\"url(#ball)\" d=\"M8 30a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z\"/><path fill=\"url(#ball)\" d=\"M34.38 55.2a23.7 23.7 0 1 0 47.4 0a23.7 23.7 0 1 0 -47.4 0Z\"/>",
+      "style": "3D"
+    },
+    {
+      "id": "decor-gradients-ocean-silk",
+      "name": "Ocean silk",
+      "tags": "wave curve ombak",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\".94\" y1=\"0\" x2=\".87\" y2=\"1\" id=\"base\"><stop offset=\"0\" stop-color=\"#FFF0C2\"/><stop offset=\".5\" stop-color=\"#68B0BF\"/><stop offset=\"1\" stop-color=\"#1D3057\"/></linearGradient><linearGradient x1=\"0\" y1=\".87\" x2=\"1\" y2=\".94\" id=\"veil\"><stop offset=\"0\" stop-color=\"#446CBE\"/><stop offset=\".5\" stop-color=\"#E29DB7\"/><stop offset=\"1\" stop-color=\"#FFF0C2\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#base)\" d=\"M0 14C38 53 90 -17 120 32V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 38C38 77 90 7 120 56V120H0Z\"/><path fill=\"url(#base)\" d=\"M0 62C38 101 90 31 120 80V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 86C38 125 90 55 120 104V120H0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-amber-glass",
+      "name": "Amber glass",
+      "tags": "glass gem kaca",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\".26\" y1=\"0\" x2=\".17\" y2=\"1\" id=\"base\"><stop offset=\"0\" stop-color=\"#172B38\"/><stop offset=\".25\" stop-color=\"#579D96\"/><stop offset=\".5\" stop-color=\"#A23545\"/><stop offset=\".75\" stop-color=\"#EF6B3E\"/><stop offset=\"1\" stop-color=\"#FFE7B9\"/></linearGradient><linearGradient x1=\"0\" y1=\".17\" x2=\"1\" y2=\".26\" id=\"etch\"><stop offset=\"0\" stop-color=\"#FFE7B9\"/><stop offset=\".25\" stop-color=\"#A23545\"/><stop offset=\".5\" stop-color=\"#EF6B3E\"/><stop offset=\".75\" stop-color=\"#579D96\"/><stop offset=\"1\" stop-color=\"#172B38\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#etch)\" d=\"M60 2L110.23 31L110.23 89L60 118L9.77 89L9.77 31Z\"/><path fill=\"url(#base)\" d=\"M60 12L101.57 36L101.57 84L60 108L18.43 84L18.43 36Z\"/><path fill=\"url(#etch)\" d=\"M60 22L92.91 41L92.91 79L60 98L27.09 79L27.09 41Z\"/><path fill=\"url(#base)\" d=\"M60 32L84.25 46L84.25 74L60 88L35.75 74L35.75 46Z\"/><path fill=\"url(#etch)\" d=\"M60 42L75.59 51L75.59 69L60 78L44.41 69L44.41 51Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-mint-aurora",
+      "name": "Mint aurora",
+      "tags": "light sky langit",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><radialGradient cx=\".17\" cy=\".92\" r=\".92\" id=\"base\"><stop offset=\"0\" stop-color=\"#FFEECD\"/><stop offset=\".25\" stop-color=\"#ACE17C\"/><stop offset=\".5\" stop-color=\"#2B9783\"/><stop offset=\".75\" stop-color=\"#EB635D\"/><stop offset=\"1\" stop-color=\"#274038\"/></radialGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"#FFEECD\" opacity=\"0.1\" d=\"M0 22 Q20 -5 120 37V120H0Z\"/><path fill=\"#FFEECD\" opacity=\"0.1\" d=\"M0 33 Q28 6 120 48V120H0Z\"/><path fill=\"#FFEECD\" opacity=\"0.1\" d=\"M0 44 Q36 17 120 59V120H0Z\"/><path fill=\"#FFEECD\" opacity=\"0.1\" d=\"M0 55 Q44 28 120 70V120H0Z\"/><path fill=\"#FFEECD\" opacity=\"0.1\" d=\"M0 66 Q52 39 120 81V120H0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-berry-arch",
+      "name": "Berry arch",
+      "tags": "arch window gerbang",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\" id=\"base\"><stop offset=\"0\" stop-color=\"#40254C\"/><stop offset=\".5\" stop-color=\"#9382D3\"/><stop offset=\"1\" stop-color=\"#FBDFE3\"/></linearGradient><linearGradient x1=\"1\" y1=\"1\" x2=\"0\" y2=\"0\" id=\"arc\"><stop offset=\"0\" stop-color=\"#D24565\"/><stop offset=\".5\" stop-color=\"#FFC962\"/><stop offset=\"1\" stop-color=\"#FBDFE3\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#arc)\" d=\"M5 120V60Q5 15 60 15Q115 15 115 60V120Z\"/><path fill=\"url(#base)\" d=\"M12 120V62Q12 22 60 22Q108 22 108 62V120Z\"/><path fill=\"url(#arc)\" d=\"M19 120V64Q19 29 60 29Q101 29 101 64V120Z\"/><path fill=\"url(#base)\" d=\"M26 120V66Q26 36 60 36Q94 36 94 66V120Z\"/><path fill=\"url(#arc)\" d=\"M33 120V68Q33 43 60 43Q87 43 87 68V120Z\"/><path fill=\"url(#base)\" d=\"M40 120V70Q40 50 60 50Q80 50 80 70V120Z\"/><path fill=\"url(#arc)\" d=\"M47 120V72Q47 57 60 57Q73 57 73 72V120Z\"/><path fill=\"#FBDFE3\" d=\"M48.41 85a11.59 11.59 0 1 0 23.18 0a11.59 11.59 0 1 0 -23.18 0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-ocean-pool",
+      "name": "Ocean pool",
+      "tags": "sphere ball bola",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\" id=\"base\"><stop offset=\"0\" stop-color=\"#1D3057\"/><stop offset=\".5\" stop-color=\"#68B0BF\"/><stop offset=\"1\" stop-color=\"#E29DB7\"/></linearGradient><radialGradient cx=\".29\" cy=\".24\" r=\".93\" id=\"ball\"><stop offset=\"0\" stop-color=\"#FFF0C2\"/><stop offset=\".33\" stop-color=\"#E29DB7\"/><stop offset=\".67\" stop-color=\"#446CBE\"/><stop offset=\"1\" stop-color=\"#1D3057\"/></radialGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#ball)\" d=\"M17 39a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\"/><path fill=\"url(#ball)\" d=\"M78 63a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><path fill=\"url(#ball)\" d=\"M89 23a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\"/><path fill=\"url(#ball)\" d=\"M10 40a11 11 0 1 0 22 0a11 11 0 1 0 -22 0Z\"/><path fill=\"url(#ball)\" d=\"M42.44 64.44a24.6 24.6 0 1 0 49.2 0a24.6 24.6 0 1 0 -49.2 0Z\"/>",
+      "style": "3D"
+    },
+    {
+      "id": "decor-gradients-amber-silk",
+      "name": "Amber silk",
+      "tags": "wave curve ombak",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\".26\" y1=\"0\" x2=\".17\" y2=\"1\" id=\"base\"><stop offset=\"0\" stop-color=\"#FFE7B9\"/><stop offset=\".5\" stop-color=\"#579D96\"/><stop offset=\"1\" stop-color=\"#172B38\"/></linearGradient><linearGradient x1=\"0\" y1=\".17\" x2=\"1\" y2=\".26\" id=\"veil\"><stop offset=\"0\" stop-color=\"#A23545\"/><stop offset=\".5\" stop-color=\"#EF6B3E\"/><stop offset=\"1\" stop-color=\"#FFE7B9\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#base)\" d=\"M0 14C40 53 89 -17 120 32V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 32C40 71 89 1 120 50V120H0Z\"/><path fill=\"url(#base)\" d=\"M0 50C40 89 89 19 120 68V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 68C40 107 89 37 120 86V120H0Z\"/><path fill=\"url(#base)\" d=\"M0 86C40 125 89 55 120 104V120H0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-citrus-glass",
+      "name": "Citrus glass",
+      "tags": "glass gem kaca",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\".26\" y1=\"0\" x2=\".79\" y2=\"1\" id=\"base\"><stop offset=\"0\" stop-color=\"#4B2422\"/><stop offset=\".25\" stop-color=\"#E57054\"/><stop offset=\".5\" stop-color=\"#971C33\"/><stop offset=\".75\" stop-color=\"#F9B647\"/><stop offset=\"1\" stop-color=\"#FDF5D6\"/></linearGradient><linearGradient x1=\"0\" y1=\".79\" x2=\"1\" y2=\".26\" id=\"etch\"><stop offset=\"0\" stop-color=\"#FDF5D6\"/><stop offset=\".25\" stop-color=\"#971C33\"/><stop offset=\".5\" stop-color=\"#F9B647\"/><stop offset=\".75\" stop-color=\"#E57054\"/><stop offset=\"1\" stop-color=\"#4B2422\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#etch)\" d=\"M60 2Q69.56 40.14 105.35 23.84Q81.49 55.1 116.55 72.91Q77.23 73.74 85.17 112.26Q60 82.04 34.83 112.26Q42.77 73.74 3.45 72.91Q38.51 55.1 14.65 23.84Q50.44 40.14 60 2Z\"/><path fill=\"url(#base)\" d=\"M60 12Q67.91 43.57 97.53 30.07Q77.78 55.94 106.8 70.68Q74.26 71.37 80.83 103.25Q60 78.24 39.17 103.25Q45.74 71.37 13.2 70.68Q42.22 55.94 22.47 30.07Q52.09 43.57 60 12Z\"/><path fill=\"url(#etch)\" d=\"M60 22Q66.27 46.99 89.71 36.31Q74.08 56.79 97.05 68.46Q71.29 69 76.49 94.24Q60 74.44 43.51 94.24Q48.71 69 22.95 68.46Q45.92 56.79 30.29 36.31Q53.73 46.99 60 22Z\"/><path fill=\"url(#base)\" d=\"M60 32Q64.62 50.41 81.89 42.54Q70.37 57.63 87.3 66.23Q68.32 66.63 72.15 85.23Q60 70.64 47.85 85.23Q51.68 66.63 32.7 66.23Q49.63 57.63 38.11 42.54Q55.38 50.41 60 32Z\"/><path fill=\"url(#etch)\" d=\"M60 42Q62.97 53.84 74.07 48.78Q66.67 58.48 77.55 64.01Q65.35 64.26 67.81 76.22Q60 66.84 52.19 76.22Q54.65 64.26 42.45 64.01Q53.33 58.48 45.93 48.78Q57.03 53.84 60 42Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-berry-aurora",
+      "name": "Berry aurora",
+      "tags": "light sky langit",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><radialGradient cx=\".38\" cy=\".1\" r=\".94\" id=\"base\"><stop offset=\"0\" stop-color=\"#FFC962\"/><stop offset=\".25\" stop-color=\"#FBDFE3\"/><stop offset=\".5\" stop-color=\"#9382D3\"/><stop offset=\".75\" stop-color=\"#D24565\"/><stop offset=\"1\" stop-color=\"#40254C\"/></radialGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"#FBDFE3\" opacity=\"0.1\" d=\"M0 22 Q20 -5 120 37V120H0Z\"/><path fill=\"#FBDFE3\" opacity=\"0.1\" d=\"M0 33 Q28 6 120 48V120H0Z\"/><path fill=\"#FBDFE3\" opacity=\"0.1\" d=\"M0 44 Q36 17 120 59V120H0Z\"/><path fill=\"#FBDFE3\" opacity=\"0.1\" d=\"M0 55 Q44 28 120 70V120H0Z\"/><path fill=\"#FBDFE3\" opacity=\"0.1\" d=\"M0 66 Q52 39 120 81V120H0Z\"/><path fill=\"#FBDFE3\" opacity=\"0.1\" d=\"M0 77 Q60 50 120 92V120H0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-ocean-arch",
+      "name": "Ocean arch",
+      "tags": "arch window gerbang",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\" id=\"base\"><stop offset=\"0\" stop-color=\"#1D3057\"/><stop offset=\".5\" stop-color=\"#68B0BF\"/><stop offset=\"1\" stop-color=\"#FFF0C2\"/></linearGradient><linearGradient x1=\"1\" y1=\"1\" x2=\"0\" y2=\"0\" id=\"arc\"><stop offset=\"0\" stop-color=\"#446CBE\"/><stop offset=\".5\" stop-color=\"#E29DB7\"/><stop offset=\"1\" stop-color=\"#FFF0C2\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#arc)\" d=\"M5 120V60Q5 15 60 15Q115 15 115 60V120Z\"/><path fill=\"url(#base)\" d=\"M12 120V62Q12 22 60 22Q108 22 108 62V120Z\"/><path fill=\"url(#arc)\" d=\"M19 120V64Q19 29 60 29Q101 29 101 64V120Z\"/><path fill=\"url(#base)\" d=\"M26 120V66Q26 36 60 36Q94 36 94 66V120Z\"/><path fill=\"#FFF0C2\" d=\"M47.88 85a12.12 12.12 0 1 0 24.24 0a12.12 12.12 0 1 0 -24.24 0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-amber-pool",
+      "name": "Amber pool",
+      "tags": "sphere ball bola",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\" id=\"base\"><stop offset=\"0\" stop-color=\"#172B38\"/><stop offset=\".5\" stop-color=\"#579D96\"/><stop offset=\"1\" stop-color=\"#EF6B3E\"/></linearGradient><radialGradient cx=\".29\" cy=\".24\" r=\".93\" id=\"ball\"><stop offset=\"0\" stop-color=\"#FFE7B9\"/><stop offset=\".33\" stop-color=\"#EF6B3E\"/><stop offset=\".67\" stop-color=\"#A23545\"/><stop offset=\"1\" stop-color=\"#172B38\"/></radialGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#ball)\" d=\"M99 45a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\"/><path fill=\"url(#ball)\" d=\"M2 82a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z\"/><path fill=\"url(#ball)\" d=\"M54 58a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z\"/><path fill=\"url(#ball)\" d=\"M45 30a14 14 0 1 0 28 0a14 14 0 1 0 -28 0Z\"/><path fill=\"url(#ball)\" d=\"M34 65a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z\"/><path fill=\"url(#ball)\" d=\"M30.66 56.04a25.5 25.5 0 1 0 51 0a25.5 25.5 0 1 0 -51 0Z\"/>",
+      "style": "3D"
+    },
+    {
+      "id": "decor-gradients-citrus-silk",
+      "name": "Citrus silk",
+      "tags": "wave curve ombak",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\".26\" y1=\"0\" x2=\".79\" y2=\"1\" id=\"base\"><stop offset=\"0\" stop-color=\"#FDF5D6\"/><stop offset=\".5\" stop-color=\"#E57054\"/><stop offset=\"1\" stop-color=\"#4B2422\"/></linearGradient><linearGradient x1=\"0\" y1=\".79\" x2=\"1\" y2=\".26\" id=\"veil\"><stop offset=\"0\" stop-color=\"#971C33\"/><stop offset=\".5\" stop-color=\"#F9B647\"/><stop offset=\"1\" stop-color=\"#FDF5D6\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#base)\" d=\"M0 14C42 53 88 -17 120 32V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 28C42 67 88 -3 120 46V120H0Z\"/><path fill=\"url(#base)\" d=\"M0 43C42 82 88 12 120 61V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 57C42 96 88 26 120 75V120H0Z\"/><path fill=\"url(#base)\" d=\"M0 72C42 111 88 41 120 90V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 86C42 125 88 55 120 104V120H0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-jade-glass",
+      "name": "Jade glass",
+      "tags": "glass gem kaca",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\".94\" y1=\"0\" x2=\".26\" y2=\"1\" id=\"base\"><stop offset=\"0\" stop-color=\"#14453D\"/><stop offset=\".25\" stop-color=\"#A2C663\"/><stop offset=\".5\" stop-color=\"#3A8A61\"/><stop offset=\".75\" stop-color=\"#F77849\"/><stop offset=\"1\" stop-color=\"#FFFFD5\"/></linearGradient><linearGradient x1=\"0\" y1=\".26\" x2=\"1\" y2=\".94\" id=\"etch\"><stop offset=\"0\" stop-color=\"#FFFFD5\"/><stop offset=\".25\" stop-color=\"#3A8A61\"/><stop offset=\".5\" stop-color=\"#F77849\"/><stop offset=\".75\" stop-color=\"#A2C663\"/><stop offset=\"1\" stop-color=\"#14453D\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#etch)\" d=\"M60 2L110.23 89L9.77 89Z\"/><path fill=\"url(#base)\" d=\"M60 12L101.57 84L18.43 84Z\"/><path fill=\"url(#etch)\" d=\"M60 22L92.91 79L27.09 79Z\"/><path fill=\"url(#base)\" d=\"M60 32L84.25 74L35.75 74Z\"/><path fill=\"url(#etch)\" d=\"M60 42L75.59 69L44.41 69Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-ocean-aurora",
+      "name": "Ocean aurora",
+      "tags": "light sky langit",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><radialGradient cx=\".94\" cy=\".87\" r=\".97\" id=\"base\"><stop offset=\"0\" stop-color=\"#FFF0C2\"/><stop offset=\".25\" stop-color=\"#E29DB7\"/><stop offset=\".5\" stop-color=\"#446CBE\"/><stop offset=\".75\" stop-color=\"#68B0BF\"/><stop offset=\"1\" stop-color=\"#1D3057\"/></radialGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"#FFF0C2\" opacity=\"0.1\" d=\"M0 22 Q20 -5 120 37V120H0Z\"/><path fill=\"#FFF0C2\" opacity=\"0.1\" d=\"M0 33 Q28 6 120 48V120H0Z\"/><path fill=\"#FFF0C2\" opacity=\"0.1\" d=\"M0 44 Q36 17 120 59V120H0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-amber-arch",
+      "name": "Amber arch",
+      "tags": "arch window gerbang",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\" id=\"base\"><stop offset=\"0\" stop-color=\"#172B38\"/><stop offset=\".5\" stop-color=\"#579D96\"/><stop offset=\"1\" stop-color=\"#FFE7B9\"/></linearGradient><linearGradient x1=\"1\" y1=\"1\" x2=\"0\" y2=\"0\" id=\"arc\"><stop offset=\"0\" stop-color=\"#A23545\"/><stop offset=\".5\" stop-color=\"#EF6B3E\"/><stop offset=\"1\" stop-color=\"#FFE7B9\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#arc)\" d=\"M5 120V60Q5 15 60 15Q115 15 115 60V120Z\"/><path fill=\"url(#base)\" d=\"M12 120V62Q12 22 60 22Q108 22 108 62V120Z\"/><path fill=\"url(#arc)\" d=\"M19 120V64Q19 29 60 29Q101 29 101 64V120Z\"/><path fill=\"url(#base)\" d=\"M26 120V66Q26 36 60 36Q94 36 94 66V120Z\"/><path fill=\"url(#arc)\" d=\"M33 120V68Q33 43 60 43Q87 43 87 68V120Z\"/><path fill=\"#FFE7B9\" d=\"M47.35 85a12.65 12.65 0 1 0 25.3 0a12.65 12.65 0 1 0 -25.3 0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-citrus-pool",
+      "name": "Citrus pool",
+      "tags": "sphere ball bola",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\" id=\"base\"><stop offset=\"0\" stop-color=\"#4B2422\"/><stop offset=\".5\" stop-color=\"#E57054\"/><stop offset=\"1\" stop-color=\"#F9B647\"/></linearGradient><radialGradient cx=\".29\" cy=\".24\" r=\".93\" id=\"ball\"><stop offset=\"0\" stop-color=\"#FDF5D6\"/><stop offset=\".33\" stop-color=\"#F9B647\"/><stop offset=\".67\" stop-color=\"#971C33\"/><stop offset=\"1\" stop-color=\"#4B2422\"/></radialGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#ball)\" d=\"M91 57a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\"/><path fill=\"url(#ball)\" d=\"M27 29a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\"/><path fill=\"url(#ball)\" d=\"M21 94a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z\"/><path fill=\"url(#ball)\" d=\"M90 103a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z\"/><path fill=\"url(#ball)\" d=\"M103 98a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\"/><path fill=\"url(#ball)\" d=\"M92 108a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z\"/><path fill=\"url(#ball)\" d=\"M29.76 63.48a26.4 26.4 0 1 0 52.8 0a26.4 26.4 0 1 0 -52.8 0Z\"/>",
+      "style": "3D"
+    },
+    {
+      "id": "decor-gradients-jade-silk",
+      "name": "Jade silk",
+      "tags": "wave curve ombak",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\".94\" y1=\"0\" x2=\".26\" y2=\"1\" id=\"base\"><stop offset=\"0\" stop-color=\"#FFFFD5\"/><stop offset=\".5\" stop-color=\"#A2C663\"/><stop offset=\"1\" stop-color=\"#14453D\"/></linearGradient><linearGradient x1=\"0\" y1=\".26\" x2=\"1\" y2=\".94\" id=\"veil\"><stop offset=\"0\" stop-color=\"#3A8A61\"/><stop offset=\".5\" stop-color=\"#F77849\"/><stop offset=\"1\" stop-color=\"#FFFFD5\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#base)\" d=\"M0 14C44 53 87 -17 120 32V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 26C44 65 87 -5 120 44V120H0Z\"/><path fill=\"url(#base)\" d=\"M0 38C44 77 87 7 120 56V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 50C44 89 87 19 120 68V120H0Z\"/><path fill=\"url(#base)\" d=\"M0 62C44 101 87 31 120 80V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 74C44 113 87 43 120 92V120H0Z\"/><path fill=\"url(#base)\" d=\"M0 86C44 125 87 55 120 104V120H0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-peach-glass",
+      "name": "Peach glass",
+      "tags": "glass gem kaca",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\".37\" y1=\"0\" x2=\".69\" y2=\"1\" id=\"base\"><stop offset=\"0\" stop-color=\"#41336D\"/><stop offset=\".25\" stop-color=\"#6B93C3\"/><stop offset=\".5\" stop-color=\"#FF5352\"/><stop offset=\".75\" stop-color=\"#FF9475\"/><stop offset=\"1\" stop-color=\"#FEF1C1\"/></linearGradient><linearGradient x1=\"0\" y1=\".69\" x2=\"1\" y2=\".37\" id=\"etch\"><stop offset=\"0\" stop-color=\"#FEF1C1\"/><stop offset=\".25\" stop-color=\"#FF5352\"/><stop offset=\".5\" stop-color=\"#FF9475\"/><stop offset=\".75\" stop-color=\"#6B93C3\"/><stop offset=\"1\" stop-color=\"#41336D\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#etch)\" d=\"M60 2L72.21 30.53L101.01 18.99L89.47 47.79L118 60L89.47 72.21L101.01 101.01L72.21 89.47L60 118L47.79 89.47L18.99 101.01L30.53 72.21L2 60L30.53 47.79L18.99 18.99L47.79 30.53Z\"/><path fill=\"url(#base)\" d=\"M60 12L70.1 35.61L93.94 26.06L84.39 49.9L108 60L84.39 70.1L93.94 93.94L70.1 84.39L60 108L49.9 84.39L26.06 93.94L35.61 70.1L12 60L35.61 49.9L26.06 26.06L49.9 35.61Z\"/><path fill=\"url(#etch)\" d=\"M60 22L68 40.69L86.87 33.13L79.31 52L98 60L79.31 68L86.87 86.87L68 79.31L60 98L52 79.31L33.13 86.87L40.69 68L22 60L40.69 52L33.13 33.13L52 40.69Z\"/><path fill=\"url(#base)\" d=\"M60 32L65.89 45.77L79.8 40.2L74.23 54.11L88 60L74.23 65.89L79.8 79.8L65.89 74.23L60 88L54.11 74.23L40.2 79.8L45.77 65.89L32 60L45.77 54.11L40.2 40.2L54.11 45.77Z\"/><path fill=\"url(#etch)\" d=\"M60 42L63.79 50.85L72.73 47.27L69.15 56.21L78 60L69.15 63.79L72.73 72.73L63.79 69.15L60 78L56.21 69.15L47.27 72.73L50.85 63.79L42 60L50.85 56.21L47.27 47.27L56.21 50.85Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-amber-aurora",
+      "name": "Amber aurora",
+      "tags": "light sky langit",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><radialGradient cx=\".26\" cy=\".17\" r=\".99\" id=\"base\"><stop offset=\"0\" stop-color=\"#EF6B3E\"/><stop offset=\".25\" stop-color=\"#FFE7B9\"/><stop offset=\".5\" stop-color=\"#579D96\"/><stop offset=\".75\" stop-color=\"#A23545\"/><stop offset=\"1\" stop-color=\"#172B38\"/></radialGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"#FFE7B9\" opacity=\"0.1\" d=\"M0 22 Q20 -5 120 37V120H0Z\"/><path fill=\"#FFE7B9\" opacity=\"0.1\" d=\"M0 33 Q28 6 120 48V120H0Z\"/><path fill=\"#FFE7B9\" opacity=\"0.1\" d=\"M0 44 Q36 17 120 59V120H0Z\"/><path fill=\"#FFE7B9\" opacity=\"0.1\" d=\"M0 55 Q44 28 120 70V120H0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-citrus-arch",
+      "name": "Citrus arch",
+      "tags": "arch window gerbang",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\" id=\"base\"><stop offset=\"0\" stop-color=\"#4B2422\"/><stop offset=\".5\" stop-color=\"#E57054\"/><stop offset=\"1\" stop-color=\"#FDF5D6\"/></linearGradient><linearGradient x1=\"1\" y1=\"1\" x2=\"0\" y2=\"0\" id=\"arc\"><stop offset=\"0\" stop-color=\"#971C33\"/><stop offset=\".5\" stop-color=\"#F9B647\"/><stop offset=\"1\" stop-color=\"#FDF5D6\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#arc)\" d=\"M5 120V60Q5 15 60 15Q115 15 115 60V120Z\"/><path fill=\"url(#base)\" d=\"M12 120V62Q12 22 60 22Q108 22 108 62V120Z\"/><path fill=\"url(#arc)\" d=\"M19 120V64Q19 29 60 29Q101 29 101 64V120Z\"/><path fill=\"url(#base)\" d=\"M26 120V66Q26 36 60 36Q94 36 94 66V120Z\"/><path fill=\"url(#arc)\" d=\"M33 120V68Q33 43 60 43Q87 43 87 68V120Z\"/><path fill=\"url(#base)\" d=\"M40 120V70Q40 50 60 50Q80 50 80 70V120Z\"/><path fill=\"#FDF5D6\" d=\"M46.82 85a13.18 13.18 0 1 0 26.36 0a13.18 13.18 0 1 0 -26.36 0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-jade-pool",
+      "name": "Jade pool",
+      "tags": "sphere ball bola",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\" id=\"base\"><stop offset=\"0\" stop-color=\"#14453D\"/><stop offset=\".5\" stop-color=\"#A2C663\"/><stop offset=\"1\" stop-color=\"#F77849\"/></linearGradient><radialGradient cx=\".29\" cy=\".24\" r=\".93\" id=\"ball\"><stop offset=\"0\" stop-color=\"#FFFFD5\"/><stop offset=\".33\" stop-color=\"#F77849\"/><stop offset=\".67\" stop-color=\"#3A8A61\"/><stop offset=\"1\" stop-color=\"#14453D\"/></radialGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#ball)\" d=\"M48 106a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\"/><path fill=\"url(#ball)\" d=\"M27 45a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><path fill=\"url(#ball)\" d=\"M5 45a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z\"/><path fill=\"url(#ball)\" d=\"M39 78a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><path fill=\"url(#ball)\" d=\"M12 87a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z\"/><path fill=\"url(#ball)\" d=\"M73 94a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z\"/><path fill=\"url(#ball)\" d=\"M65 110a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z\"/><path fill=\"url(#ball)\" d=\"M39.74 57.12a27.3 27.3 0 1 0 54.6 0a27.3 27.3 0 1 0 -54.6 0Z\"/>",
+      "style": "3D"
+    },
+    {
+      "id": "decor-gradients-peach-silk",
+      "name": "Peach silk",
+      "tags": "wave curve ombak",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\".37\" y1=\"0\" x2=\".69\" y2=\"1\" id=\"base\"><stop offset=\"0\" stop-color=\"#FEF1C1\"/><stop offset=\".5\" stop-color=\"#6B93C3\"/><stop offset=\"1\" stop-color=\"#41336D\"/></linearGradient><linearGradient x1=\"0\" y1=\".69\" x2=\"1\" y2=\".37\" id=\"veil\"><stop offset=\"0\" stop-color=\"#FF5352\"/><stop offset=\".5\" stop-color=\"#FF9475\"/><stop offset=\"1\" stop-color=\"#FEF1C1\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#base)\" d=\"M0 14C46 53 86 -17 120 32V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 38C46 77 86 7 120 56V120H0Z\"/><path fill=\"url(#base)\" d=\"M0 62C46 101 86 31 120 80V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 86C46 125 86 55 120 104V120H0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-indigo-glass",
+      "name": "Indigo glass",
+      "tags": "glass gem kaca",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\".17\" y1=\"0\" x2=\".37\" y2=\"1\" id=\"base\"><stop offset=\"0\" stop-color=\"#102459\"/><stop offset=\".25\" stop-color=\"#335DC2\"/><stop offset=\".5\" stop-color=\"#49AEB2\"/><stop offset=\".75\" stop-color=\"#E1E37A\"/><stop offset=\"1\" stop-color=\"#E6F4F5\"/></linearGradient><linearGradient x1=\"0\" y1=\".37\" x2=\"1\" y2=\".17\" id=\"etch\"><stop offset=\"0\" stop-color=\"#E6F4F5\"/><stop offset=\".25\" stop-color=\"#49AEB2\"/><stop offset=\".5\" stop-color=\"#E1E37A\"/><stop offset=\".75\" stop-color=\"#335DC2\"/><stop offset=\"1\" stop-color=\"#102459\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#etch)\" d=\"M2 60a58 31.32 0 1 0 116 0a58 31.32 0 1 0 -116 0Z\"/><path fill=\"url(#base)\" d=\"M12 60a48 25.92 0 1 0 96 0a48 25.92 0 1 0 -96 0Z\"/><path fill=\"url(#etch)\" d=\"M22 60a38 20.52 0 1 0 76 0a38 20.52 0 1 0 -76 0Z\"/><path fill=\"url(#base)\" d=\"M32 60a28 15.12 0 1 0 56 0a28 15.12 0 1 0 -56 0Z\"/><path fill=\"url(#etch)\" d=\"M42 60a18 9.72 0 1 0 36 0a18 9.72 0 1 0 -36 0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-citrus-aurora",
+      "name": "Citrus aurora",
+      "tags": "light sky langit",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><radialGradient cx=\".26\" cy=\".79\" r=\"1.01\" id=\"base\"><stop offset=\"0\" stop-color=\"#FDF5D6\"/><stop offset=\".25\" stop-color=\"#F9B647\"/><stop offset=\".5\" stop-color=\"#971C33\"/><stop offset=\".75\" stop-color=\"#E57054\"/><stop offset=\"1\" stop-color=\"#4B2422\"/></radialGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"#FDF5D6\" opacity=\"0.1\" d=\"M0 22 Q20 -5 120 37V120H0Z\"/><path fill=\"#FDF5D6\" opacity=\"0.1\" d=\"M0 33 Q28 6 120 48V120H0Z\"/><path fill=\"#FDF5D6\" opacity=\"0.1\" d=\"M0 44 Q36 17 120 59V120H0Z\"/><path fill=\"#FDF5D6\" opacity=\"0.1\" d=\"M0 55 Q44 28 120 70V120H0Z\"/><path fill=\"#FDF5D6\" opacity=\"0.1\" d=\"M0 66 Q52 39 120 81V120H0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-jade-arch",
+      "name": "Jade arch",
+      "tags": "arch window gerbang",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\" id=\"base\"><stop offset=\"0\" stop-color=\"#14453D\"/><stop offset=\".5\" stop-color=\"#A2C663\"/><stop offset=\"1\" stop-color=\"#FFFFD5\"/></linearGradient><linearGradient x1=\"1\" y1=\"1\" x2=\"0\" y2=\"0\" id=\"arc\"><stop offset=\"0\" stop-color=\"#3A8A61\"/><stop offset=\".5\" stop-color=\"#F77849\"/><stop offset=\"1\" stop-color=\"#FFFFD5\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#arc)\" d=\"M5 120V60Q5 15 60 15Q115 15 115 60V120Z\"/><path fill=\"url(#base)\" d=\"M12 120V62Q12 22 60 22Q108 22 108 62V120Z\"/><path fill=\"url(#arc)\" d=\"M19 120V64Q19 29 60 29Q101 29 101 64V120Z\"/><path fill=\"url(#base)\" d=\"M26 120V66Q26 36 60 36Q94 36 94 66V120Z\"/><path fill=\"url(#arc)\" d=\"M33 120V68Q33 43 60 43Q87 43 87 68V120Z\"/><path fill=\"url(#base)\" d=\"M40 120V70Q40 50 60 50Q80 50 80 70V120Z\"/><path fill=\"url(#arc)\" d=\"M47 120V72Q47 57 60 57Q73 57 73 72V120Z\"/><path fill=\"#FFFFD5\" d=\"M46.29 85a13.71 13.71 0 1 0 27.42 0a13.71 13.71 0 1 0 -27.42 0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-peach-pool",
+      "name": "Peach pool",
+      "tags": "sphere ball bola",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\" id=\"base\"><stop offset=\"0\" stop-color=\"#41336D\"/><stop offset=\".5\" stop-color=\"#6B93C3\"/><stop offset=\"1\" stop-color=\"#FF9475\"/></linearGradient><radialGradient cx=\".29\" cy=\".24\" r=\".93\" id=\"ball\"><stop offset=\"0\" stop-color=\"#FEF1C1\"/><stop offset=\".33\" stop-color=\"#FF9475\"/><stop offset=\".67\" stop-color=\"#FF5352\"/><stop offset=\"1\" stop-color=\"#41336D\"/></radialGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#ball)\" d=\"M95 33a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\"/><path fill=\"url(#ball)\" d=\"M55 85a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z\"/><path fill=\"url(#ball)\" d=\"M7 30a14 14 0 1 0 28 0a14 14 0 1 0 -28 0Z\"/><path fill=\"url(#ball)\" d=\"M5 106a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z\"/><path fill=\"url(#ball)\" d=\"M29.72 62.28a28.2 28.2 0 1 0 56.4 0a28.2 28.2 0 1 0 -56.4 0Z\"/>",
+      "style": "3D"
+    },
+    {
+      "id": "decor-gradients-indigo-silk",
+      "name": "Indigo silk",
+      "tags": "wave curve ombak",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\".17\" y1=\"0\" x2=\".37\" y2=\"1\" id=\"base\"><stop offset=\"0\" stop-color=\"#E6F4F5\"/><stop offset=\".5\" stop-color=\"#335DC2\"/><stop offset=\"1\" stop-color=\"#102459\"/></linearGradient><linearGradient x1=\"0\" y1=\".37\" x2=\"1\" y2=\".17\" id=\"veil\"><stop offset=\"0\" stop-color=\"#49AEB2\"/><stop offset=\".5\" stop-color=\"#E1E37A\"/><stop offset=\"1\" stop-color=\"#E6F4F5\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#base)\" d=\"M0 14C48 53 85 -17 120 32V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 32C48 71 85 1 120 50V120H0Z\"/><path fill=\"url(#base)\" d=\"M0 50C48 89 85 19 120 68V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 68C48 107 85 37 120 86V120H0Z\"/><path fill=\"url(#base)\" d=\"M0 86C48 125 85 55 120 104V120H0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-mango-glass",
+      "name": "Mango glass",
+      "tags": "glass gem kaca",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\".5\" y1=\"0\" x2=\".94\" y2=\"1\" id=\"base\"><stop offset=\"0\" stop-color=\"#113D34\"/><stop offset=\".25\" stop-color=\"#64AE81\"/><stop offset=\".5\" stop-color=\"#ED492C\"/><stop offset=\".75\" stop-color=\"#FFB82E\"/><stop offset=\"1\" stop-color=\"#FCF1CD\"/></linearGradient><linearGradient x1=\"0\" y1=\".94\" x2=\"1\" y2=\".5\" id=\"etch\"><stop offset=\"0\" stop-color=\"#FCF1CD\"/><stop offset=\".25\" stop-color=\"#ED492C\"/><stop offset=\".5\" stop-color=\"#FFB82E\"/><stop offset=\".75\" stop-color=\"#64AE81\"/><stop offset=\"1\" stop-color=\"#113D34\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#etch)\" d=\"M60 2L118 60L60 118L2 60Z\"/><path fill=\"url(#base)\" d=\"M60 12L108 60L60 108L12 60Z\"/><path fill=\"url(#etch)\" d=\"M60 22L98 60L60 98L22 60Z\"/><path fill=\"url(#base)\" d=\"M60 32L88 60L60 88L32 60Z\"/><path fill=\"url(#etch)\" d=\"M60 42L78 60L60 78L42 60Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-jade-aurora",
+      "name": "Jade aurora",
+      "tags": "light sky langit",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><radialGradient cx=\".94\" cy=\".26\" r=\"1.04\" id=\"base\"><stop offset=\"0\" stop-color=\"#F77849\"/><stop offset=\".25\" stop-color=\"#FFFFD5\"/><stop offset=\".5\" stop-color=\"#A2C663\"/><stop offset=\".75\" stop-color=\"#3A8A61\"/><stop offset=\"1\" stop-color=\"#14453D\"/></radialGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"#FFFFD5\" opacity=\"0.1\" d=\"M0 22 Q20 -5 120 37V120H0Z\"/><path fill=\"#FFFFD5\" opacity=\"0.1\" d=\"M0 33 Q28 6 120 48V120H0Z\"/><path fill=\"#FFFFD5\" opacity=\"0.1\" d=\"M0 44 Q36 17 120 59V120H0Z\"/><path fill=\"#FFFFD5\" opacity=\"0.1\" d=\"M0 55 Q44 28 120 70V120H0Z\"/><path fill=\"#FFFFD5\" opacity=\"0.1\" d=\"M0 66 Q52 39 120 81V120H0Z\"/><path fill=\"#FFFFD5\" opacity=\"0.1\" d=\"M0 77 Q60 50 120 92V120H0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-peach-arch",
+      "name": "Peach arch",
+      "tags": "arch window gerbang",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\" id=\"base\"><stop offset=\"0\" stop-color=\"#41336D\"/><stop offset=\".5\" stop-color=\"#6B93C3\"/><stop offset=\"1\" stop-color=\"#FEF1C1\"/></linearGradient><linearGradient x1=\"1\" y1=\"1\" x2=\"0\" y2=\"0\" id=\"arc\"><stop offset=\"0\" stop-color=\"#FF5352\"/><stop offset=\".5\" stop-color=\"#FF9475\"/><stop offset=\"1\" stop-color=\"#FEF1C1\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#arc)\" d=\"M5 120V60Q5 15 60 15Q115 15 115 60V120Z\"/><path fill=\"url(#base)\" d=\"M12 120V62Q12 22 60 22Q108 22 108 62V120Z\"/><path fill=\"url(#arc)\" d=\"M19 120V64Q19 29 60 29Q101 29 101 64V120Z\"/><path fill=\"url(#base)\" d=\"M26 120V66Q26 36 60 36Q94 36 94 66V120Z\"/><path fill=\"#FEF1C1\" d=\"M45.76 85a14.24 14.24 0 1 0 28.48 0a14.24 14.24 0 1 0 -28.48 0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-indigo-pool",
+      "name": "Indigo pool",
+      "tags": "sphere ball bola",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\" id=\"base\"><stop offset=\"0\" stop-color=\"#102459\"/><stop offset=\".5\" stop-color=\"#335DC2\"/><stop offset=\"1\" stop-color=\"#E1E37A\"/></linearGradient><radialGradient cx=\".29\" cy=\".24\" r=\".93\" id=\"ball\"><stop offset=\"0\" stop-color=\"#E6F4F5\"/><stop offset=\".33\" stop-color=\"#E1E37A\"/><stop offset=\".67\" stop-color=\"#49AEB2\"/><stop offset=\"1\" stop-color=\"#102459\"/></radialGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#ball)\" d=\"M83 69a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\"/><path fill=\"url(#ball)\" d=\"M36 35a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z\"/><path fill=\"url(#ball)\" d=\"M8 39a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z\"/><path fill=\"url(#ball)\" d=\"M42 46a14 14 0 1 0 28 0a14 14 0 1 0 -28 0Z\"/><path fill=\"url(#ball)\" d=\"M51 34a11 11 0 1 0 22 0a11 11 0 1 0 -22 0Z\"/><path fill=\"url(#ball)\" d=\"M25.62 58.44a29.1 29.1 0 1 0 58.2 0a29.1 29.1 0 1 0 -58.2 0Z\"/>",
+      "style": "3D"
+    },
+    {
+      "id": "decor-gradients-mango-silk",
+      "name": "Mango silk",
+      "tags": "wave curve ombak",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\".5\" y1=\"0\" x2=\".94\" y2=\"1\" id=\"base\"><stop offset=\"0\" stop-color=\"#FCF1CD\"/><stop offset=\".5\" stop-color=\"#64AE81\"/><stop offset=\"1\" stop-color=\"#113D34\"/></linearGradient><linearGradient x1=\"0\" y1=\".94\" x2=\"1\" y2=\".5\" id=\"veil\"><stop offset=\"0\" stop-color=\"#ED492C\"/><stop offset=\".5\" stop-color=\"#FFB82E\"/><stop offset=\"1\" stop-color=\"#FCF1CD\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#base)\" d=\"M0 14C30 53 94 -17 120 32V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 38C30 77 94 7 120 56V120H0Z\"/><path fill=\"url(#base)\" d=\"M0 62C30 101 94 31 120 80V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 86C30 125 94 55 120 104V120H0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-sorbet-glass",
+      "name": "Sorbet glass",
+      "tags": "glass gem kaca",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\".9\" y1=\"0\" x2=\".06\" y2=\"1\" id=\"base\"><stop offset=\"0\" stop-color=\"#1B2852\"/><stop offset=\".25\" stop-color=\"#4262BE\"/><stop offset=\".5\" stop-color=\"#EBAAC7\"/><stop offset=\".75\" stop-color=\"#FF8261\"/><stop offset=\"1\" stop-color=\"#FFEBD0\"/></linearGradient><linearGradient x1=\"0\" y1=\".06\" x2=\"1\" y2=\".9\" id=\"etch\"><stop offset=\"0\" stop-color=\"#FFEBD0\"/><stop offset=\".25\" stop-color=\"#EBAAC7\"/><stop offset=\".5\" stop-color=\"#FF8261\"/><stop offset=\".75\" stop-color=\"#4262BE\"/><stop offset=\"1\" stop-color=\"#1B2852\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#etch)\" d=\"M14.76 60a45.24 45.24 0 1 0 90.48 0a45.24 45.24 0 1 0 -90.48 0Z\"/><path fill=\"url(#base)\" d=\"M22.56 60a37.44 37.44 0 1 0 74.88 0a37.44 37.44 0 1 0 -74.88 0Z\"/><path fill=\"url(#etch)\" d=\"M30.36 60a29.64 29.64 0 1 0 59.28 0a29.64 29.64 0 1 0 -59.28 0Z\"/><path fill=\"url(#base)\" d=\"M38.16 60a21.84 21.84 0 1 0 43.68 0a21.84 21.84 0 1 0 -43.68 0Z\"/><path fill=\"url(#etch)\" d=\"M45.96 60a14.04 14.04 0 1 0 28.08 0a14.04 14.04 0 1 0 -28.08 0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-peach-aurora",
+      "name": "Peach aurora",
+      "tags": "light sky langit",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><radialGradient cx=\".37\" cy=\".69\" r=\"1.06\" id=\"base\"><stop offset=\"0\" stop-color=\"#FEF1C1\"/><stop offset=\".25\" stop-color=\"#FF9475\"/><stop offset=\".5\" stop-color=\"#FF5352\"/><stop offset=\".75\" stop-color=\"#6B93C3\"/><stop offset=\"1\" stop-color=\"#41336D\"/></radialGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"#FEF1C1\" opacity=\"0.1\" d=\"M0 22 Q20 -5 120 37V120H0Z\"/><path fill=\"#FEF1C1\" opacity=\"0.1\" d=\"M0 33 Q28 6 120 48V120H0Z\"/><path fill=\"#FEF1C1\" opacity=\"0.1\" d=\"M0 44 Q36 17 120 59V120H0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-indigo-arch",
+      "name": "Indigo arch",
+      "tags": "arch window gerbang",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\" id=\"base\"><stop offset=\"0\" stop-color=\"#102459\"/><stop offset=\".5\" stop-color=\"#335DC2\"/><stop offset=\"1\" stop-color=\"#E6F4F5\"/></linearGradient><linearGradient x1=\"1\" y1=\"1\" x2=\"0\" y2=\"0\" id=\"arc\"><stop offset=\"0\" stop-color=\"#49AEB2\"/><stop offset=\".5\" stop-color=\"#E1E37A\"/><stop offset=\"1\" stop-color=\"#E6F4F5\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#arc)\" d=\"M5 120V60Q5 15 60 15Q115 15 115 60V120Z\"/><path fill=\"url(#base)\" d=\"M12 120V62Q12 22 60 22Q108 22 108 62V120Z\"/><path fill=\"url(#arc)\" d=\"M19 120V64Q19 29 60 29Q101 29 101 64V120Z\"/><path fill=\"url(#base)\" d=\"M26 120V66Q26 36 60 36Q94 36 94 66V120Z\"/><path fill=\"url(#arc)\" d=\"M33 120V68Q33 43 60 43Q87 43 87 68V120Z\"/><path fill=\"#E6F4F5\" d=\"M45.23 85a14.77 14.77 0 1 0 29.54 0a14.77 14.77 0 1 0 -29.54 0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-mango-pool",
+      "name": "Mango pool",
+      "tags": "sphere ball bola",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\" id=\"base\"><stop offset=\"0\" stop-color=\"#113D34\"/><stop offset=\".5\" stop-color=\"#64AE81\"/><stop offset=\"1\" stop-color=\"#FFB82E\"/></linearGradient><radialGradient cx=\".29\" cy=\".24\" r=\".93\" id=\"ball\"><stop offset=\"0\" stop-color=\"#FCF1CD\"/><stop offset=\".33\" stop-color=\"#FFB82E\"/><stop offset=\".67\" stop-color=\"#ED492C\"/><stop offset=\"1\" stop-color=\"#113D34\"/></radialGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#ball)\" d=\"M23 23a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\"/><path fill=\"url(#ball)\" d=\"M42 43a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z\"/><path fill=\"url(#ball)\" d=\"M62 89a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z\"/><path fill=\"url(#ball)\" d=\"M23 74a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z\"/><path fill=\"url(#ball)\" d=\"M39 65.28a21 21 0 1 0 42 0a21 21 0 1 0 -42 0Z\"/>",
+      "style": "3D"
+    },
+    {
+      "id": "decor-gradients-sorbet-silk",
+      "name": "Sorbet silk",
+      "tags": "wave curve ombak",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\".9\" y1=\"0\" x2=\".06\" y2=\"1\" id=\"base\"><stop offset=\"0\" stop-color=\"#FFEBD0\"/><stop offset=\".5\" stop-color=\"#4262BE\"/><stop offset=\"1\" stop-color=\"#1B2852\"/></linearGradient><linearGradient x1=\"0\" y1=\".06\" x2=\"1\" y2=\".9\" id=\"veil\"><stop offset=\"0\" stop-color=\"#EBAAC7\"/><stop offset=\".5\" stop-color=\"#FF8261\"/><stop offset=\"1\" stop-color=\"#FFEBD0\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#base)\" d=\"M0 14C32 53 93 -17 120 32V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 32C32 71 93 1 120 50V120H0Z\"/><path fill=\"url(#base)\" d=\"M0 50C32 89 93 19 120 68V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 68C32 107 93 37 120 86V120H0Z\"/><path fill=\"url(#base)\" d=\"M0 86C32 125 93 55 120 104V120H0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-mint-glass",
+      "name": "Mint glass",
+      "tags": "glass gem kaca",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\".17\" y1=\"0\" x2=\".92\" y2=\"1\" id=\"base\"><stop offset=\"0\" stop-color=\"#274038\"/><stop offset=\".25\" stop-color=\"#EB635D\"/><stop offset=\".5\" stop-color=\"#2B9783\"/><stop offset=\".75\" stop-color=\"#ACE17C\"/><stop offset=\"1\" stop-color=\"#FFEECD\"/></linearGradient><linearGradient x1=\"0\" y1=\".92\" x2=\"1\" y2=\".17\" id=\"etch\"><stop offset=\"0\" stop-color=\"#FFEECD\"/><stop offset=\".25\" stop-color=\"#2B9783\"/><stop offset=\".5\" stop-color=\"#ACE17C\"/><stop offset=\".75\" stop-color=\"#EB635D\"/><stop offset=\"1\" stop-color=\"#274038\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#etch)\" d=\"M60 2Q67.38 52.62 118 60Q67.38 67.38 60 118Q52.62 67.38 2 60Q52.62 52.62 60 2Z\"/><path fill=\"url(#base)\" d=\"M60 12Q66.11 53.89 108 60Q66.11 66.11 60 108Q53.89 66.11 12 60Q53.89 53.89 60 12Z\"/><path fill=\"url(#etch)\" d=\"M60 22Q64.84 55.16 98 60Q64.84 64.84 60 98Q55.16 64.84 22 60Q55.16 55.16 60 22Z\"/><path fill=\"url(#base)\" d=\"M60 32Q63.56 56.44 88 60Q63.56 63.56 60 88Q56.44 63.56 32 60Q56.44 56.44 60 32Z\"/><path fill=\"url(#etch)\" d=\"M60 42Q62.29 57.71 78 60Q62.29 62.29 60 78Q57.71 62.29 42 60Q57.71 57.71 60 42Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-indigo-aurora",
+      "name": "Indigo aurora",
+      "tags": "light sky langit",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><radialGradient cx=\".17\" cy=\".37\" r=\"1.09\" id=\"base\"><stop offset=\"0\" stop-color=\"#E1E37A\"/><stop offset=\".25\" stop-color=\"#E6F4F5\"/><stop offset=\".5\" stop-color=\"#335DC2\"/><stop offset=\".75\" stop-color=\"#49AEB2\"/><stop offset=\"1\" stop-color=\"#102459\"/></radialGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"#E6F4F5\" opacity=\"0.1\" d=\"M0 22 Q20 -5 120 37V120H0Z\"/><path fill=\"#E6F4F5\" opacity=\"0.1\" d=\"M0 33 Q28 6 120 48V120H0Z\"/><path fill=\"#E6F4F5\" opacity=\"0.1\" d=\"M0 44 Q36 17 120 59V120H0Z\"/><path fill=\"#E6F4F5\" opacity=\"0.1\" d=\"M0 55 Q44 28 120 70V120H0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-mango-arch",
+      "name": "Mango arch",
+      "tags": "arch window gerbang",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\" id=\"base\"><stop offset=\"0\" stop-color=\"#113D34\"/><stop offset=\".5\" stop-color=\"#64AE81\"/><stop offset=\"1\" stop-color=\"#FCF1CD\"/></linearGradient><linearGradient x1=\"1\" y1=\"1\" x2=\"0\" y2=\"0\" id=\"arc\"><stop offset=\"0\" stop-color=\"#ED492C\"/><stop offset=\".5\" stop-color=\"#FFB82E\"/><stop offset=\"1\" stop-color=\"#FCF1CD\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#arc)\" d=\"M5 120V60Q5 15 60 15Q115 15 115 60V120Z\"/><path fill=\"url(#base)\" d=\"M12 120V62Q12 22 60 22Q108 22 108 62V120Z\"/><path fill=\"url(#arc)\" d=\"M19 120V64Q19 29 60 29Q101 29 101 64V120Z\"/><path fill=\"url(#base)\" d=\"M26 120V66Q26 36 60 36Q94 36 94 66V120Z\"/><path fill=\"#FCF1CD\" d=\"M50 85a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-sorbet-pool",
+      "name": "Sorbet pool",
+      "tags": "sphere ball bola",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\" id=\"base\"><stop offset=\"0\" stop-color=\"#1B2852\"/><stop offset=\".5\" stop-color=\"#4262BE\"/><stop offset=\"1\" stop-color=\"#FF8261\"/></linearGradient><radialGradient cx=\".29\" cy=\".24\" r=\".93\" id=\"ball\"><stop offset=\"0\" stop-color=\"#FFEBD0\"/><stop offset=\".33\" stop-color=\"#FF8261\"/><stop offset=\".67\" stop-color=\"#EBAAC7\"/><stop offset=\"1\" stop-color=\"#1B2852\"/></radialGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#ball)\" d=\"M86 13a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\"/><path fill=\"url(#ball)\" d=\"M15 79a14 14 0 1 0 28 0a14 14 0 1 0 -28 0Z\"/><path fill=\"url(#ball)\" d=\"M50 53a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z\"/><path fill=\"url(#ball)\" d=\"M37 88a14 14 0 1 0 28 0a14 14 0 1 0 -28 0Z\"/><path fill=\"url(#ball)\" d=\"M76 41a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\"/><path fill=\"url(#ball)\" d=\"M44.5 54.72a21.9 21.9 0 1 0 43.8 0a21.9 21.9 0 1 0 -43.8 0Z\"/>",
+      "style": "3D"
+    },
+    {
+      "id": "decor-gradients-mint-silk",
+      "name": "Mint silk",
+      "tags": "wave curve ombak",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\".17\" y1=\"0\" x2=\".92\" y2=\"1\" id=\"base\"><stop offset=\"0\" stop-color=\"#FFEECD\"/><stop offset=\".5\" stop-color=\"#EB635D\"/><stop offset=\"1\" stop-color=\"#274038\"/></linearGradient><linearGradient x1=\"0\" y1=\".92\" x2=\"1\" y2=\".17\" id=\"veil\"><stop offset=\"0\" stop-color=\"#2B9783\"/><stop offset=\".5\" stop-color=\"#ACE17C\"/><stop offset=\"1\" stop-color=\"#FFEECD\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#base)\" d=\"M0 14C34 53 92 -17 120 32V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 28C34 67 92 -3 120 46V120H0Z\"/><path fill=\"url(#base)\" d=\"M0 43C34 82 92 12 120 61V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 57C34 96 92 26 120 75V120H0Z\"/><path fill=\"url(#base)\" d=\"M0 72C34 111 92 41 120 90V120H0Z\"/><path fill=\"url(#veil)\" d=\"M0 86C34 125 92 55 120 104V120H0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-gradients-berry-glass",
+      "name": "Berry glass",
+      "tags": "glass gem kaca",
+      "w": 120,
+      "h": 120,
+      "body": "<defs><linearGradient x1=\".38\" y1=\"0\" x2=\".1\" y2=\"1\" id=\"base\"><stop offset=\"0\" stop-color=\"#40254C\"/><stop offset=\".25\" stop-color=\"#9382D3\"/><stop offset=\".5\" stop-color=\"#D24565\"/><stop offset=\".75\" stop-color=\"#FFC962\"/><stop offset=\"1\" stop-color=\"#FBDFE3\"/></linearGradient><linearGradient x1=\"0\" y1=\".1\" x2=\"1\" y2=\".38\" id=\"etch\"><stop offset=\"0\" stop-color=\"#FBDFE3\"/><stop offset=\".25\" stop-color=\"#D24565\"/><stop offset=\".5\" stop-color=\"#FFC962\"/><stop offset=\".75\" stop-color=\"#9382D3\"/><stop offset=\"1\" stop-color=\"#40254C\"/></linearGradient></defs><path fill=\"url(#base)\" d=\"M0 0h120v120h-120Z\"/><path fill=\"url(#etch)\" d=\"M60 2L77.73 35.6L115.16 42.08L88.68 69.32L94.09 106.92L60 90.16L25.91 106.92L31.32 69.32L4.84 42.08L42.27 35.6Z\"/><path fill=\"url(#base)\" d=\"M60 12L74.67 39.81L105.65 45.17L83.74 67.71L88.21 98.83L60 84.96L31.79 98.83L36.26 67.71L14.35 45.17L45.33 39.81Z\"/><path fill=\"url(#etch)\" d=\"M60 22L71.61 44.01L96.14 48.26L78.79 66.11L82.34 90.74L60 79.76L37.66 90.74L41.21 66.11L23.86 48.26L48.39 44.01Z\"/><path fill=\"url(#base)\" d=\"M60 32L68.56 48.22L86.63 51.35L73.85 64.5L76.46 82.65L60 74.56L43.54 82.65L46.15 64.5L33.37 51.35L51.44 48.22Z\"/><path fill=\"url(#etch)\" d=\"M60 42L65.5 52.43L77.12 54.44L68.9 62.89L70.58 74.56L60 69.36L49.42 74.56L51.1 62.89L42.88 54.44L54.5 52.43Z\"/>",
+      "style": "Flat"
+    }
+  ]
+}

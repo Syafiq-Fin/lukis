@@ -40,12 +40,19 @@ function appRail() {
           '</span></button>',
       )
       .join('') +
+    '<button id="launchStudio" aria-haspopup="dialog" title="AI Studio">' +
+    icon('studioSpark') + '<span>AI Studio</span></button>' +
     '<div class="spacer"></div>' +
     '<button id="editorThemes" aria-label="Editor themes" aria-haspopup="dialog" title="Editor themes">' +
     icon('swatch') + '<span>Themes</span></button>' +
     button('legal', 'Credits', 'info', '') +
     button('help', 'Help', 'help', '');
-  rail.forEach(([id]) => act('rail-' + id, () => showLibrary(id)));
+  rail.forEach(([id]) => act('rail-' + id, () => {
+    // Reopening the same section keeps its scroll, filters and rendered thumbnails.
+    if (id === section && main.classList.contains('foldLeft')) setFold('foldLeft', false);
+    else showLibrary(id);
+  }));
+  act('launchStudio', () => studioDialog());
   act('editorThemes', showEditorThemes);
   act('legal', credits);
   act('help', help);
@@ -54,9 +61,73 @@ function appRail() {
   }
   showLibrary('templates');
 }
+// Use the same artwork in the filters as in the grid.
+function libraryGlyph(name, style = 'regular') {
+  return '<svg aria-hidden="true" viewBox="0 0 256 256">' + SYMBOLS[name + '-' + style] + '</svg>';
+}
+
+function iconFilters(options) {
+  const styles = ['regular', 'fill', 'duotone'];
+  options.innerHTML =
+    '<div class="seg lang" id="iconstyles" role="group" aria-label="Icon style">' +
+    styles
+      .map((s) =>
+        button('i-' + s, libraryGlyph('star', s) + (s === 'regular' ? 'Line' : cap(s)), '', ''),
+      )
+      .join('') +
+    '</div>';
+  function syncStyle() {
+    for (const s of styles) {
+      const b = $('i-' + s);
+      b.classList.toggle('active', styleName === s);
+      b.setAttribute('aria-pressed', String(styleName === s));
+    }
+  }
+  syncStyle();
+  for (const s of styles)
+    act('i-' + s, () => {
+      if (styleName === s) return;
+      styleName = s;
+      syncStyle();
+      tiles();
+    });
+
+  iconCategoryFilter(options);
+}
+
+function iconCategoryFilter(options) {
+  const categories = ['All', ...new Set(Object.values(ICON_NAMES))];
+  options.insertAdjacentHTML('beforeend', `
+    <div class="categoryField">
+      <div class="row">
+        <label for="iconfilter">Category</label>
+        <span id="iconCount" role="status"></span>
+      </div>
+      <select id="iconfilter" role="combobox" aria-expanded="false">
+        ${categories.map(k => '<option value="' + esc(k) + '">' +
+          (k === 'All' ? 'All categories' : esc(k)) + '</option>').join('')}
+      </select>
+      <span class="choicePreview" id="iconCategoryValue" aria-hidden="true"></span>
+    </div>`);
+  const select = $('iconfilter');
+  function mark() {
+    if (HTMLElement.prototype.showPopover)
+      $('iconCategoryValue').innerHTML = optionPreview(select, select.selectedOptions[0]);
+  }
+  mark();
+  on('iconfilter', (value) => {
+    filterBy = value;
+    mark();
+    tiles();
+  });
+}
+
+
 function showLibrary(id) {
-  main.classList.remove('foldLeft');
+  setFold('foldLeft', false);
   $('tiles')?.io?.disconnect();
+  collectionState.observer?.disconnect();
+  Object.assign(collectionState, { page: 'Browse', style: 'All', pack: null, similar: null, detail: false });
   section = id;
   filterBy = 'All';
   q = '';
@@ -74,7 +145,7 @@ function showLibrary(id) {
     '</h2><button id="closeLib" title="Collapse library" aria-label="Collapse library">' +
     icon('sidebar') +
     '</button></div>' +
-    (['templates', 'icons', 'photos', 'pages'].includes(id)
+    (['templates', 'elements', 'icons', 'photos', 'pages'].includes(id)
       ? '<div class="search">' +
         icon('search') +
         '<input id="query" type="search" placeholder="Search ' +
@@ -91,34 +162,8 @@ function showLibrary(id) {
       tiles();
     };
   const options = $('options');
-  if (id === 'icons') {
-    options.innerHTML =
-      '<div class="seg lang" id="iconstyles">' +
-      ['regular', 'fill', 'duotone']
-        .map((s) =>
-          button('i-' + s, s === 'regular' ? 'Line' : cap(s), '', styleName === s ? 'active' : ''),
-        )
-        .join('') +
-      '</div>' +
-      opts(
-        'iconfilter',
-        'Category',
-        [['All', 'All categories'], ...[...new Set(Object.values(ICON_NAMES))].map((k) => [k, k])],
-        'All',
-      );
-    for (const s of ['regular', 'fill', 'duotone'])
-      act('i-' + s, () => {
-        styleName = s;
-        options
-          .querySelectorAll('button')
-          .forEach((b) => b.classList.toggle('active', b.id === 'i-' + s));
-        tiles();
-      });
-    on('iconfilter', (v) => {
-      filterBy = v;
-      tiles();
-    });
-  }
+  if (id === 'elements') elementOptions(options);
+  if (id === 'icons') iconFilters(options);
   if (id === 'templates') {
     options.innerHTML =
       '<div id="cats">' +
@@ -202,43 +247,16 @@ function tiles() {
       const id = k + '-' + styleName;
       card(
         cap(k.replaceAll('-', ' ')),
-        '<svg viewBox="0 0 256 256" aria-hidden="true">' + SYMBOLS[id] + '</svg>',
-        (point) => element('icon', id, point),
+        libraryGlyph(k, styleName),
+        (point) => {
+          element('icon', id, point);
+          rememberAsset('recent', recentAssets, 'core-' + k);
+        },
         'symbol',
       ).dataset.symbol = id;
     }
   } else if (section === 'elements') {
-    sub('Shapes');
-    for (const k of ['rect', 'ellipse', 'burst', 'flower', 'spark', 'arch', 'wave', 'grid']) {
-      const kind = ['rect', 'ellipse'].includes(k) ? k : 'motif';
-      const s = make(doc.products[0], 'en', 'square');
-      s.bg = '#F6F6F8';
-      s.layers = [shape(kind, k, '#322D42', 120, 120, 840, 840)];
-      const b = card(cap(k), '<img alt="">', (point) => element(kind, k, point), 'element');
-      b.firstChild.src = thumbSvg(render(s));
-    }
-    sub('Café illustrations');
-    for (const k of [
-      'cup',
-      'cold',
-      'fruit',
-      'bake',
-      'pie',
-      'pastry',
-      'cookie',
-      'cake',
-      'bao',
-      'kopi',
-      'toast',
-      'breakfast',
-      'carton',
-    ]) {
-      const s = make(doc.products[0], 'en', 'square');
-      s.bg = '#FFF3DB';
-      s.layers = [shape('art', k, '#271913', 0, 162, 1080, 756)];
-      const b = card(cap(k), '<img alt="">', (point) => element('art', k, point), 'element drawing');
-      b.firstChild.src = thumbSvg(render(s));
-    }
+    elementTiles(list, card);
   } else if (section === 'type') {
     sub('Text styles');
     for (const [k, name] of typefaces) {
@@ -263,7 +281,11 @@ function tiles() {
         photo.name + ' · ' + photo.author,
         '<img alt="" decoding="async" width="224" height="224"><span class="ellipsis">' +
           esc(photo.name) + '</span>',
-        (point) => placePhoto(photo, point),
+        async (point) => {
+          const before = design().layers.length;
+          await placePhoto(photo, point);
+          if (design().layers.length > before) rememberAsset('recent', recentAssets, 'photo-' + photo.id);
+        },
         'photoCard',
       );
       b.firstChild.dataset.preview = photo.id;
@@ -307,6 +329,10 @@ function tiles() {
       { root: list, rootMargin: '140px' },
     );
     list.querySelectorAll('img').forEach((el) => list.io.observe(el));
+  }
+  if (section === 'icons' && $('iconCount')) {
+    const count = list.childElementCount;
+    $('iconCount').textContent = count + (count === 1 ? ' icon' : ' icons');
   }
   if (!list.children.length) {
     list.innerHTML =
@@ -451,7 +477,7 @@ function photoCredit(p) {
 function credits() {
   dialog(
     'Credits & licences',
-    '<p>Lukis Studio 0.4 · AGPL-3.0-only. The source archive includes build instructions and licence texts.</p><p>Vector icons from <a href="https://github.com/phosphor-icons/core" target="_blank" rel="noopener noreferrer">Phosphor</a>, MIT licence. The typefaces use the SIL Open Font License.</p>' +
+    '<p>Lukis Studio 0.4 · AGPL-3.0-only. The source archive includes build instructions and licence texts.</p><p>Tabler icons by Paweł Kuna, Fluent Emoji by Microsoft and icons from <a href="https://github.com/phosphor-icons/core" target="_blank" rel="noopener noreferrer">Phosphor</a> use the MIT licence. Pack details list individual credits. The typefaces use the SIL Open Font License.</p>' +
       '<details><summary>Read licence texts</summary><pre>' +
       esc(NOTICES) +
       '</pre></details><h3>Photographs</h3><p>Optimised copies. Retain any required credits when distributing your work.</p>' +
@@ -466,10 +492,10 @@ function studioPanel() {
   $('panel').innerHTML =
     (wordmark
       ? '<section class="group">' +
-        field('kitName', 'Restaurant name', wordmark.text) +
+        field('kitName', RestaurantKit.nameLabel(s.template), wordmark.text) +
         '<p class="sub linkedHint">' +
         icon('link') +
-        'Updates the menu, logo and takeaway box.</p></section>'
+        'Updates the name across this set.</p></section>'
       : '') +
     artboardOptions(s, p) +
     '<section class="group"><h3>Artboard</h3>' +

@@ -1,0 +1,738 @@
+/* A compact brief beside a proof desk. Every poster keeps its own aspect ratio. */
+#modal:has(#studioGallery) {
+  width: min(1250px, 96vw);
+  padding: 0;
+  max-height: 94dvh;
+  border-radius: 16px;
+}
+#modal:has(.glRemote) {
+  width: min(1040px, 96vw);
+}
+#modal:has(#studioGallery) .dialogHead {
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--line);
+}
+#modal:has(#studioGallery) #dialogTitle {
+  font-size: 18px;
+  letter-spacing: -0.04em;
+}
+#modal:has(#studioGallery) #dialogBody {
+  padding: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+#studioGallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  --glPad: clamp(14px, 1.5vw, 22px);
+  --glCardHeight: clamp(220px, 40dvh, 401px);
+}
+#studioGallery.glLocal {
+  grid-template-columns: clamp(238px, 22vw, 286px) minmax(0, 1fr);
+}
+#studioGallery
+  :is(.glWorkspace, .glReadout, .glGrid, .glName, #galleryBrief, #galleryContent, .glCard) {
+  min-width: 0;
+}
+#studioGallery :is(button, input, select) {
+  letter-spacing: -0.015em;
+}
+#studioGallery .icon {
+  width: 17px;
+  height: 17px;
+}
+#studioGallery :is(button, input, select):focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+#studioGallery :is(h3, h4) {
+  font-size: 14px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+#galleryBrief {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  border-right: 1px solid var(--line);
+  padding: var(--glPad);
+  overflow-y: auto;
+  max-height: calc(94dvh - 58px);
+  scrollbar-width: thin;
+}
+#galleryBrief :is(label, select, input) {
+  min-width: 0;
+  width: 100%;
+}
+#galleryBrief label {
+  gap: 5px;
+  font-size: 12px;
+  letter-spacing: -0.009em;
+}
+#galleryBrief :is(input:not([type='checkbox']), select) {
+  min-height: 35px;
+  padding: 6px 10px;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  background: var(--cool);
+  box-shadow: none;
+  color: var(--ink);
+}
+#galleryBrief :is(input:not([type='checkbox']), select):focus {
+  border-color: var(--action);
+  background: var(--paper);
+  outline-offset: -1px;
+}
+#galleryBrief .glBrand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  min-height: 36px;
+}
+#galleryBrief .glBrand input {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  accent-color: var(--action);
+  margin: 0;
+  padding: 0;
+}
+#galleryBrief .glBrand small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.25;
+  font-weight: 500;
+}
+#galleryBrief .glBrand:has(:disabled) {
+  cursor: auto;
+}
+#galleryBrief .glBrand:has(:checked) {
+  color: var(--action);
+}
+#studioGallery .glPair {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 9px;
+}
+.glBriefHead,
+.glByline,
+.glActions,
+.glSelection,
+.glCaption,
+.glItemName,
+.glDetailBar,
+.glReadout h4,
+.glSource {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.glBriefHead {
+  justify-content: space-between;
+}
+#galleryUsePage {
+  font-size: 12px;
+  gap: 5px;
+  color: var(--action);
+  padding-inline: 5px;
+}
+#galleryGenerate {
+  margin-top: auto;
+  background: var(--soft);
+  color: var(--action);
+  border-color: transparent;
+  min-height: 40px;
+}
+#galleryGenerate:hover {
+  border-color: var(--action);
+}
+#studioGallery .glWorkspace {
+  padding: var(--glPad);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.glSource {
+  color: var(--action);
+  font-size: 14px;
+  font-weight: 720;
+  gap: 6px;
+  max-width: 48%;
+}
+#studioGallery .glSource .icon {
+  width: 20px;
+  height: 20px;
+}
+#glFormat {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+#galleryEditBrief {
+  display: none;
+}
+#galleryReplay {
+  gap: 6px;
+  min-width: 86px;
+  background: var(--cool);
+}
+#galleryReplay:hover {
+  background: var(--soft);
+  color: var(--action);
+}
+#gallerySummary,
+#galleryWarning {
+  padding: 10px 12px;
+  background: var(--cool);
+  color: var(--ink);
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+#galleryWarning {
+  color: var(--bad);
+  border: 1px solid currentColor;
+  background: var(--paper);
+}
+#galleryContent {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+}
+#galleryContent[aria-busy='true'] .glGrid {
+  opacity: 0.65;
+}
+.glEmpty {
+  display: grid;
+  place-items: center;
+  height: var(--glCardHeight);
+}
+.glGrid {
+  display: grid;
+  gap: clamp(10px, 1.1vw, 18px);
+  grid-template-columns: repeat(var(--glCols), minmax(0, 1fr));
+  align-items: stretch;
+}
+.glGrid.glMany {
+  --glCardHeight: clamp(132px, 21dvh, 210px);
+}
+.glCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 6px;
+  position: relative;
+}
+.glCard.glChosen {
+  border-color: var(--action);
+  box-shadow: 0 0 0 1px var(--action);
+}
+#studioGallery .glStage,
+.glMainArt {
+  display: grid;
+  container-type: size;
+  place-items: center;
+  justify-content: normal;
+  height: var(--glCardHeight);
+  flex: 1 0 var(--glCardHeight);
+  padding: clamp(10px, 1.1vw, 19px);
+  position: relative;
+  border: 0;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle, var(--dot) 0.9px, transparent 1px) 0 0/14px 14px,
+    var(--board);
+}
+#studioGallery .glStage {
+  width: 100%;
+  cursor: zoom-in;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+#studioGallery .glStage:active {
+  transform: none;
+}
+.glArt {
+  display: block;
+  width: min(100cqw, calc(100cqh * var(--glRatio)));
+  aspect-ratio: var(--glRatio);
+  position: relative;
+  box-shadow:
+    0 1px 3px #10211717,
+    0 5px 14px #10211717;
+}
+.glExpand {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  background: var(--paper);
+  border-radius: 7px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.glStage:is(:focus-visible, :hover) .glExpand {
+  opacity: 1;
+}
+.glCursor {
+  position: absolute;
+  display: flex;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 2;
+  color: var(--action);
+  align-items: flex-start;
+}
+#studioGallery .glCursor svg {
+  width: 30px;
+  height: 30px;
+  fill: var(--action);
+  stroke: var(--paper);
+  filter: drop-shadow(0 1px 2px #0003);
+}
+.glCursor b {
+  margin: 21px 0 0 -10px;
+  max-width: 96px;
+  border-radius: 3px 7px 7px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: var(--action);
+  color: var(--paper);
+  font-size: 12px;
+  padding: 4px 9px;
+  box-shadow: var(--shadow);
+}
+.glCaption {
+  padding: 0 7px 5px;
+  gap: 8px;
+}
+.glName b {
+  display: block;
+  line-height: 1.3;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+}
+.glName small,
+.glReadout small {
+  display: block;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+  margin-top: 2px;
+}
+#studioGallery .glCheck {
+  width: 32px;
+  min-width: 32px;
+  min-height: 34px;
+  flex: none;
+  position: relative;
+  padding: 0;
+}
+.glCheck::before {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--muted);
+}
+.glCheck svg {
+  opacity: 0;
+}
+.glCheck[aria-pressed='true']::before {
+  background: var(--action);
+  border-color: var(--action);
+}
+#studioGallery .glCheck[aria-pressed='true'] svg {
+  opacity: 1;
+  position: relative;
+  color: var(--paper);
+  stroke-width: 2.4;
+}
+#studioGallery .glInspect {
+  min-height: 36px;
+  color: var(--muted);
+  gap: 6px;
+  font-size: 12px;
+  padding: 0 10px 0 13px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 7px 7px;
+}
+#studioGallery .glInspect:hover {
+  color: var(--action);
+  background: var(--cool);
+}
+.glActions {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  gap: 8px;
+}
+.glSelection {
+  margin-right: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+#studioGallery #gallerySelectAll {
+  padding-inline: 10px;
+  color: var(--ink);
+}
+#galleryApply {
+  min-height: 42px;
+}
+.glDetailView {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(192px, 32%);
+  grid-template-rows: auto minmax(calc(var(--glCardHeight) + 30px), 1fr);
+  gap: 14px;
+  min-width: 0;
+}
+.glDetailBar {
+  grid-column: 1/-1;
+  gap: 5px;
+}
+.glDetailBar > span {
+  font-size: 12px;
+  color: var(--muted);
+}
+#galleryZoom {
+  background: var(--cool);
+  padding-inline: 12px;
+}
+.glMainArt {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  width: 100%;
+  height: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.glMainArt.glZoom {
+  place-items: start;
+  grid-template-columns: max-content;
+  grid-template-rows: max-content;
+}
+.glMainArt.glZoom .glArt {
+  width: 1080px;
+}
+.glReadout {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-height: calc(var(--glCardHeight) + 36px);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  padding: 5px;
+}
+.glReadout .glItemName {
+  gap: 4px;
+}
+#studioGallery .glItemName h3 {
+  font-size: 17px;
+}
+#studioGallery .glReadout h4 {
+  margin: 8px 0 0;
+  gap: 7px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.glReadout ul {
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 0;
+  padding-left: 18px;
+}
+.glReadout li + li {
+  margin-top: 7px;
+}
+.glReadout ul.glFixes {
+  color: var(--action);
+}
+.glSwitch {
+  display: flex;
+  padding: 3px;
+  background: var(--cool);
+  border-radius: 9px;
+}
+.glSwitch button {
+  flex: 1;
+  font-size: 12px;
+}
+#studioGallery .glSwitch [aria-pressed='true'] {
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  color: var(--action);
+}
+@media (max-width: 1040px) {
+  .glCaption {
+    padding-inline: 2px;
+    gap: 4px;
+  }
+  #studioGallery .glInspect {
+    gap: 3px;
+    padding-inline: 5px;
+  }
+  .glSelection {
+    gap: 6px;
+  }
+  #studioGallery {
+    --glPad: 14px;
+  }
+  #studioGallery .glSource {
+    font-size: 13px;
+  }
+}
+@media (max-height: 760px) and (min-width: 821px) {
+  #galleryBrief {
+    gap: 8px;
+  }
+  #galleryBrief label {
+    gap: 3px;
+  }
+  #studioGallery {
+    --glPad: 13px;
+    --glCardHeight: clamp(185px, 40dvh, 304px);
+  }
+  #galleryBrief :is(input:not([type='checkbox']), select) {
+    min-height: 32px;
+  }
+  #studioGallery .glWorkspace {
+    gap: 10px;
+  }
+}
+@media (max-width: 820px) {
+  #modal:has(#studioGallery) {
+    width: min(750px, 97vw);
+    border-radius: 13px;
+  }
+  #modal:has(#studioGallery) .dialogHead {
+    padding: 5px 14px;
+  }
+  #studioGallery.glLocal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #studioGallery {
+    --glCardHeight: clamp(225px, 42dvh, 390px);
+    --glPad: 13px;
+  }
+  #galleryBrief {
+    display: none;
+    max-height: none;
+    border: 0;
+    padding-top: 0;
+  }
+  #galleryEditBrief {
+    display: flex;
+    padding-inline: 10px;
+  }
+  #studioGallery.glEdit .glWorkspace {
+    order: -1;
+  }
+  #studioGallery.glEdit #galleryBrief {
+    display: flex;
+  }
+  #studioGallery.glEdit :is(#galleryContent, .glActions, #galleryReplay) {
+    display: none;
+  }
+  #studioGallery .glWorkspace {
+    gap: 12px;
+  }
+  #studioGallery .glActions {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 12px;
+  }
+  #studioGallery .glSelection {
+    margin-right: auto;
+  }
+  #galleryApply {
+    min-height: 44px;
+    padding-inline: 12px;
+  }
+  #studioGallery .glByline {
+    gap: 6px;
+  }
+  #studioGallery .glCheck {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  #studioGallery .glInspect {
+    min-height: 44px;
+  }
+  #glFormat {
+    display: none;
+  }
+  #galleryReplay {
+    min-width: 0;
+    padding-inline: 8px;
+  }
+  #galleryBrief :is(input:not([type='checkbox']), select) {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  #galleryBrief .glBrand {
+    min-height: 44px;
+  }
+}
+@media (max-width: 610px) {
+  #studioGallery .glGrid:not(.glOne) {
+    display: flex;
+    gap: 12px;
+    margin: -4px -13px;
+    padding: 4px 13px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 13px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+  .glGrid.glMany {
+    --glCardHeight: clamp(188px, 38dvh, 365px);
+  }
+  .glGrid:not(.glOne) .glCard {
+    flex: 0 0 min(80vw, 345px);
+    scroll-snap-align: start;
+  }
+  .glGrid:not(.glOne) .glCard:last-of-type {
+    scroll-snap-align: end;
+  }
+  #studioGallery .glSelection {
+    width: 100%;
+    justify-content: space-between;
+  }
+  #studioGallery .glActions {
+    justify-content: space-between;
+  }
+  #studioGallery .glActions #galleryApply {
+    flex: 1;
+  }
+  #studioGallery .glInspect {
+    padding-inline: 10px;
+  }
+  #studioGallery .glSource {
+    flex: 1;
+    white-space: nowrap;
+  }
+  .glByline > .spacer {
+    display: none;
+  }
+  .glRemote .glByline > .spacer {
+    display: block;
+  }
+  .glDetailView {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(220px, 38dvh) auto;
+    gap: 10px;
+  }
+  .glReadout {
+    display: grid;
+    max-height: 190px;
+    padding: 4px;
+    gap: 5px;
+  }
+  .glDetailBar button {
+    padding-inline: 5px;
+  }
+  #galleryZoom {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 375px) {
+  #studioGallery .glSource svg,
+  #galleryEditBrief svg {
+    display: none;
+  }
+  #studioGallery .glByline {
+    gap: 4px;
+  }
+  #studioGallery .glDetailBar {
+    gap: 1px;
+  }
+  #studioGallery .glDetailBar button {
+    min-width: 40px;
+    gap: 3px;
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #studioGallery *,
+  #modal:has(#studioGallery) {
+    animation: none;
+    transition: none;
+    scroll-behavior: auto;
+  }
+}
+
+#studioGallery #galleryCampaign {
+  min-height: 40px;
+  margin-top: 5px;
+  color: var(--action);
+  font-size: 12px;
+  background: var(--soft);
+  white-space: normal;
+  padding-inline: 8px;
+}
+#studioGallery #galleryCampaign:hover:not(:disabled) {
+  border-color: var(--action);
+}
+.glDetail #galleryNote:empty {
+  display: none;
+}
+@media (max-width: 980px) {
+  #studioGallery #galleryCampaign {
+    min-height: 44px;
+  }
+}
+/* Place sample metadata and checks on a single row so the full campaign
+   scope and decision stay together on laptop screens. */
+@media (min-width: 611px) {
+  #studioGallery .glGrid.glMany {
+    --glCardHeight: clamp(120px, calc(43dvh - 177px), 295px);
+    gap: 12px;
+  }
+  #studioGallery .glMany .glCard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    gap: 7px 0;
+  }
+  #studioGallery .glMany .glStage {
+    grid-column: 1 / -1;
+    padding: 10px;
+  }
+  #studioGallery .glMany .glCaption {
+    padding-block: 0;
+  }
+  #studioGallery .glMany .glInspect {
+    border: 0;
+    padding-inline: 4px;
+    border-radius: 6px;
+  }
+}
+@media (min-width: 611px) and (max-width: 1040px) {
+  #studioGallery .glMany .glInspect {
+    font-size: 0;
+    gap: 0;
+  }
+  #studioGallery .glMany .glCaption {
+    padding-inline: 2px;
+  }
+  #studioGallery .glMany .glName b {
+    font-size: 12px;
+  }
+}

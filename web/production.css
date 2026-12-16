@@ -101,14 +101,17 @@
 }
 #studioList button > .icon {
   color: var(--muted);
-  width: 16px;
+  width: var(--ui-4);
+  height: var(--ui-4);
 }
 #studioList button b {
   font-size: var(--body);
   font-weight: 700;
 }
 #exportExtras summary {
-  padding-block: 5px;
+  min-height: var(--ui-control);
+  align-content: center;
+  padding-block: var(--ui-2);
   font-size: var(--small);
   font-weight: 650;
   color: var(--hover);
@@ -120,8 +123,12 @@
   grid-template-columns: minmax(0, 1fr);
 }
 .presetRow {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto var(--ui-control);
   gap: var(--s);
+}
+#presetRemove {
+  padding: 0;
 }
 #presetNote:empty {
   display: none;
@@ -131,7 +138,8 @@
   align-items: center;
   color: var(--ink);
   cursor: pointer;
-  min-height: 28px;
+  min-height: var(--ui-control);
+  gap: var(--ui-2);
 }
 #recoveryToggle.inactive {
   opacity: 0.6;
@@ -142,7 +150,8 @@
   background: var(--cool);
   font-size: var(--small);
   font-weight: 600;
-  min-height: 36px;
+  min-height: var(--ui-control);
+  white-space: normal;
 }
 #exportCheck[disabled] {
   opacity: 1;
@@ -240,7 +249,7 @@
   color: var(--muted);
 }
 .packOutput button {
-  min-height: 42px;
+  min-height: var(--ui-hit);
 }
 #packGrid {
   border: 1px solid var(--line);

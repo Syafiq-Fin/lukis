@@ -1,0 +1,411 @@
+{
+  "id": "my-jalan",
+  "name": "Jalan-jalan",
+  "category": "Malaysia",
+  "style": "Retro",
+  "tags": "travel trip bandar city jalan pengangkutan transport public transit tourism vacation pelancongan kenderaan awam melancong",
+  "author": "Lukis",
+  "license": "AGPL-3.0-only",
+  "items": [
+    {
+      "id": "my-teksi-transport",
+      "name": "Teksi · Transport",
+      "tags": "taxi cab kereta car vehicle kenderaan",
+      "w": 94,
+      "h": 73,
+      "body": "<g transform=\"translate(-4 -12)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 72V46L26 41L38 23H68L80 42L95 50V72Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M31 42L41 28H64L74 42Z\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M52 28V42M53 49h10\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"43\" y=\"15\" width=\"19\" height=\"8\" rx=\"2\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"71\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"71\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"25\" cy=\"71\" r=\"2.6\" fill=\"#93414D\"/><circle cx=\"75\" cy=\"71\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"75\" cy=\"71\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"75\" cy=\"71\" r=\"2.6\" fill=\"#93414D\"/><rect x=\"83\" y=\"51\" width=\"10\" height=\"7\" rx=\"2\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-lori-transport",
+      "name": "Lori · Transport",
+      "tags": "truck delivery penghantaran van vehicle kenderaan",
+      "w": 94,
+      "h": 63,
+      "body": "<g transform=\"translate(-5 -23)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"26\" width=\"64\" height=\"45\" rx=\"5\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M72 72V35H85L96 55V72Z\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"74\" y=\"43\" width=\"9\" height=\"13\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M78 51l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><circle cx=\"25\" cy=\"72\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"72\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"25\" cy=\"72\" r=\"2.6\" fill=\"#93414D\"/><circle cx=\"75\" cy=\"72\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"75\" cy=\"72\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"75\" cy=\"72\" r=\"2.6\" fill=\"#93414D\"/><path d=\"M19 38H58M19 49H49\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"5\"/></g></g>"
+    },
+    {
+      "id": "my-bas-ekspres-transport",
+      "name": "Bas ekspres · Transport",
+      "tags": "bus public transport vehicle kenderaan",
+      "w": 96,
+      "h": 72,
+      "body": "<g transform=\"translate(-2 -16)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"19\" width=\"90\" height=\"54\" rx=\"10\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"10\" y=\"28\" width=\"15\" height=\"19\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M14 36l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"29\" y=\"28\" width=\"15\" height=\"19\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M33 36l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"48\" y=\"28\" width=\"15\" height=\"19\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M52 36l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"67\" y=\"28\" width=\"15\" height=\"19\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M71 36l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"5\" y=\"53\" width=\"90\" height=\"9\" rx=\"0\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"74\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"74\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"25\" cy=\"74\" r=\"2.6\" fill=\"#93414D\"/><circle cx=\"76\" cy=\"74\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"76\" cy=\"74\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"76\" cy=\"74\" r=\"2.6\" fill=\"#93414D\"/></g></g>"
+    },
+    {
+      "id": "my-tren-bandar-transport",
+      "name": "Tren bandar · Transport",
+      "tags": "train mrt lrt rail komuter vehicle kenderaan",
+      "w": 70,
+      "h": 93,
+      "body": "<g transform=\"translate(-15 -5)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"18\" width=\"64\" height=\"66\" rx=\"16\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M26 32H74L75 54H25Z\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M50 33V54\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"3\"/><circle cx=\"34\" cy=\"67\" r=\"6\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"66\" cy=\"67\" r=\"6\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"37\" y=\"8\" width=\"26\" height=\"10\" rx=\"3\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M30 84L19 95M70 84L81 95M21 91H79\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/></g></g>"
+    },
+    {
+      "id": "my-skuter-transport",
+      "name": "Skuter · Transport",
+      "tags": "motorcycle motorbike motor motosikal delivery rider vehicle kenderaan",
+      "w": 92,
+      "h": 80,
+      "body": "<g transform=\"translate(-3 -12)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"21\" cy=\"74\" r=\"15\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"21\" cy=\"74\" r=\"9.2\" fill=\"#FFEDC0\"/><circle cx=\"21\" cy=\"74\" r=\"3.6\" fill=\"#93414D\"/><circle cx=\"77\" cy=\"74\" r=\"15\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"77\" cy=\"74\" r=\"9.2\" fill=\"#FFEDC0\"/><circle cx=\"77\" cy=\"74\" r=\"3.6\" fill=\"#93414D\"/><path d=\"M7 61Q11 40 40 40L48 59H62L55 31L69 30L83 60L67 74H36Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M68 36L65 19H52\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/><circle cx=\"70\" cy=\"24\" r=\"9\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"9\" y=\"35\" width=\"35\" height=\"10\" rx=\"5\" fill=\"#713C25\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-feri-transport",
+      "name": "Feri · Transport",
+      "tags": "boat kapal penang ferry sea vehicle kenderaan",
+      "w": 98,
+      "h": 84,
+      "body": "<g transform=\"translate(-1 -3)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 61H96L80 84H22Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"15\" y=\"36\" width=\"65\" height=\"25\" rx=\"0\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"19\" y=\"19\" width=\"40\" height=\"17\" rx=\"0\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M10 35H85M32 43v9M50 43v9M67 43v9M41 19V6\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/><path d=\"M36 72H62\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"4\"/></g></g>"
+    },
+    {
+      "id": "my-basikal-bandar-transport",
+      "name": "Basikal bandar · Transport",
+      "tags": "bike bicycle cycling vehicle kenderaan",
+      "w": 96,
+      "h": 65,
+      "body": "<g transform=\"translate(-1 -24)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"22\" cy=\"68\" r=\"18\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"22\" cy=\"68\" r=\"11.0\" fill=\"#FFEDC0\"/><circle cx=\"22\" cy=\"68\" r=\"4.3\" fill=\"#93414D\"/><circle cx=\"76\" cy=\"68\" r=\"18\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"76\" cy=\"68\" r=\"11.0\" fill=\"#FFEDC0\"/><circle cx=\"76\" cy=\"68\" r=\"4.3\" fill=\"#93414D\"/><path d=\"M22 68L35 39H65L51 68H22L35 39L31 30M51 68L35 39M76 68L62 28H74\" fill=\"none\" stroke=\"#EF5131\" stroke-width=\"5\"/><path d=\"M20 28H39\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"6\"/></g></g>"
+    },
+    {
+      "id": "my-pesawat-transport",
+      "name": "Pesawat · Transport",
+      "tags": "plane flight air kapal terbang vehicle kenderaan",
+      "w": 99,
+      "h": 82,
+      "body": "<g transform=\"translate(-2 -9)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 33L18 31L32 45H50L30 12H46L72 45H81Q98 45 98 57Q97 65 67 65H24L5 57Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M43 60H68L44 88H30Z\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M47 54H77M8 42L22 40\" fill=\"none\" stroke=\"#EF5131\" stroke-width=\"5\"/></g></g>"
+    },
+    {
+      "id": "my-kereta-kabel-transport",
+      "name": "Kereta kabel · Transport",
+      "tags": "gondola cable car genting langkawi vehicle kenderaan",
+      "w": 98,
+      "h": 88,
+      "body": "<g transform=\"translate(-1 1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M52 25V8M5 21L95 3\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/><rect x=\"16\" y=\"24\" width=\"68\" height=\"60\" rx=\"15\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"23\" y=\"33\" width=\"24\" height=\"24\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M27 41l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"53\" y=\"33\" width=\"24\" height=\"24\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M57 41l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><path d=\"M28 72H72\" fill=\"none\" stroke=\"#EF5131\" stroke-width=\"5\"/></g></g>"
+    },
+    {
+      "id": "my-beca-transport",
+      "name": "Beca · Transport",
+      "tags": "trishaw melaka penang vehicle kenderaan",
+      "w": 93,
+      "h": 80,
+      "body": "<g transform=\"translate(-2 -9)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"22\" cy=\"72\" r=\"14\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"22\" cy=\"72\" r=\"8.5\" fill=\"#FFEDC0\"/><circle cx=\"22\" cy=\"72\" r=\"3.4\" fill=\"#93414D\"/><circle cx=\"78\" cy=\"72\" r=\"14\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"78\" cy=\"72\" r=\"8.5\" fill=\"#FFEDC0\"/><circle cx=\"78\" cy=\"72\" r=\"3.4\" fill=\"#93414D\"/><path d=\"M6 44H50V64H67L77 69H10Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M70 63L72 35H84M47 44V20M8 43V20\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/><g transform=\"translate(29 21) rotate(0) scale(0.52 0.43) translate(-50 -50)\"><path d=\"M9 26H91L98 62H2Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M20 26H31L28 62H16ZM44 26H56V62H44ZM69 26H80L84 62H72Z\" fill=\"#FFFCED\"/><path d=\"M2 60h16v7q-8 17 -16 0Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M18 60h16v7q-8 17 -16 0Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M34 60h16v7q-8 17 -16 0Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M50 60h16v7q-8 17 -16 0Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M66 60h16v7q-8 17 -16 0Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M82 60h16v7q-8 17 -16 0Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(26 53) rotate(0) scale(0.21 0.21) translate(-50 -50)\"><g transform=\"rotate(0 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(72 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(144 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(216 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(288 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><circle cx=\"50\" cy=\"50\" r=\"14\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"4\"/></g></g></g>"
+    },
+    {
+      "id": "my-teksi-pin",
+      "name": "Teksi · Pin",
+      "tags": "taxi cab kereta car lokasi location map",
+      "w": 90,
+      "h": 100,
+      "body": "<g transform=\"translate(-5 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 98Q8 61 8 41A42 37 0 1 1 92 41Q92 62 50 98Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"41\" r=\"32\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 41) rotate(0) scale(0.57 0.57) translate(-50 -50)\"><path d=\"M7 72V46L26 41L38 23H68L80 42L95 50V72Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M31 42L41 28H64L74 42Z\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M52 28V42M53 49h10\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"43\" y=\"15\" width=\"19\" height=\"8\" rx=\"2\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"71\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"71\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"25\" cy=\"71\" r=\"2.6\" fill=\"#93414D\"/><circle cx=\"75\" cy=\"71\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"75\" cy=\"71\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"75\" cy=\"71\" r=\"2.6\" fill=\"#93414D\"/><rect x=\"83\" y=\"51\" width=\"10\" height=\"7\" rx=\"2\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g></g>"
+    },
+    {
+      "id": "my-lori-booking",
+      "name": "Lori · Booking",
+      "tags": "truck delivery penghantaran van app phone tempahan telefon",
+      "w": 56,
+      "h": 96,
+      "body": "<g transform=\"translate(-22 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"25\" y=\"4\" width=\"50\" height=\"90\" rx=\"9\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"31\" y=\"10\" width=\"38\" height=\"80\" rx=\"5\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 41) rotate(0) scale(0.4 0.4) translate(-50 -50)\"><rect x=\"8\" y=\"26\" width=\"64\" height=\"45\" rx=\"5\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M72 72V35H85L96 55V72Z\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"74\" y=\"43\" width=\"9\" height=\"13\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M78 51l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><circle cx=\"25\" cy=\"72\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"72\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"25\" cy=\"72\" r=\"2.6\" fill=\"#93414D\"/><circle cx=\"75\" cy=\"72\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"75\" cy=\"72\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"75\" cy=\"72\" r=\"2.6\" fill=\"#93414D\"/><path d=\"M19 38H58M19 49H49\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"5\"/></g><rect x=\"37\" y=\"65\" width=\"26\" height=\"12\" rx=\"5\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M42 20H58\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-bas-ekspres-ticket",
+      "name": "Bas ekspres · Ticket",
+      "tags": "bus public transport tiket tambang",
+      "w": 96,
+      "h": 70,
+      "body": "<g transform=\"translate(-2 -15)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 18H95V40Q74 50 95 60V82H5V60Q26 50 5 40Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"18\" y=\"23\" width=\"48\" height=\"54\" rx=\"4\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(42 50) rotate(0) scale(0.5 0.5) translate(-50 -50)\"><rect x=\"5\" y=\"19\" width=\"90\" height=\"54\" rx=\"10\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"10\" y=\"28\" width=\"15\" height=\"19\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M14 36l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"29\" y=\"28\" width=\"15\" height=\"19\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M33 36l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"48\" y=\"28\" width=\"15\" height=\"19\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M52 36l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"67\" y=\"28\" width=\"15\" height=\"19\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M71 36l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"5\" y=\"53\" width=\"90\" height=\"9\" rx=\"0\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"74\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"74\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"25\" cy=\"74\" r=\"2.6\" fill=\"#93414D\"/><circle cx=\"76\" cy=\"74\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"76\" cy=\"74\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"76\" cy=\"74\" r=\"2.6\" fill=\"#93414D\"/></g><path d=\"M73 20V27M73 35V42M73 53V60M73 71V79\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-tren-bandar-road-sign",
+      "name": "Tren bandar · Road sign",
+      "tags": "train mrt lrt rail komuter papan tanda laluan road sign traffic",
+      "w": 96,
+      "h": 96,
+      "body": "<g transform=\"translate(-2 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(50 50) rotate(45) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"14\" y=\"14\" width=\"72\" height=\"72\" rx=\"9\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(50 53) rotate(0) scale(0.58 0.58) translate(-50 -50)\"><rect x=\"18\" y=\"18\" width=\"64\" height=\"66\" rx=\"16\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M26 32H74L75 54H25Z\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M50 33V54\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"3\"/><circle cx=\"34\" cy=\"67\" r=\"6\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"66\" cy=\"67\" r=\"6\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"37\" y=\"8\" width=\"26\" height=\"10\" rx=\"3\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M30 84L19 95M70 84L81 95M21 91H79\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/></g></g></g>"
+    },
+    {
+      "id": "my-skuter-pin",
+      "name": "Skuter · Pin",
+      "tags": "motorcycle motorbike motor motosikal delivery rider lokasi location map",
+      "w": 90,
+      "h": 100,
+      "body": "<g transform=\"translate(-5 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 98Q8 61 8 41A42 37 0 1 1 92 41Q92 62 50 98Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"41\" r=\"32\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 41) rotate(0) scale(0.57 0.57) translate(-50 -50)\"><circle cx=\"21\" cy=\"74\" r=\"15\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"21\" cy=\"74\" r=\"9.2\" fill=\"#FFEDC0\"/><circle cx=\"21\" cy=\"74\" r=\"3.6\" fill=\"#93414D\"/><circle cx=\"77\" cy=\"74\" r=\"15\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"77\" cy=\"74\" r=\"9.2\" fill=\"#FFEDC0\"/><circle cx=\"77\" cy=\"74\" r=\"3.6\" fill=\"#93414D\"/><path d=\"M7 61Q11 40 40 40L48 59H62L55 31L69 30L83 60L67 74H36Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M68 36L65 19H52\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/><circle cx=\"70\" cy=\"24\" r=\"9\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"9\" y=\"35\" width=\"35\" height=\"10\" rx=\"5\" fill=\"#713C25\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g></g>"
+    },
+    {
+      "id": "my-feri-booking",
+      "name": "Feri · Booking",
+      "tags": "boat kapal penang ferry sea app phone tempahan telefon",
+      "w": 56,
+      "h": 96,
+      "body": "<g transform=\"translate(-22 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"25\" y=\"4\" width=\"50\" height=\"90\" rx=\"9\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"31\" y=\"10\" width=\"38\" height=\"80\" rx=\"5\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 41) rotate(0) scale(0.4 0.4) translate(-50 -50)\"><path d=\"M4 61H96L80 84H22Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"15\" y=\"36\" width=\"65\" height=\"25\" rx=\"0\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"19\" y=\"19\" width=\"40\" height=\"17\" rx=\"0\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M10 35H85M32 43v9M50 43v9M67 43v9M41 19V6\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/><path d=\"M36 72H62\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"4\"/></g><rect x=\"37\" y=\"65\" width=\"26\" height=\"12\" rx=\"5\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M42 20H58\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-basikal-bandar-ticket",
+      "name": "Basikal bandar · Ticket",
+      "tags": "bike bicycle cycling tiket tambang",
+      "w": 96,
+      "h": 70,
+      "body": "<g transform=\"translate(-2 -15)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 18H95V40Q74 50 95 60V82H5V60Q26 50 5 40Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"18\" y=\"23\" width=\"48\" height=\"54\" rx=\"4\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(42 50) rotate(0) scale(0.5 0.5) translate(-50 -50)\"><circle cx=\"22\" cy=\"68\" r=\"18\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"22\" cy=\"68\" r=\"11.0\" fill=\"#FFEDC0\"/><circle cx=\"22\" cy=\"68\" r=\"4.3\" fill=\"#93414D\"/><circle cx=\"76\" cy=\"68\" r=\"18\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"76\" cy=\"68\" r=\"11.0\" fill=\"#FFEDC0\"/><circle cx=\"76\" cy=\"68\" r=\"4.3\" fill=\"#93414D\"/><path d=\"M22 68L35 39H65L51 68H22L35 39L31 30M51 68L35 39M76 68L62 28H74\" fill=\"none\" stroke=\"#EF5131\" stroke-width=\"5\"/><path d=\"M20 28H39\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"6\"/></g><path d=\"M73 20V27M73 35V42M73 53V60M73 71V79\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-pesawat-road-sign",
+      "name": "Pesawat · Road sign",
+      "tags": "plane flight air kapal terbang papan tanda laluan road sign traffic",
+      "w": 96,
+      "h": 96,
+      "body": "<g transform=\"translate(-2 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(50 50) rotate(45) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"14\" y=\"14\" width=\"72\" height=\"72\" rx=\"9\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(50 53) rotate(0) scale(0.58 0.58) translate(-50 -50)\"><path d=\"M6 33L18 31L32 45H50L30 12H46L72 45H81Q98 45 98 57Q97 65 67 65H24L5 57Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M43 60H68L44 88H30Z\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M47 54H77M8 42L22 40\" fill=\"none\" stroke=\"#EF5131\" stroke-width=\"5\"/></g></g></g>"
+    },
+    {
+      "id": "my-kereta-kabel-pin",
+      "name": "Kereta kabel · Pin",
+      "tags": "gondola cable car genting langkawi lokasi location map",
+      "w": 90,
+      "h": 100,
+      "body": "<g transform=\"translate(-5 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 98Q8 61 8 41A42 37 0 1 1 92 41Q92 62 50 98Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"41\" r=\"32\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 41) rotate(0) scale(0.57 0.57) translate(-50 -50)\"><path d=\"M52 25V8M5 21L95 3\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/><rect x=\"16\" y=\"24\" width=\"68\" height=\"60\" rx=\"15\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"23\" y=\"33\" width=\"24\" height=\"24\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M27 41l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"53\" y=\"33\" width=\"24\" height=\"24\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M57 41l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><path d=\"M28 72H72\" fill=\"none\" stroke=\"#EF5131\" stroke-width=\"5\"/></g></g></g>"
+    },
+    {
+      "id": "my-beca-booking",
+      "name": "Beca · Booking",
+      "tags": "trishaw melaka penang app phone tempahan telefon",
+      "w": 56,
+      "h": 96,
+      "body": "<g transform=\"translate(-22 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"25\" y=\"4\" width=\"50\" height=\"90\" rx=\"9\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"31\" y=\"10\" width=\"38\" height=\"80\" rx=\"5\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 41) rotate(0) scale(0.4 0.4) translate(-50 -50)\"><circle cx=\"22\" cy=\"72\" r=\"14\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"22\" cy=\"72\" r=\"8.5\" fill=\"#FFEDC0\"/><circle cx=\"22\" cy=\"72\" r=\"3.4\" fill=\"#93414D\"/><circle cx=\"78\" cy=\"72\" r=\"14\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"78\" cy=\"72\" r=\"8.5\" fill=\"#FFEDC0\"/><circle cx=\"78\" cy=\"72\" r=\"3.4\" fill=\"#93414D\"/><path d=\"M6 44H50V64H67L77 69H10Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M70 63L72 35H84M47 44V20M8 43V20\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/><g transform=\"translate(29 21) rotate(0) scale(0.52 0.43) translate(-50 -50)\"><path d=\"M9 26H91L98 62H2Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M20 26H31L28 62H16ZM44 26H56V62H44ZM69 26H80L84 62H72Z\" fill=\"#FFFCED\"/><path d=\"M2 60h16v7q-8 17 -16 0Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M18 60h16v7q-8 17 -16 0Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M34 60h16v7q-8 17 -16 0Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M50 60h16v7q-8 17 -16 0Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M66 60h16v7q-8 17 -16 0Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M82 60h16v7q-8 17 -16 0Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(26 53) rotate(0) scale(0.21 0.21) translate(-50 -50)\"><g transform=\"rotate(0 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(72 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(144 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(216 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(288 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><circle cx=\"50\" cy=\"50\" r=\"14\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"4\"/></g></g><rect x=\"37\" y=\"65\" width=\"26\" height=\"12\" rx=\"5\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M42 20H58\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-teksi-booking",
+      "name": "Teksi · Booking",
+      "tags": "taxi cab kereta car app phone tempahan telefon",
+      "w": 56,
+      "h": 96,
+      "body": "<g transform=\"translate(-22 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"25\" y=\"4\" width=\"50\" height=\"90\" rx=\"9\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"31\" y=\"10\" width=\"38\" height=\"80\" rx=\"5\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 41) rotate(0) scale(0.4 0.4) translate(-50 -50)\"><path d=\"M7 72V46L26 41L38 23H68L80 42L95 50V72Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M31 42L41 28H64L74 42Z\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M52 28V42M53 49h10\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"43\" y=\"15\" width=\"19\" height=\"8\" rx=\"2\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"71\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"71\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"25\" cy=\"71\" r=\"2.6\" fill=\"#93414D\"/><circle cx=\"75\" cy=\"71\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"75\" cy=\"71\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"75\" cy=\"71\" r=\"2.6\" fill=\"#93414D\"/><rect x=\"83\" y=\"51\" width=\"10\" height=\"7\" rx=\"2\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/></g><rect x=\"37\" y=\"65\" width=\"26\" height=\"12\" rx=\"5\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M42 20H58\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-lori-ticket",
+      "name": "Lori · Ticket",
+      "tags": "truck delivery penghantaran van tiket tambang",
+      "w": 96,
+      "h": 70,
+      "body": "<g transform=\"translate(-2 -15)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 18H95V40Q74 50 95 60V82H5V60Q26 50 5 40Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"18\" y=\"23\" width=\"48\" height=\"54\" rx=\"4\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(42 50) rotate(0) scale(0.5 0.5) translate(-50 -50)\"><rect x=\"8\" y=\"26\" width=\"64\" height=\"45\" rx=\"5\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M72 72V35H85L96 55V72Z\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"74\" y=\"43\" width=\"9\" height=\"13\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M78 51l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><circle cx=\"25\" cy=\"72\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"72\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"25\" cy=\"72\" r=\"2.6\" fill=\"#93414D\"/><circle cx=\"75\" cy=\"72\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"75\" cy=\"72\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"75\" cy=\"72\" r=\"2.6\" fill=\"#93414D\"/><path d=\"M19 38H58M19 49H49\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"5\"/></g><path d=\"M73 20V27M73 35V42M73 53V60M73 71V79\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-bas-ekspres-road-sign",
+      "name": "Bas ekspres · Road sign",
+      "tags": "bus public transport papan tanda laluan road sign traffic",
+      "w": 96,
+      "h": 96,
+      "body": "<g transform=\"translate(-2 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(50 50) rotate(45) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"14\" y=\"14\" width=\"72\" height=\"72\" rx=\"9\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(50 53) rotate(0) scale(0.58 0.58) translate(-50 -50)\"><rect x=\"5\" y=\"19\" width=\"90\" height=\"54\" rx=\"10\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"10\" y=\"28\" width=\"15\" height=\"19\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M14 36l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"29\" y=\"28\" width=\"15\" height=\"19\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M33 36l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"48\" y=\"28\" width=\"15\" height=\"19\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M52 36l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"67\" y=\"28\" width=\"15\" height=\"19\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M71 36l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"5\" y=\"53\" width=\"90\" height=\"9\" rx=\"0\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"74\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"74\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"25\" cy=\"74\" r=\"2.6\" fill=\"#93414D\"/><circle cx=\"76\" cy=\"74\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"76\" cy=\"74\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"76\" cy=\"74\" r=\"2.6\" fill=\"#93414D\"/></g></g></g>"
+    },
+    {
+      "id": "my-tren-bandar-pin",
+      "name": "Tren bandar · Pin",
+      "tags": "train mrt lrt rail komuter lokasi location map",
+      "w": 90,
+      "h": 100,
+      "body": "<g transform=\"translate(-5 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 98Q8 61 8 41A42 37 0 1 1 92 41Q92 62 50 98Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"41\" r=\"32\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 41) rotate(0) scale(0.57 0.57) translate(-50 -50)\"><rect x=\"18\" y=\"18\" width=\"64\" height=\"66\" rx=\"16\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M26 32H74L75 54H25Z\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M50 33V54\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"3\"/><circle cx=\"34\" cy=\"67\" r=\"6\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"66\" cy=\"67\" r=\"6\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"37\" y=\"8\" width=\"26\" height=\"10\" rx=\"3\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M30 84L19 95M70 84L81 95M21 91H79\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/></g></g></g>"
+    },
+    {
+      "id": "my-skuter-booking",
+      "name": "Skuter · Booking",
+      "tags": "motorcycle motorbike motor motosikal delivery rider app phone tempahan telefon",
+      "w": 56,
+      "h": 96,
+      "body": "<g transform=\"translate(-22 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"25\" y=\"4\" width=\"50\" height=\"90\" rx=\"9\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"31\" y=\"10\" width=\"38\" height=\"80\" rx=\"5\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 41) rotate(0) scale(0.4 0.4) translate(-50 -50)\"><circle cx=\"21\" cy=\"74\" r=\"15\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"21\" cy=\"74\" r=\"9.2\" fill=\"#FFEDC0\"/><circle cx=\"21\" cy=\"74\" r=\"3.6\" fill=\"#93414D\"/><circle cx=\"77\" cy=\"74\" r=\"15\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"77\" cy=\"74\" r=\"9.2\" fill=\"#FFEDC0\"/><circle cx=\"77\" cy=\"74\" r=\"3.6\" fill=\"#93414D\"/><path d=\"M7 61Q11 40 40 40L48 59H62L55 31L69 30L83 60L67 74H36Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M68 36L65 19H52\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/><circle cx=\"70\" cy=\"24\" r=\"9\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"9\" y=\"35\" width=\"35\" height=\"10\" rx=\"5\" fill=\"#713C25\" stroke=\"#103D35\" stroke-width=\"3\"/></g><rect x=\"37\" y=\"65\" width=\"26\" height=\"12\" rx=\"5\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M42 20H58\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-feri-ticket",
+      "name": "Feri · Ticket",
+      "tags": "boat kapal penang ferry sea tiket tambang",
+      "w": 96,
+      "h": 70,
+      "body": "<g transform=\"translate(-2 -15)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 18H95V40Q74 50 95 60V82H5V60Q26 50 5 40Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"18\" y=\"23\" width=\"48\" height=\"54\" rx=\"4\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(42 50) rotate(0) scale(0.5 0.5) translate(-50 -50)\"><path d=\"M4 61H96L80 84H22Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"15\" y=\"36\" width=\"65\" height=\"25\" rx=\"0\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"19\" y=\"19\" width=\"40\" height=\"17\" rx=\"0\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M10 35H85M32 43v9M50 43v9M67 43v9M41 19V6\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/><path d=\"M36 72H62\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"4\"/></g><path d=\"M73 20V27M73 35V42M73 53V60M73 71V79\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-basikal-bandar-road-sign",
+      "name": "Basikal bandar · Road sign",
+      "tags": "bike bicycle cycling papan tanda laluan road sign traffic",
+      "w": 96,
+      "h": 96,
+      "body": "<g transform=\"translate(-2 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(50 50) rotate(45) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"14\" y=\"14\" width=\"72\" height=\"72\" rx=\"9\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(50 53) rotate(0) scale(0.58 0.58) translate(-50 -50)\"><circle cx=\"22\" cy=\"68\" r=\"18\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"22\" cy=\"68\" r=\"11.0\" fill=\"#FFEDC0\"/><circle cx=\"22\" cy=\"68\" r=\"4.3\" fill=\"#93414D\"/><circle cx=\"76\" cy=\"68\" r=\"18\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"76\" cy=\"68\" r=\"11.0\" fill=\"#FFEDC0\"/><circle cx=\"76\" cy=\"68\" r=\"4.3\" fill=\"#93414D\"/><path d=\"M22 68L35 39H65L51 68H22L35 39L31 30M51 68L35 39M76 68L62 28H74\" fill=\"none\" stroke=\"#EF5131\" stroke-width=\"5\"/><path d=\"M20 28H39\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"6\"/></g></g></g>"
+    },
+    {
+      "id": "my-pesawat-pin",
+      "name": "Pesawat · Pin",
+      "tags": "plane flight air kapal terbang lokasi location map",
+      "w": 90,
+      "h": 100,
+      "body": "<g transform=\"translate(-5 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 98Q8 61 8 41A42 37 0 1 1 92 41Q92 62 50 98Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"41\" r=\"32\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 41) rotate(0) scale(0.57 0.57) translate(-50 -50)\"><path d=\"M6 33L18 31L32 45H50L30 12H46L72 45H81Q98 45 98 57Q97 65 67 65H24L5 57Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M43 60H68L44 88H30Z\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M47 54H77M8 42L22 40\" fill=\"none\" stroke=\"#EF5131\" stroke-width=\"5\"/></g></g></g>"
+    },
+    {
+      "id": "my-kereta-kabel-booking",
+      "name": "Kereta kabel · Booking",
+      "tags": "gondola cable car genting langkawi app phone tempahan telefon",
+      "w": 56,
+      "h": 96,
+      "body": "<g transform=\"translate(-22 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"25\" y=\"4\" width=\"50\" height=\"90\" rx=\"9\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"31\" y=\"10\" width=\"38\" height=\"80\" rx=\"5\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 41) rotate(0) scale(0.4 0.4) translate(-50 -50)\"><path d=\"M52 25V8M5 21L95 3\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/><rect x=\"16\" y=\"24\" width=\"68\" height=\"60\" rx=\"15\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"23\" y=\"33\" width=\"24\" height=\"24\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M27 41l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"53\" y=\"33\" width=\"24\" height=\"24\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M57 41l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><path d=\"M28 72H72\" fill=\"none\" stroke=\"#EF5131\" stroke-width=\"5\"/></g><rect x=\"37\" y=\"65\" width=\"26\" height=\"12\" rx=\"5\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M42 20H58\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-beca-ticket",
+      "name": "Beca · Ticket",
+      "tags": "trishaw melaka penang tiket tambang",
+      "w": 96,
+      "h": 70,
+      "body": "<g transform=\"translate(-2 -15)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 18H95V40Q74 50 95 60V82H5V60Q26 50 5 40Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"18\" y=\"23\" width=\"48\" height=\"54\" rx=\"4\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(42 50) rotate(0) scale(0.5 0.5) translate(-50 -50)\"><circle cx=\"22\" cy=\"72\" r=\"14\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"22\" cy=\"72\" r=\"8.5\" fill=\"#FFEDC0\"/><circle cx=\"22\" cy=\"72\" r=\"3.4\" fill=\"#93414D\"/><circle cx=\"78\" cy=\"72\" r=\"14\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"78\" cy=\"72\" r=\"8.5\" fill=\"#FFEDC0\"/><circle cx=\"78\" cy=\"72\" r=\"3.4\" fill=\"#93414D\"/><path d=\"M6 44H50V64H67L77 69H10Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M70 63L72 35H84M47 44V20M8 43V20\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/><g transform=\"translate(29 21) rotate(0) scale(0.52 0.43) translate(-50 -50)\"><path d=\"M9 26H91L98 62H2Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M20 26H31L28 62H16ZM44 26H56V62H44ZM69 26H80L84 62H72Z\" fill=\"#FFFCED\"/><path d=\"M2 60h16v7q-8 17 -16 0Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M18 60h16v7q-8 17 -16 0Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M34 60h16v7q-8 17 -16 0Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M50 60h16v7q-8 17 -16 0Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M66 60h16v7q-8 17 -16 0Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M82 60h16v7q-8 17 -16 0Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(26 53) rotate(0) scale(0.21 0.21) translate(-50 -50)\"><g transform=\"rotate(0 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(72 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(144 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(216 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(288 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><circle cx=\"50\" cy=\"50\" r=\"14\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"4\"/></g></g><path d=\"M73 20V27M73 35V42M73 53V60M73 71V79\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-teksi-ticket",
+      "name": "Teksi · Ticket",
+      "tags": "taxi cab kereta car tiket tambang",
+      "w": 96,
+      "h": 70,
+      "body": "<g transform=\"translate(-2 -15)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 18H95V40Q74 50 95 60V82H5V60Q26 50 5 40Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"18\" y=\"23\" width=\"48\" height=\"54\" rx=\"4\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(42 50) rotate(0) scale(0.5 0.5) translate(-50 -50)\"><path d=\"M7 72V46L26 41L38 23H68L80 42L95 50V72Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M31 42L41 28H64L74 42Z\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M52 28V42M53 49h10\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"43\" y=\"15\" width=\"19\" height=\"8\" rx=\"2\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"71\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"71\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"25\" cy=\"71\" r=\"2.6\" fill=\"#93414D\"/><circle cx=\"75\" cy=\"71\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"75\" cy=\"71\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"75\" cy=\"71\" r=\"2.6\" fill=\"#93414D\"/><rect x=\"83\" y=\"51\" width=\"10\" height=\"7\" rx=\"2\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/></g><path d=\"M73 20V27M73 35V42M73 53V60M73 71V79\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-lori-road-sign",
+      "name": "Lori · Road sign",
+      "tags": "truck delivery penghantaran van papan tanda laluan road sign traffic",
+      "w": 96,
+      "h": 96,
+      "body": "<g transform=\"translate(-2 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(50 50) rotate(45) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"14\" y=\"14\" width=\"72\" height=\"72\" rx=\"9\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(50 53) rotate(0) scale(0.58 0.58) translate(-50 -50)\"><rect x=\"8\" y=\"26\" width=\"64\" height=\"45\" rx=\"5\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M72 72V35H85L96 55V72Z\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"74\" y=\"43\" width=\"9\" height=\"13\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M78 51l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><circle cx=\"25\" cy=\"72\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"72\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"25\" cy=\"72\" r=\"2.6\" fill=\"#93414D\"/><circle cx=\"75\" cy=\"72\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"75\" cy=\"72\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"75\" cy=\"72\" r=\"2.6\" fill=\"#93414D\"/><path d=\"M19 38H58M19 49H49\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"5\"/></g></g></g>"
+    },
+    {
+      "id": "my-bas-ekspres-pin",
+      "name": "Bas ekspres · Pin",
+      "tags": "bus public transport lokasi location map",
+      "w": 90,
+      "h": 100,
+      "body": "<g transform=\"translate(-5 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 98Q8 61 8 41A42 37 0 1 1 92 41Q92 62 50 98Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"41\" r=\"32\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 41) rotate(0) scale(0.57 0.57) translate(-50 -50)\"><rect x=\"5\" y=\"19\" width=\"90\" height=\"54\" rx=\"10\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"10\" y=\"28\" width=\"15\" height=\"19\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M14 36l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"29\" y=\"28\" width=\"15\" height=\"19\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M33 36l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"48\" y=\"28\" width=\"15\" height=\"19\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M52 36l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"67\" y=\"28\" width=\"15\" height=\"19\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M71 36l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"5\" y=\"53\" width=\"90\" height=\"9\" rx=\"0\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"74\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"74\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"25\" cy=\"74\" r=\"2.6\" fill=\"#93414D\"/><circle cx=\"76\" cy=\"74\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"76\" cy=\"74\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"76\" cy=\"74\" r=\"2.6\" fill=\"#93414D\"/></g></g></g>"
+    },
+    {
+      "id": "my-tren-bandar-booking",
+      "name": "Tren bandar · Booking",
+      "tags": "train mrt lrt rail komuter app phone tempahan telefon",
+      "w": 56,
+      "h": 96,
+      "body": "<g transform=\"translate(-22 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"25\" y=\"4\" width=\"50\" height=\"90\" rx=\"9\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"31\" y=\"10\" width=\"38\" height=\"80\" rx=\"5\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 41) rotate(0) scale(0.4 0.4) translate(-50 -50)\"><rect x=\"18\" y=\"18\" width=\"64\" height=\"66\" rx=\"16\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M26 32H74L75 54H25Z\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M50 33V54\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"3\"/><circle cx=\"34\" cy=\"67\" r=\"6\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"66\" cy=\"67\" r=\"6\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"37\" y=\"8\" width=\"26\" height=\"10\" rx=\"3\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M30 84L19 95M70 84L81 95M21 91H79\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/></g><rect x=\"37\" y=\"65\" width=\"26\" height=\"12\" rx=\"5\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M42 20H58\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-skuter-ticket",
+      "name": "Skuter · Ticket",
+      "tags": "motorcycle motorbike motor motosikal delivery rider tiket tambang",
+      "w": 96,
+      "h": 70,
+      "body": "<g transform=\"translate(-2 -15)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 18H95V40Q74 50 95 60V82H5V60Q26 50 5 40Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"18\" y=\"23\" width=\"48\" height=\"54\" rx=\"4\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(42 50) rotate(0) scale(0.5 0.5) translate(-50 -50)\"><circle cx=\"21\" cy=\"74\" r=\"15\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"21\" cy=\"74\" r=\"9.2\" fill=\"#FFEDC0\"/><circle cx=\"21\" cy=\"74\" r=\"3.6\" fill=\"#93414D\"/><circle cx=\"77\" cy=\"74\" r=\"15\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"77\" cy=\"74\" r=\"9.2\" fill=\"#FFEDC0\"/><circle cx=\"77\" cy=\"74\" r=\"3.6\" fill=\"#93414D\"/><path d=\"M7 61Q11 40 40 40L48 59H62L55 31L69 30L83 60L67 74H36Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M68 36L65 19H52\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/><circle cx=\"70\" cy=\"24\" r=\"9\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"9\" y=\"35\" width=\"35\" height=\"10\" rx=\"5\" fill=\"#713C25\" stroke=\"#103D35\" stroke-width=\"3\"/></g><path d=\"M73 20V27M73 35V42M73 53V60M73 71V79\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-feri-road-sign",
+      "name": "Feri · Road sign",
+      "tags": "boat kapal penang ferry sea papan tanda laluan road sign traffic",
+      "w": 96,
+      "h": 96,
+      "body": "<g transform=\"translate(-2 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(50 50) rotate(45) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"14\" y=\"14\" width=\"72\" height=\"72\" rx=\"9\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(50 53) rotate(0) scale(0.58 0.58) translate(-50 -50)\"><path d=\"M4 61H96L80 84H22Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"15\" y=\"36\" width=\"65\" height=\"25\" rx=\"0\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"19\" y=\"19\" width=\"40\" height=\"17\" rx=\"0\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M10 35H85M32 43v9M50 43v9M67 43v9M41 19V6\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/><path d=\"M36 72H62\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"4\"/></g></g></g>"
+    },
+    {
+      "id": "my-basikal-bandar-pin",
+      "name": "Basikal bandar · Pin",
+      "tags": "bike bicycle cycling lokasi location map",
+      "w": 90,
+      "h": 100,
+      "body": "<g transform=\"translate(-5 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 98Q8 61 8 41A42 37 0 1 1 92 41Q92 62 50 98Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"41\" r=\"32\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 41) rotate(0) scale(0.57 0.57) translate(-50 -50)\"><circle cx=\"22\" cy=\"68\" r=\"18\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"22\" cy=\"68\" r=\"11.0\" fill=\"#FFEDC0\"/><circle cx=\"22\" cy=\"68\" r=\"4.3\" fill=\"#93414D\"/><circle cx=\"76\" cy=\"68\" r=\"18\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"76\" cy=\"68\" r=\"11.0\" fill=\"#FFEDC0\"/><circle cx=\"76\" cy=\"68\" r=\"4.3\" fill=\"#93414D\"/><path d=\"M22 68L35 39H65L51 68H22L35 39L31 30M51 68L35 39M76 68L62 28H74\" fill=\"none\" stroke=\"#EF5131\" stroke-width=\"5\"/><path d=\"M20 28H39\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"6\"/></g></g></g>"
+    },
+    {
+      "id": "my-pesawat-booking",
+      "name": "Pesawat · Booking",
+      "tags": "plane flight air kapal terbang app phone tempahan telefon",
+      "w": 56,
+      "h": 96,
+      "body": "<g transform=\"translate(-22 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"25\" y=\"4\" width=\"50\" height=\"90\" rx=\"9\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"31\" y=\"10\" width=\"38\" height=\"80\" rx=\"5\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 41) rotate(0) scale(0.4 0.4) translate(-50 -50)\"><path d=\"M6 33L18 31L32 45H50L30 12H46L72 45H81Q98 45 98 57Q97 65 67 65H24L5 57Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M43 60H68L44 88H30Z\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M47 54H77M8 42L22 40\" fill=\"none\" stroke=\"#EF5131\" stroke-width=\"5\"/></g><rect x=\"37\" y=\"65\" width=\"26\" height=\"12\" rx=\"5\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M42 20H58\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-kereta-kabel-ticket",
+      "name": "Kereta kabel · Ticket",
+      "tags": "gondola cable car genting langkawi tiket tambang",
+      "w": 96,
+      "h": 70,
+      "body": "<g transform=\"translate(-2 -15)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 18H95V40Q74 50 95 60V82H5V60Q26 50 5 40Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"18\" y=\"23\" width=\"48\" height=\"54\" rx=\"4\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(42 50) rotate(0) scale(0.5 0.5) translate(-50 -50)\"><path d=\"M52 25V8M5 21L95 3\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/><rect x=\"16\" y=\"24\" width=\"68\" height=\"60\" rx=\"15\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"23\" y=\"33\" width=\"24\" height=\"24\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M27 41l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"53\" y=\"33\" width=\"24\" height=\"24\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M57 41l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><path d=\"M28 72H72\" fill=\"none\" stroke=\"#EF5131\" stroke-width=\"5\"/></g><path d=\"M73 20V27M73 35V42M73 53V60M73 71V79\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-beca-road-sign",
+      "name": "Beca · Road sign",
+      "tags": "trishaw melaka penang papan tanda laluan road sign traffic",
+      "w": 96,
+      "h": 96,
+      "body": "<g transform=\"translate(-2 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(50 50) rotate(45) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"14\" y=\"14\" width=\"72\" height=\"72\" rx=\"9\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(50 53) rotate(0) scale(0.58 0.58) translate(-50 -50)\"><circle cx=\"22\" cy=\"72\" r=\"14\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"22\" cy=\"72\" r=\"8.5\" fill=\"#FFEDC0\"/><circle cx=\"22\" cy=\"72\" r=\"3.4\" fill=\"#93414D\"/><circle cx=\"78\" cy=\"72\" r=\"14\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"78\" cy=\"72\" r=\"8.5\" fill=\"#FFEDC0\"/><circle cx=\"78\" cy=\"72\" r=\"3.4\" fill=\"#93414D\"/><path d=\"M6 44H50V64H67L77 69H10Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M70 63L72 35H84M47 44V20M8 43V20\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/><g transform=\"translate(29 21) rotate(0) scale(0.52 0.43) translate(-50 -50)\"><path d=\"M9 26H91L98 62H2Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M20 26H31L28 62H16ZM44 26H56V62H44ZM69 26H80L84 62H72Z\" fill=\"#FFFCED\"/><path d=\"M2 60h16v7q-8 17 -16 0Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M18 60h16v7q-8 17 -16 0Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M34 60h16v7q-8 17 -16 0Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M50 60h16v7q-8 17 -16 0Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M66 60h16v7q-8 17 -16 0Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M82 60h16v7q-8 17 -16 0Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(26 53) rotate(0) scale(0.21 0.21) translate(-50 -50)\"><g transform=\"rotate(0 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(72 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(144 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(216 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(288 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><circle cx=\"50\" cy=\"50\" r=\"14\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"4\"/></g></g></g></g>"
+    },
+    {
+      "id": "my-teksi-road-sign",
+      "name": "Teksi · Road sign",
+      "tags": "taxi cab kereta car papan tanda laluan road sign traffic",
+      "w": 96,
+      "h": 96,
+      "body": "<g transform=\"translate(-2 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(50 50) rotate(45) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"14\" y=\"14\" width=\"72\" height=\"72\" rx=\"9\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(50 53) rotate(0) scale(0.58 0.58) translate(-50 -50)\"><path d=\"M7 72V46L26 41L38 23H68L80 42L95 50V72Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M31 42L41 28H64L74 42Z\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M52 28V42M53 49h10\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"43\" y=\"15\" width=\"19\" height=\"8\" rx=\"2\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"71\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"71\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"25\" cy=\"71\" r=\"2.6\" fill=\"#93414D\"/><circle cx=\"75\" cy=\"71\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"75\" cy=\"71\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"75\" cy=\"71\" r=\"2.6\" fill=\"#93414D\"/><rect x=\"83\" y=\"51\" width=\"10\" height=\"7\" rx=\"2\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g></g>"
+    },
+    {
+      "id": "my-lori-pin",
+      "name": "Lori · Pin",
+      "tags": "truck delivery penghantaran van lokasi location map",
+      "w": 90,
+      "h": 100,
+      "body": "<g transform=\"translate(-5 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 98Q8 61 8 41A42 37 0 1 1 92 41Q92 62 50 98Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"41\" r=\"32\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 41) rotate(0) scale(0.57 0.57) translate(-50 -50)\"><rect x=\"8\" y=\"26\" width=\"64\" height=\"45\" rx=\"5\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M72 72V35H85L96 55V72Z\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"74\" y=\"43\" width=\"9\" height=\"13\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M78 51l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><circle cx=\"25\" cy=\"72\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"72\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"25\" cy=\"72\" r=\"2.6\" fill=\"#93414D\"/><circle cx=\"75\" cy=\"72\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"75\" cy=\"72\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"75\" cy=\"72\" r=\"2.6\" fill=\"#93414D\"/><path d=\"M19 38H58M19 49H49\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"5\"/></g></g></g>"
+    },
+    {
+      "id": "my-bas-ekspres-booking",
+      "name": "Bas ekspres · Booking",
+      "tags": "bus public transport app phone tempahan telefon",
+      "w": 56,
+      "h": 96,
+      "body": "<g transform=\"translate(-22 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"25\" y=\"4\" width=\"50\" height=\"90\" rx=\"9\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"31\" y=\"10\" width=\"38\" height=\"80\" rx=\"5\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 41) rotate(0) scale(0.4 0.4) translate(-50 -50)\"><rect x=\"5\" y=\"19\" width=\"90\" height=\"54\" rx=\"10\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"10\" y=\"28\" width=\"15\" height=\"19\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M14 36l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"29\" y=\"28\" width=\"15\" height=\"19\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M33 36l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"48\" y=\"28\" width=\"15\" height=\"19\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M52 36l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"67\" y=\"28\" width=\"15\" height=\"19\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M71 36l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"5\" y=\"53\" width=\"90\" height=\"9\" rx=\"0\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"74\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"25\" cy=\"74\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"25\" cy=\"74\" r=\"2.6\" fill=\"#93414D\"/><circle cx=\"76\" cy=\"74\" r=\"11\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"76\" cy=\"74\" r=\"6.7\" fill=\"#FFEDC0\"/><circle cx=\"76\" cy=\"74\" r=\"2.6\" fill=\"#93414D\"/></g><rect x=\"37\" y=\"65\" width=\"26\" height=\"12\" rx=\"5\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M42 20H58\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-tren-bandar-ticket",
+      "name": "Tren bandar · Ticket",
+      "tags": "train mrt lrt rail komuter tiket tambang",
+      "w": 96,
+      "h": 70,
+      "body": "<g transform=\"translate(-2 -15)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 18H95V40Q74 50 95 60V82H5V60Q26 50 5 40Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"18\" y=\"23\" width=\"48\" height=\"54\" rx=\"4\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(42 50) rotate(0) scale(0.5 0.5) translate(-50 -50)\"><rect x=\"18\" y=\"18\" width=\"64\" height=\"66\" rx=\"16\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M26 32H74L75 54H25Z\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M50 33V54\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"3\"/><circle cx=\"34\" cy=\"67\" r=\"6\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"66\" cy=\"67\" r=\"6\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"37\" y=\"8\" width=\"26\" height=\"10\" rx=\"3\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M30 84L19 95M70 84L81 95M21 91H79\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/></g><path d=\"M73 20V27M73 35V42M73 53V60M73 71V79\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-skuter-road-sign",
+      "name": "Skuter · Road sign",
+      "tags": "motorcycle motorbike motor motosikal delivery rider papan tanda laluan road sign traffic",
+      "w": 96,
+      "h": 96,
+      "body": "<g transform=\"translate(-2 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(50 50) rotate(45) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"14\" y=\"14\" width=\"72\" height=\"72\" rx=\"9\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(50 53) rotate(0) scale(0.58 0.58) translate(-50 -50)\"><circle cx=\"21\" cy=\"74\" r=\"15\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"21\" cy=\"74\" r=\"9.2\" fill=\"#FFEDC0\"/><circle cx=\"21\" cy=\"74\" r=\"3.6\" fill=\"#93414D\"/><circle cx=\"77\" cy=\"74\" r=\"15\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"77\" cy=\"74\" r=\"9.2\" fill=\"#FFEDC0\"/><circle cx=\"77\" cy=\"74\" r=\"3.6\" fill=\"#93414D\"/><path d=\"M7 61Q11 40 40 40L48 59H62L55 31L69 30L83 60L67 74H36Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M68 36L65 19H52\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/><circle cx=\"70\" cy=\"24\" r=\"9\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"9\" y=\"35\" width=\"35\" height=\"10\" rx=\"5\" fill=\"#713C25\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g></g>"
+    },
+    {
+      "id": "my-feri-pin",
+      "name": "Feri · Pin",
+      "tags": "boat kapal penang ferry sea lokasi location map",
+      "w": 90,
+      "h": 100,
+      "body": "<g transform=\"translate(-5 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 98Q8 61 8 41A42 37 0 1 1 92 41Q92 62 50 98Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"41\" r=\"32\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 41) rotate(0) scale(0.57 0.57) translate(-50 -50)\"><path d=\"M4 61H96L80 84H22Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"15\" y=\"36\" width=\"65\" height=\"25\" rx=\"0\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"19\" y=\"19\" width=\"40\" height=\"17\" rx=\"0\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M10 35H85M32 43v9M50 43v9M67 43v9M41 19V6\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/><path d=\"M36 72H62\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"4\"/></g></g></g>"
+    },
+    {
+      "id": "my-basikal-bandar-booking",
+      "name": "Basikal bandar · Booking",
+      "tags": "bike bicycle cycling app phone tempahan telefon",
+      "w": 56,
+      "h": 96,
+      "body": "<g transform=\"translate(-22 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"25\" y=\"4\" width=\"50\" height=\"90\" rx=\"9\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"31\" y=\"10\" width=\"38\" height=\"80\" rx=\"5\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 41) rotate(0) scale(0.4 0.4) translate(-50 -50)\"><circle cx=\"22\" cy=\"68\" r=\"18\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"22\" cy=\"68\" r=\"11.0\" fill=\"#FFEDC0\"/><circle cx=\"22\" cy=\"68\" r=\"4.3\" fill=\"#93414D\"/><circle cx=\"76\" cy=\"68\" r=\"18\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"76\" cy=\"68\" r=\"11.0\" fill=\"#FFEDC0\"/><circle cx=\"76\" cy=\"68\" r=\"4.3\" fill=\"#93414D\"/><path d=\"M22 68L35 39H65L51 68H22L35 39L31 30M51 68L35 39M76 68L62 28H74\" fill=\"none\" stroke=\"#EF5131\" stroke-width=\"5\"/><path d=\"M20 28H39\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"6\"/></g><rect x=\"37\" y=\"65\" width=\"26\" height=\"12\" rx=\"5\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M42 20H58\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-pesawat-ticket",
+      "name": "Pesawat · Ticket",
+      "tags": "plane flight air kapal terbang tiket tambang",
+      "w": 96,
+      "h": 70,
+      "body": "<g transform=\"translate(-2 -15)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 18H95V40Q74 50 95 60V82H5V60Q26 50 5 40Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"18\" y=\"23\" width=\"48\" height=\"54\" rx=\"4\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(42 50) rotate(0) scale(0.5 0.5) translate(-50 -50)\"><path d=\"M6 33L18 31L32 45H50L30 12H46L72 45H81Q98 45 98 57Q97 65 67 65H24L5 57Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M43 60H68L44 88H30Z\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M47 54H77M8 42L22 40\" fill=\"none\" stroke=\"#EF5131\" stroke-width=\"5\"/></g><path d=\"M73 20V27M73 35V42M73 53V60M73 71V79\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-kereta-kabel-road-sign",
+      "name": "Kereta kabel · Road sign",
+      "tags": "gondola cable car genting langkawi papan tanda laluan road sign traffic",
+      "w": 96,
+      "h": 96,
+      "body": "<g transform=\"translate(-2 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(50 50) rotate(45) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"14\" y=\"14\" width=\"72\" height=\"72\" rx=\"9\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(50 53) rotate(0) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M52 25V8M5 21L95 3\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/><rect x=\"16\" y=\"24\" width=\"68\" height=\"60\" rx=\"15\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"23\" y=\"33\" width=\"24\" height=\"24\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M27 41l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><rect x=\"53\" y=\"33\" width=\"24\" height=\"24\" rx=\"2\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"2.5\"/><path d=\"M57 41l3 -4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"2\"/><path d=\"M28 72H72\" fill=\"none\" stroke=\"#EF5131\" stroke-width=\"5\"/></g></g></g>"
+    },
+    {
+      "id": "my-beca-pin",
+      "name": "Beca · Pin",
+      "tags": "trishaw melaka penang lokasi location map",
+      "w": 90,
+      "h": 100,
+      "body": "<g transform=\"translate(-5 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 98Q8 61 8 41A42 37 0 1 1 92 41Q92 62 50 98Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"41\" r=\"32\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 41) rotate(0) scale(0.57 0.57) translate(-50 -50)\"><circle cx=\"22\" cy=\"72\" r=\"14\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"22\" cy=\"72\" r=\"8.5\" fill=\"#FFEDC0\"/><circle cx=\"22\" cy=\"72\" r=\"3.4\" fill=\"#93414D\"/><circle cx=\"78\" cy=\"72\" r=\"14\" fill=\"#103D35\" stroke=\"#103D35\" stroke-width=\"3\"/><circle cx=\"78\" cy=\"72\" r=\"8.5\" fill=\"#FFEDC0\"/><circle cx=\"78\" cy=\"72\" r=\"3.4\" fill=\"#93414D\"/><path d=\"M6 44H50V64H67L77 69H10Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M70 63L72 35H84M47 44V20M8 43V20\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/><g transform=\"translate(29 21) rotate(0) scale(0.52 0.43) translate(-50 -50)\"><path d=\"M9 26H91L98 62H2Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M20 26H31L28 62H16ZM44 26H56V62H44ZM69 26H80L84 62H72Z\" fill=\"#FFFCED\"/><path d=\"M2 60h16v7q-8 17 -16 0Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M18 60h16v7q-8 17 -16 0Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M34 60h16v7q-8 17 -16 0Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M50 60h16v7q-8 17 -16 0Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M66 60h16v7q-8 17 -16 0Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M82 60h16v7q-8 17 -16 0Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(26 53) rotate(0) scale(0.21 0.21) translate(-50 -50)\"><g transform=\"rotate(0 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(72 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(144 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(216 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(288 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"4\"/></g><circle cx=\"50\" cy=\"50\" r=\"14\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"4\"/></g></g></g></g>"
+    }
+  ]
+}

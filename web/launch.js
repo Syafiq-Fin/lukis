@@ -1,4 +1,4 @@
-// Links from the static site can preview templates, restaurant designs or the sample campaign.
+// Links from the static site can preview templates, brand sets or the sample campaign.
 // No remote files, arbitrary edits or persisted auto-applies from URL data.
 function launch() {
   if (!location.hash) return;
@@ -42,11 +42,9 @@ function launch() {
 
 function previewRestaurant(config) {
   const restaurantKit = uid();
-  const pieces = [
-    ['menu', 'Menu', 'portrait'],
-    ['logo', 'Logo', 'square'],
-    ['box', 'Packaging', 'square'],
-  ].map(([kind, label, format]) => {
+  const example = RestaurantKit.examples[config.kit || 'restaurant'];
+  const pieces = Object.entries(example.pieces).map(([kind, label]) => {
+    const format = kind === 'menu' ? 'portrait' : 'square';
     const title = config.restaurant + ' · ' + label;
     const product = {
       ...row(),

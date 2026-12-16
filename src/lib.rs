@@ -3,6 +3,7 @@ mod art;
 pub mod dither;
 mod motif;
 mod outline;
+pub mod resize;
 mod symbols;
 pub mod vector;
 use serde::{Deserialize, Serialize};
@@ -461,6 +462,12 @@ mod web {
             lang: String,
             size: String,
         },
+        Resize {
+            from: String,
+            to: String,
+            method: resize::Method,
+            items: Vec<resize::Item>,
+        },
         Render {
             scene: Scene,
         },
@@ -481,6 +488,9 @@ mod web {
                     return Err("Invalid format".into());
                 }
                 serde_json::json!(make_scene(&product, &lang, &size))
+            }
+            Request::Resize { from, to, method, items } => {
+                serde_json::json!(resize::plan(&from, &to, method, &items)?)
             }
             Request::Render { scene } => serde_json::Value::String(render(&scene)?),
         })

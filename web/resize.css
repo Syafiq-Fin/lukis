@@ -1,0 +1,264 @@
+/* Keep page and selection actions within the existing inspector rhythm. */
+#panel .pageControls #smartResize {
+  width: 100%;
+  min-height: 34px;
+  background: var(--soft);
+  color: var(--action);
+  border-color: transparent;
+}
+#panel .pageControls #smartResize:hover {
+  border-color: var(--action);
+}
+#panel .kitActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+#panel .kitActions .border {
+  min-width: 0;
+  padding-inline: 4px;
+}
+#onObject {
+  max-width: calc(100% - 12px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#onObject button {
+  flex: none;
+}
+#onObject #objFont,
+#onObject #objLayout {
+  background: var(--soft);
+  color: var(--action);
+}
+#onObject :is(#objFont, #objLayout):hover {
+  box-shadow: inset 0 0 0 1px var(--action);
+}
+#onObject button:focus-visible {
+  outline-offset: -2px;
+}
+#modal:has(#resizeStudio) {
+  width: min(610px, 94vw);
+}
+#resizeStudio {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.resizeSource,
+.resizeMeta,
+.resizeBottom,
+.resizeHow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.resizeSource {
+  color: var(--muted);
+  font-size: 13px;
+}
+.resizeSource b {
+  color: var(--ink);
+}
+.resizeSource span {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 12px;
+}
+#resizeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+#resizeStudio .resizeCard {
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 14px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
+  gap: 0;
+  overflow: hidden;
+  text-align: left;
+  min-width: 0;
+}
+#resizeStudio .resizeCard:hover {
+  border-color: var(--action);
+}
+#resizeStudio .resizeCard[aria-pressed='true'] {
+  border-color: var(--action);
+  box-shadow: 0 0 0 1px var(--action);
+  background: var(--soft);
+}
+.resizeStage {
+  display: grid;
+  place-items: center;
+  height: clamp(168px, 36dvh, 310px);
+  background:
+    radial-gradient(circle, var(--dot) 0.85px, transparent 1px) center/14px 14px,
+    var(--board);
+}
+.resizeStage img {
+  width: 100%;
+  height: 100%;
+  padding: 18px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 5px #1021171c);
+  min-width: 0;
+  min-height: 0;
+}
+.resizeMeta {
+  padding: 12px 14px;
+  justify-content: space-between;
+}
+.resizeMeta b,
+.resizeMeta small {
+  display: block;
+}
+.resizeMeta b {
+  font-weight: 700;
+  font-size: 14px;
+}
+.resizeMeta small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.resizeMeta i {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1px solid var(--edge);
+  background: var(--paper);
+}
+.resizeMeta i svg {
+  visibility: hidden;
+}
+.resizeCard[aria-pressed='true'] i {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--paper);
+}
+.resizeCard[aria-pressed='true'] i svg {
+  visibility: visible;
+}
+.resizeHow {
+  gap: 16px;
+}
+.resizeHow .seg {
+  flex: none;
+  display: flex;
+  background: var(--cool);
+  border-radius: 9px;
+  padding: 3px;
+}
+.resizeHow .seg button {
+  min-height: 34px;
+  padding-inline: 15px;
+  flex: 1;
+}
+#resizeStudio .resizeHow p {
+  text-wrap: balance;
+}
+.resizeBottom {
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.resizeBottom .primary {
+  min-height: 42px;
+  padding-inline: 16px;
+  flex: none;
+}
+#resizeStudio button:focus-visible,
+#panel #smartResize:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #resizeStudio button,
+  #panel #smartResize,
+  #onObject button {
+    transition: transform 0.08s ease;
+  }
+  #resizeStudio button:active:not(:disabled),
+  #panel #smartResize:active,
+  #onObject button:active {
+    transform: translateY(1px);
+  }
+  .target.selected :is(.corner, .turn):hover {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--action) 22%, transparent);
+  }
+}
+@media (max-width: 980px) {
+  #panel .pageControls #smartResize,
+  #panel .kitActions .border,
+  #resizeStudio .seg button,
+  #resizeStudio .primary,
+  #onObject button {
+    min-height: 44px;
+  }
+  #onObject button {
+    min-width: 44px;
+  }
+}
+@media (max-width: 540px) {
+  #modal:has(#resizeStudio) {
+    padding: 16px;
+  }
+  #resizeStudio {
+    gap: 12px;
+  }
+  #resizeGrid {
+    gap: 8px;
+  }
+  .resizeStage {
+    height: clamp(140px, 28dvh, 225px);
+  }
+  .resizeStage img {
+    padding: 10px;
+  }
+  .resizeMeta {
+    padding: 10px 8px;
+    gap: 3px;
+  }
+  .resizeMeta small,
+  .resizeSource span {
+    font-size: 11px;
+  }
+  .resizeMeta i {
+    width: 18px;
+    height: 18px;
+  }
+  .resizeHow,
+  .resizeBottom {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    gap: 8px;
+  }
+  #onObject {
+    justify-content: safe center;
+  }
+  #onObject #objEdit {
+    font-size: 0;
+    gap: 0;
+  }
+  #onObject .line {
+    display: none;
+  }
+}
+@media (max-width: 390px) {
+  #onObject button {
+    min-width: clamp(36px, 11.6vw, 44px);
+    padding-inline: 3px;
+  }
+  #onObject {
+    gap: 0;
+  }
+}

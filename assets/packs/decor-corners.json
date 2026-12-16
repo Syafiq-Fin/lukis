@@ -1,0 +1,411 @@
+{
+  "id": "decor-corners",
+  "name": "Corner details",
+  "category": "Graphics",
+  "style": "Outline",
+  "author": "Lukis",
+  "license": "AGPL-3.0-only",
+  "tags": "frame corner ornament photo corner crop border bingkai sudut hiasan gambar",
+  "items": [
+    {
+      "id": "decor-corners-deco-trim",
+      "name": "Deco trim",
+      "tags": "double garis",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 82V6H82\"/><g transform=\"translate(9 9)scale(.82 .82)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 82V6H82\"/></g><path fill=\"#322D42\" d=\"M7 77L12 82L7 87L2 82ZM82 2L87 7L82 12L77 7Z\"/>"
+    },
+    {
+      "id": "decor-corners-botanical-guard",
+      "name": "Botanical guard",
+      "tags": "leaf daun",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V32L32 7H82\"/><path fill=\"#322D42\" d=\"M7 79Q18 55 30 58Q31 71 7 79ZM7 66Q9 47 23 44Q26 54 7 66ZM79 7Q55 18 58 30Q71 31 79 7ZM66 7Q47 9 44 23Q54 26 66 7Z\"/>"
+    },
+    {
+      "id": "decor-corners-classic-bracket",
+      "name": "Classic bracket",
+      "tags": "round bulat",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V50Q50 50 50 7H82\"/><path fill=\"#322D42\" d=\"M2 82a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM77 7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM7 1Q7.76 6.24 13 7Q7.76 7.76 7 13Q6.24 7.76 1 7Q6.24 6.24 7 1Z\"/>"
+    },
+    {
+      "id": "decor-corners-modern-cap",
+      "name": "Modern cap",
+      "tags": "bold tebal",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V7H82M15 60V15H60\"/>"
+    },
+    {
+      "id": "decor-corners-postage-pin",
+      "name": "Postage pin",
+      "tags": "dotted dot titik",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.15 9\" d=\"M7 82V7H82M50 17V50H17\"/>"
+    },
+    {
+      "id": "decor-corners-deco-guard",
+      "name": "Deco guard",
+      "tags": "double garis",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V32L32 7H82\"/><g transform=\"translate(9 9)scale(.82 .82)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V32L32 7H82\"/></g><path fill=\"#322D42\" d=\"M7 77L12 82L7 87L2 82ZM82 2L87 7L82 12L77 7Z\"/>"
+    },
+    {
+      "id": "decor-corners-botanical-bracket",
+      "name": "Botanical bracket",
+      "tags": "leaf daun",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V50Q50 50 50 7H82\"/><path fill=\"#322D42\" d=\"M7 79Q18 55 30 58Q31 71 7 79ZM7 66Q9 47 23 44Q26 54 7 66ZM79 7Q55 18 58 30Q71 31 79 7ZM66 7Q47 9 44 23Q54 26 66 7Z\"/>"
+    },
+    {
+      "id": "decor-corners-classic-cap",
+      "name": "Classic cap",
+      "tags": "round bulat",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V7H82M15 60V15H60\"/><path fill=\"#322D42\" d=\"M2 82a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM77 7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM7 1L8.83 4.48L12.71 5.15L9.97 7.96L10.53 11.85L7 10.12L3.47 11.85L4.03 7.96L1.29 5.15L5.17 4.48Z\"/>"
+    },
+    {
+      "id": "decor-corners-modern-pin",
+      "name": "Modern pin",
+      "tags": "bold tebal",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V7H82M50 17V50H17\"/>"
+    },
+    {
+      "id": "decor-corners-postage-angle",
+      "name": "Postage angle",
+      "tags": "dotted dot titik",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.15 9\" d=\"M7 82V62L62 7H82\"/>"
+    },
+    {
+      "id": "decor-corners-deco-bracket",
+      "name": "Deco bracket",
+      "tags": "double garis",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V50Q50 50 50 7H82\"/><g transform=\"translate(9 9)scale(.82 .82)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V50Q50 50 50 7H82\"/></g><path fill=\"#322D42\" d=\"M7 77L12 82L7 87L2 82ZM82 2L87 7L82 12L77 7Z\"/>"
+    },
+    {
+      "id": "decor-corners-botanical-cap",
+      "name": "Botanical cap",
+      "tags": "leaf daun",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V7H82M15 60V15H60\"/><path fill=\"#322D42\" d=\"M7 79Q18 55 30 58Q31 71 7 79ZM7 66Q9 47 23 44Q26 54 7 66ZM79 7Q55 18 58 30Q71 31 79 7ZM66 7Q47 9 44 23Q54 26 66 7Z\"/>"
+    },
+    {
+      "id": "decor-corners-classic-pin",
+      "name": "Classic pin",
+      "tags": "round bulat",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V7H82M50 17V50H17\"/><path fill=\"#322D42\" d=\"M2 82a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM77 7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM4.78 2.68H9.22q2.1 0 2.1 2.1V9.22q0 2.1 -2.1 2.1H4.78q-2.1 0 -2.1 -2.1V4.78q0 -2.1 2.1 -2.1Z\"/>"
+    },
+    {
+      "id": "decor-corners-modern-angle",
+      "name": "Modern angle",
+      "tags": "bold tebal",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V62L62 7H82\"/>"
+    },
+    {
+      "id": "decor-corners-postage-pocket",
+      "name": "Postage pocket",
+      "tags": "dotted dot titik",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.15 9\" d=\"M7 82V7H82M7 57L57 7\"/>"
+    },
+    {
+      "id": "decor-corners-deco-cap",
+      "name": "Deco cap",
+      "tags": "double garis",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V7H82M15 60V15H60\"/><g transform=\"translate(9 9)scale(.82 .82)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V7H82M15 60V15H60\"/></g><path fill=\"#322D42\" d=\"M7 77L12 82L7 87L2 82ZM82 2L87 7L82 12L77 7Z\"/>"
+    },
+    {
+      "id": "decor-corners-botanical-pin",
+      "name": "Botanical pin",
+      "tags": "leaf daun",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V7H82M50 17V50H17\"/><path fill=\"#322D42\" d=\"M7 79Q18 55 30 58Q31 71 7 79ZM7 66Q9 47 23 44Q26 54 7 66ZM79 7Q55 18 58 30Q71 31 79 7ZM66 7Q47 9 44 23Q54 26 66 7Z\"/>"
+    },
+    {
+      "id": "decor-corners-classic-angle",
+      "name": "Classic angle",
+      "tags": "round bulat",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V62L62 7H82\"/><path fill=\"#322D42\" d=\"M2 82a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM77 7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM7 1L12.2 4L12.2 10L7 13L1.8 10L1.8 4Z\"/>"
+    },
+    {
+      "id": "decor-corners-modern-pocket",
+      "name": "Modern pocket",
+      "tags": "bold tebal",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V7H82M7 57L57 7\"/>"
+    },
+    {
+      "id": "decor-corners-postage-diamond",
+      "name": "Postage diamond",
+      "tags": "dotted dot titik",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.15 9\" d=\"M7 82V7H82M7 38L38 7\"/>"
+    },
+    {
+      "id": "decor-corners-deco-pin",
+      "name": "Deco pin",
+      "tags": "double garis",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V7H82M50 17V50H17\"/><g transform=\"translate(9 9)scale(.82 .82)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V7H82M50 17V50H17\"/></g><path fill=\"#322D42\" d=\"M7 77L12 82L7 87L2 82ZM82 2L87 7L82 12L77 7Z\"/>"
+    },
+    {
+      "id": "decor-corners-botanical-angle",
+      "name": "Botanical angle",
+      "tags": "leaf daun",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V62L62 7H82\"/><path fill=\"#322D42\" d=\"M7 79Q18 55 30 58Q31 71 7 79ZM7 66Q9 47 23 44Q26 54 7 66ZM79 7Q55 18 58 30Q71 31 79 7ZM66 7Q47 9 44 23Q54 26 66 7Z\"/>"
+    },
+    {
+      "id": "decor-corners-classic-pocket",
+      "name": "Classic pocket",
+      "tags": "round bulat",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V7H82M7 57L57 7\"/><path fill=\"#322D42\" d=\"M2 82a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM77 7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM7 1Q7.99 4.95 11.69 3.26Q9.22 6.49 12.85 8.34Q8.78 8.42 9.6 12.41Q7 9.28 4.4 12.41Q5.22 8.42 1.15 8.34Q4.78 6.49 2.31 3.26Q6.01 4.95 7 1Z\"/>"
+    },
+    {
+      "id": "decor-corners-modern-diamond",
+      "name": "Modern diamond",
+      "tags": "bold tebal",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V7H82M7 38L38 7\"/>"
+    },
+    {
+      "id": "decor-corners-postage-arch",
+      "name": "Postage arch",
+      "tags": "dotted dot titik",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.15 9\" d=\"M7 82Q7 7 82 7\"/>"
+    },
+    {
+      "id": "decor-corners-deco-angle",
+      "name": "Deco angle",
+      "tags": "double garis",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V62L62 7H82\"/><g transform=\"translate(9 9)scale(.82 .82)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V62L62 7H82\"/></g><path fill=\"#322D42\" d=\"M7 77L12 82L7 87L2 82ZM82 2L87 7L82 12L77 7Z\"/>"
+    },
+    {
+      "id": "decor-corners-botanical-pocket",
+      "name": "Botanical pocket",
+      "tags": "leaf daun",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V7H82M7 57L57 7\"/><path fill=\"#322D42\" d=\"M7 79Q18 55 30 58Q31 71 7 79ZM7 66Q9 47 23 44Q26 54 7 66ZM79 7Q55 18 58 30Q71 31 79 7ZM66 7Q47 9 44 23Q54 26 66 7Z\"/>"
+    },
+    {
+      "id": "decor-corners-classic-diamond",
+      "name": "Classic diamond",
+      "tags": "round bulat",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V7H82M7 38L38 7\"/><path fill=\"#322D42\" d=\"M2 82a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM77 7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM7 1L12.2 10L1.8 10Z\"/>"
+    },
+    {
+      "id": "decor-corners-modern-arch",
+      "name": "Modern arch",
+      "tags": "bold tebal",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82Q7 7 82 7\"/>"
+    },
+    {
+      "id": "decor-corners-postage-joint",
+      "name": "Postage joint",
+      "tags": "dotted dot titik",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.15 9\" d=\"M7 82V40H22V22H40V7H82\"/>"
+    },
+    {
+      "id": "decor-corners-deco-pocket",
+      "name": "Deco pocket",
+      "tags": "double garis",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V7H82M7 57L57 7\"/><g transform=\"translate(9 9)scale(.82 .82)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V7H82M7 57L57 7\"/></g><path fill=\"#322D42\" d=\"M7 77L12 82L7 87L2 82ZM82 2L87 7L82 12L77 7Z\"/>"
+    },
+    {
+      "id": "decor-corners-botanical-diamond",
+      "name": "Botanical diamond",
+      "tags": "leaf daun",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V7H82M7 38L38 7\"/><path fill=\"#322D42\" d=\"M7 79Q18 55 30 58Q31 71 7 79ZM7 66Q9 47 23 44Q26 54 7 66ZM79 7Q55 18 58 30Q71 31 79 7ZM66 7Q47 9 44 23Q54 26 66 7Z\"/>"
+    },
+    {
+      "id": "decor-corners-classic-arch",
+      "name": "Classic arch",
+      "tags": "round bulat",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82Q7 7 82 7\"/><path fill=\"#322D42\" d=\"M2 82a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM77 7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM7 1L8.26 3.95L11.24 2.76L10.05 5.74L13 7L10.05 8.26L11.24 11.24L8.26 10.05L7 13L5.74 10.05L2.76 11.24L3.95 8.26L1 7L3.95 5.74L2.76 2.76L5.74 3.95Z\"/>"
+    },
+    {
+      "id": "decor-corners-modern-joint",
+      "name": "Modern joint",
+      "tags": "bold tebal",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V40H22V22H40V7H82\"/>"
+    },
+    {
+      "id": "decor-corners-postage-trim",
+      "name": "Postage trim",
+      "tags": "dotted dot titik",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.15 9\" d=\"M6 82V6H82\"/>"
+    },
+    {
+      "id": "decor-corners-deco-diamond",
+      "name": "Deco diamond",
+      "tags": "double garis",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V7H82M7 38L38 7\"/><g transform=\"translate(9 9)scale(.82 .82)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V7H82M7 38L38 7\"/></g><path fill=\"#322D42\" d=\"M7 77L12 82L7 87L2 82ZM82 2L87 7L82 12L77 7Z\"/>"
+    },
+    {
+      "id": "decor-corners-botanical-arch",
+      "name": "Botanical arch",
+      "tags": "leaf daun",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82Q7 7 82 7\"/><path fill=\"#322D42\" d=\"M7 79Q18 55 30 58Q31 71 7 79ZM7 66Q9 47 23 44Q26 54 7 66ZM79 7Q55 18 58 30Q71 31 79 7ZM66 7Q47 9 44 23Q54 26 66 7Z\"/>"
+    },
+    {
+      "id": "decor-corners-classic-joint",
+      "name": "Classic joint",
+      "tags": "round bulat",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V40H22V22H40V7H82\"/><path fill=\"#322D42\" d=\"M2 82a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM77 7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM1 7a6 3.24 0 1 0 12 0a6 3.24 0 1 0 -12 0Z\"/>"
+    },
+    {
+      "id": "decor-corners-modern-trim",
+      "name": "Modern trim",
+      "tags": "bold tebal",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 82V6H82\"/>"
+    },
+    {
+      "id": "decor-corners-postage-guard",
+      "name": "Postage guard",
+      "tags": "dotted dot titik",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.15 9\" d=\"M7 82V32L32 7H82\"/>"
+    },
+    {
+      "id": "decor-corners-deco-arch",
+      "name": "Deco arch",
+      "tags": "double garis",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82Q7 7 82 7\"/><g transform=\"translate(9 9)scale(.82 .82)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82Q7 7 82 7\"/></g><path fill=\"#322D42\" d=\"M7 77L12 82L7 87L2 82ZM82 2L87 7L82 12L77 7Z\"/>"
+    },
+    {
+      "id": "decor-corners-botanical-joint",
+      "name": "Botanical joint",
+      "tags": "leaf daun",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V40H22V22H40V7H82\"/><path fill=\"#322D42\" d=\"M7 79Q18 55 30 58Q31 71 7 79ZM7 66Q9 47 23 44Q26 54 7 66ZM79 7Q55 18 58 30Q71 31 79 7ZM66 7Q47 9 44 23Q54 26 66 7Z\"/>"
+    },
+    {
+      "id": "decor-corners-classic-trim",
+      "name": "Classic trim",
+      "tags": "round bulat",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 82V6H82\"/><path fill=\"#322D42\" d=\"M2 82a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM77 7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM7 1L13 7L7 13L1 7Z\"/>"
+    },
+    {
+      "id": "decor-corners-modern-guard",
+      "name": "Modern guard",
+      "tags": "bold tebal",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V32L32 7H82\"/>"
+    },
+    {
+      "id": "decor-corners-postage-bracket",
+      "name": "Postage bracket",
+      "tags": "dotted dot titik",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.15 9\" d=\"M7 82V50Q50 50 50 7H82\"/>"
+    },
+    {
+      "id": "decor-corners-deco-joint",
+      "name": "Deco joint",
+      "tags": "double garis",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V40H22V22H40V7H82\"/><g transform=\"translate(9 9)scale(.82 .82)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V40H22V22H40V7H82\"/></g><path fill=\"#322D42\" d=\"M7 77L12 82L7 87L2 82ZM82 2L87 7L82 12L77 7Z\"/>"
+    },
+    {
+      "id": "decor-corners-botanical-trim",
+      "name": "Botanical trim",
+      "tags": "leaf daun",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 82V6H82\"/><path fill=\"#322D42\" d=\"M7 79Q18 55 30 58Q31 71 7 79ZM7 66Q9 47 23 44Q26 54 7 66ZM79 7Q55 18 58 30Q71 31 79 7ZM66 7Q47 9 44 23Q54 26 66 7Z\"/>"
+    },
+    {
+      "id": "decor-corners-classic-guard",
+      "name": "Classic guard",
+      "tags": "round bulat",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V32L32 7H82\"/><path fill=\"#322D42\" d=\"M2 82a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM77 7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM2.32 7a4.68 4.68 0 1 0 9.36 0a4.68 4.68 0 1 0 -9.36 0Z\"/>"
+    },
+    {
+      "id": "decor-corners-modern-bracket",
+      "name": "Modern bracket",
+      "tags": "bold tebal",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 82V50Q50 50 50 7H82\"/>"
+    },
+    {
+      "id": "decor-corners-postage-cap",
+      "name": "Postage cap",
+      "tags": "dotted dot titik",
+      "w": 90,
+      "h": 90,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.15 9\" d=\"M7 82V7H82M15 60V15H60\"/>"
+    }
+  ]
+}

@@ -6,7 +6,7 @@
   color: var(--action);
 }
 #modal:has(#paletteLayout) {
-  width: min(640px, 94vw);
+  width: min(716px, 94vw);
 }
 #modal:has(#paletteLayout) #dialogBody {
   padding-top: var(--xs);
@@ -15,7 +15,7 @@
 }
 #paletteLayout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(230px, 42%);
+  grid-template-columns: minmax(0, 1fr) minmax(316px, 51%);
   gap: var(--l);
 }
 #palettePreview {
@@ -36,23 +36,32 @@
 }
 #paletteChoices {
   display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, 1fr);
   gap: var(--s);
 }
 #paletteChoices label {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 1fr auto;
   align-items: center;
-  gap: var(--m);
-  padding-inline: var(--m);
-  border-radius: var(--r);
-  min-height: 48px;
+  gap: var(--s) var(--xs);
+  padding: var(--s);
+  border-radius: var(--rr);
+  min-height: 52px;
   font-weight: 650;
   font-size: var(--body);
+  line-height: 1.3;
+}
+#paletteChoices .icon {
+  width: 15px;
+  height: 15px;
 }
 .paletteStrip {
+  grid-area: 1 / 1 / 2 / -1;
   display: flex;
-  margin-left: auto;
-  width: 48%;
-  height: var(--xxl);
+  min-height: 22px;
+  height: 100%;
   border-radius: var(--xs);
   overflow: hidden;
 }
@@ -83,30 +92,78 @@
     gap: var(--m);
   }
   #palettePreview {
-    --preview-height: clamp(120px, min(34dvh, 92dvh - 410px), 300px);
+    --preview-height: clamp(120px, min(34dvh, 92dvh - 430px), 300px);
     height: var(--preview-height);
   }
   #palettePreview img {
     max-height: calc(var(--preview-height) - 2 * var(--m));
   }
-  #paletteChoices {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   #paletteChoices label {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    padding: var(--s);
     gap: var(--xs);
+    padding: 6px;
+    font-size: var(--small);
   }
   .paletteStrip {
-    grid-area: 2 / 1 / 3 / -1;
-    width: 100%;
-    height: var(--l);
+    min-height: clamp(22px, 4dvh, 42px);
   }
   .paletteFooter button:is(.border, .primary) {
     padding-inline: var(--s);
   }
   #comparePalette .icon {
     display: none;
+  }
+}
+@media (max-width: 374px) {
+  #paletteChoices label {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  #paletteChoices .icon {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--paper);
+    border-radius: 50%;
+    padding: 1px;
+    pointer-events: none;
+  }
+  .paletteFooter {
+    gap: var(--xs);
+  }
+  .paletteFooter button {
+    font-size: var(--small);
+  }
+}
+@media (min-width: 500px) and (max-height: 440px) {
+  #modal:has(#paletteLayout) {
+    padding: var(--s) var(--m);
+  }
+  #paletteLayout {
+    grid-template-columns: minmax(0, 1fr) 294px;
+    gap: var(--s);
+  }
+  #palettePreview {
+    height: auto;
+    padding: var(--xs);
+  }
+  #palettePreview img {
+    max-height: 44dvh;
+  }
+  #paletteChoices {
+    gap: var(--xs);
+  }
+  #paletteChoices label {
+    grid-template-columns: 1fr auto;
+    gap: var(--xs);
+    padding: 3px 6px;
+    min-height: 48px;
+    font-size: var(--small);
+  }
+  #modal:has(#paletteLayout) #dialogBody {
+    gap: var(--xs);
+    padding-top: 0;
+  }
+  .paletteStrip {
+    min-height: 20px;
   }
 }

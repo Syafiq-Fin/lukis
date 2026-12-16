@@ -323,7 +323,7 @@ function briefHtml(data) {
  ${ $('lukisTheme').textContent }
  *{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;color:var(--ink);background:var(--cream)}
  header{background:var(--surface);padding:16px 4%;border-bottom:1px solid var(--edge);display:flex;align-items:center;gap:16px}header b{display:flex;align-items:center;gap:7px;font-size:22px;letter-spacing:-1px}
- #lukisMark{width:27px;height:27px;color:var(--brand-loop)}
+ .wordmark{width:88px;height:auto;color:var(--brand-loop)}
  main{max-width:1400px;margin:auto;padding:32px 4%;display:grid;grid-template-columns:minmax(230px,300px) 1fr;gap:4%}
  aside{padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:14px;align-self:start}
  h1{font-size:23px;margin:0 0 6px;letter-spacing:-.6px}p,figcaption{font-size:13px;color:var(--muted);margin:0 0 18px}
@@ -336,7 +336,7 @@ function briefHtml(data) {
  figcaption{text-align:center;margin:9px 0}footer{padding:12px 4%;font-size:12px;color:var(--muted)}pre{white-space:pre-wrap;overflow-wrap:anywhere}
  @media(max-width:760px){main{display:block;padding-top:16px}aside{margin-bottom:24px;padding:16px}section{gap:6px}figcaption{font-size:11px}input{font-size:16px}img{height:42vw}}
  ${$('waitStyles').textContent}
- </style><header><b>${$('lukisMark').outerHTML}Lukis</b> ${esc(data.sku)} · Client copy</header><main>
+ </style><header><b>${document.querySelector('header .wordmark').outerHTML}</b> ${esc(data.sku)} · Client copy</header><main>
  <aside><h1>Update your designs</h1><p>Three sizes in English and Malay. The layout stays fixed. Your edits stay on this device.</p>
  <fieldset id="fields"></fieldset><button id="send" disabled>Download changes</button>
  <button id="print" disabled>Download 6 PNGs</button><p role="status" id="message">Opening artwork${waitDots.outerHTML}</p></aside>

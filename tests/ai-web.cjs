@@ -169,6 +169,7 @@ async function connect(context, page, pair, capture, callback) {
     'no premature connection',
   );
   return {
+    names: tools.tools.map((t) => t.name),
     async call(name, args = {}, fail = false) {
       const res = await rpc('tools/call', { name, arguments: args });
       check(res.isError === fail, 'tool ' + name + ' rejection=' + fail);
@@ -201,8 +202,9 @@ async function exercise(browser, mode) {
     reducedMotion: 'reduce',
   });
   context.setDefaultTimeout(10000);
-  const p = await context.newPage();
+  let p = await context.newPage();
   const errors = [];
+  context.on('page', tab => tab.on('pageerror', () => errors.push('error')));
   p.on('pageerror', () => errors.push('error'));
   async function shot(name) {
     await p.screenshot({
@@ -223,15 +225,27 @@ async function exercise(browser, mode) {
   }
   try {
     mark(mode + ' / open the editor');
-    await p.goto(origin + '/editor#connect');
+    if (web) {
+      await p.goto(origin);
+      check(await p.inputValue('#mcpUrl') === endpoint, 'homepage MCP endpoint');
+      const [editor] = await Promise.all([context.waitForEvent('page'), p.click('#pairEditor')]);
+      p = editor;
+      await p.waitForURL(origin + '/editor#connect');
+    } else {
+      await p.goto(origin + '/editor#connect');
+    }
     await p.waitForSelector('#aiPanel');
     const before = await p.evaluate(() => serializeProject());
     async function checkArtboards(expected) {
       const previews = p.locator('#aiArtboards img');
       check((await previews.count()) === expected, 'scope preview count');
       await previews.evaluateAll((imgs) => Promise.all(imgs.map((img) => img.decode())));
-      check(await previews.evaluateAll((imgs) => imgs.every((img) =>
-        img.src.startsWith('blob:') && img.naturalWidth > 0)), 'local artboards');
+      check(
+        await previews.evaluateAll((imgs) =>
+          imgs.every((img) => img.src.startsWith('blob:') && img.naturalWidth > 0),
+        ),
+        'local artboards',
+      );
     }
     await checkArtboards(1);
     const original = await p.evaluate(() => ({ id: key(), price: row().price_myr }));
@@ -247,15 +261,17 @@ async function exercise(browser, mode) {
     if (pageOnly) await p.click('#ai-code');
     if (!pageOnly) await p.click('#aiProduct');
     await checkArtboards(pageOnly ? 1 : 6);
-    const previewIds = await p.locator('#aiArtboards img').evaluateAll((imgs) =>
-      imgs.map((img) => img.alt));
-    check(await p.evaluate(() => serializeProject()) === before, 'preview keeps project intact');
+    const previewIds = await p
+      .locator('#aiArtboards img')
+      .evaluateAll((imgs) => imgs.map((img) => img.alt));
+    check((await p.evaluate(() => serializeProject())) === before, 'preview keeps project intact');
     await p.click('#aiStart');
     await p.waitForSelector('#aiPair');
     await p.waitForFunction(() =>
       /[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}/.test(document.querySelector('#aiPair')?.textContent),
     );
     const pair = (await p.textContent('#aiPair')).match(/[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}/)[0];
+    if (pageOnly) check((await p.textContent('#aiSetupText')).includes('lukis-studio'), 'local CLI name');
     if (capture) await shot('pairing');
     if (web) {
       await p.setViewportSize({ width: 390, height: 844 });
@@ -277,6 +293,12 @@ async function exercise(browser, mode) {
       'allowed scope',
     );
     await p.waitForSelector('#aiPanel[data-state="connected"]');
+    await client.call('lukis_get_brand_kit', {}, true);
+    await client.call(
+      'lukis_batch_create',
+      { scope: 'catalogue', revision: selection.revision },
+      true,
+    );
     if (capture) await shot('connected');
     const preview = (changes) =>
       client.call('lukis_preview', { revision: selection.revision, changes });
@@ -380,12 +402,180 @@ async function exercise(browser, mode) {
   }
 }
 
+async function creative(browser) {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 960 } });
+  const p = await context.newPage();
+  p.setDefaultTimeout(14000);
+  const faults = [];
+  p.on('pageerror', () => faults.push('page'));
+  try {
+    mark('AI Studio / consent');
+    await p.goto(origin + '/editor#connect');
+    await p.waitForSelector('#aiPage');
+    await p.evaluate(() => {
+      doc.brandKit = [{ id: 'uink', name: 'Ink', kind: 'colour', value: '#271913' }];
+    });
+    await p.click('#aiProduct');
+    await p.click('#ai-mcp');
+    await p.check('#aiShareKit');
+    await p.check('#aiCatalogue');
+    await p.click('#aiStart');
+    const pair = (await p.textContent('#aiPair')).trim();
+    const m = await connect(context, p, pair, false, loopback);
+    check(m.names.length >= 16, 'creative tools');
+    const selection = await m.call('lukis_get_selection');
+    const before = await p.evaluate(() => serializeProject());
+    check(selection.catalogue && selection.brand_kit, 'explicit grants');
+    const revision = selection.revision;
+    const used = new Set();
+    const tool = (name, args = {}, fail = false) => {
+      mark('AI Studio / ' + name);
+      used.add(name);
+      return m.call('lukis_' + name, { revision, ...args }, fail);
+    };
+    const pitch = async (id) => {
+      mark('AI Studio / propose');
+      await m.call('lukis_propose', { preview_id: id });
+      check((await p.evaluate(() => serializeProject())) === before, 'proposal mutated project');
+      if (!(await p.isVisible('#aiReview'))) await p.click('#connectAI');
+      await p.click('#aiReview');
+    };
+    await p.keyboard.press('Escape');
+    const kit = await m.call('lukis_get_brand_kit');
+    check(kit.entries[0].id === 'uink', 'kit');
+    const icons = await m.call('lukis_search_assets', { query: 'coffee', kind: 'icon' });
+    check(icons.assets.length > 0, 'icons');
+    const look = await tool('create_design', {
+      brief: {
+        title: 'Kopi Pagi',
+        eyebrow: 'KUALA LUMPUR',
+        subtitle: 'Freshly brewed, every morning.',
+        price: 'RM 6.90',
+        cta: 'Order now',
+        style: 'Retro coffee shop',
+      },
+    });
+    check(look.directions.length === 3 && look.image?.data.startsWith('iVBOR'), 'contact sheet');
+    const pointer = { preview_id: look.preview_id, index: 1 };
+    const art = await tool('render_preview', pointer);
+    check(
+      art.layers.some((l) => l.text === 'Kopi Pagi') &&
+        !JSON.stringify(art.layers).includes('base64'),
+      'layer data',
+    );
+    const feedback = await tool('critique_design', pointer);
+    check(!!feedback.image && Array.isArray(feedback.directions[0].issues), 'feedback');
+    const remix = await tool('compare_designs', {
+      preview_id: look.preview_id,
+      keep: [1],
+      type_from: 3,
+    });
+    check(
+      remix.layers.some((l) => l.text === 'Kopi Pagi' && l.font === 'condensed'),
+      'remixed headline',
+    );
+    const remixedPointer = { preview_id: remix.preview_id, index: 1 };
+    const headline = art.layers.find((l) => l.text === 'Kopi Pagi');
+    const next = await tool('edit_layers', {
+      ...remixedPointer,
+      edits: [
+        { id: headline.id, text: 'Kopi Petang' },
+        { asset_id: icons.assets[0].id, x: 100, y: 440, w: 50, h: 50, variable: 'uink' },
+      ],
+    });
+    check(
+      next.layers.some((l) => l.text === 'Kopi Petang'),
+      'multi edit',
+    );
+    await tool('render_preview', pointer, true);
+    const variants = await tool('generate_variants', {
+      preview_id: next.preview_id,
+      sizes: ['square', 'story'],
+    });
+    check(variants.directions.length === 2, 'two formats');
+    await pitch(variants.preview_id);
+    await p.click('#galleryDiscard');
+    check((await m.call('lukis_status')).status === 'discarded', 'discard');
+    await tool('edit_layers', { edits: [{ id: 'price', text: '100' }] }, true);
+    const components = await tool('create_component', {
+      ids: ['brand', 'origin'],
+      name: 'Masthead',
+    });
+    check(
+      components.preview_id && components.layers.filter((l) => l.grouped).length === 2,
+      'component',
+    );
+    const layout = await tool('auto_layout', { ids: ['brand', 'origin'], axis: 'row', gap: 24 });
+    check(layout.layers.find((l) => l.id === 'origin').x === 511, 'layout gap');
+    // Measure a complete brief-to-review workflow after OAuth, without a model.
+    const start = performance.now();
+    const fresh = await m.call('lukis_get_selection');
+    check(fresh.revision === revision, 'fresh campaign selection');
+    const concepts = await tool('create_design', {
+      brief: { title: 'Kopi Pagi', price: 'RM 6.90', cta: 'Order now' },
+    });
+    const batch = await tool('batch_create', {
+      scope: 'catalogue',
+      preview_id: concepts.preview_id,
+      index: 1,
+    });
+    check(
+      batch.generated === 180 &&
+        !batch.image &&
+        !batch.layers &&
+        !JSON.stringify(batch).includes('K17'),
+      'catalogue privacy',
+    );
+    await pitch(batch.preview_id);
+    const reviewMs = Math.round(performance.now() - start);
+    check((await p.textContent('#gallerySummary')).includes('180'), 'batch confirmation');
+    await p.click('#galleryDiscard');
+    const files = await tool('export_package', { scope: 'product', format: 'svg' });
+    await pitch(files.preview_id);
+    await p.click('#studioExportOpen');
+    check(
+      (await p.inputValue('#scope')) === 'six' && (await p.isChecked('#out-svg')),
+      'local export settings',
+    );
+    await p.keyboard.press('Escape');
+    const proposed = await tool('edit_layers', {
+      edits: [
+        { id: 'brand', text: 'KOPI BAR' },
+        { id: 'origin', fill: '#553300' },
+      ],
+    });
+    await pitch(proposed.preview_id);
+    mark('AI Studio / apply in editor');
+    await p.click('#galleryApply');
+    check((await m.call('lukis_status')).status === 'applied', 'approval status');
+    check(
+      await p.evaluate(() => design().layers.find((l) => l.id === 'brand').text === 'KOPI BAR'),
+      'applied change',
+    );
+    await p.click('#undo');
+    check((await p.evaluate(() => serializeProject())) === before, 'combined undo');
+    check(!faults.length, 'browser errors');
+    report.push({
+      mode: 'creative',
+      new_tools: used.size + 2,
+      exactUndo: true,
+      scopeGuard: true,
+      catalogueCount: batch.generated,
+      draft_to_review_calls: 4,
+      draft_to_review_ms: reviewMs,
+    });
+  } finally {
+    await context.close();
+  }
+}
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch();
   try {
     await request('/mcp', { method: 'POST' }, 401);
-    for (const mode of ['discard', 'apply', 'stale']) await exercise(browser, mode);
+    if (!process.env.LUKIS_CREATIVE_ONLY)
+      for (const mode of ['discard', 'apply', 'stale']) await exercise(browser, mode);
+    await creative(browser);
     fs.writeFileSync(out + '/report.json', JSON.stringify(report, null, 2));
     console.log('Lukis browser and HTTP MCP checks passed.', report);
   } finally {

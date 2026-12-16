@@ -3,10 +3,10 @@ dialog:has(#projectReview) {
   width: min(910px, 96vw);
   max-width: 96vw;
   max-height: 96dvh;
-  padding: 16px 22px;
+  padding: var(--ui-4) var(--ui-5);
 }
 dialog:has(#projectReview) #dialogBody {
-  padding-top: 5px;
+  padding-top: var(--ui-1);
 }
 #projectReview {
   display: grid;
@@ -28,12 +28,14 @@ dialog:has(#projectReview) #dialogBody {
   font-size: var(--small);
 }
 #incomingName {
+  min-width: 0;
+  overflow-wrap: anywhere;
   direction: rtl;
   text-align: left;
   unicode-bidi: plaintext;
 }
 #changeCounts {
-  gap: 14px;
+  gap: var(--ui-3);
   flex-shrink: 0;
   flex-wrap: wrap;
 }
@@ -51,7 +53,7 @@ dialog:has(#projectReview) #dialogBody {
 .changeNav select {
   width: min(355px, 65%);
   font-weight: 640;
-  height: 35px;
+  height: var(--ui-control);
   border-radius: var(--r);
   border: 1px solid var(--line);
   background: var(--paper);
@@ -82,7 +84,7 @@ dialog:has(#projectReview) #dialogBody {
   border-radius: var(--r);
   padding: 8px 12px 16px;
   display: grid;
-  row-gap: 9px;
+  row-gap: var(--ui-2);
 }
 .changeProofs figcaption {
   font-size: var(--small);
@@ -120,7 +122,7 @@ dialog:has(#projectReview) #dialogBody {
   font-weight: 620;
 }
 .changeFooter {
-  padding-top: 13px;
+  padding-top: var(--ui-3);
   border-top: 1px solid var(--line);
 }
 .changeFooter p {
@@ -129,20 +131,20 @@ dialog:has(#projectReview) #dialogBody {
   margin-right: auto;
 }
 .changeFooter button {
-  min-height: 38px;
+  min-height: max(40px, var(--ui-control));
 }
 @media (max-width: 720px) {
   dialog:has(#projectReview) {
     padding: 12px;
   }
   #projectReview {
-    gap: 10px;
+    gap: var(--ui-3);
   }
   .changeFooter {
     flex-wrap: wrap;
-    gap: 5px;
+    gap: var(--ui-2);
     justify-content: space-between;
-    padding-top: 9px;
+    padding-top: var(--ui-2);
   }
   .changeFooter p {
     flex-basis: 100%;
@@ -161,28 +163,28 @@ dialog:has(#projectReview) #dialogBody {
   }
   #changeCounts {
     flex-shrink: 1;
-    column-gap: 10px;
-    row-gap: 2px;
+    column-gap: var(--ui-3);
+    row-gap: var(--ui-1);
   }
   .changeNav {
-    padding-top: 10px;
+    padding-top: var(--ui-2);
     gap: 4px;
   }
   .changeNav select {
     flex: 1;
-    height: 42px;
+    height: var(--ui-hit);
     max-width: 100%;
   }
   .changeNav button {
-    min-height: 42px;
-    min-width: 42px;
+    min-height: var(--ui-hit);
+    min-width: var(--ui-hit);
   }
   .changeProofs {
-    gap: 6px;
+    gap: var(--ui-2);
   }
   .changeProofs figure {
-    padding: 6px 5px 9px;
-    row-gap: 5px;
+    padding: var(--ui-2) var(--ui-1);
+    row-gap: var(--ui-1);
   }
   .changeProofs figure > div {
     height: clamp(132px, 41dvh, 69vw);

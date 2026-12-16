@@ -30,7 +30,23 @@
   --logo: 21px;
   --speed: 135ms;
   --top: 56px;
-  --tap: 34px;
+  /* Keep the same scale for dense panels and the larger touch layout. */
+  --ui-1: var(--xs);
+  --ui-2: var(--s);
+  --ui-3: var(--m);
+  --ui-4: var(--l);
+  --ui-5: var(--xl);
+  --ui-6: var(--xxl);
+  --ui-radius: var(--r);
+  --ui-hit: 44px;
+  --ui-control: 36px;
+  --ui-inset: calc(var(--xs) - 1px);
+  --tap: var(--ui-control);
+}
+@media (max-width: 980px), (pointer: coarse) {
+  :root {
+    --ui-control: var(--ui-hit);
+  }
 }
 * {
   box-sizing: border-box;
@@ -187,8 +203,7 @@ i {
   background: var(--paper);
   padding: 0 var(--l);
 }
-.primary,
-.primary:hover:not(:disabled) {
+.primary {
   background: var(--action);
   color: var(--paper);
   padding: 0 var(--l);
@@ -252,7 +267,7 @@ select {
   border: 1px solid var(--line);
   border-radius: var(--r);
   min-height: var(--tap);
-  padding: 6px 9px;
+  padding: var(--s) var(--m);
   width: 100%;
   font-weight: 540;
 }
@@ -403,17 +418,17 @@ dialog button.wideBtn {
 }
 .seg,
 .zoom {
-  gap: 2px;
-  border-radius: var(--r);
-  padding: 3px;
+  gap: var(--xs);
+  border-radius: var(--rr);
+  padding: var(--xs);
   background: var(--cool);
 }
 .seg button,
 .zoom button {
-  min-height: 34px;
-  min-width: 34px;
+  min-height: var(--tap);
+  min-width: var(--tap);
   font-size: var(--small);
-  border-radius: 6px;
+  border-radius: var(--r);
   font-weight: 660;
   color: var(--muted);
 }
@@ -463,7 +478,7 @@ dialog button.wideBtn {
 }
 label {
   display: grid;
-  gap: 6px;
+  gap: var(--xs);
   color: var(--muted);
   font-size: var(--small);
   font-weight: 600;

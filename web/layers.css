@@ -1,5 +1,5 @@
 #layerPanel {
-  --ly-icon: 26px;
+  --ly-icon: 28px;
   --ly-row: 36px;
   display: flex;
   flex-direction: column;
@@ -13,10 +13,10 @@
   align-items: center;
   flex: none;
   gap: 4px;
-  padding: 9px 12px;
+  padding: var(--ui-2) var(--ui-3);
 }
 #layerPanel .ly-head {
-  padding-left: 16px;
+  padding-left: var(--panel-inset);
   border-bottom: 1px solid var(--line);
 }
 #layerPanel h3 {
@@ -39,7 +39,7 @@
   border-radius: 5px;
   color: var(--muted);
   font-weight: 550;
-  gap: 7px;
+  gap: var(--ui-2);
   transition: none;
 }
 #layerPanel button:focus-visible {
@@ -55,7 +55,7 @@
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
-  padding: 7px 8px;
+  padding: var(--ui-2);
   position: relative;
   flex: 1;
 }
@@ -64,7 +64,7 @@
   align-items: center;
   grid-template-columns: var(--ly-icon) minmax(0, 1fr) repeat(3, var(--ly-icon));
   position: relative;
-  border-radius: 7px;
+  border-radius: var(--ui-radius);
   height: var(--ly-row);
   user-select: none;
 }
@@ -142,7 +142,7 @@
   height: calc(var(--ly-row) - 6px);
   width: auto;
   font-size: 13px;
-  padding: 0 7px;
+  padding: 0 var(--ui-2);
   border-radius: 5px;
   border: 1.5px solid var(--action);
   outline: 2px solid var(--action);
@@ -182,8 +182,8 @@
   display: none;
 }
 #layerPanel .ly-footer button {
-  min-height: max(32px, var(--ly-icon));
-  min-width: max(32px, var(--ly-icon));
+  min-height: var(--ui-control);
+  min-width: var(--ui-control);
 }
 #layerPanel .ly-footer [data-action='edit'] {
   background: var(--soft);
@@ -204,12 +204,16 @@
   overflow: hidden;
 }
 #layerPanel .ly-empty {
-  margin: 10px;
+  margin: var(--ui-2);
 }
 @media (hover: none), (max-width: 980px) {
   #layerPanel {
-    --ly-icon: 38px;
-    --ly-row: 44px;
+    --ly-icon: var(--ui-hit);
+    --ly-row: var(--ui-hit);
+  }
+  #layerStack .ly-input {
+    height: var(--ly-row);
+    font-size: var(--ui-4);
   }
   #layerStack .ly-row:not(:hover, :focus-within) [data-action='rename'] {
     position: static;
@@ -220,5 +224,50 @@
   }
   #layerStack .ly-row:not(.ly-selected, :hover, :focus-within) .item {
     grid-column: 2;
+  }
+}
+
+/* The disclosure replaces the grip. The folder name doubles as its drag handle. */
+#layerStack .ly-group .item {
+  cursor: grab;
+  touch-action: none;
+  font-weight: 680;
+}
+#layerStack .ly-group .ly-name {
+  flex: 0 1 auto;
+}
+#layerStack .ly-total {
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+#layerStack .ly-child {
+  margin-left: var(--ui-4);
+}
+#layerStack .ly-child::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: calc(0px - var(--ui-2));
+  width: 1px;
+  background: var(--line);
+}
+#layerPanel .ly-head [data-action='group'] {
+  padding: 0 var(--ui-2);
+  font-weight: 680;
+  background: var(--soft);
+  color: var(--action);
+  white-space: nowrap;
+  flex: none;
+}
+#layerPanel .ly-head button {
+  flex-shrink: 0;
+}
+#layerPanel .ly-head .ly-count {
+  flex-shrink: 0;
+}
+@media (hover: none), (max-width: 980px) {
+  #layerStack .ly-child .item .icon {
+    display: none;
   }
 }

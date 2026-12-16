@@ -41,12 +41,11 @@
   border-radius: 10px;
   background: var(--cool);
   padding: 4px;
-  gap: 2px;
+  gap: 4px;
 }
 #prices button {
-  border-radius: 7px;
+  border-radius: var(--control-radius);
   flex: 1;
-  min-height: 38px;
   padding: 0 4px;
 }
 #prices button[aria-pressed='true'] {
@@ -191,7 +190,7 @@
   display: flex;
   flex-direction: column;
   margin-top: 22px;
-  gap: 6px;
+  gap: 8px;
 }
 .restore-picks label {
   display: flex;
@@ -210,7 +209,7 @@
 }
 .restore-picks label:has(:checked) {
   background: var(--soft);
-  border-color: #77af95;
+  border-color: var(--action);
   color: var(--focus);
 }
 .restore-picks label:has(:focus-visible) {
@@ -224,8 +223,6 @@
   height: 24px;
   cursor: pointer;
   accent-color: var(--action);
-  cursor: pointer;
-  flex: none;
 }
 .story-pair,
 .scan-layout,
@@ -397,11 +394,11 @@
 .sample-fields select {
   font: inherit;
   cursor: pointer;
-  border-radius: 7px;
-  padding: 0 7px;
+  border-radius: var(--control-radius);
+  padding: 0 8px;
   min-height: 45px;
-  color: var(--fg);
-  background: white;
+  color: var(--ink);
+  background: var(--cool);
   border: 1px solid var(--edge);
 }
 .sample-fields select:focus-visible {
@@ -629,7 +626,6 @@
   #studio .inside { display: flex; flex-direction: column; }
   #studio aside { border-right: 0; border-bottom: 1px solid var(--line); }
   #studio aside h2 br { display: none; }
-  #prices button { min-height: 44px; }
   #change { margin-top: 10px; }
   #gallery { gap: 14px 4%; }
   #studio figcaption { font-size: 11px; }
@@ -672,7 +668,6 @@
   }
   #studio aside .inline {
     margin-top: 9px;
-    min-height: 41px;
     font-size: 14px;
   }
   #studio h2 {
@@ -722,7 +717,7 @@
   }
   .scan-pop .btn {
     font-size: 13px;
-    min-height: 42px;
+    min-height: 44px;
     white-space: nowrap;
   }
   .file-sheet li {

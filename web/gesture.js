@@ -24,7 +24,8 @@ function alignSelection(code) {
     i = code % 3;
   changeLayer((a, s) => {
     const ls = s.layers.filter((l) => selection.has(l.id));
-    const anchor = ls.length === 1 ? ((axis === 'x' ? 1080 : SIZES[size]) * i) / 2 : span(ls, axis)[i];
+    const anchor =
+      ls.length === 1 ? ((axis === 'x' ? 1080 : SIZES[size]) * i) / 2 : span(ls, axis)[i];
     ls.forEach((l) => (l[axis] += anchor - positions(l, axis)[i]));
   });
 }
@@ -44,22 +45,21 @@ function distribute(axis) {
     });
   });
 }
-function guides(rects, others, noSnap, resize) {
+function guides(rects, references, noSnap, resize) {
   const box = $('guides');
   box.replaceChildren();
   const shift = { x: 0, y: 0 };
   if (!cam.snap || noSnap) return shift;
+  const plans = {};
+  const tolerance = Math.min(6 / cam.z, 40);
+  const [x, , right] = span(rects, 'x'),
+    [y, , bottom] = span(rects, 'y');
+  const moving = { x, y, w: right - x, h: bottom - y };
   for (const axis of ['x', 'y']) {
     const max = axis === 'x' ? 1080 : SIZES[size];
-    const points = span(rects, axis);
-    const refs = [
-      0,
-      max / 2,
-      max,
-      ...others.flatMap((l) => positions(l, axis)),
-      ...(doc.guides?.[key()]?.[axis] || []),
-    ];
-    let nearest = Math.min(6 / cam.z, 40),
+    const points = positions(moving, axis);
+    const { points: refs, objects } = references[axis];
+    let nearest = tolerance,
       target = null;
     for (const p of resize ? [points[resize.includes(axis === 'x' ? 'w' : 'n') ? 0 : 2]] : points)
       for (const q of refs) {
@@ -70,6 +70,15 @@ function guides(rects, others, noSnap, resize) {
           nearest = Math.abs(delta);
         }
       }
+    if (!resize) {
+      const plan = gapPlan(moving, objects, axis, tolerance);
+      plans[axis] = plan;
+      // Keep exact alignment with the artboard or a saved guide on ties.
+      if (plan.match && Math.abs(plan.match.delta) < nearest) {
+        shift[axis] = plan.match.delta;
+        target = null;
+      }
+    }
     if (target !== null) {
       const line = document.createElement('div');
       line.className = 'guide ' + axis;
@@ -77,6 +86,7 @@ function guides(rects, others, noSnap, resize) {
       box.append(line);
     }
   }
+  for (const axis in plans) showDistances(axis, plans[axis], shift);
   return shift;
 }
 function clearLines() {
@@ -123,6 +133,7 @@ function hit() {
     b.className = 'target' + (selection.has(l.id) ? ' selected' : '');
     b.setAttribute('aria-label', 'Edit ' + label(l));
     b.dataset.id = l.id;
+    if (l.kind === 'ellipse') b.classList.add('ellipse-target');
     if (l.id === selected && selection.size === 1)
       b.innerHTML =
         ['se', 'sw', 'ne', 'nw']
@@ -187,8 +198,25 @@ let lastHit = 0,
 function drag(e, b, orig) {
   if (e.button !== 0 || cam.mode === 'pan' || cam.space) return;
   e.preventDefault();
+  if ((e.metaKey || e.ctrlKey) && !e.target.closest('.turn,.corner')) {
+    lastId = '';
+    selectBehind(e);
+    return;
+  }
   if (e.shiftKey && !e.target.closest('.turn,.corner')) {
-    pick(orig.id, false, true);
+    lastId = '';
+    if (orig.layerGroup) {
+      const ids = folderPeers(design(), orig);
+      const remove = ids.every((id) => selection.has(id));
+      for (const id of ids) {
+        if (remove) selection.delete(id);
+        else selection.add(id);
+      }
+      selected = remove ? [...selection].pop() || '' : orig.id;
+      tab = 'design';
+      panel();
+      hit();
+    } else pick(orig.id, false, true);
     return;
   }
   const resize = e.target.closest('.corner'),
@@ -196,7 +224,9 @@ function drag(e, b, orig) {
     r = 1 / cam.z;
   const s = copyScene(design()),
     l = s.layers.find((x) => x.id === orig.id);
-  if (!selection.has(l.id)) selection = new Set([l.id]);
+  const peers = componentPeers(s, l);
+  const drill = peers.length > 1 && !(selection.size === 1 && selection.has(l.id));
+  if (!selection.has(l.id)) selection = new Set(peers);
   selected = l.id;
   tab = 'design';
   const deskRect = $('desk').getBoundingClientRect(),
@@ -210,13 +240,26 @@ function drag(e, b, orig) {
     buttons = items.map((a) => document.querySelector('#hit [data-id="' + CSS.escape(a.id) + '"]'));
   // Rust puts translation first on each visible layer group. Keep the remaining
   // transforms and contents intact while dragging, then render on commit/cancel.
-  const translations = resize || turn ? [] : items.map((a) => {
-    const group = $('poster').querySelector('svg g[data-layer="' + CSS.escape(a.id) + '"]');
-    const list = group?.transform?.baseVal;
-    const transform = list?.numberOfItems && list.getItem(0);
-    return transform?.type === SVGTransform.SVG_TRANSFORM_TRANSLATE ? { group, transform } : null;
-  });
-  let moved = false;
+  const groupMotion = !resize && !turn && items.length > 1 && items.some((a) => a.layerGroup);
+  const limits = groupMotion && {
+    left: Math.min(0, Math.max(...start.map((a) => 8 - a.w - a.x))),
+    right: Math.max(0, Math.min(...start.map((a) => 1072 - a.x))),
+    top: Math.min(0, Math.max(...start.map((a) => 8 - a.h - a.y))),
+    bottom: Math.max(0, Math.min(...start.map((a) => SIZES[size] - 8 - a.y))),
+  };
+  const translations =
+    resize || turn
+      ? []
+      : items.map((a) => {
+          const group = $('poster').querySelector('svg g[data-layer="' + CSS.escape(a.id) + '"]');
+          const list = group?.transform?.baseVal;
+          const transform = list?.numberOfItems && list.getItem(0);
+          return transform?.type === SVGTransform.SVG_TRANSFORM_TRANSLATE
+            ? { group, transform }
+            : null;
+        });
+  let moved = false,
+    references;
   b.setPointerCapture(e.pointerId);
   hitDrag = b;
   b.onpointermove = (ev) => {
@@ -224,6 +267,7 @@ function drag(e, b, orig) {
       dy = Math.round((ev.clientY - e.clientY) * r);
     if (!moved && Math.hypot(dx, dy) < 3 * r) return;
     moved = true;
+    if (!turn && !references) references = guideReferences(rest);
     view.classList.add('moving');
     $('onObject').hidden = true;
     if (turn) {
@@ -232,17 +276,28 @@ function drag(e, b, orig) {
         ((Math.atan2(ev.clientY - cy, ev.clientX - cx) - initial) * 180) / Math.PI;
       l.rotation = ev.shiftKey ? Math.round(degrees / 15) * 15 : Math.round(degrees);
     } else if (resize) {
-      resizeCorner(l, orig, resize.dataset.corner, dx, dy, ev, rest);
+      resizeCorner(l, orig, resize.dataset.corner, dx, dy, ev, references);
     } else {
       items.forEach((a, i) => {
         a.x = start[i].x + dx;
         a.y = start[i].y + dy;
       });
-      const d = guides(items, rest, ev.altKey, false);
-      items.forEach((a) => {
-        a.x = clamp(a.x + d.x, -a.w + 8, 1072);
-        a.y = clamp(a.y + d.y, -a.h + 8, SIZES[size] - 8);
-      });
+      const d = guides(items, references, ev.altKey, false);
+      // A group must stop at the page edge together, even when one of its
+      // members starts partly off the page.
+      if (limits) {
+        const moveX = clamp(dx + d.x, limits.left, limits.right);
+        const moveY = clamp(dy + d.y, limits.top, limits.bottom);
+        items.forEach((a, i) => {
+          a.x = start[i].x + moveX;
+          a.y = start[i].y + moveY;
+        });
+      } else {
+        items.forEach((a) => {
+          a.x = clamp(a.x + d.x, -a.w + 8, 1072);
+          a.y = clamp(a.y + d.y, -a.h + 8, SIZES[size] - 8);
+        });
+      }
     }
     items.forEach((a, i) => {
       delete a.cover;
@@ -270,9 +325,17 @@ function drag(e, b, orig) {
     lastId = moved || dbl ? '' : l.id;
     lastHit = performance.now();
     if (moved)
-      changeLayer((_, scene) => {
-        scene.layers = s.layers;
-      }, !resize && !turn ? 'move' : 'all');
+      changeLayer(
+        (_, scene) => {
+          scene.layers = s.layers;
+        },
+        !resize && !turn ? 'move' : 'all',
+      );
+    else if (drill && !dbl) {
+      selection = new Set(peers);
+      panel();
+      hit();
+    } else if (drill) pick(l.id);
     else if (dbl && l.kind === 'image') openPhotoTools();
     else if (dbl && ['text', 'button'].includes(l.kind)) beginInline(l.id);
     else pick(l.id, dbl);
@@ -294,7 +357,7 @@ function manageGuides() {
   const lines = doc.guides?.[key()] || { x: [], y: [] };
   dialog(
     'Alignment guides',
-    '<p>Drag layers near a guide to snap. Hold Alt to move freely. Guides never export.</p>' +
+    '<p>Drag near a guide or between objects to snap. Matching gaps show paired distances. Hold Alt to move freely. Guides never export.</p>' +
       opts(
         'guideAxis',
         'Direction',
@@ -334,7 +397,7 @@ function pasteLayers() {
         ...structuredClone(l),
         id: selected,
         x: l.x + 20,
-        y: clamp(l.y + 20, 0, SIZES[size] - 24),
+        y: l.layerGroup ? l.y + 20 : clamp(l.y + 20, 0, SIZES[size] - 24),
       });
     }
     tab = 'design';
@@ -348,7 +411,7 @@ function toggleSelectedHidden() {
 }
 function shortcuts(e) {
   if ($('modal').open) return;
-  if (e.target.matches('input,textarea,select')) {
+  if (e.target.matches('input,textarea,select,[role=combobox]')) {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
       e.preventDefault();
       e.target.blur();
@@ -359,9 +422,12 @@ function shortcuts(e) {
   const k = e.key.toLowerCase(),
     mod = e.metaKey || e.ctrlKey;
   let action;
-  if (mod) {
+  // On macOS Option + K can produce a dead key instead of the letter K.
+  if (mod && e.altKey && (e.code === 'KeyK' || k === 'k')) action = componentsDialog;
+  else if (mod) {
     action = {
       k: commandMenu,
+      g: e.shiftKey ? ungroupLayers : groupLayers,
       z: () => historyStep(...(e.shiftKey ? [redo, undo] : [undo, redo])),
       y: () => historyStep(redo, undo),
       s: () => $('save').click(),
@@ -391,13 +457,14 @@ function shortcuts(e) {
     e.preventDefault();
     return;
   } else if (e.shiftKey && e.code === 'Digit1') action = overview;
+  else if (e.shiftKey && k === 'a') action = autoLayoutDialog;
   else if (e.shiftKey && k === 'f') action = toggleFocus;
   else if (k === 'enter' && selected && selection.size === 1 && e.target === document.body)
     action = editCurrent;
   else if (k === 'escape')
     action = () => {
       if (!$('viewMenu').hidden) {
-        $('viewMenu').hidden = true;
+        hideViews(true);
         return;
       }
       if (main.classList.contains('focusOnly')) {
@@ -411,15 +478,19 @@ function shortcuts(e) {
     };
   else if (selected && ['delete', 'backspace'].includes(k)) action = removeLayer;
   else if (selected && k.startsWith('arrow')) {
-    const delta = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] }[k];
+    const delta = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] }[
+      k
+    ];
     action = () =>
-      changeLayer((_, s) =>
-        s.layers
-          .filter((l) => selection.has(l.id))
-          .forEach((a) => {
-            a.x += delta[0] * (e.shiftKey ? 10 : 1);
-            a.y += delta[1] * (e.shiftKey ? 10 : 1);
-          }), 'move',
+      changeLayer(
+        (_, s) =>
+          s.layers
+            .filter((l) => selection.has(l.id))
+            .forEach((a) => {
+              a.x += delta[0] * (e.shiftKey ? 10 : 1);
+              a.y += delta[1] * (e.shiftKey ? 10 : 1);
+            }),
+        'move',
       );
   } else
     action = {
@@ -445,14 +516,14 @@ function shortcuts(e) {
 function help() {
   dialog(
     'Canvas shortcuts',
-    '<p>Drag outside a page to pan. Drag from empty space inside a page to select multiple objects. Double-click text to edit it. Drag a title to move a whole page.</p><p><b>Ctrl or ⌘ + K</b> &nbsp; Quick actions<br><b>Shift + F</b> &nbsp; Toggle panels<br><b>P</b> &nbsp; Preview<br><b>H / V</b> &nbsp; Pan / select<br><b>0 / Shift 1</b> &nbsp; Fit active page / fit all<br><b>S / Alt</b> &nbsp; Toggle snapping / suspend<br><b>Shift + click</b> &nbsp; Select multiple objects<br><b>Shift + rotate</b> &nbsp; 15° steps<br><b>Ctrl or ⌘ + D</b> &nbsp; Duplicate selection<br><b>T, R, O</b> &nbsp; Text, rectangle, ellipse</p>' +
+    '<p>Drag outside a page to pan. Drag from empty space inside a page to select multiple objects. Double-click text to edit it. Drag a title to move a whole page.</p><p><b>Ctrl or ⌘ + K</b> &nbsp; Quick actions<br><b>Shift + F</b> &nbsp; Toggle panels<br><b>P</b> &nbsp; Preview<br><b>H / V</b> &nbsp; Pan / select<br><b>0 / Shift 1</b> &nbsp; Fit active page / fit all<br><b>S / Alt</b> &nbsp; Toggle snapping / suspend<br><b>Shift + click</b> &nbsp; Select multiple objects<br><b>Ctrl or ⌘ + click</b> &nbsp; Cycle overlapping layers<br><b>Ctrl or ⌘ + G</b> &nbsp; Group layers<br><b>Ctrl or ⌘ + Shift + G</b> &nbsp; Ungroup<br><b>Double-click a group</b> &nbsp; Select one layer<br><b>Shift + A</b> &nbsp; Auto Layout<br><b>Ctrl or ⌘ + Alt + K</b> &nbsp; Components<br><b>Shift + rotate</b> &nbsp; 15° steps<br><b>Ctrl or ⌘ + D</b> &nbsp; Duplicate selection<br><b>T, R, O</b> &nbsp; Text, rectangle, ellipse</p>' +
       button('credits', 'Asset credits', 'file'),
   );
   act('credits', credits);
 }
 
 // Project pointer displacement onto the object's local axes and hold the opposite corner fixed.
-function resizeCorner(l, orig, corner, dx, dy, ev, rest) {
+function resizeCorner(l, orig, corner, dx, dy, ev, references) {
   const theta = ((orig.rotation || 0) * Math.PI) / 180,
     cos = Math.cos(theta),
     sin = Math.sin(theta);
@@ -479,7 +550,7 @@ function resizeCorner(l, orig, corner, dx, dy, ev, rest) {
     l.y = orig.y - ay + cos * sy * ay + sin * sx * ax;
   };
   place();
-  const d = guides([l], rest, ev.altKey || !!theta, corner);
+  const d = guides([l], references, ev.altKey || !!theta, corner);
   if (lock) {
     if (d.x) {
       dw += d.x * sx;
@@ -500,7 +571,8 @@ function measureAt(e, value, r = $('desk').getBoundingClientRect()) {
   m.textContent = value;
   // A percentage translation uses the label's own width. Let CSS keep it
   // on the desk without forcing synchronous layout on every pointer move.
-  const x = e.clientX - r.left + 15, y = clamp(e.clientY - r.top + 18, 4, r.height - 40);
+  const x = e.clientX - r.left + 15,
+    y = clamp(e.clientY - r.top + 18, 4, r.height - 40);
   m.style.transform = `translate(clamp(4px, ${x}px, ${r.width - 6}px - 100%), ${y}px)`;
 }
 function endMeasure() {

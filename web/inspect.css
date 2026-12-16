@@ -21,7 +21,7 @@
   min-width: 0;
 }
 #inspectorBatch :is(input, select, textarea) {
-  min-height: 36px;
+  min-height: var(--ui-control);
 }
 #inspectorBatch :is(label, form) {
   min-width: 0;
@@ -55,6 +55,9 @@
 #inspectFilters {
   gap: var(--xs);
   border-radius: var(--r);
+}
+#inspectorBatch #inspectFilters button {
+  min-width: var(--ui-control);
 }
 #inspectFilters button {
   color: var(--muted);
@@ -171,6 +174,9 @@
   padding: 3px;
   background: var(--cool);
 }
+#inspectStrip button:focus-visible {
+  outline-offset: 0;
+}
 #inspectStrip button:hover {
   border-color: var(--dot);
 }
@@ -188,8 +194,11 @@
   right: -3px;
   top: -3px;
   border-radius: 50%;
-  width: 15px;
-  height: 15px;
+  display: grid;
+  place-items: center;
+  width: var(--ui-4);
+  height: var(--ui-4);
+  line-height: 1;
   color: var(--paper);
   background: var(--good);
   font-size: var(--micro);
@@ -300,7 +309,7 @@
   margin-right: auto;
 }
 #inspectFooter button {
-  min-height: 38px;
+  min-height: max(40px, var(--ui-control));
 }
 #inspectWorking,
 #inspectEmpty {
@@ -400,12 +409,13 @@
   #inspectorBatch :is(select, button:not(.ins-hit), input) {
     min-height: 44px;
   }
-  #inspectStrip button {
-    height: 46px;
-    min-width: 0;
+  #inspectorBatch #inspectStrip button {
+    height: 48px;
+    min-width: var(--ui-hit);
   }
   #inspectorBatch #inspectStrip {
-    gap: 6px;
+    /* Give six previews room for a touch target even on 320px screens. */
+    gap: clamp(0px, calc((100% - 6 * var(--ui-hit)) / 5), var(--ui-2));
   }
   #inspectStage {
     padding: var(--s);
@@ -504,9 +514,6 @@
   }
 }
 @media (max-width: 420px) {
-  #inspectorBatch #inspectNav {
-    gap: 0;
-  }
   #inspectPick {
     text-overflow: ellipsis;
   }

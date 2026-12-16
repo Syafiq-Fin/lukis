@@ -16,16 +16,16 @@
   color: var(--paper);
 }
 #modal:has(#aiPanel) {
-  width: min(454px, 95vw);
+  width: min(456px, 95vw);
   max-height: min(92dvh, 790px);
   overflow-y: auto;
 }
 #modal:has(#aiPanel) .dialogHead h2 {
-  font-size: 19px;
+  font-size: var(--ui-5);
 }
 #aiPanel {
   display: grid;
-  gap: 18px;
+  gap: var(--ui-4);
   grid-template-columns: minmax(0, 1fr);
   padding-top: 4px;
   line-height: 1.48;
@@ -50,7 +50,7 @@
 }
 #aiPanel button {
   font-size: var(--body);
-  min-height: 38px;
+  min-height: var(--ui-control);
   font-weight: 650;
 }
 #aiPanel a {
@@ -58,26 +58,33 @@
   font-weight: 700;
 }
 #aiPanel .aiWide {
-  min-height: 44px;
+  min-height: var(--ui-hit);
   font-size: 14px;
   justify-content: center;
   width: 100%;
 }
 .aiChoices {
   display: flex;
-  gap: 4px;
-  padding: 4px;
+  gap: var(--ui-1);
+  padding: var(--ui-1);
   background: var(--cool);
-  border-radius: 10px;
+  border-radius: var(--rr);
 }
 .aiChoices button {
-  flex: 1;
-  white-space: nowrap;
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.25;
   justify-content: center;
   color: var(--muted);
-  padding: 0 5px;
+  padding: var(--ui-1);
+}
+.aiChoices button:not([aria-pressed='true']):hover:not(:disabled) {
+  background: var(--soft);
+  color: var(--ink);
 }
 .aiChoices button[aria-pressed='true'] {
+  border-color: var(--action);
   background: var(--paper);
   box-shadow: var(--shadow);
   color: var(--hover);
@@ -90,6 +97,10 @@
   border: 1px solid var(--line);
   border-radius: var(--r);
   background: radial-gradient(var(--dot) .8px, transparent 1px) center / 14px 14px, var(--desk);
+}
+.aiScope > div:not(.aiArt) {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .aiScope strong,
 .aiScope span {
@@ -109,7 +120,9 @@
 .aiArt img {
   display: block;
   height: 84px;
+  max-width: 112px;
   width: auto;
+  object-fit: contain;
   box-shadow: var(--shadow);
 }
 .aiScope:has(img + img) {
@@ -154,7 +167,7 @@
 }
 .aiCopy {
   background: var(--cool);
-  padding: 10px;
+  padding: var(--ui-3);
   border-radius: var(--rr);
 }
 .aiCopy code {
@@ -199,8 +212,8 @@
 }
 @media (max-width: 1280px) {
   header #commands {
-    min-width: 0;
-    width: 36px;
+    min-width: var(--tap);
+    width: var(--tap);
     padding: 0;
     justify-content: center;
   }
@@ -215,22 +228,19 @@
   }
 }
 @media (max-width: 755px) {
-  #connectAI {
-    min-width: 34px;
-    padding-inline: 7px;
-  }
-  #aiPanel button {
-    min-height: 44px;
-  }
 }
 @media (max-width: 480px) {
   #aiPanel {
-    gap: 14px;
+    gap: var(--ui-3);
   }
   .aiCopy {
     align-items: stretch;
     flex-direction: column;
     gap: 8px;
+  }
+  .aiBottom button {
+    flex: none;
+    padding-inline: var(--ui-2);
   }
   #aiPair {
     text-align: center;
@@ -240,29 +250,20 @@
   }
 }
 @media (max-width: 374px) {
-  header .logo {
-    display: none;
-  }
   #aiPanel .aiChoices button {
-    font-size: 12px;
+    flex-basis: auto;
+    padding-inline: var(--ui-1);
+    font-size: var(--small);
   }
 }
 #aiPanel summary {
   cursor: pointer;
   color: var(--hover);
   font-weight: 650;
-  padding: 4px 0;
+  min-height: var(--ui-control);
+  padding: var(--ui-2) 0;
+  align-content: center;
 }
 #aiPanel details[open] .aiCopy {
-  margin: 6px 0;
-}
-@media (min-width: 375px) and (max-width: 435px) {
-  header {
-    gap: 2px;
-  }
-  header :is(#undo, #redo, #commands, #studioTools, #connectAI) {
-    width: 36px;
-    min-width: 36px;
-    padding-inline: 6px;
-  }
+  margin: var(--ui-2) 0;
 }

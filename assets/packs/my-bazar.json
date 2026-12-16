@@ -1,0 +1,411 @@
+{
+  "id": "my-bazar",
+  "name": "Bazar Ramadan",
+  "category": "Malaysia",
+  "style": "Flat",
+  "tags": "bazar ramadan ramadhan iftar berbuka puasa gerai makanan snack bazaar food hari raya islam juadah masakan",
+  "author": "Lukis",
+  "license": "AGPL-3.0-only",
+  "items": [
+    {
+      "id": "my-ketupat-nasi-snack",
+      "name": "Ketupat nasi · Snack",
+      "tags": "rice dumpling hari raya kuih food",
+      "w": 86,
+      "h": 100,
+      "body": "<g transform=\"translate(-6 0)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M39 58L25 92M54 66L65 95M52 25L57 6\" fill=\"none\" stroke=\"#64AF83\" stroke-width=\"8\"/><g transform=\"translate(49 43) rotate(45) scale(0.87 0.87) translate(-50 -50)\"><rect x=\"17\" y=\"17\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"17\" y=\"39\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"17\" y=\"61\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"39\" y=\"17\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"39\" y=\"39\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"39\" y=\"61\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"61\" y=\"17\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"61\" y=\"39\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"61\" y=\"61\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g></g>"
+    },
+    {
+      "id": "my-kurma-snack",
+      "name": "Kurma · Snack",
+      "tags": "date fruit tamar kuih food",
+      "w": 90,
+      "h": 84,
+      "body": "<g transform=\"translate(-3 -11)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(30 45) rotate(30) scale(0.77 0.77) translate(-50 -50)\"><rect x=\"25\" y=\"16\" width=\"50\" height=\"68\" rx=\"23\" fill=\"#713C25\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M38 32v29\" fill=\"none\" stroke=\"#FFC883\" stroke-width=\"6\"/></g><g transform=\"translate(65 40) rotate(-40) scale(0.77 0.77) translate(-50 -50)\"><rect x=\"25\" y=\"16\" width=\"50\" height=\"68\" rx=\"23\" fill=\"#713C25\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M38 32v29\" fill=\"none\" stroke=\"#FFC883\" stroke-width=\"6\"/></g><g transform=\"translate(53 70) rotate(74) scale(0.77 0.77) translate(-50 -50)\"><rect x=\"25\" y=\"16\" width=\"50\" height=\"68\" rx=\"23\" fill=\"#713C25\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M38 32v29\" fill=\"none\" stroke=\"#FFC883\" stroke-width=\"6\"/></g></g></g>"
+    },
+    {
+      "id": "my-lemang-snack",
+      "name": "Lemang · Snack",
+      "tags": "rice coconut bamboo pulut kuih food",
+      "w": 95,
+      "h": 76,
+      "body": "<g transform=\"translate(-1 -13)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(30 53) rotate(-16) scale(0.82 0.82) translate(-50 -50)\"><rect x=\"25\" y=\"18\" width=\"50\" height=\"69\" rx=\"6\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><ellipse cx=\"50\" cy=\"20\" rx=\"25\" ry=\"11\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 41V76\" fill=\"none\" stroke=\"#C2DC71\" stroke-width=\"5\"/></g><g transform=\"translate(68 50) rotate(13) scale(0.82 0.82) translate(-50 -50)\"><rect x=\"25\" y=\"18\" width=\"50\" height=\"69\" rx=\"6\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><ellipse cx=\"50\" cy=\"20\" rx=\"25\" ry=\"11\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 41V76\" fill=\"none\" stroke=\"#C2DC71\" stroke-width=\"5\"/></g></g></g>"
+    },
+    {
+      "id": "my-tebu-snack",
+      "name": "Tebu · Snack",
+      "tags": "sugar cane juice kuih food",
+      "w": 81,
+      "h": 94,
+      "body": "<g transform=\"translate(-7 -7)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(31 53) rotate(-13) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"37\" y=\"5\" width=\"26\" height=\"90\" rx=\"5\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 27H62M38 63H62\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(60 53) rotate(21) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"37\" y=\"5\" width=\"26\" height=\"90\" rx=\"5\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 27H62M38 63H62\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(47 55) rotate(7) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"37\" y=\"5\" width=\"26\" height=\"90\" rx=\"5\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 27H62M38 63H62\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g></g>"
+    },
+    {
+      "id": "my-kuih-lapis-snack",
+      "name": "Kuih lapis · Snack",
+      "tags": "layer cake kueh kuih food",
+      "w": 90,
+      "h": 88,
+      "body": "<g transform=\"translate(-5 -6)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 26L51 9L92 26V72L51 91L8 72Z\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M8 36L51 53L92 36v10L51 63L8 46Z\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"2\"/><path d=\"M8 55L51 72L92 55v10L51 82L8 65Z\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"2\"/><path d=\"M8 26L51 43L92 26M51 43V90\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-karipap-snack",
+      "name": "Karipap · Snack",
+      "tags": "curry puff pastry kuih food",
+      "w": 99,
+      "h": 83,
+      "body": "<g transform=\"translate(-1 -6)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 50Q11 2 50 10Q92 6 97 50Q87 91 49 85Q8 86 4 50Z\" fill=\"#FFC883\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M8 48Q33 65 59 56Q84 55 94 46M16 56L14 65M31 59L24 77M45 60L40 82M63 58L57 83M79 55L74 77\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"4\"/><path d=\"M23 39l12 -9M49 41l13 -9\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"6\"/></g></g>"
+    },
+    {
+      "id": "my-onde-onde-snack",
+      "name": "Onde-onde · Snack",
+      "tags": "buah melaka pandan klepon kuih food",
+      "w": 97,
+      "h": 89,
+      "body": "<g transform=\"translate(-1 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"50\" cy=\"28\" r=\"23\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M37 28l4 -7m8 10l6 -5m-6 14l2 4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"5\"/><circle cx=\"27\" cy=\"64\" r=\"23\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M14 64l4 -7m8 10l6 -5m-6 14l2 4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"5\"/><circle cx=\"72\" cy=\"65\" r=\"23\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M59 65l4 -7m8 10l6 -5m-6 14l2 4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"5\"/></g></g>"
+    },
+    {
+      "id": "my-murtabak-snack",
+      "name": "Murtabak · Snack",
+      "tags": "stuffed pancake kuih food",
+      "w": 94,
+      "h": 90,
+      "body": "<g transform=\"translate(-3 -5)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(50 50) rotate(15) scale(0.93 0.93) translate(-50 -50)\"><rect x=\"9\" y=\"12\" width=\"82\" height=\"76\" rx=\"8\" fill=\"#FFC883\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M10 51H90M51 14V87\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M20 28l16 9M69 24l9 9M24 63l13 6M63 74l12 -11\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"7\"/></g></g></g>"
+    },
+    {
+      "id": "my-tembikai-snack",
+      "name": "Tembikai · Snack",
+      "tags": "watermelon kuih food",
+      "w": 101,
+      "h": 65,
+      "body": "<g transform=\"translate(0 -25)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 28Q13 93 67 87Q91 79 98 44Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M11 30Q18 84 65 79Q87 72 92 43Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M29 46l3 8M55 53l3 9M78 54l-3 6\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/></g></g>"
+    },
+    {
+      "id": "my-sirap-snack",
+      "name": "Sirap · Snack",
+      "tags": "rose cordial kuih food",
+      "w": 66,
+      "h": 90,
+      "body": "<g transform=\"translate(-20 -6)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(50 52) rotate(0) scale(0.95 0.95) translate(-50 -50)\"><g transform=\"translate(45 37) rotate(-20) scale(0.7 0.7) translate(-50 -50)\"><rect x=\"44\" y=\"2\" width=\"12\" height=\"96\" rx=\"3\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/><path d=\"M46 16l8 -6M46 39l8 -6M46 62l8 -6\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"4\"/></g><path d=\"M21 28H79L71 89Q48 98 29 89Z\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M33 65Q40 57 47 65T62 65\" fill=\"none\" stroke=\"#93414D\" stroke-width=\"4\"/><ellipse cx=\"50\" cy=\"30\" rx=\"29\" ry=\"7\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(34 34) rotate(12) scale(0.34 0.34) translate(-50 -50)\"><rect x=\"30\" y=\"30\" width=\"40\" height=\"40\" rx=\"7\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M40 48V40H49\" fill=\"none\" stroke=\"#6EA9CA\" stroke-width=\"5\"/></g><g transform=\"translate(51 29) rotate(-17) scale(0.34 0.34) translate(-50 -50)\"><rect x=\"30\" y=\"30\" width=\"40\" height=\"40\" rx=\"7\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M40 48V40H49\" fill=\"none\" stroke=\"#6EA9CA\" stroke-width=\"5\"/></g><path d=\"M29 46l3 24\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"3\"/><g transform=\"translate(72 25) rotate(0) scale(0.32 0.32) translate(-50 -50)\"><g transform=\"rotate(0 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(72 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(144 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(216 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(288 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><circle cx=\"50\" cy=\"50\" r=\"14\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"4\"/></g></g></g></g>"
+    },
+    {
+      "id": "my-ketupat-nasi-basket",
+      "name": "Ketupat nasi · Basket",
+      "tags": "rice dumpling hari raya bakul woven",
+      "w": 100,
+      "h": 95,
+      "body": "<g transform=\"translate(0 1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 34L50 5L91 34L50 89Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 38) rotate(0) scale(0.76 0.76) translate(-50 -50)\"><path d=\"M39 58L25 92M54 66L65 95M52 25L57 6\" fill=\"none\" stroke=\"#64AF83\" stroke-width=\"8\"/><g transform=\"translate(49 43) rotate(45) scale(0.87 0.87) translate(-50 -50)\"><rect x=\"17\" y=\"17\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"17\" y=\"39\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"17\" y=\"61\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"39\" y=\"17\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"39\" y=\"39\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"39\" y=\"61\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"61\" y=\"17\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"61\" y=\"39\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"61\" y=\"61\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g><path d=\"M5 55H95L83 91H17Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M22 63l4 20M41 63l2 20M59 63l-2 20M78 63l-4 20M12 73H88\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"3\"/><rect x=\"3\" y=\"52\" width=\"94\" height=\"10\" rx=\"4\" fill=\"#FFC883\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-kurma-signboard",
+      "name": "Kurma · Signboard",
+      "tags": "date fruit tamar papan tanda hanging",
+      "w": 96,
+      "h": 96,
+      "body": "<g transform=\"translate(-2 0)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 6L11 37M50 6L89 37\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/><circle cx=\"50\" cy=\"7\" r=\"4\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"5\" y=\"25\" width=\"90\" height=\"68\" rx=\"9\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"11\" y=\"31\" width=\"78\" height=\"56\" rx=\"6\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 59) rotate(0) scale(0.58 0.58) translate(-50 -50)\"><g transform=\"translate(30 45) rotate(30) scale(0.77 0.77) translate(-50 -50)\"><rect x=\"25\" y=\"16\" width=\"50\" height=\"68\" rx=\"23\" fill=\"#713C25\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M38 32v29\" fill=\"none\" stroke=\"#FFC883\" stroke-width=\"6\"/></g><g transform=\"translate(65 40) rotate(-40) scale(0.77 0.77) translate(-50 -50)\"><rect x=\"25\" y=\"16\" width=\"50\" height=\"68\" rx=\"23\" fill=\"#713C25\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M38 32v29\" fill=\"none\" stroke=\"#FFC883\" stroke-width=\"6\"/></g><g transform=\"translate(53 70) rotate(74) scale(0.77 0.77) translate(-50 -50)\"><rect x=\"25\" y=\"16\" width=\"50\" height=\"68\" rx=\"23\" fill=\"#713C25\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M38 32v29\" fill=\"none\" stroke=\"#FFC883\" stroke-width=\"6\"/></g></g><circle cx=\"18\" cy=\"40\" r=\"3\" fill=\"#103D35\"/><circle cx=\"82\" cy=\"40\" r=\"3\" fill=\"#103D35\"/></g></g>"
+    },
+    {
+      "id": "my-lemang-gift-box",
+      "name": "Lemang · Gift box",
+      "tags": "rice coconut bamboo pulut hadiah kotak",
+      "w": 96,
+      "h": 93,
+      "body": "<g transform=\"translate(-2 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"13\" y=\"28\" width=\"74\" height=\"64\" rx=\"7\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"5\" y=\"34\" width=\"90\" height=\"46\" rx=\"4\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M24 38V74M74 38V74\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"6\"/><circle cx=\"50\" cy=\"56\" r=\"29\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 56) rotate(0) scale(0.54 0.54) translate(-50 -50)\"><g transform=\"translate(30 53) rotate(-16) scale(0.82 0.82) translate(-50 -50)\"><rect x=\"25\" y=\"18\" width=\"50\" height=\"69\" rx=\"6\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><ellipse cx=\"50\" cy=\"20\" rx=\"25\" ry=\"11\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 41V76\" fill=\"none\" stroke=\"#C2DC71\" stroke-width=\"5\"/></g><g transform=\"translate(68 50) rotate(13) scale(0.82 0.82) translate(-50 -50)\"><rect x=\"25\" y=\"18\" width=\"50\" height=\"69\" rx=\"6\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><ellipse cx=\"50\" cy=\"20\" rx=\"25\" ry=\"11\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 41V76\" fill=\"none\" stroke=\"#C2DC71\" stroke-width=\"5\"/></g></g><path d=\"M50 27Q20 22 32 6Q46 2 50 27Q54 2 68 6Q80 22 50 27Z\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-tebu-bag",
+      "name": "Tebu · Bag",
+      "tags": "sugar cane juice shopping takeaway beg",
+      "w": 86,
+      "h": 95,
+      "body": "<g transform=\"translate(-7 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M34 40Q27 6 50 6Q73 6 66 40\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M17 28H83L90 94H10Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M17 28H83L85 38H15ZM13 82H87L90 94H10Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 60) rotate(0) scale(0.5 0.5) translate(-50 -50)\"><g transform=\"translate(31 53) rotate(-13) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"37\" y=\"5\" width=\"26\" height=\"90\" rx=\"5\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 27H62M38 63H62\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(60 53) rotate(21) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"37\" y=\"5\" width=\"26\" height=\"90\" rx=\"5\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 27H62M38 63H62\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(47 55) rotate(7) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"37\" y=\"5\" width=\"26\" height=\"90\" rx=\"5\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 27H62M38 63H62\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g></g></g>"
+    },
+    {
+      "id": "my-kuih-lapis-basket",
+      "name": "Kuih lapis · Basket",
+      "tags": "layer cake kueh bakul woven",
+      "w": 100,
+      "h": 92,
+      "body": "<g transform=\"translate(0 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 34L50 5L91 34L50 89Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 38) rotate(0) scale(0.76 0.76) translate(-50 -50)\"><path d=\"M8 26L51 9L92 26V72L51 91L8 72Z\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M8 36L51 53L92 36v10L51 63L8 46Z\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"2\"/><path d=\"M8 55L51 72L92 55v10L51 82L8 65Z\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"2\"/><path d=\"M8 26L51 43L92 26M51 43V90\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g><path d=\"M5 55H95L83 91H17Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M22 63l4 20M41 63l2 20M59 63l-2 20M78 63l-4 20M12 73H88\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"3\"/><rect x=\"3\" y=\"52\" width=\"94\" height=\"10\" rx=\"4\" fill=\"#FFC883\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-karipap-signboard",
+      "name": "Karipap · Signboard",
+      "tags": "curry puff pastry papan tanda hanging",
+      "w": 96,
+      "h": 96,
+      "body": "<g transform=\"translate(-2 0)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 6L11 37M50 6L89 37\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/><circle cx=\"50\" cy=\"7\" r=\"4\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"5\" y=\"25\" width=\"90\" height=\"68\" rx=\"9\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"11\" y=\"31\" width=\"78\" height=\"56\" rx=\"6\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 59) rotate(0) scale(0.58 0.58) translate(-50 -50)\"><path d=\"M4 50Q11 2 50 10Q92 6 97 50Q87 91 49 85Q8 86 4 50Z\" fill=\"#FFC883\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M8 48Q33 65 59 56Q84 55 94 46M16 56L14 65M31 59L24 77M45 60L40 82M63 58L57 83M79 55L74 77\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"4\"/><path d=\"M23 39l12 -9M49 41l13 -9\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"6\"/></g><circle cx=\"18\" cy=\"40\" r=\"3\" fill=\"#103D35\"/><circle cx=\"82\" cy=\"40\" r=\"3\" fill=\"#103D35\"/></g></g>"
+    },
+    {
+      "id": "my-onde-onde-gift-box",
+      "name": "Onde-onde · Gift box",
+      "tags": "buah melaka pandan klepon hadiah kotak",
+      "w": 96,
+      "h": 93,
+      "body": "<g transform=\"translate(-2 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"13\" y=\"28\" width=\"74\" height=\"64\" rx=\"7\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"5\" y=\"34\" width=\"90\" height=\"46\" rx=\"4\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M24 38V74M74 38V74\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"6\"/><circle cx=\"50\" cy=\"56\" r=\"29\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 56) rotate(0) scale(0.54 0.54) translate(-50 -50)\"><circle cx=\"50\" cy=\"28\" r=\"23\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M37 28l4 -7m8 10l6 -5m-6 14l2 4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"5\"/><circle cx=\"27\" cy=\"64\" r=\"23\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M14 64l4 -7m8 10l6 -5m-6 14l2 4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"5\"/><circle cx=\"72\" cy=\"65\" r=\"23\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M59 65l4 -7m8 10l6 -5m-6 14l2 4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"5\"/></g><path d=\"M50 27Q20 22 32 6Q46 2 50 27Q54 2 68 6Q80 22 50 27Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-murtabak-bag",
+      "name": "Murtabak · Bag",
+      "tags": "stuffed pancake shopping takeaway beg",
+      "w": 86,
+      "h": 95,
+      "body": "<g transform=\"translate(-7 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M34 40Q27 6 50 6Q73 6 66 40\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M17 28H83L90 94H10Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M17 28H83L85 38H15ZM13 82H87L90 94H10Z\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 60) rotate(0) scale(0.5 0.5) translate(-50 -50)\"><g transform=\"translate(50 50) rotate(15) scale(0.93 0.93) translate(-50 -50)\"><rect x=\"9\" y=\"12\" width=\"82\" height=\"76\" rx=\"8\" fill=\"#FFC883\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M10 51H90M51 14V87\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M20 28l16 9M69 24l9 9M24 63l13 6M63 74l12 -11\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"7\"/></g></g></g></g>"
+    },
+    {
+      "id": "my-tembikai-basket",
+      "name": "Tembikai · Basket",
+      "tags": "watermelon bakul woven",
+      "w": 100,
+      "h": 92,
+      "body": "<g transform=\"translate(0 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 34L50 5L91 34L50 89Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 38) rotate(0) scale(0.76 0.76) translate(-50 -50)\"><path d=\"M3 28Q13 93 67 87Q91 79 98 44Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M11 30Q18 84 65 79Q87 72 92 43Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M29 46l3 8M55 53l3 9M78 54l-3 6\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/></g><path d=\"M5 55H95L83 91H17Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M22 63l4 20M41 63l2 20M59 63l-2 20M78 63l-4 20M12 73H88\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"3\"/><rect x=\"3\" y=\"52\" width=\"94\" height=\"10\" rx=\"4\" fill=\"#FFC883\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-sirap-signboard",
+      "name": "Sirap · Signboard",
+      "tags": "rose cordial papan tanda hanging",
+      "w": 96,
+      "h": 96,
+      "body": "<g transform=\"translate(-2 0)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 6L11 37M50 6L89 37\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/><circle cx=\"50\" cy=\"7\" r=\"4\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"5\" y=\"25\" width=\"90\" height=\"68\" rx=\"9\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"11\" y=\"31\" width=\"78\" height=\"56\" rx=\"6\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 59) rotate(0) scale(0.58 0.58) translate(-50 -50)\"><g transform=\"translate(50 52) rotate(0) scale(0.95 0.95) translate(-50 -50)\"><g transform=\"translate(45 37) rotate(-20) scale(0.7 0.7) translate(-50 -50)\"><rect x=\"44\" y=\"2\" width=\"12\" height=\"96\" rx=\"3\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/><path d=\"M46 16l8 -6M46 39l8 -6M46 62l8 -6\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"4\"/></g><path d=\"M21 28H79L71 89Q48 98 29 89Z\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M33 65Q40 57 47 65T62 65\" fill=\"none\" stroke=\"#93414D\" stroke-width=\"4\"/><ellipse cx=\"50\" cy=\"30\" rx=\"29\" ry=\"7\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(34 34) rotate(12) scale(0.34 0.34) translate(-50 -50)\"><rect x=\"30\" y=\"30\" width=\"40\" height=\"40\" rx=\"7\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M40 48V40H49\" fill=\"none\" stroke=\"#6EA9CA\" stroke-width=\"5\"/></g><g transform=\"translate(51 29) rotate(-17) scale(0.34 0.34) translate(-50 -50)\"><rect x=\"30\" y=\"30\" width=\"40\" height=\"40\" rx=\"7\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M40 48V40H49\" fill=\"none\" stroke=\"#6EA9CA\" stroke-width=\"5\"/></g><path d=\"M29 46l3 24\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"3\"/><g transform=\"translate(72 25) rotate(0) scale(0.32 0.32) translate(-50 -50)\"><g transform=\"rotate(0 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(72 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(144 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(216 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(288 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><circle cx=\"50\" cy=\"50\" r=\"14\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"4\"/></g></g></g><circle cx=\"18\" cy=\"40\" r=\"3\" fill=\"#103D35\"/><circle cx=\"82\" cy=\"40\" r=\"3\" fill=\"#103D35\"/></g></g>"
+    },
+    {
+      "id": "my-ketupat-nasi-signboard",
+      "name": "Ketupat nasi · Signboard",
+      "tags": "rice dumpling hari raya papan tanda hanging",
+      "w": 96,
+      "h": 96,
+      "body": "<g transform=\"translate(-2 0)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 6L11 37M50 6L89 37\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/><circle cx=\"50\" cy=\"7\" r=\"4\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"5\" y=\"25\" width=\"90\" height=\"68\" rx=\"9\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"11\" y=\"31\" width=\"78\" height=\"56\" rx=\"6\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 59) rotate(0) scale(0.58 0.58) translate(-50 -50)\"><path d=\"M39 58L25 92M54 66L65 95M52 25L57 6\" fill=\"none\" stroke=\"#64AF83\" stroke-width=\"8\"/><g transform=\"translate(49 43) rotate(45) scale(0.87 0.87) translate(-50 -50)\"><rect x=\"17\" y=\"17\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"17\" y=\"39\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"17\" y=\"61\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"39\" y=\"17\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"39\" y=\"39\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"39\" y=\"61\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"61\" y=\"17\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"61\" y=\"39\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"61\" y=\"61\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g><circle cx=\"18\" cy=\"40\" r=\"3\" fill=\"#103D35\"/><circle cx=\"82\" cy=\"40\" r=\"3\" fill=\"#103D35\"/></g></g>"
+    },
+    {
+      "id": "my-kurma-gift-box",
+      "name": "Kurma · Gift box",
+      "tags": "date fruit tamar hadiah kotak",
+      "w": 96,
+      "h": 93,
+      "body": "<g transform=\"translate(-2 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"13\" y=\"28\" width=\"74\" height=\"64\" rx=\"7\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"5\" y=\"34\" width=\"90\" height=\"46\" rx=\"4\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M24 38V74M74 38V74\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"6\"/><circle cx=\"50\" cy=\"56\" r=\"29\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 56) rotate(0) scale(0.54 0.54) translate(-50 -50)\"><g transform=\"translate(30 45) rotate(30) scale(0.77 0.77) translate(-50 -50)\"><rect x=\"25\" y=\"16\" width=\"50\" height=\"68\" rx=\"23\" fill=\"#713C25\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M38 32v29\" fill=\"none\" stroke=\"#FFC883\" stroke-width=\"6\"/></g><g transform=\"translate(65 40) rotate(-40) scale(0.77 0.77) translate(-50 -50)\"><rect x=\"25\" y=\"16\" width=\"50\" height=\"68\" rx=\"23\" fill=\"#713C25\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M38 32v29\" fill=\"none\" stroke=\"#FFC883\" stroke-width=\"6\"/></g><g transform=\"translate(53 70) rotate(74) scale(0.77 0.77) translate(-50 -50)\"><rect x=\"25\" y=\"16\" width=\"50\" height=\"68\" rx=\"23\" fill=\"#713C25\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M38 32v29\" fill=\"none\" stroke=\"#FFC883\" stroke-width=\"6\"/></g></g><path d=\"M50 27Q20 22 32 6Q46 2 50 27Q54 2 68 6Q80 22 50 27Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-lemang-bag",
+      "name": "Lemang · Bag",
+      "tags": "rice coconut bamboo pulut shopping takeaway beg",
+      "w": 86,
+      "h": 95,
+      "body": "<g transform=\"translate(-7 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M34 40Q27 6 50 6Q73 6 66 40\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M17 28H83L90 94H10Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M17 28H83L85 38H15ZM13 82H87L90 94H10Z\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 60) rotate(0) scale(0.5 0.5) translate(-50 -50)\"><g transform=\"translate(30 53) rotate(-16) scale(0.82 0.82) translate(-50 -50)\"><rect x=\"25\" y=\"18\" width=\"50\" height=\"69\" rx=\"6\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><ellipse cx=\"50\" cy=\"20\" rx=\"25\" ry=\"11\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 41V76\" fill=\"none\" stroke=\"#C2DC71\" stroke-width=\"5\"/></g><g transform=\"translate(68 50) rotate(13) scale(0.82 0.82) translate(-50 -50)\"><rect x=\"25\" y=\"18\" width=\"50\" height=\"69\" rx=\"6\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><ellipse cx=\"50\" cy=\"20\" rx=\"25\" ry=\"11\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 41V76\" fill=\"none\" stroke=\"#C2DC71\" stroke-width=\"5\"/></g></g></g></g>"
+    },
+    {
+      "id": "my-tebu-basket",
+      "name": "Tebu · Basket",
+      "tags": "sugar cane juice bakul woven",
+      "w": 100,
+      "h": 92,
+      "body": "<g transform=\"translate(0 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 34L50 5L91 34L50 89Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 38) rotate(0) scale(0.76 0.76) translate(-50 -50)\"><g transform=\"translate(31 53) rotate(-13) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"37\" y=\"5\" width=\"26\" height=\"90\" rx=\"5\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 27H62M38 63H62\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(60 53) rotate(21) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"37\" y=\"5\" width=\"26\" height=\"90\" rx=\"5\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 27H62M38 63H62\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(47 55) rotate(7) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"37\" y=\"5\" width=\"26\" height=\"90\" rx=\"5\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 27H62M38 63H62\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g><path d=\"M5 55H95L83 91H17Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M22 63l4 20M41 63l2 20M59 63l-2 20M78 63l-4 20M12 73H88\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"3\"/><rect x=\"3\" y=\"52\" width=\"94\" height=\"10\" rx=\"4\" fill=\"#FFC883\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-kuih-lapis-signboard",
+      "name": "Kuih lapis · Signboard",
+      "tags": "layer cake kueh papan tanda hanging",
+      "w": 96,
+      "h": 96,
+      "body": "<g transform=\"translate(-2 0)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 6L11 37M50 6L89 37\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/><circle cx=\"50\" cy=\"7\" r=\"4\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"5\" y=\"25\" width=\"90\" height=\"68\" rx=\"9\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"11\" y=\"31\" width=\"78\" height=\"56\" rx=\"6\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 59) rotate(0) scale(0.58 0.58) translate(-50 -50)\"><path d=\"M8 26L51 9L92 26V72L51 91L8 72Z\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M8 36L51 53L92 36v10L51 63L8 46Z\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"2\"/><path d=\"M8 55L51 72L92 55v10L51 82L8 65Z\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"2\"/><path d=\"M8 26L51 43L92 26M51 43V90\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g><circle cx=\"18\" cy=\"40\" r=\"3\" fill=\"#103D35\"/><circle cx=\"82\" cy=\"40\" r=\"3\" fill=\"#103D35\"/></g></g>"
+    },
+    {
+      "id": "my-karipap-gift-box",
+      "name": "Karipap · Gift box",
+      "tags": "curry puff pastry hadiah kotak",
+      "w": 96,
+      "h": 93,
+      "body": "<g transform=\"translate(-2 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"13\" y=\"28\" width=\"74\" height=\"64\" rx=\"7\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"5\" y=\"34\" width=\"90\" height=\"46\" rx=\"4\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M24 38V74M74 38V74\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"6\"/><circle cx=\"50\" cy=\"56\" r=\"29\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 56) rotate(0) scale(0.54 0.54) translate(-50 -50)\"><path d=\"M4 50Q11 2 50 10Q92 6 97 50Q87 91 49 85Q8 86 4 50Z\" fill=\"#FFC883\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M8 48Q33 65 59 56Q84 55 94 46M16 56L14 65M31 59L24 77M45 60L40 82M63 58L57 83M79 55L74 77\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"4\"/><path d=\"M23 39l12 -9M49 41l13 -9\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"6\"/></g><path d=\"M50 27Q20 22 32 6Q46 2 50 27Q54 2 68 6Q80 22 50 27Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-onde-onde-bag",
+      "name": "Onde-onde · Bag",
+      "tags": "buah melaka pandan klepon shopping takeaway beg",
+      "w": 86,
+      "h": 95,
+      "body": "<g transform=\"translate(-7 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M34 40Q27 6 50 6Q73 6 66 40\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M17 28H83L90 94H10Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M17 28H83L85 38H15ZM13 82H87L90 94H10Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 60) rotate(0) scale(0.5 0.5) translate(-50 -50)\"><circle cx=\"50\" cy=\"28\" r=\"23\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M37 28l4 -7m8 10l6 -5m-6 14l2 4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"5\"/><circle cx=\"27\" cy=\"64\" r=\"23\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M14 64l4 -7m8 10l6 -5m-6 14l2 4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"5\"/><circle cx=\"72\" cy=\"65\" r=\"23\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M59 65l4 -7m8 10l6 -5m-6 14l2 4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"5\"/></g></g></g>"
+    },
+    {
+      "id": "my-murtabak-basket",
+      "name": "Murtabak · Basket",
+      "tags": "stuffed pancake bakul woven",
+      "w": 100,
+      "h": 92,
+      "body": "<g transform=\"translate(0 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 34L50 5L91 34L50 89Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 38) rotate(0) scale(0.76 0.76) translate(-50 -50)\"><g transform=\"translate(50 50) rotate(15) scale(0.93 0.93) translate(-50 -50)\"><rect x=\"9\" y=\"12\" width=\"82\" height=\"76\" rx=\"8\" fill=\"#FFC883\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M10 51H90M51 14V87\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M20 28l16 9M69 24l9 9M24 63l13 6M63 74l12 -11\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"7\"/></g></g><path d=\"M5 55H95L83 91H17Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M22 63l4 20M41 63l2 20M59 63l-2 20M78 63l-4 20M12 73H88\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"3\"/><rect x=\"3\" y=\"52\" width=\"94\" height=\"10\" rx=\"4\" fill=\"#FFC883\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-tembikai-signboard",
+      "name": "Tembikai · Signboard",
+      "tags": "watermelon papan tanda hanging",
+      "w": 96,
+      "h": 96,
+      "body": "<g transform=\"translate(-2 0)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 6L11 37M50 6L89 37\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/><circle cx=\"50\" cy=\"7\" r=\"4\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"5\" y=\"25\" width=\"90\" height=\"68\" rx=\"9\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"11\" y=\"31\" width=\"78\" height=\"56\" rx=\"6\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 59) rotate(0) scale(0.58 0.58) translate(-50 -50)\"><path d=\"M3 28Q13 93 67 87Q91 79 98 44Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M11 30Q18 84 65 79Q87 72 92 43Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M29 46l3 8M55 53l3 9M78 54l-3 6\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/></g><circle cx=\"18\" cy=\"40\" r=\"3\" fill=\"#103D35\"/><circle cx=\"82\" cy=\"40\" r=\"3\" fill=\"#103D35\"/></g></g>"
+    },
+    {
+      "id": "my-sirap-gift-box",
+      "name": "Sirap · Gift box",
+      "tags": "rose cordial hadiah kotak",
+      "w": 96,
+      "h": 93,
+      "body": "<g transform=\"translate(-2 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"13\" y=\"28\" width=\"74\" height=\"64\" rx=\"7\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"5\" y=\"34\" width=\"90\" height=\"46\" rx=\"4\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M24 38V74M74 38V74\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"6\"/><circle cx=\"50\" cy=\"56\" r=\"29\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 56) rotate(0) scale(0.54 0.54) translate(-50 -50)\"><g transform=\"translate(50 52) rotate(0) scale(0.95 0.95) translate(-50 -50)\"><g transform=\"translate(45 37) rotate(-20) scale(0.7 0.7) translate(-50 -50)\"><rect x=\"44\" y=\"2\" width=\"12\" height=\"96\" rx=\"3\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/><path d=\"M46 16l8 -6M46 39l8 -6M46 62l8 -6\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"4\"/></g><path d=\"M21 28H79L71 89Q48 98 29 89Z\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M33 65Q40 57 47 65T62 65\" fill=\"none\" stroke=\"#93414D\" stroke-width=\"4\"/><ellipse cx=\"50\" cy=\"30\" rx=\"29\" ry=\"7\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(34 34) rotate(12) scale(0.34 0.34) translate(-50 -50)\"><rect x=\"30\" y=\"30\" width=\"40\" height=\"40\" rx=\"7\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M40 48V40H49\" fill=\"none\" stroke=\"#6EA9CA\" stroke-width=\"5\"/></g><g transform=\"translate(51 29) rotate(-17) scale(0.34 0.34) translate(-50 -50)\"><rect x=\"30\" y=\"30\" width=\"40\" height=\"40\" rx=\"7\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M40 48V40H49\" fill=\"none\" stroke=\"#6EA9CA\" stroke-width=\"5\"/></g><path d=\"M29 46l3 24\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"3\"/><g transform=\"translate(72 25) rotate(0) scale(0.32 0.32) translate(-50 -50)\"><g transform=\"rotate(0 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(72 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(144 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(216 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(288 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><circle cx=\"50\" cy=\"50\" r=\"14\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"4\"/></g></g></g><path d=\"M50 27Q20 22 32 6Q46 2 50 27Q54 2 68 6Q80 22 50 27Z\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-ketupat-nasi-gift-box",
+      "name": "Ketupat nasi · Gift box",
+      "tags": "rice dumpling hari raya hadiah kotak",
+      "w": 96,
+      "h": 93,
+      "body": "<g transform=\"translate(-2 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"13\" y=\"28\" width=\"74\" height=\"64\" rx=\"7\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"5\" y=\"34\" width=\"90\" height=\"46\" rx=\"4\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M24 38V74M74 38V74\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"6\"/><circle cx=\"50\" cy=\"56\" r=\"29\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 56) rotate(0) scale(0.54 0.54) translate(-50 -50)\"><path d=\"M39 58L25 92M54 66L65 95M52 25L57 6\" fill=\"none\" stroke=\"#64AF83\" stroke-width=\"8\"/><g transform=\"translate(49 43) rotate(45) scale(0.87 0.87) translate(-50 -50)\"><rect x=\"17\" y=\"17\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"17\" y=\"39\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"17\" y=\"61\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"39\" y=\"17\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"39\" y=\"39\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"39\" y=\"61\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"61\" y=\"17\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"61\" y=\"39\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"61\" y=\"61\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g><path d=\"M50 27Q20 22 32 6Q46 2 50 27Q54 2 68 6Q80 22 50 27Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-kurma-bag",
+      "name": "Kurma · Bag",
+      "tags": "date fruit tamar shopping takeaway beg",
+      "w": 86,
+      "h": 95,
+      "body": "<g transform=\"translate(-7 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M34 40Q27 6 50 6Q73 6 66 40\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M17 28H83L90 94H10Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M17 28H83L85 38H15ZM13 82H87L90 94H10Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 60) rotate(0) scale(0.5 0.5) translate(-50 -50)\"><g transform=\"translate(30 45) rotate(30) scale(0.77 0.77) translate(-50 -50)\"><rect x=\"25\" y=\"16\" width=\"50\" height=\"68\" rx=\"23\" fill=\"#713C25\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M38 32v29\" fill=\"none\" stroke=\"#FFC883\" stroke-width=\"6\"/></g><g transform=\"translate(65 40) rotate(-40) scale(0.77 0.77) translate(-50 -50)\"><rect x=\"25\" y=\"16\" width=\"50\" height=\"68\" rx=\"23\" fill=\"#713C25\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M38 32v29\" fill=\"none\" stroke=\"#FFC883\" stroke-width=\"6\"/></g><g transform=\"translate(53 70) rotate(74) scale(0.77 0.77) translate(-50 -50)\"><rect x=\"25\" y=\"16\" width=\"50\" height=\"68\" rx=\"23\" fill=\"#713C25\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M38 32v29\" fill=\"none\" stroke=\"#FFC883\" stroke-width=\"6\"/></g></g></g></g>"
+    },
+    {
+      "id": "my-lemang-basket",
+      "name": "Lemang · Basket",
+      "tags": "rice coconut bamboo pulut bakul woven",
+      "w": 100,
+      "h": 92,
+      "body": "<g transform=\"translate(0 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 34L50 5L91 34L50 89Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 38) rotate(0) scale(0.76 0.76) translate(-50 -50)\"><g transform=\"translate(30 53) rotate(-16) scale(0.82 0.82) translate(-50 -50)\"><rect x=\"25\" y=\"18\" width=\"50\" height=\"69\" rx=\"6\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><ellipse cx=\"50\" cy=\"20\" rx=\"25\" ry=\"11\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 41V76\" fill=\"none\" stroke=\"#C2DC71\" stroke-width=\"5\"/></g><g transform=\"translate(68 50) rotate(13) scale(0.82 0.82) translate(-50 -50)\"><rect x=\"25\" y=\"18\" width=\"50\" height=\"69\" rx=\"6\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><ellipse cx=\"50\" cy=\"20\" rx=\"25\" ry=\"11\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 41V76\" fill=\"none\" stroke=\"#C2DC71\" stroke-width=\"5\"/></g></g><path d=\"M5 55H95L83 91H17Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M22 63l4 20M41 63l2 20M59 63l-2 20M78 63l-4 20M12 73H88\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"3\"/><rect x=\"3\" y=\"52\" width=\"94\" height=\"10\" rx=\"4\" fill=\"#FFC883\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-tebu-signboard",
+      "name": "Tebu · Signboard",
+      "tags": "sugar cane juice papan tanda hanging",
+      "w": 96,
+      "h": 96,
+      "body": "<g transform=\"translate(-2 0)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 6L11 37M50 6L89 37\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/><circle cx=\"50\" cy=\"7\" r=\"4\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"5\" y=\"25\" width=\"90\" height=\"68\" rx=\"9\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"11\" y=\"31\" width=\"78\" height=\"56\" rx=\"6\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 59) rotate(0) scale(0.58 0.58) translate(-50 -50)\"><g transform=\"translate(31 53) rotate(-13) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"37\" y=\"5\" width=\"26\" height=\"90\" rx=\"5\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 27H62M38 63H62\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(60 53) rotate(21) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"37\" y=\"5\" width=\"26\" height=\"90\" rx=\"5\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 27H62M38 63H62\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(47 55) rotate(7) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"37\" y=\"5\" width=\"26\" height=\"90\" rx=\"5\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 27H62M38 63H62\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g><circle cx=\"18\" cy=\"40\" r=\"3\" fill=\"#103D35\"/><circle cx=\"82\" cy=\"40\" r=\"3\" fill=\"#103D35\"/></g></g>"
+    },
+    {
+      "id": "my-kuih-lapis-gift-box",
+      "name": "Kuih lapis · Gift box",
+      "tags": "layer cake kueh hadiah kotak",
+      "w": 96,
+      "h": 93,
+      "body": "<g transform=\"translate(-2 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"13\" y=\"28\" width=\"74\" height=\"64\" rx=\"7\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"5\" y=\"34\" width=\"90\" height=\"46\" rx=\"4\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M24 38V74M74 38V74\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"6\"/><circle cx=\"50\" cy=\"56\" r=\"29\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 56) rotate(0) scale(0.54 0.54) translate(-50 -50)\"><path d=\"M8 26L51 9L92 26V72L51 91L8 72Z\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M8 36L51 53L92 36v10L51 63L8 46Z\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"2\"/><path d=\"M8 55L51 72L92 55v10L51 82L8 65Z\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"2\"/><path d=\"M8 26L51 43L92 26M51 43V90\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g><path d=\"M50 27Q20 22 32 6Q46 2 50 27Q54 2 68 6Q80 22 50 27Z\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-karipap-bag",
+      "name": "Karipap · Bag",
+      "tags": "curry puff pastry shopping takeaway beg",
+      "w": 86,
+      "h": 95,
+      "body": "<g transform=\"translate(-7 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M34 40Q27 6 50 6Q73 6 66 40\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M17 28H83L90 94H10Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M17 28H83L85 38H15ZM13 82H87L90 94H10Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 60) rotate(0) scale(0.5 0.5) translate(-50 -50)\"><path d=\"M4 50Q11 2 50 10Q92 6 97 50Q87 91 49 85Q8 86 4 50Z\" fill=\"#FFC883\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M8 48Q33 65 59 56Q84 55 94 46M16 56L14 65M31 59L24 77M45 60L40 82M63 58L57 83M79 55L74 77\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"4\"/><path d=\"M23 39l12 -9M49 41l13 -9\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"6\"/></g></g></g>"
+    },
+    {
+      "id": "my-onde-onde-basket",
+      "name": "Onde-onde · Basket",
+      "tags": "buah melaka pandan klepon bakul woven",
+      "w": 100,
+      "h": 93,
+      "body": "<g transform=\"translate(0 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 34L50 5L91 34L50 89Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 38) rotate(0) scale(0.76 0.76) translate(-50 -50)\"><circle cx=\"50\" cy=\"28\" r=\"23\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M37 28l4 -7m8 10l6 -5m-6 14l2 4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"5\"/><circle cx=\"27\" cy=\"64\" r=\"23\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M14 64l4 -7m8 10l6 -5m-6 14l2 4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"5\"/><circle cx=\"72\" cy=\"65\" r=\"23\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M59 65l4 -7m8 10l6 -5m-6 14l2 4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"5\"/></g><path d=\"M5 55H95L83 91H17Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M22 63l4 20M41 63l2 20M59 63l-2 20M78 63l-4 20M12 73H88\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"3\"/><rect x=\"3\" y=\"52\" width=\"94\" height=\"10\" rx=\"4\" fill=\"#FFC883\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-murtabak-signboard",
+      "name": "Murtabak · Signboard",
+      "tags": "stuffed pancake papan tanda hanging",
+      "w": 96,
+      "h": 96,
+      "body": "<g transform=\"translate(-2 0)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 6L11 37M50 6L89 37\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/><circle cx=\"50\" cy=\"7\" r=\"4\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"5\" y=\"25\" width=\"90\" height=\"68\" rx=\"9\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"11\" y=\"31\" width=\"78\" height=\"56\" rx=\"6\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 59) rotate(0) scale(0.58 0.58) translate(-50 -50)\"><g transform=\"translate(50 50) rotate(15) scale(0.93 0.93) translate(-50 -50)\"><rect x=\"9\" y=\"12\" width=\"82\" height=\"76\" rx=\"8\" fill=\"#FFC883\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M10 51H90M51 14V87\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M20 28l16 9M69 24l9 9M24 63l13 6M63 74l12 -11\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"7\"/></g></g><circle cx=\"18\" cy=\"40\" r=\"3\" fill=\"#103D35\"/><circle cx=\"82\" cy=\"40\" r=\"3\" fill=\"#103D35\"/></g></g>"
+    },
+    {
+      "id": "my-tembikai-gift-box",
+      "name": "Tembikai · Gift box",
+      "tags": "watermelon hadiah kotak",
+      "w": 96,
+      "h": 93,
+      "body": "<g transform=\"translate(-2 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"13\" y=\"28\" width=\"74\" height=\"64\" rx=\"7\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"5\" y=\"34\" width=\"90\" height=\"46\" rx=\"4\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M24 38V74M74 38V74\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"6\"/><circle cx=\"50\" cy=\"56\" r=\"29\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 56) rotate(0) scale(0.54 0.54) translate(-50 -50)\"><path d=\"M3 28Q13 93 67 87Q91 79 98 44Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M11 30Q18 84 65 79Q87 72 92 43Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M29 46l3 8M55 53l3 9M78 54l-3 6\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/></g><path d=\"M50 27Q20 22 32 6Q46 2 50 27Q54 2 68 6Q80 22 50 27Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-sirap-bag",
+      "name": "Sirap · Bag",
+      "tags": "rose cordial shopping takeaway beg",
+      "w": 86,
+      "h": 95,
+      "body": "<g transform=\"translate(-7 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M34 40Q27 6 50 6Q73 6 66 40\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M17 28H83L90 94H10Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M17 28H83L85 38H15ZM13 82H87L90 94H10Z\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 60) rotate(0) scale(0.5 0.5) translate(-50 -50)\"><g transform=\"translate(50 52) rotate(0) scale(0.95 0.95) translate(-50 -50)\"><g transform=\"translate(45 37) rotate(-20) scale(0.7 0.7) translate(-50 -50)\"><rect x=\"44\" y=\"2\" width=\"12\" height=\"96\" rx=\"3\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/><path d=\"M46 16l8 -6M46 39l8 -6M46 62l8 -6\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"4\"/></g><path d=\"M21 28H79L71 89Q48 98 29 89Z\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M33 65Q40 57 47 65T62 65\" fill=\"none\" stroke=\"#93414D\" stroke-width=\"4\"/><ellipse cx=\"50\" cy=\"30\" rx=\"29\" ry=\"7\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(34 34) rotate(12) scale(0.34 0.34) translate(-50 -50)\"><rect x=\"30\" y=\"30\" width=\"40\" height=\"40\" rx=\"7\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M40 48V40H49\" fill=\"none\" stroke=\"#6EA9CA\" stroke-width=\"5\"/></g><g transform=\"translate(51 29) rotate(-17) scale(0.34 0.34) translate(-50 -50)\"><rect x=\"30\" y=\"30\" width=\"40\" height=\"40\" rx=\"7\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M40 48V40H49\" fill=\"none\" stroke=\"#6EA9CA\" stroke-width=\"5\"/></g><path d=\"M29 46l3 24\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"3\"/><g transform=\"translate(72 25) rotate(0) scale(0.32 0.32) translate(-50 -50)\"><g transform=\"rotate(0 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(72 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(144 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(216 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(288 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><circle cx=\"50\" cy=\"50\" r=\"14\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"4\"/></g></g></g></g></g>"
+    },
+    {
+      "id": "my-ketupat-nasi-bag",
+      "name": "Ketupat nasi · Bag",
+      "tags": "rice dumpling hari raya shopping takeaway beg",
+      "w": 86,
+      "h": 95,
+      "body": "<g transform=\"translate(-7 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M34 40Q27 6 50 6Q73 6 66 40\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M17 28H83L90 94H10Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M17 28H83L85 38H15ZM13 82H87L90 94H10Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 60) rotate(0) scale(0.5 0.5) translate(-50 -50)\"><path d=\"M39 58L25 92M54 66L65 95M52 25L57 6\" fill=\"none\" stroke=\"#64AF83\" stroke-width=\"8\"/><g transform=\"translate(49 43) rotate(45) scale(0.87 0.87) translate(-50 -50)\"><rect x=\"17\" y=\"17\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"17\" y=\"39\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"17\" y=\"61\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"39\" y=\"17\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"39\" y=\"39\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"39\" y=\"61\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"61\" y=\"17\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"61\" y=\"39\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"61\" y=\"61\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g></g></g>"
+    },
+    {
+      "id": "my-kurma-basket",
+      "name": "Kurma · Basket",
+      "tags": "date fruit tamar bakul woven",
+      "w": 100,
+      "h": 92,
+      "body": "<g transform=\"translate(0 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 34L50 5L91 34L50 89Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 38) rotate(0) scale(0.76 0.76) translate(-50 -50)\"><g transform=\"translate(30 45) rotate(30) scale(0.77 0.77) translate(-50 -50)\"><rect x=\"25\" y=\"16\" width=\"50\" height=\"68\" rx=\"23\" fill=\"#713C25\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M38 32v29\" fill=\"none\" stroke=\"#FFC883\" stroke-width=\"6\"/></g><g transform=\"translate(65 40) rotate(-40) scale(0.77 0.77) translate(-50 -50)\"><rect x=\"25\" y=\"16\" width=\"50\" height=\"68\" rx=\"23\" fill=\"#713C25\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M38 32v29\" fill=\"none\" stroke=\"#FFC883\" stroke-width=\"6\"/></g><g transform=\"translate(53 70) rotate(74) scale(0.77 0.77) translate(-50 -50)\"><rect x=\"25\" y=\"16\" width=\"50\" height=\"68\" rx=\"23\" fill=\"#713C25\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M38 32v29\" fill=\"none\" stroke=\"#FFC883\" stroke-width=\"6\"/></g></g><path d=\"M5 55H95L83 91H17Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M22 63l4 20M41 63l2 20M59 63l-2 20M78 63l-4 20M12 73H88\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"3\"/><rect x=\"3\" y=\"52\" width=\"94\" height=\"10\" rx=\"4\" fill=\"#FFC883\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-lemang-signboard",
+      "name": "Lemang · Signboard",
+      "tags": "rice coconut bamboo pulut papan tanda hanging",
+      "w": 96,
+      "h": 96,
+      "body": "<g transform=\"translate(-2 0)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 6L11 37M50 6L89 37\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/><circle cx=\"50\" cy=\"7\" r=\"4\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"5\" y=\"25\" width=\"90\" height=\"68\" rx=\"9\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"11\" y=\"31\" width=\"78\" height=\"56\" rx=\"6\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 59) rotate(0) scale(0.58 0.58) translate(-50 -50)\"><g transform=\"translate(30 53) rotate(-16) scale(0.82 0.82) translate(-50 -50)\"><rect x=\"25\" y=\"18\" width=\"50\" height=\"69\" rx=\"6\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><ellipse cx=\"50\" cy=\"20\" rx=\"25\" ry=\"11\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 41V76\" fill=\"none\" stroke=\"#C2DC71\" stroke-width=\"5\"/></g><g transform=\"translate(68 50) rotate(13) scale(0.82 0.82) translate(-50 -50)\"><rect x=\"25\" y=\"18\" width=\"50\" height=\"69\" rx=\"6\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><ellipse cx=\"50\" cy=\"20\" rx=\"25\" ry=\"11\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 41V76\" fill=\"none\" stroke=\"#C2DC71\" stroke-width=\"5\"/></g></g><circle cx=\"18\" cy=\"40\" r=\"3\" fill=\"#103D35\"/><circle cx=\"82\" cy=\"40\" r=\"3\" fill=\"#103D35\"/></g></g>"
+    },
+    {
+      "id": "my-tebu-gift-box",
+      "name": "Tebu · Gift box",
+      "tags": "sugar cane juice hadiah kotak",
+      "w": 96,
+      "h": 93,
+      "body": "<g transform=\"translate(-2 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"13\" y=\"28\" width=\"74\" height=\"64\" rx=\"7\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"5\" y=\"34\" width=\"90\" height=\"46\" rx=\"4\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M24 38V74M74 38V74\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"6\"/><circle cx=\"50\" cy=\"56\" r=\"29\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 56) rotate(0) scale(0.54 0.54) translate(-50 -50)\"><g transform=\"translate(31 53) rotate(-13) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"37\" y=\"5\" width=\"26\" height=\"90\" rx=\"5\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 27H62M38 63H62\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(60 53) rotate(21) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"37\" y=\"5\" width=\"26\" height=\"90\" rx=\"5\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 27H62M38 63H62\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g><g transform=\"translate(47 55) rotate(7) scale(0.95 0.95) translate(-50 -50)\"><rect x=\"37\" y=\"5\" width=\"26\" height=\"90\" rx=\"5\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M38 27H62M38 63H62\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g><path d=\"M50 27Q20 22 32 6Q46 2 50 27Q54 2 68 6Q80 22 50 27Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-kuih-lapis-bag",
+      "name": "Kuih lapis · Bag",
+      "tags": "layer cake kueh shopping takeaway beg",
+      "w": 86,
+      "h": 95,
+      "body": "<g transform=\"translate(-7 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M34 40Q27 6 50 6Q73 6 66 40\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M17 28H83L90 94H10Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M17 28H83L85 38H15ZM13 82H87L90 94H10Z\" fill=\"#6EA9CA\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 60) rotate(0) scale(0.5 0.5) translate(-50 -50)\"><path d=\"M8 26L51 9L92 26V72L51 91L8 72Z\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M8 36L51 53L92 36v10L51 63L8 46Z\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"2\"/><path d=\"M8 55L51 72L92 55v10L51 82L8 65Z\" fill=\"#C2DC71\" stroke=\"#103D35\" stroke-width=\"2\"/><path d=\"M8 26L51 43L92 26M51 43V90\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g></g>"
+    },
+    {
+      "id": "my-karipap-basket",
+      "name": "Karipap · Basket",
+      "tags": "curry puff pastry bakul woven",
+      "w": 100,
+      "h": 92,
+      "body": "<g transform=\"translate(0 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 34L50 5L91 34L50 89Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 38) rotate(0) scale(0.76 0.76) translate(-50 -50)\"><path d=\"M4 50Q11 2 50 10Q92 6 97 50Q87 91 49 85Q8 86 4 50Z\" fill=\"#FFC883\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M8 48Q33 65 59 56Q84 55 94 46M16 56L14 65M31 59L24 77M45 60L40 82M63 58L57 83M79 55L74 77\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"4\"/><path d=\"M23 39l12 -9M49 41l13 -9\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"6\"/></g><path d=\"M5 55H95L83 91H17Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M22 63l4 20M41 63l2 20M59 63l-2 20M78 63l-4 20M12 73H88\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"3\"/><rect x=\"3\" y=\"52\" width=\"94\" height=\"10\" rx=\"4\" fill=\"#FFC883\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-onde-onde-signboard",
+      "name": "Onde-onde · Signboard",
+      "tags": "buah melaka pandan klepon papan tanda hanging",
+      "w": 96,
+      "h": 96,
+      "body": "<g transform=\"translate(-2 0)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 6L11 37M50 6L89 37\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"4\"/><circle cx=\"50\" cy=\"7\" r=\"4\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"5\" y=\"25\" width=\"90\" height=\"68\" rx=\"9\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"11\" y=\"31\" width=\"78\" height=\"56\" rx=\"6\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 59) rotate(0) scale(0.58 0.58) translate(-50 -50)\"><circle cx=\"50\" cy=\"28\" r=\"23\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M37 28l4 -7m8 10l6 -5m-6 14l2 4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"5\"/><circle cx=\"27\" cy=\"64\" r=\"23\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M14 64l4 -7m8 10l6 -5m-6 14l2 4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"5\"/><circle cx=\"72\" cy=\"65\" r=\"23\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M59 65l4 -7m8 10l6 -5m-6 14l2 4\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"5\"/></g><circle cx=\"18\" cy=\"40\" r=\"3\" fill=\"#103D35\"/><circle cx=\"82\" cy=\"40\" r=\"3\" fill=\"#103D35\"/></g></g>"
+    },
+    {
+      "id": "my-murtabak-gift-box",
+      "name": "Murtabak · Gift box",
+      "tags": "stuffed pancake hadiah kotak",
+      "w": 96,
+      "h": 93,
+      "body": "<g transform=\"translate(-2 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"13\" y=\"28\" width=\"74\" height=\"64\" rx=\"7\" fill=\"#FFEDC0\" stroke=\"#103D35\" stroke-width=\"3\"/><rect x=\"5\" y=\"34\" width=\"90\" height=\"46\" rx=\"4\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M24 38V74M74 38V74\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"6\"/><circle cx=\"50\" cy=\"56\" r=\"29\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 56) rotate(0) scale(0.54 0.54) translate(-50 -50)\"><g transform=\"translate(50 50) rotate(15) scale(0.93 0.93) translate(-50 -50)\"><rect x=\"9\" y=\"12\" width=\"82\" height=\"76\" rx=\"8\" fill=\"#FFC883\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M10 51H90M51 14V87\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M20 28l16 9M69 24l9 9M24 63l13 6M63 74l12 -11\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"7\"/></g></g><path d=\"M50 27Q20 22 32 6Q46 2 50 27Q54 2 68 6Q80 22 50 27Z\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    },
+    {
+      "id": "my-tembikai-bag",
+      "name": "Tembikai · Bag",
+      "tags": "watermelon shopping takeaway beg",
+      "w": 86,
+      "h": 95,
+      "body": "<g transform=\"translate(-7 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M34 40Q27 6 50 6Q73 6 66 40\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M17 28H83L90 94H10Z\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M17 28H83L85 38H15ZM13 82H87L90 94H10Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 60) rotate(0) scale(0.5 0.5) translate(-50 -50)\"><path d=\"M3 28Q13 93 67 87Q91 79 98 44Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M11 30Q18 84 65 79Q87 72 92 43Z\" fill=\"#EF5131\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M29 46l3 8M55 53l3 9M78 54l-3 6\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"5\"/></g></g></g>"
+    },
+    {
+      "id": "my-sirap-basket",
+      "name": "Sirap · Basket",
+      "tags": "rose cordial bakul woven",
+      "w": 100,
+      "h": 92,
+      "body": "<g transform=\"translate(0 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 34L50 5L91 34L50 89Z\" fill=\"#64AF83\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(50 38) rotate(0) scale(0.76 0.76) translate(-50 -50)\"><g transform=\"translate(50 52) rotate(0) scale(0.95 0.95) translate(-50 -50)\"><g transform=\"translate(45 37) rotate(-20) scale(0.7 0.7) translate(-50 -50)\"><rect x=\"44\" y=\"2\" width=\"12\" height=\"96\" rx=\"3\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/><path d=\"M46 16l8 -6M46 39l8 -6M46 62l8 -6\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"4\"/></g><path d=\"M21 28H79L71 89Q48 98 29 89Z\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M33 65Q40 57 47 65T62 65\" fill=\"none\" stroke=\"#93414D\" stroke-width=\"4\"/><ellipse cx=\"50\" cy=\"30\" rx=\"29\" ry=\"7\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(34 34) rotate(12) scale(0.34 0.34) translate(-50 -50)\"><rect x=\"30\" y=\"30\" width=\"40\" height=\"40\" rx=\"7\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M40 48V40H49\" fill=\"none\" stroke=\"#6EA9CA\" stroke-width=\"5\"/></g><g transform=\"translate(51 29) rotate(-17) scale(0.34 0.34) translate(-50 -50)\"><rect x=\"30\" y=\"30\" width=\"40\" height=\"40\" rx=\"7\" fill=\"#FFFCED\" stroke=\"#103D35\" stroke-width=\"5\"/><path d=\"M40 48V40H49\" fill=\"none\" stroke=\"#6EA9CA\" stroke-width=\"5\"/></g><path d=\"M29 46l3 24\" fill=\"none\" stroke=\"#FFFCED\" stroke-width=\"3\"/><g transform=\"translate(72 25) rotate(0) scale(0.32 0.32) translate(-50 -50)\"><g transform=\"rotate(0 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(72 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(144 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(216 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><g transform=\"rotate(288 50 50)\"><ellipse cx=\"50\" cy=\"28\" rx=\"14\" ry=\"22\" fill=\"#F495A8\" stroke=\"#103D35\" stroke-width=\"4\"/></g><circle cx=\"50\" cy=\"50\" r=\"14\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"4\"/></g></g></g><path d=\"M5 55H95L83 91H17Z\" fill=\"#FFC238\" stroke=\"#103D35\" stroke-width=\"3\"/><path d=\"M22 63l4 20M41 63l2 20M59 63l-2 20M78 63l-4 20M12 73H88\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"3\"/><rect x=\"3\" y=\"52\" width=\"94\" height=\"10\" rx=\"4\" fill=\"#FFC883\" stroke=\"#103D35\" stroke-width=\"3\"/></g></g>"
+    }
+  ]
+}

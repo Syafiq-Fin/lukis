@@ -68,31 +68,50 @@ for (const cents of [1090, 1290]) {
 }
 // Pre-render immutable outlines with the same native scene used by the editor.
 // Keep the wordmark box and mascot transform so the site needs no Wasm download.
-const kit = vm.runInNewContext(fs.readFileSync('web/restaurant.js', 'utf8') + '\nRestaurantKit');
-const boards = {},
-  faces = {};
-const base = kit.palettes[kit.defaults.palette];
-const paint = (svg) => base.reduce((s, c, i) => s.replaceAll(c, 'var(--paint' + i + ')'), svg);
-for (const kind of ['menu', 'logo', 'box']) {
-  const ref = request({
-    op: 'make',
-    product: get('K01'),
-    lang: 'en',
-    size: kind === 'menu' ? 'portrait' : 'square',
-  });
-  const scene = kit.build(ref, kit.defaults, kind);
-  const label = scene.layers.find((l) => l.id === 'restaurant-name');
-  const mascot = scene.layers.find((l) => l.id === 'mascot');
-  if (kind === 'logo') {
-    for (const id of Object.keys(kit.mascots)) {
-      const layer = { ...mascot, x: 0, y: 0, rotation: 0, w: 600, h: 420, text: id };
-      const svg = paint(artwork({ ...scene, layers: [layer] }));
-      faces[id] = svg.slice(svg.indexOf('<g data-layer='), svg.lastIndexOf('</svg>'));
+const kit = vm.runInNewContext(
+  fs.readFileSync('web/brand-art.js', 'utf8') +
+    '\n' +
+    fs.readFileSync('web/restaurant.js', 'utf8') +
+    '\nRestaurantKit',
+);
+const brandSets = {};
+for (const [key, example] of Object.entries(kit.examples)) {
+  const boards = {},
+    faces = {};
+  const config = kit.initial(key);
+  const colours = example.palettes[config.palette];
+  const paint = (svg) => colours.reduce((s, c, i) => s.replaceAll(c, 'var(--paint' + i + ')'), svg);
+  for (const kind of Object.keys(example.pieces)) {
+    const ref = request({
+      op: 'make',
+      product: get('K01'),
+      lang: 'en',
+      size: kind === 'menu' ? 'portrait' : 'square',
+    });
+    const scene = kit.build(ref, config, kind);
+    const label = scene.layers.find((l) => l.id === 'restaurant-name');
+    const mascot = scene.layers.find((l) => l.id === 'mascot');
+    if (kind === 'logo') {
+      for (const id of Object.keys(example.marks)) {
+        const layer = { ...mascot, x: 0, y: 0, rotation: 0, w: 600, h: 420, text: id };
+        if (layer.kind === 'icon') {
+          layer.text += '-fill';
+          // Reuse the mark at each piece's own ink colour.
+          layer.fill = '#010203';
+        }
+        const svg = paint(artwork({ ...scene, layers: [layer] }));
+        faces[id] = svg
+          .slice(svg.indexOf('<g data-layer='), svg.lastIndexOf('</svg>'))
+          .replaceAll('#010203', 'inherit');
+      }
     }
+    const { w, h, px } = label;
+    label.kind = 'rect';
+    mascot.kind = 'rect';
+    boards[kind] = { svg: paint(artwork(scene)), w, h, px };
   }
-  const { w, h, px } = label;
-  label.kind = 'rect';
-  mascot.kind = 'rect';
-  boards[kind] = { svg: paint(artwork(scene)), w, h, px };
+  brandSets[key] = { boards, faces };
 }
-process.stdout.write(JSON.stringify({ scenes, manifest, posters, lettering, marks, clipped, restaurant: { boards, faces } }));
+process.stdout.write(
+  JSON.stringify({ scenes, manifest, posters, lettering, marks, clipped, brandSets }),
+);

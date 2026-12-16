@@ -28,6 +28,11 @@ const Prints = (() => {
     ['arus', 'Arus', 'ARUS', 'condensed', 314, 'SOUND SYSTEM', '10'],
     ['kebun', 'Kebun', 'Kebun', 'poster', 312, 'BUAH TEMPATAN', '01'],
   ];
+  // Limit artwork to the width between the two page margins on Story.
+  const storyScale = {
+    ritma: 1.06, ombak: 1, sinar: 1.28, tingkat: 1.08,
+    jubin: 1.25, mekar: 1.23, arus: 1.09, kebun: 1.25,
+  };
   const groups = [series.slice(0, 4), series.slice(4)];
   function fromId(id) {
     const match = typeof id === 'string' && /^print1-([a-z]+)-([0-9a-f]{8})$/.exec(id);
@@ -52,7 +57,7 @@ const Prints = (() => {
     const layers = [];
     const k = { square: 1080, portrait: 1350, story: 1920 }[base.size] / 1350;
     const place = (kind, fill, x, y, w, h, extra) => layers.push({
-      id: 'print-' + layers.length, kind, fill, x, y: y * k, w, h: h * k,
+      id: 'print-' + layers.length, kind, fill, x, y, w, h,
       text: '', hidden: false, px: 0, align: 'center', font: 'sans', ...extra,
     });
     const rect = (c, x, y, w, h, rotation = 0) =>
@@ -165,20 +170,35 @@ const Prints = (() => {
       oval(ink, 540 + 104 * turn, cy - 298, 227, 92, -32 * turn);
     }
 
-    // Fixed type runs are outlined once at build time for the homepage.
-    // They remain real text layers in the editable document.
-    rect(ink, 58, 117, 964, 4);
-    rect(ink, 58, 1235, 964, 4);
+    // Fit the entire illustration around its original centre. One scale for
+    // positions and dimensions keeps grooves, rotated petals and tiles together.
+    const story = base.size === 'story';
+    if (base.size !== 'portrait') {
+      const scale = story ? storyScale[key] : 0.78;
+      const center = story ? (low ? 745 : 1175) : (low ? 421 : 654);
+      for (const layer of layers) {
+        layer.x = 540 + (layer.x - 540) * scale;
+        layer.y = center + (layer.y - cy) * scale;
+        layer.w *= scale;
+        layer.h *= scale;
+      }
+    }
+
+    // Keep rules, type and swatches aligned to the page margins.
+    // The homepage uses the original portrait type outlines and layer order.
+    rect(ink, 58, 117 * k, 964, 4);
+    rect(ink, 58, 1235 * k, 964, 4);
     const type = (text, font, px, y, h, opts = {}) =>
       place('text', ink, 60, y, 960, h, {
         text, font, px: Math.round(px * Math.min(1.2, k)), ...opts,
       });
-    type('LUKIS     /     ' + number, 'mono', 36, 32, 65, { align: 'left', tracking: 3 });
-    type(detail, 'mono', 33, 1250, 73, { tracking: 6 });
-    type(title, font, px, low ? 938 : 138, 262, {
+    type('LUKIS     /     ' + number, 'mono', 36, 32 * k, 65 * k, { align: 'left', tracking: 3 });
+    type(detail, 'mono', 33, 1250 * k, 73 * k, { tracking: 6 });
+    const titleY = story ? (low ? 1330 : 270) : (low ? 938 : 138) * k;
+    type(title, font, px, titleY, story ? 320 : 262 * k, {
       weight: font === 'serif' ? 595 : 900, italic: key === 'mekar', tracking: -3,
     });
-    for (let i = 0; i < 3; i++) oval([ink, a, b][i], 894 + i * 52, 65, 39);
+    for (let i = 0; i < 3; i++) oval([ink, a, b][i], 894 + i * 52, 65 * k, 39);
     return { ...base, layers, bg, accent: a };
   }
   return { fromId, groups };

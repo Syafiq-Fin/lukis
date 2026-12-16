@@ -1,6 +1,8 @@
 // Studio tools share the same entry points on desktop, phone and in Quick actions.
-function studioActions() {
+function studioActions(includeDesign = true) {
   return [
+    ['aiStudio','AI Studio','studioSpark','Create and compare three editable directions.', () => studioDialog(), 'art director design brief remix generate poster agent'],
+    ...(includeDesign ? designActions() : []),
     [
       'git',
       'Design Git',
@@ -47,7 +49,7 @@ function studioActions() {
       'themes',
       'Editor themes',
       'swatch',
-      'Choose a light or dark theme and a dithered desk.',
+      'Switch between Volt, Sorbet and other themes. Toggle the dithered desk.',
       showEditorThemes,
     ],
     [

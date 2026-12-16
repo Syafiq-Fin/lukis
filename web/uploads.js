@@ -4,7 +4,7 @@ async function readArtwork(file) {
   if (!file.size) throw Error('The file is empty.');
   if (file.type === 'image/svg+xml' || /\.svg$/i.test(file.name)) {
     if (file.size > 2 * 1024 * 1024) throw Error('Simplify this SVG to 2 MB or less.');
-    return { kind: 'vector', ...(await parseVector(await file.text())) };
+    return { kind: 'vector', ...parseVector(await file.text()) };
   }
   if (file.size > 60 * 1024 * 1024) throw Error('Choose a file up to 60 MB.');
   if (
@@ -83,6 +83,7 @@ function placeArtwork(items, point, replace) {
       w,
       h,
       id: replace?.id || uid(),
+      ...(replace?.layerGroup ? { layerGroup: { ...replace.layerGroup } } : {}),
       align: 'center',
       font: 'poster',
       px: 102,

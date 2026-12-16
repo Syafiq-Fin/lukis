@@ -1,6 +1,6 @@
 // The source PNG and normalised crop live with the layer in the .lukis project.
 // Both the CLI and browser renderer receive the same portable, edited PNG.
-async function openPhotoTools() {
+async function openPhotoTools(direct = false) {
   const selectedImage = layer();
   if (!selectedImage || selectedImage.kind !== 'image') return;
   const source = selectedImage.original ?? selectedImage.text;
@@ -21,6 +21,8 @@ async function openPhotoTools() {
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
   const state = { ...neutral };
   const saved = selectedImage.adjustments;
+  let mask = null,
+    masked = null;
   for (const key of Object.keys(neutral)) {
     const v = saved?.[key];
     if (key === 'crop' && cropRatios.includes(v)) state.crop = v;
@@ -71,10 +73,12 @@ async function openPhotoTools() {
       <p id="photoHint">Drag or use arrow keys to reposition the crop.</p>
     </div>
     <div class="ptOptions">
+      <button type="button" id="photoCut" disabled>Cut out subject</button>
       <div class="ptTop"><h3>Crop</h3><span id="photoPixels"></span></div>
       <select aria-label="Crop aspect ratio" id="photoCrop">${cropRatios
         .map(
-          (c) => '<option value="' + c + '">' + (c === 'original' ? 'Original ratio' : c) + '</option>',
+          (c) =>
+            '<option value="' + c + '">' + (c === 'original' ? 'Original ratio' : c) + '</option>',
         )
         .join('')}</select>
       <div class="ptRow">
@@ -125,6 +129,10 @@ async function openPhotoTools() {
     image = await createImageBitmap(new Blob([pixels], { type: 'image/png' }), {
       imageOrientation: 'none',
     });
+    if (saved?.cutout) {
+      mask = await loadPhotoMask(saved.cutout, image);
+      masked = cutPhoto(image, mask);
+    }
     if (!current()) {
       stop();
       return;
@@ -156,7 +164,7 @@ async function openPhotoTools() {
     g.translate(w / 2 - dx * state.x, h / 2 - dy * state.y);
     g.scale(state.flip ? -1 : 1, state.flipY ? -1 : 1);
     g.rotate((state.rotation * Math.PI) / 180);
-    g.drawImage(image, -image.width / 2, -image.height / 2);
+    g.drawImage(masked || image, -image.width / 2, -image.height / 2);
     g.resetTransform();
     if (!effects.some((k) => state[k])) return;
     const bitmap = g.getImageData(0, 0, canvas.width, canvas.height);
@@ -238,6 +246,7 @@ async function openPhotoTools() {
       refresh();
     };
   ui('reset').onclick = () => {
+    mask = masked = null;
     Object.assign(state, neutral);
     refresh();
   };
@@ -257,8 +266,10 @@ async function openPhotoTools() {
   preview.onpointermove = (e) => {
     if (!drag || !preview.hasPointerCapture(e.pointerId)) return;
     const { cw, ch, dx, dy } = bounds();
-    if (dx > 0.001) state.x = clamp(drag.x - ((e.clientX - drag.left) * cw) / (drag.width * dx), 0, 1);
-    if (dy > 0.001) state.y = clamp(drag.y - ((e.clientY - drag.top) * ch) / (drag.height * dy), 0, 1);
+    if (dx > 0.001)
+      state.x = clamp(drag.x - ((e.clientX - drag.left) * cw) / (drag.width * dx), 0, 1);
+    if (dy > 0.001)
+      state.y = clamp(drag.y - ((e.clientY - drag.top) * ch) / (drag.height * dy), 0, 1);
     refresh();
   };
   preview.onlostpointercapture = () => {
@@ -279,6 +290,7 @@ async function openPhotoTools() {
   ui('apply').onclick = () => {
     if (!image || layer()?.id !== selectedImage.id) return;
     const plain =
+      !mask &&
       state.crop === 'original' &&
       !state.rotation &&
       !state.flip &&
@@ -289,7 +301,7 @@ async function openPhotoTools() {
     let data = source,
       ratio = image.width / image.height;
     if (!plain) {
-      for (const limit of [1100, 960, 820]) {
+      for (const limit of mask ? [1500, 1320, 1100, 960, 820] : [1100, 960, 820]) {
         paintPhoto(baked, limit);
         data = baked.toDataURL('image/png');
         if (data.length <= 4000000) break;
@@ -311,6 +323,7 @@ async function openPhotoTools() {
       } else {
         a.original = source;
         a.adjustments = { ...state };
+        if (mask) a.adjustments.cutout = mask.toDataURL('image/png');
       }
       a.text = data;
       if (a.cover) {
@@ -328,4 +341,22 @@ async function openPhotoTools() {
   };
   refresh();
   ui('apply').disabled = false;
+  const launchCutout = (quick) => {
+    if (!image || !current()) return;
+    editCutout({
+      photo: image,
+      savedMask: mask,
+      root,
+      direct: quick,
+      onFinish: (next) => {
+        mask = next;
+        masked = mask ? cutPhoto(image, mask) : null;
+        refresh();
+        if (quick) ui('apply').click();
+      },
+    });
+  };
+  ui('cut').disabled = false;
+  ui('cut').onclick = () => launchCutout(false);
+  if (direct === true) launchCutout(true);
 }

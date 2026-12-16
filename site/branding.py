@@ -1,4 +1,4 @@
-"""One Loop path for the portable studio and the public Lukis pages."""
+"""Loop icon and connected wordmark for the portable studio and the public Lukis pages."""
 import base64
 from html import escape
 from pathlib import Path
@@ -19,8 +19,13 @@ def portable(html):
     logo = ET.parse(BRAND / "loop.svg").getroot()
     path = logo.find("{http://www.w3.org/2000/svg}path")
     mark = f'<path fill="currentColor" fill-rule="evenodd" stroke="none" d="{path.attrib["d"]}"/>'
+    lettering = ET.parse(BRAND / "wordmark.svg").getroot()
+    outline = lettering.find("{http://www.w3.org/2000/svg}path")
+    wordmark = (f'<svg class="wordmark" role="img" aria-label="Lukis" viewBox="{lettering.attrib["viewBox"]}">'
+                f'<path fill="currentColor" fill-rule="evenodd" stroke="none" d="{outline.attrib["d"]}"/></svg>')
     theme = (BRAND.parents[1] / 'web' / 'theme.css').read_text()
     return (html.replace("__LOOP_PATH__", mark)
+            .replace("__WORDMARK__", wordmark)
             .replace("__THEME__", theme)
             .replace("__FAVICON__", favicon_data()))
 

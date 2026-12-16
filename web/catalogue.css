@@ -1,0 +1,220 @@
+/* Elements share one scroll container on desktop and in the touch drawer. */
+#catalog .assetTotal {
+  margin-left: 7px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+#catalog:has(.assetNav) #options {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.assetNav, .assetFilters, .packTools, .assetButtons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.assetNav {
+  border-bottom: 1px solid var(--line);
+  gap: 0;
+  justify-content: space-between;
+}
+.assetNav button {
+  padding: 0 3px;
+  color: var(--muted);
+  border-radius: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  min-height: 44px;
+  font-size: 12px;
+}
+.assetNav button[aria-pressed=true] {
+  color: var(--action);
+  border-bottom-color: var(--action);
+}
+.assetFilters select, .assetFilters button, #clearScope {
+  min-width: 0;
+  font-size: 12px;
+  padding: 4px 6px;
+}
+#catalog .assetFilters select,
+#catalog .assetFilters button, #clearScope {
+  min-height: 44px;
+}
+.assetFilters select { flex: 1; }
+.assetFilters #detailMode { flex: 0 0 44px; color: var(--action); }
+#detailMode[aria-pressed=true], #clearScope { background: var(--soft); color: var(--action); }
+#clearScope { flex: 1; justify-content: start; text-align: left; }
+#catalog:has(.assetNav) .search { margin-bottom: 2px; }
+#tiles.elements {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 5px;
+}
+#tiles.elements > * { flex-shrink: 0; }
+#tiles.elements h3 { margin: 2px 0 0; min-height: 30px; }
+#tiles.elements .assetGrid + h3 { margin-top: 6px; }
+.assetGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 8px;
+}
+.assetCell {
+  position: relative;
+  grid-column: span 3;
+  min-width: 0;
+  aspect-ratio: 1;
+}
+.assetCell.art, .assetGrid.results:has(.art) .assetCell { grid-column: span 4; }
+#tiles.elements .assetCell .element {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: var(--cool);
+}
+#tiles.elements .assetCell .element:focus-visible {
+  outline-offset: 1px;
+}
+#tiles.elements .assetPhoto img {
+  object-fit: cover;
+  padding: 0;
+}
+#tiles .assetCell .assetInfo {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 1px 4px #1232;
+  opacity: 0;
+  pointer-events: none;
+}
+#tiles .assetCell:is(:hover, :focus-within) .assetInfo {
+  opacity: 1;
+  pointer-events: auto;
+}
+#tiles .assetCell .assetInfo:hover { color: var(--action); background: var(--soft); }
+.assetCell.isSaved::after {
+  content: '♥';
+  font-size: 11px;
+  line-height: 17px;
+  text-align: center;
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  width: 17px;
+  border-radius: 50%;
+  background: #fffdf5;
+  color: #bc3014;
+  pointer-events: none;
+}
+#tiles .assetHint, #tiles .packCaption, .assetDetail p, .communityNote {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+#tiles.elements .moreAssets, #tiles.elements .packTools button {
+  min-height: 44px;
+  padding: 4px 6px;
+  text-align: center;
+  font-size: 12px;
+  border: 1px solid var(--line);
+}
+#tiles.elements .packTools button { flex: 1; }
+#tiles.elements .packTools button:first-child { flex: 1.4; }
+#tiles.elements .packRow {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 9px;
+  padding: 5px;
+  min-height: 64px;
+  color: var(--ink);
+}
+#tiles.elements .packRow:hover { background: var(--soft); }
+#tiles.elements .packRow span {
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#tiles.elements .packRow small {
+  display: block;
+  margin: 2px 0 0;
+  font-weight: 500;
+  color: var(--muted);
+}
+#tiles.elements .packRow .icon { width: 14px; margin-left: auto; flex-shrink: 0; }
+.packSamples {
+  flex: 0 0 78px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  align-items: center;
+  background: #fff3db;
+  padding: 4px;
+  gap: 3px;
+  border-radius: var(--r);
+}
+#tiles .packSamples img {
+  background: transparent;
+  border-radius: 0;
+  width: 100%;
+  object-fit: contain;
+}
+.packSamples img:first-child { grid-row: 1/3; }
+.assetDetail, .packForm { display: grid; gap: 14px; }
+.assetDetail > img {
+  width: 100%;
+  height: min(32vh, 220px);
+  object-fit: contain;
+  padding: 20px;
+  border-radius: var(--r);
+  background: #fff3db;
+}
+.assetDetail .assetSource { user-select: text; }
+.assetButtons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.assetButtons button, .packForm button { min-width: 0; min-height: 44px; padding: 6px; white-space: normal; }
+.packForm .confirmPack { display: flex; align-items: flex-start; gap: 8px; line-height: 1.4; }
+.packForm .confirmPack input { flex: 0 0 18px; min-height: 18px; }
+.packReview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(48px,1fr));
+  gap: 5px;
+  max-height: 180px;
+  overflow: auto;
+}
+.packReview img { width: 100%; padding: 5px; aspect-ratio: 1; background: #f6f6f8; border-radius: var(--r); }
+@media(max-width: 374px) {
+  .assetCell { grid-column: span 4; }
+}
+@media(pointer: coarse), (max-width: 980px) {
+  .assetNav button, #catalog .assetFilters select, #catalog .assetFilters button,
+  #tiles.elements .moreAssets, #tiles.elements .packTools button, #clearScope { min-height: 44px; }
+  .assetFilters #detailMode { flex-basis: 44px; }
+  #tiles .assetCell .assetInfo { display: none; }
+  .assetFilters select { font-size: 14px; }
+}
+
+#tiles.elements .packTools #removeCollection {
+  flex: 0 0 38px;
+}
+#tiles.elements .packTools #removeCollection .icon { width: 16px; }
+#catalog .assetNav button:focus-visible { outline-offset: -2px; }
+@media(pointer: coarse) { #tiles.elements .packTools #removeCollection { flex-basis: 44px; } }
+#catalog:has(.assetNav) .search:focus-within { outline: 2px solid var(--action); outline-offset: -2px; }
+#catalog:has(.assetNav) .search input:focus-visible { outline: none; }
+#catalog:has(.assetNav) :is(#query,#closeLib) { min-height: 44px; }
+#catalog:has(.assetNav) #closeLib { min-width: 44px; }
+.packForm label { overflow-wrap: anywhere; min-width: 0; }
+.packForm { grid-template-columns: minmax(0, 1fr); }
+.packForm input[type=file] { max-width: 100%; }
+.packForm pre { max-width: 100%; overflow-wrap: anywhere; white-space: pre-wrap; }

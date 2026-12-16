@@ -1,0 +1,130 @@
+[
+  {
+    "id": "price-tag",
+    "name": "Price tag",
+    "tags": "harga sale discount gift hadiah luggage label",
+    "w": 124,
+    "h": 76,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M1 38L34 2H122V74H34ZM20 38a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z\"/>"
+  },
+  {
+    "id": "admission-ticket",
+    "name": "Admission ticket",
+    "tags": "voucher coupon kupon tiket masuk event",
+    "w": 140,
+    "h": 80,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M1 1H139V28A12 12 0 0 0 139 52V79H1V52A12 12 0 0 0 1 28ZM100 6h4v8h-4ZM100 21h4v8h-4ZM100 36h4v8h-4ZM100 51h4v8h-4ZM100 66h4v8h-4Z\"/>"
+  },
+  {
+    "id": "seal",
+    "name": "Seal",
+    "tags": "scallop badge round stamp lencana cop bulat",
+    "w": 100,
+    "h": 100,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M50 5Q60.53 -2.96 67.22 8.43Q80 5.1 81.82 18.18Q94.9 20 91.57 32.78Q102.96 39.47 95 50Q102.96 60.53 91.57 67.22Q94.9 80 81.82 81.82Q80 94.9 67.22 91.57Q60.53 102.96 50 95Q39.47 102.96 32.78 91.57Q20 94.9 18.18 81.82Q5.1 80 8.43 67.22Q-2.96 60.53 5 50Q-2.96 39.47 8.43 32.78Q5.1 20 18.18 18.18Q20 5.1 32.78 8.43Q39.47 -2.96 50 5Z\"/>"
+  },
+  {
+    "id": "shield",
+    "name": "Shield",
+    "tags": "badge sports crest perisai pasukan",
+    "w": 88,
+    "h": 100,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M44 1Q66 12 87 12V47Q87 79 44 99Q1 79 1 47V12Q22 12 44 1Z\"/>"
+  },
+  {
+    "id": "ribbon",
+    "name": "Ribbon",
+    "tags": "folded banner reben award hadiah",
+    "w": 160,
+    "h": 66,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M25 1H135V49H25ZM1 19H20V54H34V65H1L11 42ZM159 19H140V54H126V65H159L149 42Z\"/>"
+  },
+  {
+    "id": "pennant",
+    "name": "Pennant",
+    "tags": "flag bendera sports sale ribbon",
+    "w": 146,
+    "h": 76,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M1 1H145L116 38L145 75H1Z\"/>"
+  },
+  {
+    "id": "bookmark",
+    "name": "Bookmark",
+    "tags": "save tag tanda buku ribbon pita",
+    "w": 70,
+    "h": 100,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M1 1H69V99L35 77L1 99Z\"/>"
+  },
+  {
+    "id": "tape",
+    "name": "Tape",
+    "tags": "torn washi paper pita kertas koyak",
+    "w": 126,
+    "h": 55,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M2 9L122 1L118 7L125 13L118 19L125 25L119 31L125 37L120 45L1 54L7 47L2 40L8 33L1 26L8 18Z\"/>"
+  },
+  {
+    "id": "speech-bubble",
+    "name": "Speech bubble",
+    "tags": "quote chat talk comment kotak cakap dialog",
+    "w": 120,
+    "h": 94,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M21 1H99Q119 1 119 21V52Q119 72 99 72H48L19 93L23 72H21Q1 72 1 52V21Q1 1 21 1Z\"/>"
+  },
+  {
+    "id": "oval-bubble",
+    "name": "Oval bubble",
+    "tags": "comic talk say chat buih dialog",
+    "w": 122,
+    "h": 92,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M81 75L110 91L101 66C142 41 115 1 60 1C-12 1 -24 79 60 79Q70 79 81 75Z\"/>"
+  },
+  {
+    "id": "comic-pop",
+    "name": "Comic pop",
+    "tags": "boom sale speech bang wow komik promosi",
+    "w": 140,
+    "h": 100,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M2 18L37 23L38 5L58 16L76 1L83 18L120 6L110 28L139 34L119 53L139 78L104 74L101 96L79 82L51 99L48 80L10 88L24 66L1 53L21 42Z\"/>"
+  },
+  {
+    "id": "thought-bubble",
+    "name": "Thought bubble",
+    "tags": "dream idea comic fikir mimpi",
+    "w": 114,
+    "h": 100,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M26 62C-1 64 -6 33 12 25Q13 5 35 9Q54 -8 72 11Q100 6 101 27C124 48 101 66 86 62Q77 83 56 69Q32 81 26 62ZM15 80a8 8 0 1 0 16 0a8 8 0 1 0 -16 0ZM4 94a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z\"/>"
+  },
+  {
+    "id": "postage-stamp",
+    "name": "Postage stamp",
+    "tags": "frame letter travel setem pos surat",
+    "w": 116,
+    "h": 84,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M2 2h4a4 4 0 0 0 8 0h4h4a4 4 0 0 0 8 0h4h4a4 4 0 0 0 8 0h4h4a4 4 0 0 0 8 0h4h4a4 4 0 0 0 8 0h4h4a4 4 0 0 0 8 0h4h4a4 4 0 0 0 8 0h4v4a4 4 0 0 0 0 8v4v4a4 4 0 0 0 0 8v4v4a4 4 0 0 0 0 8v4v4a4 4 0 0 0 0 8v4v4a4 4 0 0 0 0 8v4h-4a4 4 0 0 0 -8 0h-4h-4a4 4 0 0 0 -8 0h-4h-4a4 4 0 0 0 -8 0h-4h-4a4 4 0 0 0 -8 0h-4h-4a4 4 0 0 0 -8 0h-4h-4a4 4 0 0 0 -8 0h-4h-4a4 4 0 0 0 -8 0h-4v-4a4 4 0 0 0 0 -8v-4v-4a4 4 0 0 0 0 -8v-4v-4a4 4 0 0 0 0 -8v-4v-4a4 4 0 0 0 0 -8v-4v-4a4 4 0 0 0 0 -8v-4ZM13 13H103V71H13Z\"/>"
+  },
+  {
+    "id": "instant-frame",
+    "name": "Instant frame",
+    "tags": "photo border polaroid picture bingkai gambar",
+    "w": 92,
+    "h": 110,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M1 1H91V109H1ZM9 9H83V83H9Z\"/>"
+  },
+  {
+    "id": "ornate-plaque",
+    "name": "Ornate plaque",
+    "tags": "vintage border decorative bingkai klasik papan tanda",
+    "w": 140,
+    "h": 86,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M20 1H120Q120 20 139 20V66Q120 66 120 85H20Q20 66 1 66V20Q20 20 20 1ZM25 7H115Q116 24 133 25V61Q116 62 115 79H25Q24 62 7 61V25Q24 24 25 7Z\"/>"
+  },
+  {
+    "id": "corner-marks",
+    "name": "Corner marks",
+    "tags": "focus crop viewfinder camera bingkai sudut",
+    "w": 120,
+    "h": 90,
+    "body": "<path stroke=\"#322D42\" fill=\"none\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 28V4H28M92 4H116V28M116 62V86H92M28 86H4V62\"/>"
+  }
+]

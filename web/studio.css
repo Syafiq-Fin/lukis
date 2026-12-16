@@ -19,7 +19,9 @@
   --ease: cubic-bezier(0.2, 0.75, 0.15, 1);
 }
 main {
-  grid-template-columns: var(--library) minmax(0, 1fr) var(--inspect);
+  --left-space: var(--library);
+  --right-space: var(--inspect);
+  grid-template-columns: var(--left-space) minmax(0, 1fr) var(--right-space);
 }
 #left {
   flex-direction: row;
@@ -131,8 +133,7 @@ main {
   outline: 2px solid var(--action);
   outline-offset: -2px;
 }
-#tiles.icons,
-#tiles.elements {
+#tiles.icons {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--s);
 }
@@ -154,8 +155,44 @@ main {
 #tiles.elements img {
   aspect-ratio: 1;
 }
-#tiles .drawing {
-  grid-column: span 2;
+#tiles.elements {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--s);
+}
+#tiles.elements .element {
+  grid-column: span 3;
+  aspect-ratio: 1;
+}
+#tiles.elements .drawing {
+  grid-column: span 4;
+}
+#tiles.elements h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+#tiles.elements h3 button {
+  padding-inline: 6px;
+  margin-right: -4px;
+  min-height: 44px;
+  margin-block: -6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--action);
+}
+#tiles.elements h3 button:hover {
+  background: var(--soft);
+}
+#tiles.elements .vectorThumb img {
+  background: #f6f6f8;
+  padding: 11%;
+  object-fit: contain;
+  height: 100%;
+}
+#tiles.elements .drawing.vectorThumb img {
+  padding: 7%;
+  background: #fff3db;
 }
 #tiles.type,
 #tiles.pages {
@@ -266,7 +303,9 @@ summary {
   touch-action: none;
   user-select: none;
   padding: 0;
-  background-image: radial-gradient(var(--board-dot) 0.75px, transparent 0.95px);
+  --grid-dots: radial-gradient(var(--board-dot) 0.75px, transparent 0.95px);
+  background-image: var(--grid-dots);
+  transform-origin: 0 0;
   cursor: grab;
 }
 #holder,

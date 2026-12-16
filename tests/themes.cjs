@@ -5,7 +5,7 @@ const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 
 const app = pathToFileURL(process.argv[2] || 'dist/Lukis.html').href;
-const themes = ['lukis', 'classic', 'clay', 'midnight', 'lagoon', 'plum'];
+const themes = ['volt', 'sorbet', 'ember', 'lukis', 'classic', 'clay', 'midnight', 'lagoon', 'plum'];
 const errors = [];
 const current = (p) => p.locator('html').getAttribute('data-theme');
 const choice = (id) => '#themeChoices input[value="' + id + '"]';
@@ -61,12 +61,12 @@ async function shot(p, name) {
     await p.goto(app);
     await p.waitForSelector('#poster svg');
     await p.evaluate(() => document.fonts.ready);
-    assert.equal(await current(p), 'lukis');
+    assert.equal(await current(p), 'volt');
     return p;
   }
   try {
     const p = await open();
-    await shot(p, 'lukis');
+    await shot(p, 'volt-default');
     // Keep an actual edit in history to catch accidental history resets.
     await p.fill('#price', '6.50');
     await p.keyboard.press('Tab');
@@ -76,10 +76,10 @@ async function shot(p, name) {
     await p.waitForSelector('#themeChoices');
     await shot(p, 'picker');
     assert.equal(await p.locator('#themeChoices input[type=radio]').count(), themes.length);
-    assert(await p.isChecked(choice('lukis')));
-    await p.focus(choice('lukis'));
+    assert(await p.isChecked(choice('volt')));
+    await p.focus(choice('volt'));
     await p.keyboard.press('ArrowRight');
-    assert.notEqual(await current(p), 'lukis');
+    assert.equal(await current(p), 'sorbet');
     await p.keyboard.press('Escape');
     assert(await p.isHidden('#modal'));
 
@@ -114,12 +114,22 @@ async function shot(p, name) {
             if (inspectionRatio(colour(fg), colour(bg)) < 4.5) failures.push([fg, bg]);
           }
         }
+        if (colour('themeTop')) {
+          for (const [fg, bg] of [
+            ['ink', 'themeTop'], ['muted', 'themeTop'], ['brand-loop', 'themeTop'],
+            ['action', 'themeTop'], ['good', 'themeTop'], ['bad', 'themeTop'],
+            ['muted', 'themeRail'], ['action', 'themeRail'], ['spotInk', 'themeSpot'],
+            ['toolIcon', 'dock'], ['activeToolIcon', 'toolbar'],
+          ]) {
+            if (inspectionRatio(colour(fg), colour(bg)) < 4.5) failures.push([fg, bg]);
+          }
+        }
         return failures;
       });
       assert.deepEqual(lowContrast, [], 'Low contrast in ' + id);
       await p.click('#themeDone');
       assert(await p.isHidden('#modal'));
-      if (['classic', 'midnight'].includes(id)) await shot(p, id);
+      if (['classic', 'midnight', 'sorbet', 'ember', 'volt'].includes(id)) await shot(p, id);
       assert.deepEqual(await snapshot(p), before, id + ' changed design, history or exports');
     }
     assert.equal(palettes.size, themes.length);
@@ -129,13 +139,23 @@ async function shot(p, name) {
     await p.evaluate(() => localStorage.setItem('lukis.theme', 'unknown'));
     await p.reload();
     await p.waitForSelector('#poster svg');
-    assert.equal(await current(p), 'lukis');
+    assert.equal(await current(p), 'volt');
     await p.close();
 
     const phone = await open(true);
     await phone.tap('#studioTools');
     await phone.tap('#tool-themes');
     await shot(phone, 'phone-picker');
+    await phone.setViewportSize({ width: 320, height: 568 });
+    for (const id of ['volt', 'sorbet', 'ember']) {
+      await phone.locator('#themeChoices label:has(input[value="' + id + '"])').tap();
+      assert.equal(await current(phone), id);
+      assert(await phone.locator('#themeChoices label').evaluateAll((labels) =>
+        labels.every((el) => el.scrollWidth <= el.clientWidth + 1)
+      ), 'Narrow theme label overflow');
+    }
+    await shot(phone, 'compact-picker');
+    await phone.setViewportSize({ width: 390, height: 844 });
     await phone.locator('#themeChoices label:has(input[value="lagoon"])').tap();
     await phone.tap('#themeDone');
     assert.equal(await current(phone), 'lagoon');
@@ -149,7 +169,7 @@ async function shot(p, name) {
     assert.equal(await current(blocked), 'midnight');
     assert.deepEqual(errors, []);
     console.log(
-      'Six editor themes, keyboard, touch, storage fallback and identical project/history/SVG/PNG passed.',
+      'Nine editor themes, keyboard, touch, storage fallback and identical project/history/SVG/PNG passed.',
     );
   } finally {
     await browser.close();

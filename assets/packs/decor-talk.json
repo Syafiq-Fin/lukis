@@ -1,0 +1,461 @@
+{
+  "id": "decor-talk",
+  "name": "Comic bubbles",
+  "category": "Graphics",
+  "style": "Flat",
+  "author": "Lukis",
+  "license": "AGPL-3.0-only",
+  "tags": "quotes words captions speech dialogue chat comment comic bubble dialog komik mesej buih cakap kata",
+  "items": [
+    {
+      "id": "decor-talk-rounded-reply",
+      "name": "Rounded reply",
+      "tags": "talk speech sembang",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#322D42\" d=\"M28 71H22Q3 71 3 52V22Q3 3 22 3H118Q137 3 137 22V52Q137 71 118 71H57L21 96L28 71Z\"/>",
+      "style": "Minimal"
+    },
+    {
+      "id": "decor-talk-classic-whisper",
+      "name": "Classic whisper",
+      "tags": "outline dialog garisan",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71C-18 54 1 3 70 3S158 63 92 71Q71 74 57 71Q47 83 15 94Q31 82 28 71Z\"/>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-talk-cloud-headline",
+      "name": "Cloud headline",
+      "tags": "title badge heading tajuk",
+      "w": 140,
+      "h": 85,
+      "body": "<g transform=\"translate(2 6)\"><path fill=\"#274038\" stroke=\"#274038\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71C11 74 0 62 7 49Q-3 28 17 23Q19 6 42 10Q58 -2 74 7Q96 -1 109 14Q137 9 131 37C147 58 125 72 113 69Q101 79 88 71Q68 79 57 71H28Z\"/></g><path fill=\"#ACE17C\" stroke=\"#274038\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71C11 74 0 62 7 49Q-3 28 17 23Q19 6 42 10Q58 -2 74 7Q96 -1 109 14Q137 9 131 37C147 58 125 72 113 69Q101 79 88 71Q68 79 57 71H28Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-talk-ticket-thought",
+      "name": "Ticket thought",
+      "tags": "thinking idea fikir",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#FBDFE3\" stroke=\"#40254C\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H14Q14 60 3 60V14Q14 14 14 3H126Q126 14 137 14V60Q126 60 126 71H57H28ZM36 84a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM22.5 93a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-talk-slant-shout",
+      "name": "Slant shout",
+      "tags": "lightning flash jerit petir",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#446CBE\" stroke=\"#1D3057\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H3L16 3H137L124 71H57L47 79L58 81L21 97L31 84L22 82L28 71Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-talk-classic-reply",
+      "name": "Classic reply",
+      "tags": "talk speech sembang",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#322D42\" d=\"M28 71C-18 54 1 3 70 3S158 63 92 71Q71 74 57 71L21 96L28 71Z\"/>",
+      "style": "Minimal"
+    },
+    {
+      "id": "decor-talk-cloud-whisper",
+      "name": "Cloud whisper",
+      "tags": "outline dialog garisan",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71C11 74 0 62 7 49Q-3 28 17 23Q19 6 42 10Q58 -2 74 7Q96 -1 109 14Q137 9 131 37C147 58 125 72 113 69Q101 79 88 71Q68 79 57 71Q47 83 15 94Q31 82 28 71Z\"/>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-talk-ticket-headline",
+      "name": "Ticket headline",
+      "tags": "title badge heading tajuk",
+      "w": 140,
+      "h": 85,
+      "body": "<g transform=\"translate(2 6)\"><path fill=\"#40254C\" stroke=\"#40254C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H14Q14 60 3 60V14Q14 14 14 3H126Q126 14 137 14V60Q126 60 126 71H57H28Z\"/></g><path fill=\"#FFC962\" stroke=\"#40254C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H14Q14 60 3 60V14Q14 14 14 3H126Q126 14 137 14V60Q126 60 126 71H57H28Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-talk-slant-thought",
+      "name": "Slant thought",
+      "tags": "thinking idea fikir",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#FFF0C2\" stroke=\"#1D3057\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H3L16 3H137L124 71H57H28ZM36 84a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM22.5 93a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-talk-octagon-shout",
+      "name": "Octagon shout",
+      "tags": "lightning flash jerit petir",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#A23545\" stroke=\"#172B38\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H16L3 58V16L16 3H124L137 16V58L124 71H57L47 79L58 81L21 97L31 84L22 82L28 71Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-talk-cloud-reply",
+      "name": "Cloud reply",
+      "tags": "talk speech sembang",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#322D42\" d=\"M28 71C11 74 0 62 7 49Q-3 28 17 23Q19 6 42 10Q58 -2 74 7Q96 -1 109 14Q137 9 131 37C147 58 125 72 113 69Q101 79 88 71Q68 79 57 71L21 96L28 71Z\"/>",
+      "style": "Minimal"
+    },
+    {
+      "id": "decor-talk-ticket-whisper",
+      "name": "Ticket whisper",
+      "tags": "outline dialog garisan",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H14Q14 60 3 60V14Q14 14 14 3H126Q126 14 137 14V60Q126 60 126 71H57Q47 83 15 94Q31 82 28 71Z\"/>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-talk-slant-headline",
+      "name": "Slant headline",
+      "tags": "title badge heading tajuk",
+      "w": 140,
+      "h": 85,
+      "body": "<g transform=\"translate(2 6)\"><path fill=\"#1D3057\" stroke=\"#1D3057\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H3L16 3H137L124 71H57H28Z\"/></g><path fill=\"#E29DB7\" stroke=\"#1D3057\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H3L16 3H137L124 71H57H28Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-talk-octagon-thought",
+      "name": "Octagon thought",
+      "tags": "thinking idea fikir",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#FFE7B9\" stroke=\"#172B38\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H16L3 58V16L16 3H124L137 16V58L124 71H57H28ZM36 84a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM22.5 93a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-talk-pixel-shout",
+      "name": "Pixel shout",
+      "tags": "lightning flash jerit petir",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#971C33\" stroke=\"#4B2422\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H15V65H9V59H3V15H9V9H15V3H125V9H131V15H137V59H131V65H125V71H57L47 79L58 81L21 97L31 84L22 82L28 71Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-talk-ticket-reply",
+      "name": "Ticket reply",
+      "tags": "talk speech sembang",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#322D42\" d=\"M28 71H14Q14 60 3 60V14Q14 14 14 3H126Q126 14 137 14V60Q126 60 126 71H57L21 96L28 71Z\"/>",
+      "style": "Minimal"
+    },
+    {
+      "id": "decor-talk-slant-whisper",
+      "name": "Slant whisper",
+      "tags": "outline dialog garisan",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H3L16 3H137L124 71H57Q47 83 15 94Q31 82 28 71Z\"/>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-talk-octagon-headline",
+      "name": "Octagon headline",
+      "tags": "title badge heading tajuk",
+      "w": 140,
+      "h": 85,
+      "body": "<g transform=\"translate(2 6)\"><path fill=\"#172B38\" stroke=\"#172B38\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H16L3 58V16L16 3H124L137 16V58L124 71H57H28Z\"/></g><path fill=\"#EF6B3E\" stroke=\"#172B38\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H16L3 58V16L16 3H124L137 16V58L124 71H57H28Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-talk-pixel-thought",
+      "name": "Pixel thought",
+      "tags": "thinking idea fikir",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#FDF5D6\" stroke=\"#4B2422\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H15V65H9V59H3V15H9V9H15V3H125V9H131V15H137V59H131V65H125V71H57H28ZM36 84a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM22.5 93a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-talk-scroll-shout",
+      "name": "Scroll shout",
+      "tags": "lightning flash jerit petir",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#3A8A61\" stroke=\"#14453D\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H3Q14 37 3 3H137Q126 37 137 71H57L47 79L58 81L21 97L31 84L22 82L28 71Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-talk-slant-reply",
+      "name": "Slant reply",
+      "tags": "talk speech sembang",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#322D42\" d=\"M28 71H3L16 3H137L124 71H57L21 96L28 71Z\"/>",
+      "style": "Minimal"
+    },
+    {
+      "id": "decor-talk-octagon-whisper",
+      "name": "Octagon whisper",
+      "tags": "outline dialog garisan",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H16L3 58V16L16 3H124L137 16V58L124 71H57Q47 83 15 94Q31 82 28 71Z\"/>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-talk-pixel-headline",
+      "name": "Pixel headline",
+      "tags": "title badge heading tajuk",
+      "w": 140,
+      "h": 85,
+      "body": "<g transform=\"translate(2 6)\"><path fill=\"#4B2422\" stroke=\"#4B2422\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H15V65H9V59H3V15H9V9H15V3H125V9H131V15H137V59H131V65H125V71H57H28Z\"/></g><path fill=\"#F9B647\" stroke=\"#4B2422\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H15V65H9V59H3V15H9V9H15V3H125V9H131V15H137V59H131V65H125V71H57H28Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-talk-scroll-thought",
+      "name": "Scroll thought",
+      "tags": "thinking idea fikir",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#FFFFD5\" stroke=\"#14453D\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H3Q14 37 3 3H137Q126 37 137 71H57H28ZM36 84a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM22.5 93a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-talk-box-shout",
+      "name": "Box shout",
+      "tags": "lightning flash jerit petir",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#FF5352\" stroke=\"#41336D\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H3V3H137V71H57L47 79L58 81L21 97L31 84L22 82L28 71Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-talk-octagon-reply",
+      "name": "Octagon reply",
+      "tags": "talk speech sembang",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#322D42\" d=\"M28 71H16L3 58V16L16 3H124L137 16V58L124 71H57L21 96L28 71Z\"/>",
+      "style": "Minimal"
+    },
+    {
+      "id": "decor-talk-pixel-whisper",
+      "name": "Pixel whisper",
+      "tags": "outline dialog garisan",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H15V65H9V59H3V15H9V9H15V3H125V9H131V15H137V59H131V65H125V71H57Q47 83 15 94Q31 82 28 71Z\"/>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-talk-scroll-headline",
+      "name": "Scroll headline",
+      "tags": "title badge heading tajuk",
+      "w": 140,
+      "h": 85,
+      "body": "<g transform=\"translate(2 6)\"><path fill=\"#14453D\" stroke=\"#14453D\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H3Q14 37 3 3H137Q126 37 137 71H57H28Z\"/></g><path fill=\"#F77849\" stroke=\"#14453D\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H3Q14 37 3 3H137Q126 37 137 71H57H28Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-talk-box-thought",
+      "name": "Box thought",
+      "tags": "thinking idea fikir",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#FEF1C1\" stroke=\"#41336D\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H3V3H137V71H57H28ZM36 84a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM22.5 93a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-talk-pop-shout",
+      "name": "Pop shout",
+      "tags": "lightning flash jerit petir",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#49AEB2\" stroke=\"#102459\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71L6 76L15 56L2 44L14 30L4 10L32 14L43 3L61 11L81 3L97 12L133 6L125 28L137 42L124 52L135 74L101 67L87 78L69 68L57 71L47 79L58 81L21 97L31 84L22 82L28 71Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-talk-pixel-reply",
+      "name": "Pixel reply",
+      "tags": "talk speech sembang",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#322D42\" d=\"M28 71H15V65H9V59H3V15H9V9H15V3H125V9H131V15H137V59H131V65H125V71H57L21 96L28 71Z\"/>",
+      "style": "Minimal"
+    },
+    {
+      "id": "decor-talk-scroll-whisper",
+      "name": "Scroll whisper",
+      "tags": "outline dialog garisan",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H3Q14 37 3 3H137Q126 37 137 71H57Q47 83 15 94Q31 82 28 71Z\"/>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-talk-box-headline",
+      "name": "Box headline",
+      "tags": "title badge heading tajuk",
+      "w": 140,
+      "h": 85,
+      "body": "<g transform=\"translate(2 6)\"><path fill=\"#41336D\" stroke=\"#41336D\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H3V3H137V71H57H28Z\"/></g><path fill=\"#FF9475\" stroke=\"#41336D\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H3V3H137V71H57H28Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-talk-pop-thought",
+      "name": "Pop thought",
+      "tags": "thinking idea fikir",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#E6F4F5\" stroke=\"#102459\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71L6 76L15 56L2 44L14 30L4 10L32 14L43 3L61 11L81 3L97 12L133 6L125 28L137 42L124 52L135 74L101 67L87 78L69 68L57 71H28ZM36 84a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM22.5 93a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-talk-rounded-shout",
+      "name": "Rounded shout",
+      "tags": "lightning flash jerit petir",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#ED492C\" stroke=\"#113D34\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H22Q3 71 3 52V22Q3 3 22 3H118Q137 3 137 22V52Q137 71 118 71H57L47 79L58 81L21 97L31 84L22 82L28 71Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-talk-scroll-reply",
+      "name": "Scroll reply",
+      "tags": "talk speech sembang",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#322D42\" d=\"M28 71H3Q14 37 3 3H137Q126 37 137 71H57L21 96L28 71Z\"/>",
+      "style": "Minimal"
+    },
+    {
+      "id": "decor-talk-box-whisper",
+      "name": "Box whisper",
+      "tags": "outline dialog garisan",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H3V3H137V71H57Q47 83 15 94Q31 82 28 71Z\"/>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-talk-pop-headline",
+      "name": "Pop headline",
+      "tags": "title badge heading tajuk",
+      "w": 140,
+      "h": 85,
+      "body": "<g transform=\"translate(2 6)\"><path fill=\"#102459\" stroke=\"#102459\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71L6 76L15 56L2 44L14 30L4 10L32 14L43 3L61 11L81 3L97 12L133 6L125 28L137 42L124 52L135 74L101 67L87 78L69 68L57 71H28Z\"/></g><path fill=\"#E1E37A\" stroke=\"#102459\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71L6 76L15 56L2 44L14 30L4 10L32 14L43 3L61 11L81 3L97 12L133 6L125 28L137 42L124 52L135 74L101 67L87 78L69 68L57 71H28Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-talk-rounded-thought",
+      "name": "Rounded thought",
+      "tags": "thinking idea fikir",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#FCF1CD\" stroke=\"#113D34\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H22Q3 71 3 52V22Q3 3 22 3H118Q137 3 137 22V52Q137 71 118 71H57H28ZM36 84a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM22.5 93a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-talk-classic-shout",
+      "name": "Classic shout",
+      "tags": "lightning flash jerit petir",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#EBAAC7\" stroke=\"#1B2852\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71C-18 54 1 3 70 3S158 63 92 71Q71 74 57 71L47 79L58 81L21 97L31 84L22 82L28 71Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-talk-box-reply",
+      "name": "Box reply",
+      "tags": "talk speech sembang",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#322D42\" d=\"M28 71H3V3H137V71H57L21 96L28 71Z\"/>",
+      "style": "Minimal"
+    },
+    {
+      "id": "decor-talk-pop-whisper",
+      "name": "Pop whisper",
+      "tags": "outline dialog garisan",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71L6 76L15 56L2 44L14 30L4 10L32 14L43 3L61 11L81 3L97 12L133 6L125 28L137 42L124 52L135 74L101 67L87 78L69 68L57 71Q47 83 15 94Q31 82 28 71Z\"/>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-talk-rounded-headline",
+      "name": "Rounded headline",
+      "tags": "title badge heading tajuk",
+      "w": 140,
+      "h": 85,
+      "body": "<g transform=\"translate(2 6)\"><path fill=\"#113D34\" stroke=\"#113D34\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H22Q3 71 3 52V22Q3 3 22 3H118Q137 3 137 22V52Q137 71 118 71H57H28Z\"/></g><path fill=\"#FFB82E\" stroke=\"#113D34\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H22Q3 71 3 52V22Q3 3 22 3H118Q137 3 137 22V52Q137 71 118 71H57H28Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-talk-classic-thought",
+      "name": "Classic thought",
+      "tags": "thinking idea fikir",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#FFEBD0\" stroke=\"#1B2852\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71C-18 54 1 3 70 3S158 63 92 71Q71 74 57 71H28ZM36 84a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM22.5 93a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-talk-cloud-shout",
+      "name": "Cloud shout",
+      "tags": "lightning flash jerit petir",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#2B9783\" stroke=\"#274038\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71C11 74 0 62 7 49Q-3 28 17 23Q19 6 42 10Q58 -2 74 7Q96 -1 109 14Q137 9 131 37C147 58 125 72 113 69Q101 79 88 71Q68 79 57 71L47 79L58 81L21 97L31 84L22 82L28 71Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-talk-pop-reply",
+      "name": "Pop reply",
+      "tags": "talk speech sembang",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#322D42\" d=\"M28 71L6 76L15 56L2 44L14 30L4 10L32 14L43 3L61 11L81 3L97 12L133 6L125 28L137 42L124 52L135 74L101 67L87 78L69 68L57 71L21 96L28 71Z\"/>",
+      "style": "Minimal"
+    },
+    {
+      "id": "decor-talk-rounded-whisper",
+      "name": "Rounded whisper",
+      "tags": "outline dialog garisan",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H22Q3 71 3 52V22Q3 3 22 3H118Q137 3 137 22V52Q137 71 118 71H57Q47 83 15 94Q31 82 28 71Z\"/>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-talk-classic-headline",
+      "name": "Classic headline",
+      "tags": "title badge heading tajuk",
+      "w": 140,
+      "h": 85,
+      "body": "<g transform=\"translate(2 6)\"><path fill=\"#1B2852\" stroke=\"#1B2852\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71C-18 54 1 3 70 3S158 63 92 71Q71 74 57 71H28Z\"/></g><path fill=\"#FF8261\" stroke=\"#1B2852\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71C-18 54 1 3 70 3S158 63 92 71Q71 74 57 71H28Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-talk-cloud-thought",
+      "name": "Cloud thought",
+      "tags": "thinking idea fikir",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#FFEECD\" stroke=\"#274038\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71C11 74 0 62 7 49Q-3 28 17 23Q19 6 42 10Q58 -2 74 7Q96 -1 109 14Q137 9 131 37C147 58 125 72 113 69Q101 79 88 71Q68 79 57 71H28ZM36 84a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM22.5 93a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z\"/>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-talk-ticket-shout",
+      "name": "Ticket shout",
+      "tags": "lightning flash jerit petir",
+      "w": 140,
+      "h": 100,
+      "body": "<path fill=\"#D24565\" stroke=\"#40254C\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M28 71H14Q14 60 3 60V14Q14 14 14 3H126Q126 14 137 14V60Q126 60 126 71H57L47 79L58 81L21 97L31 84L22 82L28 71Z\"/>",
+      "style": "Retro"
+    }
+  ]
+}

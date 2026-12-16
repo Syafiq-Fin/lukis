@@ -1,5 +1,8 @@
 // Scenes are painted back to front. This panel always works in front-to-back order.
 Object.assign(icons, {
+  layerFolder: 'M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18',
+  layerExpand: 'M6 9l6 6 6-6',
+  layerRight: 'M9 6l6 6-6 6',
   layerGrip: 'M9 5h.1M15 5h.1M9 12h.1M15 12h.1M9 19h.1M15 19h.1',
   layerLocked: 'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 15v2',
   layerOpen: 'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0M12 15v2',
@@ -44,6 +47,7 @@ function drawLayers() {
     '<div class="ly-head"><h3 class="ellipsis"></h3><span class="ly-count">' +
     stack.length +
     '</span>' +
+    '<button type="button" data-action="group" hidden></button>' +
     tool('all', 'layerSelect', 'Select all unlocked layers') +
     tool('help', 'help', 'Layer shortcuts') +
     '</div>' +
@@ -65,61 +69,125 @@ function drawLayers() {
     list.innerHTML = '<p class="ly-empty">No layers yet. Add text, a shape or a photo.</p>';
   }
 
-  // A rename changes only the project label, never the visible or CSV-linked text.
-  function updateName(el, l) {
-    const text = name(l);
+  // Display a folder at its frontmost member. Only an explicit reorder
+  // changes the flat paint order, even for a non-contiguous selection.
+  const groups = componentGroups(stack, 'layerGroup');
+  const entries = [];
+  for (const l of stack) {
+    const members = groups.get(l.layerGroup?.id);
+    if (!members || members.length < 2) entries.push({ layer: l });
+    else if (members[0] === l) {
+      entries.push({ folder: l.layerGroup, members });
+      for (const layer of members) entries.push({ layer, parent: l.layerGroup.id });
+    }
+  }
+  const entryFor = (el) => entries.find((entry) => entry.el === el);
+  const membersOf = (entry) => entry.members || [entry.layer];
+  const editable = (entry) =>
+    membersOf(entry)
+      .filter((l) => !l.locked)
+      .map((l) => l.id);
+  const titleOf = (entry) => entry.folder?.name || name(entry.layer);
+  const state = (entry, prop) => membersOf(entry).every((l) => l[prop]);
+  const folded = (id) => collapsedLayerGroups.has(layerGroupKey(id));
+  function updateName(entry) {
+    const { el, folder } = entry;
+    const text = titleOf(entry);
     el.querySelector('.ly-name').textContent = text;
     for (const b of el.querySelectorAll('button')) {
       const action = {
         grip: 'Select or drag',
-        inspect: l.locked ? 'Locked' : 'Edit',
+        fold: folder && folded(folder.id) ? 'Expand' : 'Collapse',
+        inspect: state(entry, 'locked') ? 'Locked' : folder ? 'Select group' : 'Edit',
         rename: 'Rename',
-        lock: l.locked ? 'Unlock' : 'Lock',
-        eye: l.hidden ? 'Show' : 'Hide',
+        lock: state(entry, 'locked') ? 'Unlock' : 'Lock',
+        eye: state(entry, 'hidden') ? 'Show' : 'Hide',
       }[b.dataset.action];
       b.title = action + ' ' + text;
       b.setAttribute('aria-label', b.title);
+      if (b.dataset.action === 'grip') b.title += ' · Shift-click to select a range';
     }
   }
-  const rows = stack.map((l) => {
-    const el = document.createElement('div');
+  function disclosure(entry) {
+    const { el, folder } = entry;
+    const closed = folded(folder.id);
+    const button = control('fold', el);
+    button.setAttribute('aria-expanded', !closed);
+    button.innerHTML = icon(closed ? 'layerRight' : 'layerExpand');
+    updateName(entry);
+  }
+  function fold(entry, closed = !folded(entry.folder.id)) {
+    const id = entry.folder.id;
+    if (closed) collapsedLayerGroups.add(layerGroupKey(id));
+    else collapsedLayerGroups.delete(layerGroupKey(id));
+    for (const row of entries) if (row.parent === id) row.el.hidden = closed;
+    disclosure(entry);
+  }
+  for (const entry of entries) {
+    const { layer, folder, parent, members } = entry;
+    const el = (entry.el = document.createElement('div'));
+    const locked = state(entry, 'locked'),
+      hidden = state(entry, 'hidden');
     el.className = 'ly-row';
-    el.dataset.layer = l.id;
+    if (layer) el.dataset.layer = layer.id;
+    if (folder || parent) el.dataset.group = folder?.id || parent;
+    if (folder) el.classList.add('ly-group');
+    if (parent) {
+      el.classList.add('ly-child');
+      el.hidden = folded(parent);
+    }
     el.setAttribute('role', 'listitem');
-    el.classList.toggle('ly-hidden', !!l.hidden);
-    el.classList.toggle('ly-locked', !!l.locked);
+    el.classList.toggle('ly-hidden', hidden);
+    el.classList.toggle('ly-locked', locked);
     el.innerHTML =
-      tool('grip', 'layerGrip', '') +
+      (folder ? tool('fold', 'layerExpand', '') : tool('grip', 'layerGrip', '')) +
       '<button type="button" data-action="inspect" class="item">' +
-      icon(kinds[l.kind] || 'rect') +
-      '<span class="ly-name ellipsis"></span></button>' +
+      icon(folder ? 'layerFolder' : kinds[layer.kind] || 'rect') +
+      '<span class="ly-name ellipsis"></span>' +
+      (folder ? '<span class="ly-total">' + members.length + '</span>' : '') +
+      '</button>' +
       tool('rename', 'pencil', '') +
-      tool('lock', l.locked ? 'layerLocked' : 'layerOpen', '') +
-      tool('eye', l.hidden ? 'layerHidden' : 'eye', '');
-    control('grip', el).disabled = !!l.locked;
-    control('inspect', el).setAttribute('aria-disabled', !!l.locked);
-    updateName(el, l);
+      tool('lock', locked ? 'layerLocked' : 'layerOpen', '') +
+      tool('eye', hidden ? 'layerHidden' : 'eye', '');
+    if (folder) disclosure(entry);
+    else {
+      control('grip', el).disabled = locked;
+      updateName(entry);
+    }
+    control('inspect', el).setAttribute('aria-disabled', locked);
     list.append(el);
-    return el;
-  });
+  }
 
   function refresh() {
-    for (const el of rows) {
-      const active = selection.has(el.dataset.layer);
-      const grip = control('grip', el);
+    for (const entry of entries) {
+      const { el, folder } = entry;
+      const ids = editable(entry);
+      const active = !!ids.length && ids.every((id) => selection.has(id));
       el.classList.toggle('ly-selected', active);
-      grip.setAttribute('aria-pressed', active);
-      grip.innerHTML = icon(active ? 'check' : 'layerGrip');
+      const toggle = control(folder ? 'inspect' : 'grip', el);
+      toggle.setAttribute('aria-pressed', active);
+      if (!folder) toggle.innerHTML = icon(active ? 'check' : 'layerGrip');
     }
     const count = selection.size;
+    const action = layerGroupAction(stack);
+    const group = control('group');
+    group.hidden = !action;
+    group.textContent = action;
+    group.title =
+      action === 'Ungroup' ? 'Ungroup (Ctrl or ⌘ + Shift + G)' : action + ' (Ctrl or ⌘ + G)';
     root.querySelector('.ly-footer').hidden = !count;
     control('edit').textContent = count === 1 ? 'Edit layer' : 'Edit ' + count + ' layers';
     control('up').disabled = ids.slice(0, count).every((id) => selection.has(id));
     control('down').disabled = ids.slice(ids.length - count).every((id) => selection.has(id));
   }
+  const activeRow = () => entries.find((entry) => entry.layer?.id === selected);
   refresh();
   list.scrollTop = scroll;
-  if (!previous && selected) rows[ids.indexOf(selected)]?.scrollIntoView({ block: 'nearest' });
+  if (!previous && selected) {
+    const row = activeRow();
+    const visible = row?.el.hidden ? entries.find((e) => e.folder?.id === row.parent) : row;
+    visible?.el.scrollIntoView({ block: 'nearest' });
+  }
 
   function choose(next, primary) {
     selection = new Set(next);
@@ -127,42 +195,65 @@ function drawLayers() {
     refresh();
     hit();
   }
-  function toggle(id) {
-    if (!available.includes(id)) return;
+  function toggle(entry, range = false) {
+    let ids = editable(entry);
+    if (!ids.length) return;
     const next = new Set(selection);
-    if (!next.delete(id)) next.add(id);
-    choose(next, id);
+    if (range && activeRow()) {
+      const a = entries.indexOf(activeRow()),
+        b = entries.indexOf(entry);
+      ids = entries.slice(Math.min(a, b), Math.max(a, b) + 1).flatMap(editable);
+    }
+    const remove = !range && ids.every((id) => selection.has(id));
+    for (const id of ids) {
+      if (remove) next.delete(id);
+      else next.add(id);
+    }
+    choose(next, editable(entry)[0]);
   }
-  function refocus(id, action, message) {
-    const el = [...document.querySelectorAll('#layerStack .ly-row')].find(
-      (r) => r.dataset.layer === id,
-    );
+  function refocus(entry, action, message) {
+    const selector = entry.folder
+      ? '.ly-group[data-group="' + CSS.escape(entry.folder.id) + '"]'
+      : '[data-layer="' + CSS.escape(entry.layer.id) + '"]';
+    const el = $('layerStack')?.querySelector(selector);
     if (!el) return;
     control(action, el).focus({ preventScroll: true });
     el.scrollIntoView({ block: 'nearest' });
     if (message) $('layerPanel').querySelector('.ly-status').textContent = message;
   }
-  function flip(id, action) {
-    const hide = action === 'eye';
-    changeLayer((_, scene) => {
-      const l = scene.layers.find((a) => a.id === id);
-      if (hide) {
-        l.hidden = !l.hidden;
-      } else {
-        l.locked = !l.locked;
-        if (l.locked && selection.delete(id) && selected === id)
-          selected = [...selection].pop() || '';
-      }
-    }, 'all', hide);
-    refocus(id, action);
+  function flip(entry, action) {
+    const prop = action === 'eye' ? 'hidden' : 'locked';
+    const on = !state(entry, prop);
+    const ids = new Set(membersOf(entry).map((l) => l.id));
+    changeLayer(
+      (_, scene) => {
+        // Preserve an individual lock or hidden state across a folder toggle.
+        const previous =
+          on || !entry.folder
+            ? false
+            : scene.layers.some((l) => ids.has(l.id) && l.layerGroup[prop]);
+        for (const l of scene.layers) {
+          if (!ids.has(l.id)) continue;
+          if (entry.folder && on && !l[prop]) l.layerGroup[prop] = true;
+          if (!previous || l.layerGroup[prop]) l[prop] = on;
+          if (l.layerGroup && (!entry.folder || !on)) delete l.layerGroup[prop];
+          if (l.locked) selection.delete(l.id);
+        }
+        if (!selection.has(selected)) selected = [...selection].pop() || '';
+      },
+      'all',
+      prop === 'hidden',
+    );
+    refocus(entry, action);
   }
-  function rename(el, l) {
+  function rename(entry) {
+    const { el, folder, layer } = entry;
     if (el.querySelector('input')) return;
     const input = document.createElement('input');
     input.className = 'ly-input';
-    input.setAttribute('aria-label', 'Layer name');
+    input.setAttribute('aria-label', folder ? 'Group name' : 'Layer name');
     input.maxLength = 100;
-    input.value = name(l);
+    input.value = titleOf(entry);
     el.append(input);
     input.focus();
     input.select();
@@ -170,15 +261,25 @@ function drawLayers() {
       input.onblur = null;
       input.remove();
       const value = input.value.trim();
-      if (commit && value !== name(l) && (value || l.label)) {
+      if (commit && value !== titleOf(entry) && (value || layer?.label)) {
         // A blur can be the first half of a click on another row. Keep its DOM intact.
-        changeLayer((_, scene) => {
-          const target = scene.layers.find((a) => a.id === l.id);
-          if (value) target.label = value;
-          else delete target.label;
-          stack[ids.indexOf(l.id)] = target;
-          updateName(el, target);
-        }, 'field', false);
+        changeLayer(
+          (_, scene) => {
+            if (folder) {
+              for (const l of scene.layers)
+                if (l.layerGroup?.id === folder.id) l.layerGroup.name = value;
+              entry.folder = { ...folder, name: value };
+            } else {
+              const target = scene.layers.find((a) => a.id === layer.id);
+              if (value) target.label = value;
+              else delete target.label;
+              entry.layer = stack[ids.indexOf(layer.id)] = target;
+            }
+            updateName(entry);
+          },
+          'field',
+          false,
+        );
       }
       if (focus) control('inspect', el).focus();
     }
@@ -190,39 +291,66 @@ function drawLayers() {
       finish(e.key === 'Enter', true);
     };
   }
+  const visibleRows = () => entries.filter((e) => !e.el.hidden);
+  function movingIds(entry) {
+    const ids = editable(entry);
+    return ids.length && ids.every((id) => selection.has(id)) ? selection : new Set(ids);
+  }
 
-  // Pointer drops move the selection as a block. Arrow steps move each run
-  // one place while retaining gaps between non-adjacent selected layers.
-  function reorder(id, move) {
-    if (!available.includes(id)) return;
-    const moving = selection.has(id) ? selection : new Set([id]);
-    const before = [...ids];
+  // Moving one child within a folder swaps only that folder's paint slots.
+  // A folder drag or a multi-selection drop explicitly gathers the selected
+  // layers into a block, retaining their internal order.
+  function reorder(entry, move, moving = movingIds(entry)) {
+    if (!moving.size) return;
+    const inside = entry.parent && groups.get(entry.parent);
+    const within =
+      inside &&
+      moving.size < inside.length &&
+      inside.filter((l) => moving.has(l.id)).length === moving.size;
+    const before = within ? inside.map((l) => l.id) : [...ids];
     let order;
     if (move === 'up' || move === 'down') {
       if (move === 'down') before.reverse();
-      for (let i = 1; i < before.length; i++) {
-        if (moving.has(before[i]) && !moving.has(before[i - 1])) {
-          [before[i - 1], before[i]] = [before[i], before[i - 1]];
-        }
+      // Step past a neighbouring folder as one unit. Do not split its
+      // contiguous members when moving another layer up or down.
+      const units = [];
+      const parent = new Map(stack.map((l) => [l.id, l.layerGroup?.id]));
+      for (const id of before) {
+        const prev = units.at(-1)?.[0];
+        if (
+          !within &&
+          parent.get(id) &&
+          parent.get(id) === parent.get(prev) &&
+          moving.has(id) === moving.has(prev)
+        )
+          units.at(-1).push(id);
+        else units.push([id]);
       }
-      order = move === 'down' ? before.reverse() : before;
+      for (let i = 1; i < units.length; i++) {
+        if (moving.has(units[i][0]) && !moving.has(units[i - 1][0]))
+          [units[i - 1], units[i]] = [units[i], units[i - 1]];
+      }
+      order = move === 'down' ? units.flat().reverse() : units.flat();
     } else {
-      order = ids.filter((k) => !moving.has(k));
-      const index = ids.slice(0, move).filter((k) => !moving.has(k)).length;
-      order.splice(index, 0, ...ids.filter((k) => moving.has(k)));
+      order = before.filter((k) => !moving.has(k));
+      const index = before.slice(0, move).filter((k) => !moving.has(k)).length;
+      order.splice(index, 0, ...before.filter((k) => moving.has(k)));
+    }
+    if (within) {
+      const children = new Set(before);
+      let i = 0;
+      const sorted = order;
+      order = ids.map((id) => (children.has(id) ? sorted[i++] : id));
     }
     if (ids.every((k, i) => k === order[i])) return;
     changeLayer((_, scene) => {
       const byId = new Map(scene.layers.map((a) => [a.id, a]));
       scene.layers = [...order].reverse().map((k) => byId.get(k));
-      selection = moving;
-      selected = id;
+      selection = new Set(moving);
+      selected = editable(entry)[0];
     });
-    refocus(
-      id,
-      'inspect',
-      'Layer moved to position ' + (order.indexOf(id) + 1) + ' of ' + ids.length,
-    );
+    const focus = entry.el.hidden ? entries.find((e) => e.folder?.id === entry.parent) : entry;
+    refocus(focus, 'inspect', 'Moved ' + titleOf(focus));
   }
   function inspect() {
     tab = 'design';
@@ -232,9 +360,11 @@ function drawLayers() {
   function helpLayers() {
     dialog(
       'Layer shortcuts',
-      '<p>The top layer appears in front. Drag a grip to reorder, or click it to add a layer to your selection.</p>' +
+      '<p>Hover a layer or its artwork to find the other. Click a grip to select a layer. Shift-click another grip to select a range.</p>' +
+        '<p><b>Ctrl or ⌘ + G</b> &nbsp; Group selected layers<br><b>Ctrl or ⌘ + Shift + G</b> &nbsp; Ungroup</p>' +
+        '<p>Click a folder name to select its layers. Drag the name to reorder them together. Double-click the artwork to select a single member.</p>' +
         '<p><b>↑ / ↓</b> &nbsp; Focus a layer<br><b>Space or Shift + click</b> &nbsp; Toggle selection' +
-        '<br><b>Enter</b> &nbsp; Edit in Design<br><b>F2</b> &nbsp; Rename' +
+        '<br><b>Enter</b> &nbsp; Select group or edit layer<br><b>F2</b> &nbsp; Rename' +
         '<br><b>H / L</b> &nbsp; Hide or lock<br><b>Alt + ↑ / ↓</b> &nbsp; Move one step' +
         '<br><b>Alt + Home / End</b> &nbsp; Bring to front or send to back</p>',
     );
@@ -243,8 +373,7 @@ function drawLayers() {
     const b = e.target.closest('button');
     if (!b || b.disabled) return;
     const action = b.dataset.action;
-    const el = b.closest('.ly-row');
-    const id = el?.dataset.layer;
+    const entry = entryFor(b.closest('.ly-row'));
     switch (action) {
       case 'all':
         return choose(available);
@@ -255,43 +384,57 @@ function drawLayers() {
         return control('all').focus();
       case 'edit':
         return inspect();
+      case 'group':
+        return layerGroupAction() === 'Ungroup' ? ungroupLayers() : groupLayers();
+      case 'fold':
+        return fold(entry);
       case 'up':
       case 'down':
-        return reorder(selected, action);
+        return reorder(activeRow(), action);
       case 'lock':
       case 'eye':
-        return flip(id, action);
+        return flip(entry, action);
       case 'rename':
-        return rename(el, stack[ids.indexOf(id)]);
+        return rename(entry);
       case 'grip':
-        return toggle(id);
-      case 'inspect':
-        if (!available.includes(id)) return control('lock', el).focus();
-        if (e.shiftKey || e.ctrlKey || e.metaKey) return toggle(id);
-        if (selection.size > 1 && selection.has(id)) return inspect();
-        return pick(id);
+        return toggle(entry, e.shiftKey);
+      case 'inspect': {
+        const ids = editable(entry);
+        if (!ids.length) return control('lock', entry.el).focus();
+        if (e.shiftKey || e.ctrlKey || e.metaKey) return toggle(entry);
+        if (entry.folder) return choose(ids, ids[0]);
+        if (!entry.parent && selection.size > 1 && selection.has(ids[0])) return inspect();
+        return pick(ids[0]);
+      }
     }
   };
   root.onkeydown = (e) => {
     if (e.target.matches('input') || e.ctrlKey || e.metaKey) return;
-    const el = e.target.closest('.ly-row');
-    const id = el?.dataset.layer;
-    const i = ids.indexOf(id);
+    const entry = entryFor(e.target.closest('.ly-row'));
+    const rows = visibleRows();
+    const i = rows.indexOf(entry);
     const key = e.key.toLowerCase();
-    const nav = { arrowup: 'up', arrowdown: 'down', home: 0, end: ids.length };
+    const nav = {
+      arrowup: 'up',
+      arrowdown: 'down',
+      home: 0,
+      end: Math.max(ids.length, rows.length),
+    };
     let act;
     if (key === 'escape' && selection.size) act = () => choose([]);
-    else if (!el) return;
+    else if (!entry) return;
     else if (Object.hasOwn(nav, key)) {
       const move = nav[key];
-      if (e.altKey) act = () => reorder(id, move);
+      if (e.altKey) act = () => reorder(entry, move);
       else {
         const pos = move === 'up' ? i - 1 : move === 'down' ? i + 1 : move;
-        act = () => control('inspect', rows[clamp(pos, 0, ids.length - 1)]).focus();
+        act = () => control('inspect', rows[clamp(pos, 0, rows.length - 1)].el).focus();
       }
-    } else if (key === 'f2') act = () => rename(el, stack[i]);
-    else if (key === 'l' || key === 'h') act = () => flip(id, key === 'l' ? 'lock' : 'eye');
-    else if (key === ' ' && e.target.matches('.item')) act = () => toggle(id);
+    } else if (key === 'f2') act = () => rename(entry);
+    else if (key === 'l' || key === 'h') act = () => flip(entry, key === 'l' ? 'lock' : 'eye');
+    else if (key === ' ' && e.target.matches('.item')) act = () => toggle(entry);
+    else if (entry.folder && ['arrowleft', 'arrowright'].includes(key))
+      act = () => fold(entry, key === 'arrowleft');
     else if (key.startsWith('arrow')) act = () => {};
     if (act) {
       e.stopPropagation();
@@ -303,11 +446,32 @@ function drawLayers() {
     if (!e.isPrimary || e.button !== 0) return;
     const handle = e.target.closest('button');
     if (!handle || !['grip', 'inspect'].includes(handle.dataset.action)) return;
-    if (e.pointerType === 'touch' && handle.dataset.action !== 'grip') return;
-    const id = handle.closest('.ly-row').dataset.layer;
-    if (!available.includes(id)) return;
-    dragLayerRow(e, handle, list, rows, selection.has(id) ? selection : new Set([id]), (slot) =>
-      reorder(id, slot),
+    const entry = entryFor(handle.closest('.ly-row'));
+    if (e.pointerType === 'touch' && handle.dataset.action !== 'grip' && !entry.folder) return;
+    if (!editable(entry).length) return;
+    const moving = movingIds(entry);
+    const rows = visibleRows();
+    dragLayerRow(
+      e,
+      handle,
+      list,
+      rows.map((e) => e.el),
+      moving,
+      (slot) => {
+        const target = rows[slot];
+        if (entry.parent) {
+          const children = groups.get(entry.parent);
+          if (
+            moving.size < children.length &&
+            children.filter((l) => moving.has(l.id)).length === moving.size
+          ) {
+            const start = rows.findIndex((row) => row.parent === entry.parent);
+            return reorder(entry, clamp(slot - start, 0, children.length), moving);
+          }
+        }
+        const at = !target ? ids.length : ids.indexOf(membersOf(target)[0].id);
+        reorder(entry, at, moving);
+      },
     );
   };
 }
@@ -372,7 +536,12 @@ function dragLayerRow(start, handle, list, rows, moving, drop) {
         if (Math.hypot(x - start.clientX, y - start.clientY) < 5) return;
         list.append(marker);
         list.classList.add('ly-dragging');
-        for (const row of rows) row.classList.toggle('ly-lifted', moving.has(row.dataset.layer));
+        for (const row of rows)
+          row.classList.toggle(
+            'ly-lifted',
+            moving.has(row.dataset.layer) ||
+              (row.classList.contains('ly-group') && row.contains(handle)),
+          );
         frame = requestAnimationFrame(scroll);
       }
       place();

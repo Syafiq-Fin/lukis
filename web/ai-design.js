@@ -125,6 +125,7 @@ function aiCapture(scope) {
     if (has('layer')) {
       const a = s.layers.find((a) => a.id === changes.layer && visible(a));
       if (!a || a.locked) throw Error('Choose a visible, unlocked layer from this design.');
+      if (a.component || a.flow) throw Error('Edit grouped artwork in the editor to preserve linked copies.');
       if (has('text') && (!hasCopy(a) || (!p.independent && fields.some((f) => f[2] === a.id))))
         throw Error(
           'Only unlinked text and button labels accept text. Use linked fields for a campaign.',

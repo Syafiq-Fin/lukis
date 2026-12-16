@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; worker-src blob:; img-src data: blob:; style-src 'unsafe-inline'; font-src data:; connect-src 'self' wss://lukis.io; form-action 'none'; base-uri 'none'">
+<html lang="en" data-theme="volt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src data: blob:; style-src 'unsafe-inline'; font-src data:; connect-src 'self' wss://lukis.io; form-action 'none'; base-uri 'none'">
 <title>Lukis — Design editor</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="__FAVICON__">
 <script>__THEMES__</script>
@@ -8,8 +8,13 @@
 <style>__CSS__</style>
 <style id="waitStyles">__WAIT_CSS__</style></head><body>
 <header>
- <div class="logo"><svg id="lukisMark" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true">__LOOP_PATH__</svg>Lukis</div>
- <i class="line"></i><button id="project" class="project" aria-label="Project menu"><span id="projectName">Kopi Club</span><i data-icon="down"></i></button>
+ <div class="logo">__WORDMARK__</div>
+ <i class="line"></i><button id="project" class="project" aria-label="Project menu">
+  <svg class="appMark" viewBox="0 0 100 100" aria-hidden="true">
+   <symbol id="lukisMark" viewBox="0 0 100 100">__LOOP_PATH__</symbol>
+   <use href="#lukisMark" width="100" height="100"/>
+  </svg>
+  <span id="projectName">Kopi Club</span><i data-icon="down"></i></button>
  <div id="status" role="status"></div>
  <i class="line wide"></i>
  <button id="undo" title="Undo (Ctrl/⌘ Z)" aria-label="Undo" data-icon="undo"></button><button id="redo" title="Redo (Ctrl/⌘ Shift Z)" aria-label="Redo" data-icon="redo"></button>
@@ -29,12 +34,14 @@
 <main>
  <aside id="left" aria-label="Library">
  <nav id="rail" aria-label="Library sections"></nav>
- <div id="catalog"></div>
- <div id="productPanel" hidden>
-  <div class="sideHead"><h2>Products <span id="count"></span></h2><div class="spacer"></div><button id="closeProducts" title="Collapse library" aria-label="Collapse library" data-icon="sidebar"></button><button id="newProduct" aria-label="Add product" title="Add product" data-icon="plus"></button></div>
-  <div class="search"><i data-icon="search"></i><input type="search" id="search" aria-label="Search products" placeholder="Search products"></div>
-  <div id="products"></div>
-  <div class="import"><button id="import" class="border"><i data-icon="upload"></i>Import CSV</button></div></div>
+ <div id="libraryBody">
+  <div id="catalog"></div>
+  <div id="productPanel" hidden>
+   <div class="sideHead"><h2>Products <span id="count"></span></h2><div class="spacer"></div><button id="closeProducts" title="Collapse library" aria-label="Collapse library" data-icon="sidebar"></button><button id="newProduct" aria-label="Add product" title="Add product" data-icon="plus"></button></div>
+   <div class="search"><i data-icon="search"></i><input type="search" id="search" aria-label="Search products" placeholder="Search products"></div>
+   <div id="products"></div>
+   <div class="import"><button id="import" class="border"><i data-icon="upload"></i>Import CSV</button></div></div>
+ </div>
  </aside>
 
  <section id="desk" aria-label="Design workspace">
@@ -42,10 +49,11 @@
     <div id="neighbors"></div>
     <div id="holder"><div id="caption"></div><div id="poster"></div><div id="hit"></div><div id="guides"></div></div>
   </div>
+  <button id="restoreRight" data-icon="prev" aria-controls="right" aria-label="Show inspector" title="Show inspector"></button>
   <div id="canvasBar">
     <div id="mobileForms" class="mobile"></div>
     <button id="overview" title="See all designs (Shift 1)" aria-label="Fit all artboards"><i data-icon="grid"></i><span>Overview</span></button>
-    <div class="zoom"><button data-icon="minus" title="Zoom out" aria-label="Zoom out" id="less"></button><button id="fit" title="Fit current design (0)"></button><button data-icon="plus" aria-label="Zoom in" title="Zoom in" id="more"></button><button id="zoomMenu" aria-label="Zoom and view options" title="View options" data-icon="down"></button></div>
+    <div class="zoom"><button data-icon="minus" title="Zoom out" aria-label="Zoom out" id="less"></button><button id="fit" title="Fit current design (0)"></button><button data-icon="plus" aria-label="Zoom in" title="Zoom in" id="more"></button><button id="zoomMenu" aria-expanded="false" aria-controls="viewMenu" aria-label="Zoom and view options" title="View options" data-icon="down"></button></div>
     <button id="focusMode" title="Hide panels (Shift F)" aria-label="Toggle panels" data-icon="expand"></button>
   </div>
   <div class="tools" aria-label="Tools">
@@ -64,7 +72,7 @@
   </div>
   <div id="onObject" hidden role="group" aria-label="Selection actions"></div>
   <div id="viewMenu" hidden></div>
-  <div id="formats" class="seg"></div>
+  <div id="formats" class="seg" role="group" aria-label="Artboard format"></div>
   <button class="mobile" id="touchHelp" aria-label="Keyboard shortcuts" data-icon="help"></button>
   <div id="measure" hidden></div>
  </section>

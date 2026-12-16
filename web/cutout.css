@@ -1,0 +1,162 @@
+#photoTools[hidden] {
+  display: none;
+}
+#cutTools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(246px, 30%);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--m);
+  height: min(660px, calc(94dvh - 104px));
+}
+#cutTools .cutStage {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--s);
+  min-height: 0;
+}
+#cutArea {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--rr);
+  padding: var(--s);
+  background: repeating-conic-gradient(#c7cbcf 0 25%, #e9edf0 0 50%) 0 0/22px 22px;
+}
+#cutArea[data-bg='Dark'] {
+  background: #172d34;
+}
+#cutArea[data-bg='White'] {
+  background: white;
+}
+#cutCanvas {
+  display: block;
+  width: min(100cqw, calc(100cqh * var(--ratio)));
+  height: auto;
+  touch-action: none;
+  user-select: none;
+}
+#cutCanvas:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 2px;
+}
+#cutTools .cutOpts {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  gap: var(--s);
+  padding: var(--ui-1);
+}
+#cutTools .cutHead {
+  padding-top: var(--s);
+  border-top: 1px solid var(--line);
+  font-weight: 740;
+  font-size: var(--body);
+}
+#cutTools .cutHead:first-child {
+  border: none;
+  padding-top: 0;
+}
+#cutTools p,
+#cutHint {
+  line-height: 1.4;
+  color: var(--muted);
+  font-size: var(--small);
+  margin: 0;
+}
+#cutHint {
+  text-align: center;
+  min-height: 2.8em;
+}
+#cutTools[aria-busy='true'] #cutHint {
+  color: var(--action);
+  font-weight: 650;
+}
+#cutTools .cutRow,
+#cutTools .cutFoot {
+  display: flex;
+  gap: var(--s);
+  justify-content: space-between;
+}
+#cutTools .cutRow button {
+  flex: 1;
+}
+#cutTools button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 var(--s);
+  font-size: var(--small);
+}
+#cutTools button:not(.primary) {
+  border: 1px solid var(--line);
+}
+#cutTools button[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--action);
+  border-color: var(--action);
+  box-shadow: inset 0 0 0 1px var(--action);
+}
+#cutTools .cutFoot {
+  grid-column: 1/-1;
+  padding-top: var(--s);
+  border-top: 1px solid var(--line);
+}
+#cutReset {
+  margin-right: auto;
+}
+#cutTools label {
+  display: flex;
+  gap: var(--s);
+  align-items: center;
+  font-size: var(--small);
+  min-height: 24px;
+}
+#cutTools label:has(#cutBefore) {
+  min-height: 44px;
+  cursor: pointer;
+}
+#cutTools #cutBefore {
+  height: 19px;
+  width: 19px;
+  accent-color: var(--action);
+}
+#cutSize {
+  min-height: 34px;
+  margin: 0;
+  accent-color: var(--action);
+}
+#cutPx {
+  margin-left: auto;
+}
+#photoCut {
+  width: 100%;
+  border: 1px solid var(--line);
+}
+@media (max-width: 650px) {
+  #cutTools {
+    height: calc(96dvh - 86px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 46%) minmax(0, 1fr) auto;
+    gap: var(--s);
+  }
+  #cutTools .cutFoot,
+  #cutTools .cutRow {
+    gap: 4px;
+  }
+  #cutTools .cutFoot button {
+    padding: 0 7px;
+  }
+  #cutHint {
+    font-size: 12px;
+  }
+}
+@media (max-height: 460px) and (min-width: 570px) {
+  #cutTools {
+    grid-template-columns: minmax(0, 1fr) minmax(230px, 34%);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+}

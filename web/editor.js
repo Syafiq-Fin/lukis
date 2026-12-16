@@ -69,6 +69,10 @@ const icons = {
   list: 'M9 5h12M9 12h12M9 19h12M3 5h.5M3 12h.5M3 19h.5',
   options:
     'M3 7h10m4 0h4M3 17h4m4 0h10M17 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM11 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+  resizePage: 'M14 3h7v7m0-7-8 8M10 5H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-6M3 12h9v9',
+  component: 'M12 2l4 4-4 4-4-4Zm6 6 4 4-4 4-4-4ZM6 8l4 4-4 4-4-4Zm6 6 4 4-4 4-4-4Z',
+  autoLayout: 'M3 4h18v16H3ZM7 8h3v8H7Zm7 0h3v8h-3Z',
+  brandKit: 'M5 4h14v16l-7-4-7 4ZM9 9h6m-6 3h3',
   square: 'M4 4h16v16H4Z',
   portrait: 'M5 3h14v18H5Z',
   story: 'M6 2h12v20H6Z',
@@ -151,10 +155,15 @@ function toast(text) {
   toastTimer = setTimeout(() => $('toast').classList.remove('on'), 3000);
 }
 function side(which = '') {
+  if (narrow()) {
+    if (which) main.classList.add('panelMotion');
+    $('left').inert = which !== 'left';
+    $('right').inert = which !== 'right';
+  }
   main.classList.toggle('left', which === 'left' && narrow());
   main.classList.toggle('right', which === 'right' && narrow());
-  if (which === 'left') main.classList.remove('foldLeft');
-  if (which === 'right') main.classList.remove('foldRight');
+  if (which === 'left') setFold('foldLeft', false);
+  if (which === 'right') setFold('foldRight', false);
   keepInView();
 }
 function dialog(title, body) {
@@ -209,6 +218,7 @@ function edit(fn, what = 'all') {
   const before = snapshot();
   try {
     fn();
+    cleanOrphanComponents();
     render(design());
     const next = JSON.stringify(doc);
     if (next.length > 30000000 && enc.encode(next).length > 60 * 1024 * 1024 - 512)
@@ -327,6 +337,7 @@ function label(l) {
 }
 function paint(what = 'all') {
   $('projectName').textContent = doc.name;
+  $('project').setAttribute('aria-description', doc.name);
   document.title = 'Lukis · ' + doc.name;
   indexBoards();
   cleanSelection();
@@ -343,9 +354,7 @@ function paint(what = 'all') {
     $('formats').innerHTML = Object.keys(SIZES)
       .map(
         (k) =>
-          '<button title="' +
-          cap(k) +
-          ' · 1080 × ' +
+          '<button aria-description="1080 × ' +
           SIZES[k] +
           '" aria-label="' +
           cap(k) +
@@ -365,10 +374,12 @@ function paint(what = 'all') {
       .forEach(
         (b) =>
           (b.onclick = () => {
+            const focused = b.matches(':focus-visible');
             size = b.dataset.format;
             cam.auto = true;
             selected = '';
             paint('view');
+            if (focused) $('formats').querySelector('.active')?.focus({ preventScroll: true });
           }),
       );
   }
@@ -587,6 +598,7 @@ function reuse(source) {
           next = make(p),
           id = key(p);
         const copy = structuredClone(source);
+        separateComponents(copy);
         copy.layers.forEach((a) => {
           if (['title', 'price', 'cta'].includes(a.id))
             a.text = next.layers.find((b) => b.id === a.id).text;
@@ -642,7 +654,7 @@ function renameRestaurant(value) {
   if (!kit) return;
   edit(() => {
     const name = value.normalize('NFC').trim().replace(/\s+/g, ' ');
-    if (!name || name.length > 20) throw Error('Enter a restaurant name of up to 20 characters.');
+    if (!name || name.length > 20) throw Error('Enter a name of up to 20 characters.');
     for (const p of doc.boards) {
       if (p.restaurantKit !== kit) continue;
       const id = key(p, p.lang, p.size);
@@ -650,7 +662,7 @@ function renameRestaurant(value) {
       const text = scene.layers.find((l) => l.kind === 'text' && l.id === 'restaurant-name');
       if (!text || text.text === name) continue;
       if (text.locked)
-        throw Error('Unlock the restaurant name on ' + p.name_en + ' before renaming this set.');
+        throw Error('Unlock the name on ' + p.name_en + ' before renaming this set.');
       const prefix = text.text + ' · ';
       if (p.name_en.startsWith(prefix))
         p.name_en = p.name_ms = name + p.name_en.slice(text.text.length);
@@ -675,7 +687,7 @@ function layerPanel(l, s) {
   if (type) {
     fields +=
       '<label>' +
-      (kitName ? 'Restaurant name' : linked ? 'Linked product field' : 'Text') +
+      (kitName ? RestaurantKit.nameLabel(s.template) : linked ? 'Linked product field' : 'Text') +
       '<textarea id="copyText" rows="2" maxlength="240">' +
       esc(l.id === 'price' ? s.price : l.text) +
       '</textarea></label>';
@@ -683,7 +695,7 @@ function layerPanel(l, s) {
       fields +=
         '<p class="sub linkedHint">' +
         icon('link') +
-        'Updates the menu, logo and takeaway box.</p>';
+        'Updates the name across this set.</p>';
     fields += typeUI(l);
     if (linked)
       fields +=
@@ -925,6 +937,8 @@ function validate(d) {
   )
     throw Error('Invalid changes.');
   if (Object.keys(d.approved).some((k) => !valid.has(k))) throw Error('Invalid approvals.');
+  validateBrandKit(d);
+  validateComponents(d);
   return d;
 }
 function loadProject(d, historyRef = null, recoveredName = '') {
@@ -1358,6 +1372,7 @@ async function start() {
   });
   initCamera();
   act('touchHelp', help);
+  setupDropdowns();
   document.addEventListener('keydown', shortcuts);
   view.addEventListener('dragover', (e) => {
     e.preventDefault();
@@ -1398,7 +1413,10 @@ async function start() {
       : undefined;
     await importArtwork(files, point);
   });
-  new ResizeObserver(fit).observe($('viewport'));
+  new ResizeObserver(() => {
+    // setFold has already fitted the desk to its final size for this slide.
+    if (!main.classList.contains('shifting')) fit();
+  }).observe($('viewport'));
   setupShell();
   paint();
   appRail();

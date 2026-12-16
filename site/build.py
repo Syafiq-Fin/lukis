@@ -66,7 +66,7 @@ def render():
                 im.save(work/'art.webp', 'WEBP', quality=92, method=4)
             images[key] = data(work/'art.webp','image/webp')
     images.update(graph['clipped'])
-    return {'restaurant':graph['restaurant'], 'lettering':graph['lettering'], 'marks':graph['marks'], 'images':images, 'templates':graph['manifest'], 'posters':hero_art(graph['posters'])}
+    return {'brandSets':graph['brandSets'], 'lettering':graph['lettering'], 'marks':graph['marks'], 'images':images, 'templates':graph['manifest'], 'posters':hero_art(graph['posters'])}
 
 def main():
     global OUT
@@ -91,7 +91,7 @@ def main():
         raise SystemExit('Pass --source-archive /path/to/Lukis-0.4-source.zip for an extracted build')
     cache = OUT/'site-previews.json'
     previews = json.loads(cache.read_text()) if args.reuse_previews and cache.exists() else {}
-    if 'lettering' not in previews or 'restaurant' not in previews or 'posters' not in previews or 'clipped' not in previews.get('images',{}):
+    if 'lettering' not in previews or 'brandSets' not in previews or 'posters' not in previews or 'clipped' not in previews.get('images',{}):
         previews = render()
         cache.write_text(json.dumps(previews,separators=(',',':')))
     if not (OUT/'Lukis.html').exists():
@@ -113,9 +113,12 @@ def main():
             previews['icons'].append({'name':item['id'][5:].replace('-',' '), 'src':src})
     css += '\n' + Path('site/tour.css').read_text()
     notices.append(Path('fonts/LilitaOne-OFL.txt'))
+    notices.append(Path('assets/assistants/LICENSE.txt'))
     css = css.replace('__LILITA__',data('fonts/LilitaOne.ttf','font/ttf'))
     page = portable(Path('site/index.html').read_text()).replace('__STYLE__', css)
     page = page.replace('__STUDIO__',Path('site/tour.html').read_text())
+    for name in ('chatgpt', 'claude', 'deepseek'):
+        page = page.replace(f'__{name.upper()}__', data(f'assets/assistants/{name}.svg', 'image/svg+xml'))
     # Local file links can open the raw history instead of saving it. Keep the
     # offline example self-contained and the public page light.
     if not args.hosted_samples:

@@ -1,0 +1,29 @@
+[
+  {
+    "tarball": "https://registry.npmjs.org/@iconify-json/ph/-/ph-1.2.2.tgz",
+    "integrity": "sha512-PgkEZNtqa8hBGjHXQa4pMwZa93hmfu8FUSjs/nv4oUU6yLsgv+gh9nu28Kqi8Fz9CCVu4hj1MZs9/60J57IzFw==",
+    "source": "https://github.com/phosphor-icons/core",
+    "series": "Phosphor",
+    "license": "MIT",
+    "artist": "Phosphor Icons",
+    "count": 1202
+  },
+  {
+    "tarball": "https://registry.npmjs.org/@iconify-json/tabler/-/tabler-1.2.51.tgz",
+    "integrity": "sha512-tZjrrdcWfggzvlLx2vSzRPXda3bevheByusmQOAA/5otOkB1HRR6WuSy+t9sbxb2zxp6aoUHMMmtmp+m9sUVVQ==",
+    "source": "https://github.com/tabler/tabler-icons",
+    "series": "Tabler",
+    "license": "MIT",
+    "artist": "Paweł Kuna",
+    "count": 1798
+  },
+  {
+    "tarball": "https://registry.npmjs.org/@iconify-json/fluent-emoji-flat/-/fluent-emoji-flat-1.2.6.tgz",
+    "integrity": "sha512-RY47RgPb47fYUiyrA64sIOL0+UU02s29sXpNBbIQRBUlPlfNFTKUmZDERGuxDs/7yNGWqQYvuaSYM1M4fRXlUw==",
+    "source": "https://github.com/microsoft/fluentui-emoji",
+    "series": "Fluent",
+    "license": "MIT",
+    "artist": "Microsoft Corporation",
+    "count": 1000
+  }
+]

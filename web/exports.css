@@ -23,8 +23,8 @@
 #exportFields {
   gap: var(--m);
 }
-#exportForm :is(input[type='text'], select, #go) {
-  min-height: 40px;
+#exportForm :is(input[type='text'], select, #go, .presetRow button) {
+  min-height: max(40px, var(--ui-control));
 }
 .ex-options {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -32,7 +32,7 @@
 }
 .ex-options legend {
   padding: 0;
-  margin-bottom: 6px;
+  margin-bottom: var(--ui-2);
   color: var(--muted);
   font-size: var(--small);
   font-weight: 600;
@@ -50,7 +50,7 @@
 .ex-options label {
   justify-content: flex-start;
   border: 1px solid var(--line);
-  min-height: 38px;
+  min-height: max(40px, var(--ui-control));
   padding: 0 var(--m);
   border-radius: var(--r);
   transition: background var(--speed) ease;
@@ -106,7 +106,7 @@
   max-width: 49%;
   gap: var(--xs);
 }
-#outSize label {
+#exportForm #outSize label {
   position: relative;
   justify-content: center;
   padding: 0;
@@ -119,7 +119,7 @@
   opacity: 0;
 }
 #outAlpha {
-  min-height: 38px;
+  min-height: max(40px, var(--ui-control));
   border-radius: var(--r);
   padding-inline: var(--xs);
 }
@@ -132,7 +132,7 @@
   display: none;
 }
 .ex-name {
-  gap: 6px;
+  gap: var(--ui-2);
 }
 .ex-receipt,
 #outPreview,
@@ -181,7 +181,11 @@
 }
 #outProgress progress {
   flex: 1;
-  min-width: 0;
+  min-width: var(--ui-hit);
+}
+#outProgress {
+  flex-wrap: wrap;
+  gap: var(--ui-2);
 }
 #outProgress button {
   white-space: nowrap;
@@ -201,7 +205,7 @@ body > #outProgress {
   font-size: var(--small);
 }
 body > #outProgress #outCancel {
-  min-height: 40px;
+  min-height: max(40px, var(--ui-control));
 }
 #exportForm #go {
   min-height: 44px;
@@ -243,6 +247,14 @@ body > #outProgress #outCancel {
   #outPreview img {
     width: 36px;
     height: 42px;
+  }
+}
+@media (max-width: 370px) {
+  .ex-settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #presetSave .icon {
+    display: none;
   }
 }
 @media (max-width: 358px) {

@@ -2,6 +2,38 @@
 // the chosen editor theme and the device's light/dark preference.
 const artworkPalettes = [
   // Light stock, dark ink, accent, second spot colour, accent for small text, highlight.
+  // The first three palettes specify their own light or dark background.
+  // The others follow the tone of the original design.
+  {
+    name: 'Volt',
+    dark: true,
+    paper: '#CDFF24',
+    ink: '#1532DB',
+    accent: '#D6D0FF',
+    spot: '#FF87BB',
+    deep: '#0E052F',
+    light: '#EEFFE4',
+  },
+  {
+    name: 'Sorbet',
+    dark: false,
+    paper: '#FF92C5',
+    ink: '#410B26',
+    accent: '#FF5A19',
+    spot: '#FFDA47',
+    deep: '#800C45',
+    light: '#FFF6D7',
+  },
+  {
+    name: 'Ember',
+    dark: true,
+    paper: '#FF4694',
+    ink: '#150F13',
+    accent: '#FF692D',
+    spot: '#FFCD70',
+    deep: '#C22157',
+    light: '#FFDFCF',
+  },
   {
     name: 'Kaya',
     paper: '#FFE49A',
@@ -64,7 +96,10 @@ function recolourScene(scene, palette) {
   // page colour. Its ink must stay dark even when the outer stock is dark.
   const carton = scene.layers.some((l) => l.kind === 'art' && l.text === 'carton');
   const dark =
-    !carton && inspectionRatio(scene.bg, '#FFFFFF') > inspectionRatio(scene.bg, '#000000');
+    !carton &&
+    (palette.dark ?? (inspectionRatio(scene.bg, '#FFFFFF') > inspectionRatio(scene.bg, '#000000')));
+  // Cream button text needs a dark fill distinct from the dark page.
+  const buttonInk = dark && palette.dark ? deep : ink;
   const bg = carton ? accent : dark ? ink : paper;
   const foreground = dark ? paper : ink;
   const editable = (l) => !l.locked && l.kind !== 'image' && l.kind !== 'vector';
@@ -91,8 +126,8 @@ function recolourScene(scene, palette) {
     const source = fill(layer);
     if (colours.has(source)) continue;
     // Keep illustration outlines distinct from the reversed type on dark stock.
-    if (layer.kind === 'art' && dark) colours.set(source, deep);
-    else if (layer.kind === 'art' || layer.kind === 'button') colours.set(source, ink);
+    if (layer.kind === 'art') colours.set(source, dark ? deep : ink);
+    else if (layer.kind === 'button') colours.set(source, buttonInk);
     else if (![...colours.values()].includes(foreground)) colours.set(source, foreground);
     else if (extras.length) colours.set(source, extras.shift());
   }
@@ -108,7 +143,7 @@ function recolourScene(scene, palette) {
       let paint = colours.get(fill(layer)) || layer.fill;
       // The renderer uses fixed cream lettering and details for these layers.
       if (layer.kind === 'art' || layer.kind === 'button') {
-        if (inspectionRatio(paint, '#FFF6DF') < 4.5) paint = ink;
+        if (inspectionRatio(paint, '#FFF6DF') < 4.5) paint = buttonInk;
       }
       return { ...layer, fill: paint };
     }),
@@ -124,11 +159,11 @@ function showArtworkPalettes() {
       versionEqual(recolourScene(original, palette), original),
   );
   const options = artworkPalettes.map(
-    ({ name, paper, ink, accent, spot }, i) =>
+    ({ name, paper, ink, accent, spot, dark }, i) =>
       `<label>
       <input type="radio" name="palette" value="${i}" ${i === current ? 'checked' : ''}>
       <span>${name}</span>
-      <span class="paletteStrip" aria-hidden="true">${[paper, ink, accent, spot]
+      <span class="paletteStrip" aria-hidden="true">${(dark ? [ink, paper, accent, spot] : [paper, ink, accent, spot])
         .map((colour) => `<i style="background:${colour}"></i>`)
         .join('')}</span>
       ${icon('check')}

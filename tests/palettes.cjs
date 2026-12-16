@@ -72,13 +72,24 @@ async function checkScenes() {
         next.layers.some((l) => l.kind === 'text' && inspectionRatio(l.fill, '#FFF6DF') < 4.5)
       )
         throw Error('Low contrast on cream packaging');
+      if (palette.dark !== undefined) {
+        const stock = palette.dark ? palette.ink : palette.paper;
+        if (source.template !== 'restaurant-box' && next.bg !== stock)
+          throw Error(palette.name + ' lost its background');
+        // Locked paint cannot follow a change of background.
+        if (
+          source.layers !== protectedLayers &&
+          inspectScene(next, null).some((issue) => issue.code === 'contrast')
+        )
+          throw Error(palette.name + ' has low contrast on sample ' + samples.indexOf(source));
+      }
       if (!versionEqual(next, recolourScene(next, palette)))
         throw Error('Reapplying a palette drifted on sample ' + samples.indexOf(source));
       colours.add(exportFrame(next).svg);
       count++;
     }
-    if (colours.size !== 6)
-      throw Error('Expected six distinct colourways for sample ' + samples.indexOf(source));
+    if (colours.size !== 9)
+      throw Error('Expected nine distinct colourways for sample ' + samples.indexOf(source));
   }
   return count;
 }
@@ -120,21 +131,23 @@ async function checkScenes() {
       const before = await state(p);
       await press('#artworkPalettes');
       const labels = p.locator(choices);
-      assert.equal(await labels.count(), 6);
+      assert.equal(await labels.count(), 9);
+      assert.deepEqual((await labels.allInnerTexts()).slice(0, 3), ['Volt', 'Sorbet', 'Ember']);
+      assert(await p.evaluate(() => $('modal').scrollHeight <= $('modal').clientHeight + 1));
       assert.equal(
         new Set((await labels.allInnerTexts()).map((s) => s.trim()).filter(Boolean)).size,
-        6,
+        9,
       );
       const preview = p.locator('#palettePreview img, img#palettePreview');
       const sources = new Set();
-      for (const i of [1, 3]) {
+      for (const i of [0, 1, 2]) {
         if (mobile) await labels.nth(i).tap();
         else await labels.nth(i).click();
         assert(await labels.nth(i).locator('input').isChecked());
         await preview.evaluate((img) => img.decode());
         sources.add(await preview.getAttribute('src'));
       }
-      assert.equal(sources.size, 2);
+      assert.equal(sources.size, 3);
       assert.deepEqual(await state(p), before);
       assert(await p.evaluate(() => $('modal').scrollWidth <= $('modal').clientWidth + 1));
       await p.screenshot({ path: 'proof/palettes/' + (mobile ? 'phone' : 'desktop') + '.png' });
@@ -145,15 +158,15 @@ async function checkScenes() {
           await preview.evaluate((el) => decodeURIComponent(el.src.split(',').slice(1).join(','))),
           before.svg,
         );
-        await labels.nth(3).click();
+        await labels.nth(2).click();
         assert(await p.isEnabled('#applyPalette'));
         await press('#cancelPalette');
         assert.deepEqual(await state(p), before);
         await press('#artworkPalettes');
-        await labels.nth(3).click();
+        await labels.nth(2).click();
       }
       const expected = await p.evaluate(() =>
-        recolourScene(design(), Object.values(artworkPalettes)[3]),
+        recolourScene(design(), Object.values(artworkPalettes)[2]),
       );
       await press('#applyPalette');
       assert(await p.isHidden('#modal'));
@@ -167,7 +180,7 @@ async function checkScenes() {
       assert(await p.evaluate(() => Object.keys(doc.scenes).length === 1 && !!doc.scenes[key()]));
       if (!mobile) {
         await press('#artworkPalettes');
-        assert(await labels.nth(3).locator('input').isChecked());
+        assert(await labels.nth(2).locator('input').isChecked());
         assert(await p.isDisabled('#applyPalette'));
         await p.keyboard.press('Escape');
         await press('#undo');

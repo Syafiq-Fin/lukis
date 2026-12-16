@@ -4,16 +4,25 @@ function commandMenu() {
     'Quick actions',
     '<div class="search">' +
       icon('search') +
-      '<input id="findAction" autocomplete="off" placeholder="Search tools, assets or designs" aria-label="Search tools, assets or designs"></div><div id="choices"></div><p class="keyHint"><kbd>↑</kbd> <kbd>↓</kbd> Navigate <kbd>Enter</kbd> Choose <kbd>Esc</kbd> Close</p>',
+      '<input id="findAction" role="searchbox" aria-controls="choices" autocomplete="off" placeholder="Search tools, assets or designs" aria-label="Search tools, assets or designs"></div><div id="choices" role="group" aria-label="Matching actions"></div><p class="keyHint"><kbd>↑</kbd> <kbd>↓</kbd> Navigate <kbd>Enter</kbd> Choose <kbd>Esc</kbd> Close</p>',
   );
   const query = $('findAction'),
     list = $('choices');
+  function commandRow([id, title, glyph, description, action, terms, shortcut]) {
+    return [title, glyph, action, description + ' ' + (id === 'themes' ? 'appearance color mode dark light orange pink neon ' + editorThemeNames.join(' ') : terms || ''), shortcut];
+  }
+  const grouping = layerGroupAction();
   const ops = [
+    ...(grouping ? [[['Group', 'Ungroup'].includes(grouping) ? grouping + ' layers' : grouping,
+      'layerFolder', grouping === 'Ungroup' ? ungroupLayers : groupLayers,
+      'folder layers', grouping === 'Ungroup' ? 'Ctrl Shift G' : 'Ctrl G']] : []),
     ...(undo.length ? [['Undo', 'undo', () => $('undo').click(), 'back', 'Ctrl Z']] : []),
     ...(redo.length ? [['Redo', 'redo', () => $('redo').click(), 'forward', 'Ctrl Shift Z']] : []),
     ['Connect AI', 'link', () => connectAI(), 'claude codex mcp assistant pair disconnect'],
     ['New design', 'plus', () => newBoardDialog(), 'blank create artboard'],
     ['Add text', 'text', () => insert('text'), 'type heading label', 'T'],
+    ...contextCommands(),
+    ...designActions().map(commandRow),
     ['Upload images and SVGs', 'upload', () => $('image').click(), 'photo import png jpg webp vector bulk'],
     ['Dither', 'dither', showDither, 'dithering pixel print texture artboard mono duotone effect'],
     ['Artwork palettes', 'paletteKit', showArtworkPalettes, 'theme colour color scheme recolour design'],
@@ -45,15 +54,14 @@ function commandMenu() {
       },
       'lock reorder hide',
     ],
-    ...studioActions().map(([id, title, glyph, description, action]) => [
-      title, glyph, action, id === 'themes' ? description + ' appearance color mode' : description,
-    ]),
+    ...studioActions(false).map(commandRow),
     ['Keyboard shortcuts', 'help', help, 'help', '?'],
     ...rail.map(([id, title, ic]) => [title, ic, () => openSection(id), 'library browse']),
     ...(!narrow() ? [['Toggle panels', 'expand', toggleFocus, 'focus mode', 'Shift F']] : []),
     ...(selected && selection.size === 1
       ? [
           ['Edit ' + label(layer()), 'pencil', editCurrent, 'crop edit'],
+          ...(layer()?.kind === 'image' ? [['Remove background', 'crop', () => openPhotoTools(true), 'select subject cutout erase mask transparent']] : []),
           [
             'Duplicate layer',
             'copy',
@@ -71,7 +79,11 @@ function commandMenu() {
   ];
   let cursor = 0;
   const mark = () => {
-    Array.from(list.children).forEach((b, i) => b.classList.toggle('cursor', i === cursor));
+    Array.from(list.children).forEach((b, i) => {
+      b.classList.toggle('cursor', i === cursor);
+      b.setAttribute('aria-current', String(i === cursor));
+      b.tabIndex = i === cursor ? 0 : -1;
+    });
     const b = list.children[cursor];
     if (b) {
       b.scrollIntoView({ block: 'nearest' });
@@ -79,11 +91,15 @@ function commandMenu() {
     }
   };
   function populate() {
-    const words = query.value.toLowerCase().trim().split(/\s+/);
-    const match = (s) => words.every((w) => s.toLowerCase().includes(w));
+    query.removeAttribute('aria-activedescendant');
+    const words = searchText(query.value).trim().split(/\s+/);
+    const match = (s) => {
+      const text = searchText(s);
+      return words.every((w) => text.includes(w));
+    };
     const rows = [];
-    function collect(name, desc, markup, fn, terms = '') {
-      if (rows.length >= 44 || !match(name + ' ' + terms)) return;
+    function collect(name, desc, markup, fn, terms = '', matched = false) {
+      if (rows.length >= 44 || (!matched && !match(name + ' ' + terms))) return;
       const b = document.createElement('button');
       b.id = 'result' + rows.length;
       b.innerHTML =
@@ -106,34 +122,28 @@ function commandMenu() {
         }
       };
       rows.push(b);
+      return b;
     }
-    for (const [name, ic, fn, terms, key] of ops) collect(name, key || 'Action', icon(ic), fn, terms);
+    // Prefer exact tool names over descriptions. Preserve the original order for ties.
+    const rank = ([name]) => name.toLowerCase() === words.join(' ') ? 0 : match(name) ? 1 : 2;
+    const ordered = words[0] ? ops.slice().sort((a,b) => rank(a) - rank(b)) : ops;
+    for (const [name, ic, fn, terms, key] of ordered) collect(name, key || 'Action', icon(ic), fn, terms);
     if (words[0]) {
       for (const t of TEMPLATES)
         collect(t.name, 'Template', icon('library'), () => applyTemplate(t), 'template ' + t.category);
-      for (const ph of PHOTOS)
-        collect(
-          ph.name,
-          'Photo',
-          '<img alt="" decoding="async" src="' + ph.preview + '">',
-          () => placePhoto(ph),
-          'photo ' + ph.tags,
-        );
-      for (const [k, name] of typefaces)
-        collect(name, 'Font', icon('text'), () => insert('text', '', 1, k), 'font type');
-      let iconsAdded = 0;
-      for (const [k, tag] of Object.entries(ICON_NAMES)) {
-        const name = cap(k.replaceAll('-', ' '));
-        if (!match(name + ' icon ' + tag)) continue;
-        const id = k + '-' + styleName;
-        collect(
-          name,
-          'Icon',
-          '<svg viewBox="0 0 256 256">' + SYMBOLS[id] + '</svg>',
-          () => element('icon', id),
-          'icon ' + tag,
-        );
-        if (++iconsAdded === 12) break;
+      for (const [k, name] of typefaces) {
+        const apply = selection.size === 1 && ['text', 'button'].includes(layer()?.kind);
+        collect(name, apply ? 'Apply font' : 'Font', icon('text'), () => {
+          if (apply) changeLayer((l) => setTypeface(l, k));
+          else insert('text', '', 1, k);
+        }, 'font type');
+      }
+      ensureCatalogue();
+      for (const item of assetSearch(query.value, collectionState.all, 16)) {
+        const row = collect(item.name, item.photo ? 'Photo' : item.category === 'Icons' ? 'Icon' : 'Element',
+          '<img class="elementPreview" alt="">', () => insertAsset(item), '', true);
+        if (!row) break;
+        loadAssetImage(row.querySelector('img'), item);
       }
       for (const b of boardMap.values()) {
         if (rows.length >= 44) break;
@@ -150,6 +160,7 @@ function commandMenu() {
     cursor = 0;
     if (!rows.length) {
       const p = document.createElement('p');
+      p.setAttribute('role', 'status');
       p.textContent = 'No matches. Try “text”, “guide” or a product code.';
       list.append(p);
       return;
@@ -164,6 +175,11 @@ function commandMenu() {
     if (e.key === 'Enter') {
       e.preventDefault();
       list.children[cursor]?.click();
+    }
+    if ((e.key === 'Home' || e.key === 'End') && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      cursor = e.key === 'Home' ? 0 : n - 1;
+      mark();
     }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();

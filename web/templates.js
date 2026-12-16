@@ -14,7 +14,6 @@ const TEMPLATES = (() => {
       build(source) {
         const scene = { ...source, bg, accent, layers: [] };
         const k = { square: 1080, portrait: 1350, story: 1920 }[scene.size] / 1350;
-        const w = Math.min(1, k);
         const productArt = source.layers.find((a) => a.id === 'art')?.text || 'cup';
 
         function place(kind, fill, x, y, width, height, extra = {}) {
@@ -23,9 +22,9 @@ const TEMPLATES = (() => {
             kind,
             fill,
             x,
-            y: y * k,
+            y,
             w: width,
-            h: height * k,
+            h: height,
             text: '',
             hidden: false,
             px: 0,
@@ -37,28 +36,43 @@ const TEMPLATES = (() => {
           return layer;
         }
 
-        // z-order follows the order of drawing. Groups are deliberately
-        // assembled from regular editable objects, never flattened bitmaps.
-        function rect(fill, x, y, width, height, options) {
-          return place('rect', fill, x, y, width, height, options);
-        }
-        function oval(fill, cx, cy, width, height, options) {
-          return place('ellipse', fill, cx - width / 2, cy - height / 2, width, height, options);
-        }
-        function disc(fill, cx, cy, diameter, options) {
-          return oval(fill, cx, cy, diameter * w, (diameter * w) / k, options);
-        }
-        function motif(text, fill, cx, cy, width, height, options) {
-          return place('motif', fill, cx - width / 2, cy - height / 2, width, height, {
-            text,
-            ...options,
-          });
-        }
-        function star(fill, cx, cy, diameter, angle = 0) {
-          return motif('spark', fill, cx, cy, diameter * w, (diameter * w) / k, { rotation: angle });
+        // Page frames follow the available height. Inside an illustration
+        // scale offsets and sizes together about the same anchor, including
+        // rotated parts. Keep the original layer order and editable objects.
+        function graphics(cx = 0, cy = 0, maxScale) {
+          const sx = maxScale === undefined ? 1 : Math.min(k, maxScale);
+          const sy = maxScale === undefined ? k : sx;
+          function frame(kind, fill, x, y, width, height, options) {
+            return place(
+              kind, fill,
+              cx + (x - cx) * sx, cy * k + (y - cy) * sy,
+              width * sx, height * sy, options,
+            );
+          }
+          function rect(fill, x, y, width, height, options) {
+            return frame('rect', fill, x, y, width, height, options);
+          }
+          function oval(fill, x, y, width, height, options) {
+            return frame('ellipse', fill, x - width / 2, y - height / 2, width, height, options);
+          }
+          function motif(text, fill, x, y, width, height, options) {
+            return frame('motif', fill, x - width / 2, y - height / 2, width, height, {
+              text,
+              ...options,
+            });
+          }
+          function disc(fill, x, y, d, options) {
+            const size = d * Math.min(sx, sy);
+            return oval(fill, x, y, size / sx, size / sy, options);
+          }
+          function star(fill, x, y, d, angle = 0) {
+            const size = d * Math.min(sx, sy);
+            return motif('spark', fill, x, y, size / sx, size / sy, { rotation: angle });
+          }
+          return { rect, oval, disc, motif, star };
         }
         function line(text, font, px, fill, x, y, width, height, options = {}) {
-          return place('text', fill, x, y, width, height, {
+          return place('text', fill, x, y * k, width, height * k, {
             text,
             font,
             px: Math.round(px * Math.min(1.22, k)),
@@ -67,7 +81,7 @@ const TEMPLATES = (() => {
         }
         function art(fill, cx, cy, width) {
           const d = width * Math.min(1.12, k);
-          return place('art', fill, cx - d / 2, cy - (d * 0.35) / k, d, (d * 0.7) / k, {
+          return place('art', fill, cx - d / 2, cy * k - d * 0.35, d, d * 0.7, {
             text: productArt,
             id: 'art',
           });
@@ -79,7 +93,7 @@ const TEMPLATES = (() => {
           cta: scene.cta,
           lang: source.lang,
         };
-        compose({ rect, oval, disc, motif, line, star, art, product, bg, accent, k, w });
+        compose({ ...graphics(), graphics, line, art, product, bg, accent, k });
         return scene;
       },
     });
@@ -116,7 +130,8 @@ const TEMPLATES = (() => {
     'Social',
     '#FFDADC',
     '#EF4C2F',
-    ({ rect, oval, disc, motif, line, accent, k, w }) => {
+    ({ rect: rule, graphics, line, accent }) => {
+      const { rect, oval, disc, motif } = graphics(540, 844, 1.1);
       const green = '#163F30',
         sunny = '#FFB831',
         paper = '#FFF4CC';
@@ -135,10 +150,10 @@ const TEMPLATES = (() => {
         [839, 780, 305, paper, accent, -18],
         [536, 704, 417, accent, sunny, 7],
       ]) {
-        motif('flower', petal, x, y, d * w, (d * w) / k, { rotation: tilt });
+        motif('flower', petal, x, y, d, d, { rotation: tilt });
         disc(centre, x, y, d * 0.31);
       }
-      rect(green, 60, 1203, 960, 3);
+      rule(green, 60, 1203, 960, 3);
       line('EVERY SUNDAY', 'sans', 35, green, 60, 1238, 503, 54, { align: 'left', weight: 750 });
       line('8 AM TO 2 PM', 'sans', 35, green, 580, 1238, 440, 54, { align: 'right', weight: 750 });
     },
@@ -159,13 +174,14 @@ const TEMPLATES = (() => {
     'Brand',
     '#F5EFDE',
     '#EB4926',
-    ({ rect, oval, motif, line, bg, accent }) => {
+    ({ rect: rule, graphics, line, bg, accent }) => {
+      const { rect, oval, motif } = graphics(540, 745, 1);
       const ink = '#181815',
         blue = '#224AAA',
         yellow = '#F7B916';
       line('Form', 'sans', 234, ink, 56, 38, 610, 202, { weight: 930, align: 'left', tracking: -7 });
       line('02', 'sans', 222, ink, 720, 40, 306, 198, { weight: 400, align: 'right' });
-      rect(ink, 60, 259, 960, 5);
+      rule(ink, 60, 259, 960, 5);
       // A nine-tile construction. Move any component to break the repeat.
       const full = (x, y, fill) => rect(fill, x, y, 320, 300);
       const ball = (x, y, fill, d = 1) => oval(fill, x + 160, y + 150, 320 * d, 300 * d);
@@ -197,7 +213,8 @@ const TEMPLATES = (() => {
     'Brand',
     '#48242C',
     '#EFB993',
-    ({ rect, oval, motif, line, star, bg, accent }) => {
+    ({ rect, graphics, line, bg, accent }) => {
+      const { oval, motif, star } = graphics(540, 736, 1.07);
       const sand = '#FFE8C8';
       line('NUSA', 'serif', 303, sand, 66, 44, 948, 235, { weight: 430, tracking: 7 });
       line('A T E L I E R', 'sans', 33, sand, 60, 300, 960, 50, { weight: 470, tracking: 9 });
@@ -224,12 +241,14 @@ const TEMPLATES = (() => {
     'Events',
     '#081F36',
     '#65D0E5',
-    ({ disc, motif, line, star, bg, accent, k }) => {
+    ({ graphics, line, star, bg, accent }) => {
+      const { disc } = graphics(540, 341, 1.32);
+      const { motif } = graphics(540, 736, 1);
       const moon = '#FFE5AF';
       line('NIGHT SWIM', 'mono', 31, accent, 60, 48, 440, 52, { align: 'left', tracking: 3 });
       line('24 AUGUST', 'mono', 31, accent, 593, 48, 427, 52, { align: 'right', tracking: 3 });
-      disc(moon, 540, 341, 417 * Math.max(1, k));
-      disc(bg, 462, 295, 372 * Math.max(1, k));
+      disc(moon, 540, 341, 417);
+      disc(bg, 462, 295, 372);
       for (const [x, y, d] of [
         [172, 368, 79],
         [884, 276, 43],
@@ -257,7 +276,8 @@ const TEMPLATES = (() => {
     'Events',
     '#FBD049',
     '#E8412B',
-    ({ rect, oval, motif, line, accent }) => {
+    ({ rect: rule, graphics, line, accent }) => {
+      const { rect, oval, motif } = graphics(540, 647, 1.18);
       const ink = '#1E1C21',
         paper = '#FFF9E9',
         blue = '#1B4BBB';
@@ -274,7 +294,7 @@ const TEMPLATES = (() => {
       motif('flower', blue, 613, 700, 209, 217);
       oval(ink, 613, 700, 61, 60);
       line('FOLD', 'condensed', 385, ink, 52, 892, 976, 291);
-      rect(ink, 59, 1211, 962, 5);
+      rule(ink, 59, 1211, 962, 5);
       line('BOOKBINDING STUDIO', 'sans', 36, ink, 58, 1242, 703, 57, { align: 'left' });
       line('10 AM', 'sans', 36, ink, 772, 1242, 250, 57, { align: 'right' });
     },
@@ -286,7 +306,8 @@ const TEMPLATES = (() => {
     'Food',
     '#F7F1DB',
     '#DB3525',
-    ({ rect, oval, line, art, product: p, accent }) => {
+    ({ rect, graphics, line, art, product: p, accent }) => {
+      const { oval } = graphics(540, 529, 1.12);
       const ink = '#252422';
       line('KISSATEN', 'mono', 37, ink, 60, 56, 530, 58, { align: 'left', tracking: 8, weight: 800 });
       line('07:00 - 16:00', 'mono', 29, ink, 608, 58, 411, 52, { align: 'right' });
@@ -308,7 +329,8 @@ const TEMPLATES = (() => {
     true,
   );
 
-  template('stride', 'Stride Club', 'Social', '#D3FF3F', '#FF5B21', ({ rect, line, bg, accent }) => {
+  template('stride', 'Stride Club', 'Social', '#D3FF3F', '#FF5B21', ({ rect, graphics, line, bg, accent }) => {
+    const { rect: stripe } = graphics(240, 822, 1.1);
     const ink = '#172220';
     line('STRIDE', 'condensed', 355, ink, 47, 48, 986, 307, { italic: true });
     rect(ink, 55, 393, 966, 6);
@@ -316,7 +338,7 @@ const TEMPLATES = (() => {
     line('06:30 AM', 'sans', 35, ink, 633, 416, 392, 51, { align: 'right', weight: 930, tracking: 4 });
     rect(ink, 0, 503, 1080, 646);
     // Speed trail. Every stripe stays inside the black centre band.
-    for (let i = 0; i < 7; i++) rect(accent, 95 + i * 44, 574, 11 + i * 3, 497, { rotation: 11 });
+    for (let i = 0; i < 7; i++) stripe(accent, 95 + i * 44, 574, 11 + i * 3, 497, { rotation: 11 });
     line('5K', 'condensed', 582, bg, 414, 561, 617, 517, { italic: true });
     line('ALL PACES WELCOME', 'sans', 48, ink, 57, 1195, 968, 103, { align: 'left', weight: 920 });
   });
@@ -348,7 +370,8 @@ const TEMPLATES = (() => {
     'Brand',
     '#E9E5FC',
     '#592BE4',
-    ({ rect, oval, disc, line, bg, accent }) => {
+    ({ rect, graphics, line, bg, accent }) => {
+      const { oval, disc } = graphics(540, 788, 1.1);
       const ink = '#18162B';
       line('ORBIT', 'sans', 311, ink, 54, 31, 972, 244, { weight: 970, tracking: -7 });
       rect(ink, 60, 295, 960, 4);
@@ -373,7 +396,7 @@ const TEMPLATES = (() => {
     'Social',
     '#FFF3E2',
     '#5B743D',
-    ({ rect, oval, disc, line, motif, accent }) => {
+    ({ rect, graphics, line, accent }) => {
       const ink = '#364524',
         coral = '#CC593A',
         butter = '#FFBA48';
@@ -381,6 +404,7 @@ const TEMPLATES = (() => {
       for (const side of [-1, 1]) {
         const x = side < 0 ? 155 : 925;
         const y = side < 0 ? 155 : 1195;
+        const { oval, disc, motif } = graphics(x, y, 1.1);
         oval(accent, x + side * 53, y - side * 134, 60, 172, { rotation: 19 });
         oval(accent, x - side * 130, y + side * 57, 181, 59, { rotation: -21 });
         motif('flower', coral, x, y, 185, 185, { rotation: side * 13 });

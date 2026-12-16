@@ -1,6 +1,6 @@
 // Normalized static SVG paths come from the same Rust renderer that validates
 // documents on open. Imported XML is never attached to the browser DOM.
-async function parseVector(source) {
+function parseVector(source) {
   const text = call({ op: 'vector', input: source });
   const drawing = JSON.parse(text);
   const [, , width, height] = drawing.viewport;

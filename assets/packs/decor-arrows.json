@@ -1,0 +1,461 @@
+{
+  "id": "decor-arrows",
+  "name": "Wayfinding arrows",
+  "category": "Graphics",
+  "style": "Outline",
+  "author": "Lukis",
+  "license": "AGPL-3.0-only",
+  "tags": "direction pointer path sign navigation direction arrow anak panah arah penunjuk",
+  "items": [
+    {
+      "id": "decor-arrows-swoop-pointer",
+      "name": "Swoop pointer",
+      "tags": "line stroke garisan",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 70Q39 3 135 38\"/><g transform=\"translate(135 38)rotate(110)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-15 12L0 -2L15 12\"/></g>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-arrows-loop-marker",
+      "name": "Loop marker",
+      "tags": "bold tebal",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 70C122 75 93 5 65 23C40 39 79 92 137 22\"/><g transform=\"translate(137 22)rotate(40)\"><path fill=\"#322D42\" d=\"M-17 13L0 -11L17 13L0 8Z\"/></g>",
+      "style": "Minimal"
+    },
+    {
+      "id": "decor-arrows-step-route",
+      "name": "Step route",
+      "tags": "broken trail dashed dotted putus",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"3 7\" d=\"M8 70H45V24H137\"/><path fill=\"#322D42\" d=\"M2 70a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><g transform=\"translate(137 24)rotate(90)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-12 10L0 -4L12 10\"/></g>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-arrows-arc-racer",
+      "name": "Arc racer",
+      "tags": "stripe retro jalur",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#40254C\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 70C21 4 115 4 137 65\"/><path fill=\"none\" stroke=\"#FFC962\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 70C21 4 115 4 137 65\"/><g transform=\"translate(137 65)rotate(162)\"><path fill=\"#D24565\" stroke=\"#40254C\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-15 13L0 -9L15 13L0 8Z\"/></g>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-arrows-ripple-dart",
+      "name": "Ripple dart",
+      "tags": "map pin peta",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#1D3057\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 50Q30 8 50 50T90 50T130 50\"/><path fill=\"#FFF0C2\" stroke=\"#1D3057\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 50a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><g transform=\"translate(130 50)rotate(153)\"><path fill=\"#68B0BF\" stroke=\"#1D3057\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-12 13L0 -9L12 13L0 7Z\"/></g><g transform=\"translate(130 50)rotate(153)\"><path fill=\"none\" stroke=\"#1D3057\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-7 19L0 16L7 19\"/></g>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-arrows-loop-pointer",
+      "name": "Loop pointer",
+      "tags": "line stroke garisan",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 70C122 75 93 5 65 23C40 39 79 92 137 22\"/><g transform=\"translate(137 22)rotate(40)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-15 12L0 -2L15 12\"/></g>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-arrows-step-marker",
+      "name": "Step marker",
+      "tags": "bold tebal",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 70H45V24H137\"/><g transform=\"translate(137 24)rotate(90)\"><path fill=\"#322D42\" d=\"M-17 13L0 -11L17 13L0 8Z\"/></g>",
+      "style": "Minimal"
+    },
+    {
+      "id": "decor-arrows-arc-route",
+      "name": "Arc route",
+      "tags": "broken trail dashed dotted putus",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"3 7\" d=\"M10 70C21 4 115 4 137 65\"/><path fill=\"#322D42\" d=\"M4 70a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><g transform=\"translate(137 65)rotate(162)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-12 10L0 -4L12 10\"/></g>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-arrows-ripple-racer",
+      "name": "Ripple racer",
+      "tags": "stripe retro jalur",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#1D3057\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 50Q30 8 50 50T90 50T130 50\"/><path fill=\"none\" stroke=\"#E29DB7\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 50Q30 8 50 50T90 50T130 50\"/><g transform=\"translate(130 50)rotate(153)\"><path fill=\"#446CBE\" stroke=\"#1D3057\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-15 13L0 -9L15 13L0 8Z\"/></g>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-arrows-return-dart",
+      "name": "Return dart",
+      "tags": "map pin peta",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#172B38\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 72H100C150 72 149 22 100 22H63\"/><path fill=\"#FFE7B9\" stroke=\"#172B38\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 72a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><g transform=\"translate(63 22)rotate(270)\"><path fill=\"#579D96\" stroke=\"#172B38\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-12 13L0 -9L12 13L0 7Z\"/></g><g transform=\"translate(63 22)rotate(270)\"><path fill=\"none\" stroke=\"#172B38\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-7 19L0 16L7 19\"/></g>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-arrows-step-pointer",
+      "name": "Step pointer",
+      "tags": "line stroke garisan",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 70H45V24H137\"/><g transform=\"translate(137 24)rotate(90)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-15 12L0 -2L15 12\"/></g>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-arrows-arc-marker",
+      "name": "Arc marker",
+      "tags": "bold tebal",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 70C21 4 115 4 137 65\"/><g transform=\"translate(137 65)rotate(162)\"><path fill=\"#322D42\" d=\"M-17 13L0 -11L17 13L0 8Z\"/></g>",
+      "style": "Minimal"
+    },
+    {
+      "id": "decor-arrows-ripple-route",
+      "name": "Ripple route",
+      "tags": "broken trail dashed dotted putus",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"3 7\" d=\"M9 50Q30 8 50 50T90 50T130 50\"/><path fill=\"#322D42\" d=\"M3 50a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><g transform=\"translate(130 50)rotate(153)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-12 10L0 -4L12 10\"/></g>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-arrows-return-racer",
+      "name": "Return racer",
+      "tags": "stripe retro jalur",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#172B38\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 72H100C150 72 149 22 100 22H63\"/><path fill=\"none\" stroke=\"#EF6B3E\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 72H100C150 72 149 22 100 22H63\"/><g transform=\"translate(63 22)rotate(270)\"><path fill=\"#A23545\" stroke=\"#172B38\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-15 13L0 -9L15 13L0 8Z\"/></g>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-arrows-zigzag-dart",
+      "name": "Zigzag dart",
+      "tags": "map pin peta",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#4B2422\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 71L62 22L90 61L136 19\"/><path fill=\"#FDF5D6\" stroke=\"#4B2422\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 71a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><g transform=\"translate(136 19)rotate(48)\"><path fill=\"#E57054\" stroke=\"#4B2422\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-12 13L0 -9L12 13L0 7Z\"/></g><g transform=\"translate(136 19)rotate(48)\"><path fill=\"none\" stroke=\"#4B2422\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-7 19L0 16L7 19\"/></g>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-arrows-arc-pointer",
+      "name": "Arc pointer",
+      "tags": "line stroke garisan",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 70C21 4 115 4 137 65\"/><g transform=\"translate(137 65)rotate(162)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-15 12L0 -2L15 12\"/></g>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-arrows-ripple-marker",
+      "name": "Ripple marker",
+      "tags": "bold tebal",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 50Q30 8 50 50T90 50T130 50\"/><g transform=\"translate(130 50)rotate(153)\"><path fill=\"#322D42\" d=\"M-17 13L0 -11L17 13L0 8Z\"/></g>",
+      "style": "Minimal"
+    },
+    {
+      "id": "decor-arrows-return-route",
+      "name": "Return route",
+      "tags": "broken trail dashed dotted putus",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"3 7\" d=\"M13 72H100C150 72 149 22 100 22H63\"/><path fill=\"#322D42\" d=\"M7 72a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><g transform=\"translate(63 22)rotate(270)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-12 10L0 -4L12 10\"/></g>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-arrows-zigzag-racer",
+      "name": "Zigzag racer",
+      "tags": "stripe retro jalur",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#4B2422\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 71L62 22L90 61L136 19\"/><path fill=\"none\" stroke=\"#F9B647\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 71L62 22L90 61L136 19\"/><g transform=\"translate(136 19)rotate(48)\"><path fill=\"#971C33\" stroke=\"#4B2422\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-15 13L0 -9L15 13L0 8Z\"/></g>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-arrows-rising-dart",
+      "name": "Rising dart",
+      "tags": "map pin peta",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#14453D\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 68Q108 85 136 21\"/><path fill=\"#FFFFD5\" stroke=\"#14453D\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 68a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><g transform=\"translate(136 21)rotate(22)\"><path fill=\"#A2C663\" stroke=\"#14453D\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-12 13L0 -9L12 13L0 7Z\"/></g><g transform=\"translate(136 21)rotate(22)\"><path fill=\"none\" stroke=\"#14453D\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-7 19L0 16L7 19\"/></g>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-arrows-ripple-pointer",
+      "name": "Ripple pointer",
+      "tags": "line stroke garisan",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 50Q30 8 50 50T90 50T130 50\"/><g transform=\"translate(130 50)rotate(153)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-15 12L0 -2L15 12\"/></g>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-arrows-return-marker",
+      "name": "Return marker",
+      "tags": "bold tebal",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 72H100C150 72 149 22 100 22H63\"/><g transform=\"translate(63 22)rotate(270)\"><path fill=\"#322D42\" d=\"M-17 13L0 -11L17 13L0 8Z\"/></g>",
+      "style": "Minimal"
+    },
+    {
+      "id": "decor-arrows-zigzag-route",
+      "name": "Zigzag route",
+      "tags": "broken trail dashed dotted putus",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"3 7\" d=\"M10 71L62 22L90 61L136 19\"/><path fill=\"#322D42\" d=\"M4 71a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><g transform=\"translate(136 19)rotate(48)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-12 10L0 -4L12 10\"/></g>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-arrows-rising-racer",
+      "name": "Rising racer",
+      "tags": "stripe retro jalur",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#14453D\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 68Q108 85 136 21\"/><path fill=\"none\" stroke=\"#F77849\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 68Q108 85 136 21\"/><g transform=\"translate(136 21)rotate(22)\"><path fill=\"#3A8A61\" stroke=\"#14453D\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-15 13L0 -9L15 13L0 8Z\"/></g>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-arrows-meander-dart",
+      "name": "Meander dart",
+      "tags": "map pin peta",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#41336D\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 62C52 104 76 -14 136 48\"/><path fill=\"#FEF1C1\" stroke=\"#41336D\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><g transform=\"translate(136 48)rotate(135)\"><path fill=\"#6B93C3\" stroke=\"#41336D\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-12 13L0 -9L12 13L0 7Z\"/></g><g transform=\"translate(136 48)rotate(135)\"><path fill=\"none\" stroke=\"#41336D\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-7 19L0 16L7 19\"/></g>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-arrows-return-pointer",
+      "name": "Return pointer",
+      "tags": "line stroke garisan",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 72H100C150 72 149 22 100 22H63\"/><g transform=\"translate(63 22)rotate(270)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-15 12L0 -2L15 12\"/></g>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-arrows-zigzag-marker",
+      "name": "Zigzag marker",
+      "tags": "bold tebal",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 71L62 22L90 61L136 19\"/><g transform=\"translate(136 19)rotate(48)\"><path fill=\"#322D42\" d=\"M-17 13L0 -11L17 13L0 8Z\"/></g>",
+      "style": "Minimal"
+    },
+    {
+      "id": "decor-arrows-rising-route",
+      "name": "Rising route",
+      "tags": "broken trail dashed dotted putus",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"3 7\" d=\"M8 68Q108 85 136 21\"/><path fill=\"#322D42\" d=\"M2 68a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><g transform=\"translate(136 21)rotate(22)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-12 10L0 -4L12 10\"/></g>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-arrows-meander-racer",
+      "name": "Meander racer",
+      "tags": "stripe retro jalur",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#41336D\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 62C52 104 76 -14 136 48\"/><path fill=\"none\" stroke=\"#FF9475\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 62C52 104 76 -14 136 48\"/><g transform=\"translate(136 48)rotate(135)\"><path fill=\"#FF5352\" stroke=\"#41336D\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-15 13L0 -9L15 13L0 8Z\"/></g>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-arrows-straight-dart",
+      "name": "Straight dart",
+      "tags": "map pin peta",
+      "w": 156,
+      "h": 41,
+      "body": "<path fill=\"none\" stroke=\"#102459\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 20H136\"/><path fill=\"#E6F4F5\" stroke=\"#102459\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 20a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><g transform=\"translate(136 20)rotate(90)\"><path fill=\"#335DC2\" stroke=\"#102459\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-12 13L0 -9L12 13L0 7Z\"/></g><g transform=\"translate(136 20)rotate(90)\"><path fill=\"none\" stroke=\"#102459\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-7 19L0 16L7 19\"/></g>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-arrows-zigzag-pointer",
+      "name": "Zigzag pointer",
+      "tags": "line stroke garisan",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 71L62 22L90 61L136 19\"/><g transform=\"translate(136 19)rotate(48)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-15 12L0 -2L15 12\"/></g>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-arrows-rising-marker",
+      "name": "Rising marker",
+      "tags": "bold tebal",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 68Q108 85 136 21\"/><g transform=\"translate(136 21)rotate(22)\"><path fill=\"#322D42\" d=\"M-17 13L0 -11L17 13L0 8Z\"/></g>",
+      "style": "Minimal"
+    },
+    {
+      "id": "decor-arrows-meander-route",
+      "name": "Meander route",
+      "tags": "broken trail dashed dotted putus",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"3 7\" d=\"M8 62C52 104 76 -14 136 48\"/><path fill=\"#322D42\" d=\"M2 62a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><g transform=\"translate(136 48)rotate(135)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-12 10L0 -4L12 10\"/></g>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-arrows-straight-racer",
+      "name": "Straight racer",
+      "tags": "stripe retro jalur",
+      "w": 156,
+      "h": 41,
+      "body": "<path fill=\"none\" stroke=\"#102459\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 20H136\"/><path fill=\"none\" stroke=\"#E1E37A\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 20H136\"/><g transform=\"translate(136 20)rotate(90)\"><path fill=\"#49AEB2\" stroke=\"#102459\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-15 13L0 -9L15 13L0 8Z\"/></g>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-arrows-swoop-dart",
+      "name": "Swoop dart",
+      "tags": "map pin peta",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#113D34\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 70Q39 3 135 38\"/><path fill=\"#FCF1CD\" stroke=\"#113D34\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 70a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><g transform=\"translate(135 38)rotate(110)\"><path fill=\"#64AE81\" stroke=\"#113D34\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-12 13L0 -9L12 13L0 7Z\"/></g><g transform=\"translate(135 38)rotate(110)\"><path fill=\"none\" stroke=\"#113D34\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-7 19L0 16L7 19\"/></g>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-arrows-rising-pointer",
+      "name": "Rising pointer",
+      "tags": "line stroke garisan",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 68Q108 85 136 21\"/><g transform=\"translate(136 21)rotate(22)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-15 12L0 -2L15 12\"/></g>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-arrows-meander-marker",
+      "name": "Meander marker",
+      "tags": "bold tebal",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 62C52 104 76 -14 136 48\"/><g transform=\"translate(136 48)rotate(135)\"><path fill=\"#322D42\" d=\"M-17 13L0 -11L17 13L0 8Z\"/></g>",
+      "style": "Minimal"
+    },
+    {
+      "id": "decor-arrows-straight-route",
+      "name": "Straight route",
+      "tags": "broken trail dashed dotted putus",
+      "w": 156,
+      "h": 41,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"3 7\" d=\"M8 20H136\"/><path fill=\"#322D42\" d=\"M2 20a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><g transform=\"translate(136 20)rotate(90)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-12 10L0 -4L12 10\"/></g>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-arrows-swoop-racer",
+      "name": "Swoop racer",
+      "tags": "stripe retro jalur",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#113D34\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 70Q39 3 135 38\"/><path fill=\"none\" stroke=\"#FFB82E\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 70Q39 3 135 38\"/><g transform=\"translate(135 38)rotate(110)\"><path fill=\"#ED492C\" stroke=\"#113D34\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-15 13L0 -9L15 13L0 8Z\"/></g>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-arrows-loop-dart",
+      "name": "Loop dart",
+      "tags": "map pin peta",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#1B2852\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 70C122 75 93 5 65 23C40 39 79 92 137 22\"/><path fill=\"#FFEBD0\" stroke=\"#1B2852\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 70a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><g transform=\"translate(137 22)rotate(40)\"><path fill=\"#4262BE\" stroke=\"#1B2852\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-12 13L0 -9L12 13L0 7Z\"/></g><g transform=\"translate(137 22)rotate(40)\"><path fill=\"none\" stroke=\"#1B2852\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-7 19L0 16L7 19\"/></g>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-arrows-meander-pointer",
+      "name": "Meander pointer",
+      "tags": "line stroke garisan",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 62C52 104 76 -14 136 48\"/><g transform=\"translate(136 48)rotate(135)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-15 12L0 -2L15 12\"/></g>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-arrows-straight-marker",
+      "name": "Straight marker",
+      "tags": "bold tebal",
+      "w": 156,
+      "h": 41,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 20H136\"/><g transform=\"translate(136 20)rotate(90)\"><path fill=\"#322D42\" d=\"M-17 13L0 -11L17 13L0 8Z\"/></g>",
+      "style": "Minimal"
+    },
+    {
+      "id": "decor-arrows-swoop-route",
+      "name": "Swoop route",
+      "tags": "broken trail dashed dotted putus",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"3 7\" d=\"M10 70Q39 3 135 38\"/><path fill=\"#322D42\" d=\"M4 70a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><g transform=\"translate(135 38)rotate(110)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-12 10L0 -4L12 10\"/></g>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-arrows-loop-racer",
+      "name": "Loop racer",
+      "tags": "stripe retro jalur",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#1B2852\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 70C122 75 93 5 65 23C40 39 79 92 137 22\"/><path fill=\"none\" stroke=\"#FF8261\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 70C122 75 93 5 65 23C40 39 79 92 137 22\"/><g transform=\"translate(137 22)rotate(40)\"><path fill=\"#EBAAC7\" stroke=\"#1B2852\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-15 13L0 -9L15 13L0 8Z\"/></g>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-arrows-step-dart",
+      "name": "Step dart",
+      "tags": "map pin peta",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#274038\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 70H45V24H137\"/><path fill=\"#FFEECD\" stroke=\"#274038\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 70a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><g transform=\"translate(137 24)rotate(90)\"><path fill=\"#EB635D\" stroke=\"#274038\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-12 13L0 -9L12 13L0 7Z\"/></g><g transform=\"translate(137 24)rotate(90)\"><path fill=\"none\" stroke=\"#274038\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-7 19L0 16L7 19\"/></g>",
+      "style": "Flat"
+    },
+    {
+      "id": "decor-arrows-straight-pointer",
+      "name": "Straight pointer",
+      "tags": "line stroke garisan",
+      "w": 156,
+      "h": 41,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 20H136\"/><g transform=\"translate(136 20)rotate(90)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-15 12L0 -2L15 12\"/></g>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-arrows-swoop-marker",
+      "name": "Swoop marker",
+      "tags": "bold tebal",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 70Q39 3 135 38\"/><g transform=\"translate(135 38)rotate(110)\"><path fill=\"#322D42\" d=\"M-17 13L0 -11L17 13L0 8Z\"/></g>",
+      "style": "Minimal"
+    },
+    {
+      "id": "decor-arrows-loop-route",
+      "name": "Loop route",
+      "tags": "broken trail dashed dotted putus",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"3 7\" d=\"M9 70C122 75 93 5 65 23C40 39 79 92 137 22\"/><path fill=\"#322D42\" d=\"M3 70a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><g transform=\"translate(137 22)rotate(40)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-12 10L0 -4L12 10\"/></g>",
+      "style": "Outline"
+    },
+    {
+      "id": "decor-arrows-step-racer",
+      "name": "Step racer",
+      "tags": "stripe retro jalur",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#274038\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 70H45V24H137\"/><path fill=\"none\" stroke=\"#ACE17C\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 70H45V24H137\"/><g transform=\"translate(137 24)rotate(90)\"><path fill=\"#2B9783\" stroke=\"#274038\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-15 13L0 -9L15 13L0 8Z\"/></g>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-arrows-arc-dart",
+      "name": "Arc dart",
+      "tags": "map pin peta",
+      "w": 156,
+      "h": 89,
+      "body": "<path fill=\"none\" stroke=\"#40254C\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 70C21 4 115 4 137 65\"/><path fill=\"#FBDFE3\" stroke=\"#40254C\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 70a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z\"/><g transform=\"translate(137 65)rotate(162)\"><path fill=\"#9382D3\" stroke=\"#40254C\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-12 13L0 -9L12 13L0 7Z\"/></g><g transform=\"translate(137 65)rotate(162)\"><path fill=\"none\" stroke=\"#40254C\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M-7 19L0 16L7 19\"/></g>",
+      "style": "Flat"
+    }
+  ]
+}

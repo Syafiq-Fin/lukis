@@ -5,20 +5,26 @@ body {
 }
 header {
   padding: 0 var(--l);
-  gap: 3px;
+  gap: var(--xs);
 }
 header .line {
   height: 18px;
   margin: 0 var(--s);
 }
-header .logo svg {
-  width: 27px;
-  height: 27px;
+header .wordmark {
+  width: 84px;
+  height: auto;
+}
+header .appMark {
+  display: none;
+  color: var(--brand-loop);
 }
 header button {
+  flex: none;
   font-weight: 590;
 }
 header .project {
+  flex: 0 1 auto;
   max-width: 17vw;
   font-size: var(--body);
   font-weight: 700;
@@ -45,8 +51,8 @@ header .project .icon,
   color: var(--muted);
   font-size: var(--small);
   font-weight: 520;
-  padding-inline: 10px 6px;
-  gap: 7px;
+  padding-inline: var(--m) var(--s);
+  gap: var(--s);
   background: var(--cool);
   border: 1px solid transparent;
 }
@@ -72,8 +78,8 @@ kbd {
   margin-left: auto;
 }
 #export {
-  margin-left: 6px;
-  padding: 0 14px;
+  margin-left: var(--xs);
+  padding: 0 var(--m);
   font-size: var(--body);
   font-weight: 670;
   gap: 6px;
@@ -94,31 +100,119 @@ kbd {
 #right {
   z-index: 2;
 }
-main.foldLeft {
-  --library: calc(var(--nav) + 1px);
+/* The grid commits once. The panel contents keep their full width as they
+   travel, including when the product list replaces the catalogue. */
+main {
+  --panel-in: 240ms;
+  --panel-out: 190ms;
+  --panel-ease: cubic-bezier(0.3, 0, 0.2, 1);
+  --panel-time: var(--panel-in);
+  overflow: clip;
+  background: var(--board);
 }
-main.foldLeft :is(#catalog, #productPanel) {
+#libraryBody {
+  display: contents;
+}
+#restoreRight {
   display: none;
 }
-main.foldRight {
-  --inspect: 0px;
+main.panelMotion :is(#left, #right, #libraryBody, #shade) {
+  transition:
+    transform var(--panel-time) var(--panel-ease),
+    opacity var(--panel-time) var(--panel-ease),
+    visibility 0s var(--hide-after, 0s);
 }
-main.foldRight #right {
-  display: none;
-}
-main.focusOnly {
-  display: block;
-}
-main.focusOnly #desk {
-  height: 100%;
-}
-main.focusOnly aside {
-  display: none;
+@media (width > 980px) {
+  main.foldLeft {
+    --left-space: calc(var(--nav) + 1px);
+  }
+  main.foldRight {
+    --right-space: 0px;
+  }
+  /* The inspector slides over this tab, revealing it at the desk edge. */
+  main.foldRight:not(.focusOnly) #restoreRight {
+    display: flex;
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    top: 50%;
+    translate: 0 -50%;
+    width: var(--ui-control);
+    height: calc(var(--ui-hit) + var(--s));
+    padding: 0;
+    background: var(--themeRail, var(--paper));
+    color: var(--action);
+    border: 1px solid var(--line);
+    border-right: 0;
+    border-radius: var(--rr) 0 0 var(--rr);
+    box-shadow: var(--elevated);
+    outline-offset: -3px;
+  }
+  main.foldRight:not(.focusOnly) #restoreRight:hover {
+    background: var(--themeSpot, var(--soft));
+    color: var(--spotInk, var(--action));
+  }
+  main.focusOnly {
+    grid-template-columns: 0 minmax(0, 1fr) 0;
+  }
+  #left {
+    width: var(--left-space);
+    border: 0;
+    background: transparent;
+  }
+  #rail {
+    z-index: 1;
+  }
+  #libraryBody {
+    display: flex;
+    flex: 0 0 calc(var(--library) - var(--nav));
+    min-width: 0;
+    background: var(--paper);
+    border-right: 1px solid var(--line);
+  }
+  #right {
+    width: var(--inspect);
+    justify-self: end;
+  }
+  main.foldLeft #libraryBody,
+  main.focusOnly #left {
+    transform: translateX(-100%);
+  }
+  main:is(.foldRight, .focusOnly) #right {
+    transform: translateX(100%);
+  }
+  main.foldLeft #libraryBody,
+  main.focusOnly #left,
+  main:is(.foldRight, .focusOnly) #right {
+    --panel-time: var(--panel-out);
+    --hide-after: var(--panel-out);
+    visibility: hidden;
+    pointer-events: none;
+  }
+  /* Let the desk extend under a returning panel until it settles. */
+  main.shifting :is(#desk, #viewport) {
+    overflow: visible;
+  }
+  main.shifting #viewport {
+    background-image: none;
+  }
+  main.shifting #viewport:not(.plain)::before {
+    content: '';
+    position: absolute;
+    inset: -25vh calc(-1 * var(--library));
+    padding: 25vh var(--library);
+    background: inherit;
+    background-image: var(--grid-dots);
+    background-origin: content-box;
+    background-clip: padding-box;
+    pointer-events: none;
+    z-index: -1;
+  }
 }
 #rail {
   background: var(--paper);
   padding: 10px 5px;
-  gap: 3px;
+  gap: var(--xs);
 }
 #rail button {
   font-size: 10.5px;
@@ -271,6 +365,17 @@ input::placeholder {
 #tiles button:focus-visible {
   outline-offset: -2px;
 }
+#catalog:has(#elementfilter) :is(#query, #elementfilter),
+#tiles.elements #clearFilters {
+  min-height: 44px;
+}
+#catalog:has(#elementfilter) #closeLib {
+  min-width: 44px;
+  min-height: 44px;
+}
+#tiles.elements #clearFilters {
+  border: 1px solid var(--line);
+}
 #tiles .noResults {
   grid-column: 1/-1;
   display: grid;
@@ -287,8 +392,13 @@ input::placeholder {
     0 2px 5px #112b2208,
     0 12px 36px #112b220d;
 }
+/* Keep the page edge visible when the artwork and workspace share a hue. */
+:root:is([data-theme="sorbet"],[data-theme="ember"],[data-theme="volt"]) #holder {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 28%, transparent),
+    0 8px 24px -8px #1d061d42;
+}
 #caption {
-  height: 32px;
+  height: var(--ui-control);
 }
 #caption #boardtitle {
   gap: 5px;
@@ -301,21 +411,23 @@ input::placeholder {
 }
 #caption #addPage {
   padding: 0;
-  min-width: 26px;
-  margin-right: -6px;
+  min-width: 32px;
+  margin-right: calc(-1 * var(--s));
 }
 #desk > #formats {
   display: none;
 }
+/* The border and padding share one spacing unit. The buttons have their own
+   boxes, so the selected tile has the same inset along every outer edge. */
 #canvasBar {
+  --bar-size: var(--tap);
   position: absolute;
-  bottom: 22px;
-  left: var(--l);
-  right: var(--l);
-  height: 34px;
+  bottom: var(--xl);
+  inset-inline: var(--l);
+  height: var(--bar-size);
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--s);
   pointer-events: none;
 }
 #canvasBar > * {
@@ -323,94 +435,138 @@ input::placeholder {
 }
 #canvasBar > .zoom,
 #canvasBar > button,
+#mobileForms #formats,
 #onObject,
 #viewMenu {
   background: var(--paper);
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
-  border-radius: var(--r);
+  border-radius: var(--rr);
+}
+#canvasBar > button,
+#canvasBar .zoom,
+#mobileForms #formats {
+  height: var(--bar-size);
 }
 #canvasBar > button {
-  min-width: 32px;
-  min-height: 32px;
-  padding: 0 7px;
-  gap: 6px;
+  min-width: var(--bar-size);
+  padding: 0 var(--s);
+  gap: var(--s);
   font-size: var(--small);
   font-weight: 570;
 }
 #canvasBar .icon {
-  width: 16px;
-  height: 16px;
+  width: var(--l);
+  height: var(--l);
 }
-#canvasBar button:hover:not(:disabled) {
+#canvasBar button:hover:not(:disabled, .active, [aria-expanded="true"]) {
   background: var(--cool);
-  color: var(--action);
+  color: var(--ink);
+}
+#canvasBar .zoom,
+#mobileForms #formats {
+  padding: var(--ui-inset);
+  gap: var(--xs);
 }
 #canvasBar .zoom {
   margin-left: auto;
-  padding: 1px;
   gap: 0;
 }
-.zoom button,
-#fit {
-  padding: 0 5px;
-  min-height: 29px;
-  min-width: 27px;
+#canvasBar .zoom button,
+#mobileForms #formats button {
+  --cell: calc(var(--bar-size) - 2 * var(--xs));
+  min-height: var(--cell);
+  min-width: var(--cell);
+  flex: none;
+  padding: 0;
   color: var(--ink);
-  font-weight: 570;
+  border-radius: var(--r);
 }
-#fit {
-  min-width: 40px;
+#canvasBar .zoom button {
+  font-weight: 600;
+}
+#canvasBar .zoom #fit {
+  min-width: var(--ui-hit);
 }
 #zoomMenu .icon {
-  width: 14px;
+  width: var(--l);
 }
-#zoomMenu {
-  min-width: 24px;
-  padding: 0 3px;
-  border-left: 1px solid var(--line);
-  border-radius: 0 var(--xs) var(--xs) 0;
+#canvasBar .zoom #zoomMenu {
+  border-left-color: var(--line);
+  border-radius: 0 var(--r) var(--r) 0;
+}
+#canvasBar :is(.zoom, #formats) button:focus-visible,
+#viewMenu button:focus-visible {
+  outline-offset: -2px;
+}
+#mobileForms #formats button:not(.active) {
+  color: var(--muted);
+}
+#mobileForms #formats button:not(.active):hover {
+  color: var(--ink);
+}
+#mobileForms #formats button.active {
+  background: var(--action);
+  color: var(--paper);
+}
+#mobileForms #formats button.active:focus-visible {
+  outline-color: var(--paper);
+  outline-offset: -4px;
+}
+#mobileForms #formats #singleFormat {
+  padding-inline: var(--s);
+}
+#mobileForms #formats:has([data-format]) span {
+  display: none;
+}
+#mobileForms #formats .icon {
+  width: var(--xl);
+  height: var(--xl);
 }
 #viewMenu {
   position: absolute;
-  bottom: 65px;
-  right: 20px;
-  width: 210px;
+  bottom: calc(var(--xl) + var(--tap) + var(--s));
+  right: var(--l);
+  width: min(232px, 100% - 2 * var(--s));
+  max-height: calc(100% - 88px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: grid;
   z-index: 7;
-  padding: 5px;
+  padding: var(--ui-inset);
   box-shadow: var(--elevated);
 }
 #viewMenu button {
   justify-content: flex-start;
   font-size: var(--small);
   font-weight: 550;
-  gap: 10px;
+  gap: var(--s);
 }
-#viewMenu button:hover {
+#viewMenu button:hover,
+#zoomMenu[aria-expanded="true"] {
   background: var(--soft);
   color: var(--action);
 }
 .tools {
   position: absolute;
-  bottom: 14px;
+  bottom: var(--l);
   left: 50%;
   transform: translateX(-50%);
   background: var(--dock);
-  border-radius: 14px;
+  border-radius: var(--rr);
   box-shadow:
     0 1px 4px #112b2221,
     0 6px 18px #112b2226;
-  gap: 3px;
-  padding: 5px;
+  gap: var(--xs);
+  padding: var(--xs);
   z-index: 3;
 }
 .tools button {
   padding: 0;
-  min-width: 37px;
-  min-height: 38px;
+  min-width: var(--tap);
+  min-height: var(--tap);
   color: var(--toolIcon);
-  border-radius: 9px;
+  border-radius: var(--r);
 }
 .tools button:hover:not(:disabled) {
   background: var(--dockHover);
@@ -423,7 +579,7 @@ input::placeholder {
 .tools .line {
   height: 20px;
   background: var(--dockHover);
-  margin-inline: 3px;
+  margin-inline: var(--xs);
 }
 .tools button span {
   display: none;
@@ -448,13 +604,15 @@ input::placeholder {
   background: var(--dock);
   color: var(--toolIcon);
   pointer-events: none;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: min(32ch, 100vw - 2 * var(--s));
   position: fixed;
   z-index: 40;
   font-weight: 520;
   font-size: var(--small);
-  border-radius: 6px;
-  padding: 6px 9px;
+  border-radius: var(--r);
+  padding: var(--s) var(--m);
   box-shadow: var(--shadow);
 }
 #measure {
@@ -473,16 +631,16 @@ input::placeholder {
   position: absolute;
   z-index: 5;
   align-items: center;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 10px;
+  gap: var(--xs);
+  padding: var(--ui-inset);
+  border-radius: var(--rr);
   box-shadow: var(--elevated);
 }
 #onObject button {
   font-size: var(--small);
   font-weight: 610;
-  min-height: 30px;
-  min-width: 30px;
+  min-height: 32px;
+  min-width: 32px;
   padding-inline: 6px;
   gap: 5px;
 }
@@ -560,22 +718,53 @@ dialog[open] {
     opacity: 1;
   }
 }
-@container stage (max-width:740px) {
+@container stage (max-width: 768px) {
   #overview span {
     display: none;
   }
   #canvasBar {
     bottom: auto;
-    left: 10px;
-    right: 10px;
-    top: 8px;
-  }
-  #canvasBar .zoom {
-    margin-left: auto;
+    inset-inline: var(--m);
+    top: var(--s);
   }
   #viewMenu {
-    top: 49px;
+    top: calc(var(--tap) + 2 * var(--s));
+    right: var(--m);
     bottom: auto;
+  }
+}
+
+/* Touch laptops and landscape tablets can still have both rails open. */
+@media (pointer: coarse) and (min-width: 981px) {
+  #canvasBar {
+    --bar-size: calc(var(--ui-hit) + 2 * var(--xs));
+    bottom: var(--l);
+  }
+  #onObject button,
+  #caption button,
+  #caption #addPage {
+    min-width: var(--ui-hit);
+    min-height: var(--ui-hit);
+  }
+  #viewMenu {
+    bottom: calc(var(--l) + var(--ui-hit) + 2 * var(--s));
+  }
+  @container stage (max-width: 960px) {
+    #canvasBar {
+      bottom: auto;
+      top: var(--s);
+      inset-inline: var(--m);
+    }
+    #viewMenu {
+      bottom: auto;
+      top: calc(var(--ui-hit) + 3 * var(--s));
+      right: var(--m);
+    }
+  }
+  @container stage (max-width: 448px) {
+    .tools {
+      gap: 0;
+    }
   }
 }
 
@@ -745,14 +934,14 @@ dialog[open] {
   background: transparent;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
+  gap: var(--s);
 }
 #pageFormats #formats button {
   flex-direction: column;
   background: var(--cool);
   border: 1px solid transparent;
-  gap: 6px;
-  padding: 10px 1px 8px;
+  gap: var(--xs);
+  padding: var(--m) var(--xs);
   min-width: 0;
   font-size: 11.5px;
   font-weight: 565;
@@ -772,7 +961,7 @@ dialog[open] {
   stroke-width: 1.45;
 }
 #pageFormats #formats:has(#singleFormat) {
-  grid-template-columns: 1fr 36px;
+  grid-template-columns: 1fr var(--tap);
 }
 #pageFormats #formats:has(#singleFormat) button {
   flex-direction: row;
@@ -875,16 +1064,22 @@ dialog .dialogHead {
   gap: var(--m);
   min-width: 0;
 }
+.dialogHead #close {
+  flex: none;
+  padding: 0;
+  width: var(--tap);
+  min-height: var(--tap);
+}
 #dialogTitle {
   font-weight: 700;
   font-size: 16px;
   overflow-wrap: anywhere;
 }
 #dialogBody {
-  gap: 14px;
+  gap: var(--m);
 }
 #dialogBody > .primary {
-  min-height: 39px;
+  min-height: max(40px, var(--tap));
 }
 #dialogBody > .sub {
   margin: 0;
@@ -914,7 +1109,7 @@ dialog .dialogHead {
 .newCards button {
   flex-direction: column;
   gap: 4px;
-  padding: 14px 3px;
+  padding: var(--l) var(--xs);
   background: var(--cool);
 }
 .newCards small {
@@ -924,7 +1119,7 @@ dialog .dialogHead {
 .newCards .icon {
   width: 32px;
   height: 32px;
-  margin-bottom: 5px;
+  margin-bottom: var(--xs);
   stroke-width: 1.25;
 }
 .newCards button.active,
@@ -935,19 +1130,19 @@ dialog .dialogHead {
 }
 dialog:has(#findAction) {
   width: min(530px, 94vw);
-  padding: 14px 16px;
+  padding: var(--l);
 }
 #choices {
   display: flex;
   flex-direction: column;
-  max-height: min(50dvh, 375px);
+  max-height: min(50dvh, 396px);
   overflow-y: auto;
   scrollbar-width: thin;
   overscroll-behavior: contain;
 }
 #choices button {
   flex: none;
-  min-height: 38px;
+  min-height: max(40px, var(--tap));
   justify-content: flex-start;
   gap: 12px;
   font-weight: 540;
@@ -970,6 +1165,12 @@ dialog:has(#findAction) {
   width: 20px;
   height: 20px;
 }
+#choices img.elementPreview {
+  background: #f6f6f8;
+  object-fit: contain;
+  height: 24px;
+  padding: 2px;
+}
 #choices button.cursor {
   background: var(--soft);
   color: var(--action);
@@ -988,7 +1189,7 @@ dialog:has(#reviewStage) {
   width: min(1140px, 96vw);
   max-width: 96vw;
   max-height: 96dvh;
-  padding: 14px 18px;
+  padding: var(--l);
 }
 #reviewStage {
   height: calc(95dvh - 148px);
@@ -1007,7 +1208,7 @@ dialog:has(#reviewStage) {
 #reviewStage .reviewCard {
   min-height: 0;
   min-width: 0;
-  padding: 7px;
+  padding: var(--s);
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   grid-template-columns: minmax(0, 1fr);
@@ -1080,10 +1281,6 @@ dialog:has(#photoTools) #dialogBody {
   }
 }
 @media (max-width: 980px) {
-  :root {
-    --top: 54px;
-    --tap: 44px;
-  }
   main {
     display: block;
   }
@@ -1104,11 +1301,11 @@ dialog:has(#photoTools) #dialogBody {
     color: var(--bad);
   }
   header {
-    padding: 0 8px;
+    padding: 0 var(--s);
     gap: 0;
   }
   header button {
-    padding: 0 7px;
+    padding: 0 var(--s);
   }
   .project {
     max-width: 30vw !important;
@@ -1118,7 +1315,6 @@ dialog:has(#photoTools) #dialogBody {
     margin: 0 4px;
   }
   aside {
-    display: none;
     position: fixed;
     inset: auto 0 0 0;
     border: 0 !important;
@@ -1133,29 +1329,31 @@ dialog:has(#photoTools) #dialogBody {
   #right {
     height: min(56dvh, 580px);
   }
-  main.left #left,
-  main.right #right {
-    display: flex;
-    z-index: 12;
-    animation: sheet 165ms var(--ease);
+  main:not(.left) #left,
+  main:not(.right) #right,
+  main:not(.left, .right) #shade {
+    --panel-time: var(--panel-out);
+    --hide-after: var(--panel-out);
+    visibility: hidden;
+    pointer-events: none;
   }
-  main.left #shade,
-  main.right #shade {
+  main:not(.left) #left,
+  main:not(.right) #right {
+    transform: translateY(100%);
+  }
+  main #left,
+  main #right {
+    z-index: 12;
+  }
+  main #shade {
     display: block !important;
     position: fixed;
     inset: 0;
     z-index: 11;
     background: #17172133;
   }
-  @keyframes sheet {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  main:not(.left, .right) #shade {
+    opacity: 0;
   }
   #closeRight {
     min-width: 44px;
@@ -1196,59 +1394,36 @@ dialog:has(#photoTools) #dialogBody {
     min-width: 60px;
   }
   #canvasBar {
-    left: 10px;
-    right: 10px;
+    --bar-size: calc(var(--ui-hit) + 2 * var(--xs));
+    inset-inline: var(--m);
     bottom: auto;
-    height: 44px;
-    top: 8px;
+    top: var(--s);
   }
   #focusMode,
   #touchHelp {
     display: none !important;
   }
-  #canvasBar > button,
-  #canvasBar .zoom,
-  #mobileForms #formats {
-    height: 44px;
-  }
-  #canvasBar button,
-  #canvasBar .zoom button,
-  #mobileForms #formats button {
-    min-width: 40px;
-    min-height: 40px;
-    padding: 0 6px;
-  }
-  #mobileForms #formats {
-    padding: 2px;
-    background: var(--paper);
-    box-shadow: var(--shadow);
-    border: 1px solid var(--line);
-    align-items: center;
-  }
   #viewMenu {
-    top: 55px;
+    top: calc(var(--ui-hit) + 3 * var(--s));
     bottom: auto;
-    right: 10px;
+    right: var(--m);
   }
-  #canvasBar .zoom {
-    margin-left: auto;
+  #caption button {
+    min-height: var(--ui-hit);
   }
-  #formats:has([data-format]) span {
-    display: none;
-  }
-  #formats .icon {
-    width: 18px;
-    height: 18px;
+  #caption #addPage {
+    flex: none;
+    min-width: var(--ui-hit);
   }
   #onObject {
     top: auto !important;
     left: 50% !important;
     transform: translateX(-50%);
-    bottom: 83px;
+    bottom: calc(max(var(--m), env(safe-area-inset-bottom)) + 68px);
   }
   #onObject button {
-    min-height: 40px;
-    min-width: 40px;
+    min-height: var(--ui-hit);
+    min-width: var(--ui-hit);
   }
   #onObject .line {
     margin: 0;
@@ -1258,9 +1433,8 @@ dialog:has(#photoTools) #dialogBody {
     height: 17px;
   }
   .tools {
-    max-width: calc(100% - 16px);
-    bottom: max(11px, env(safe-area-inset-bottom));
-    gap: 2px;
+    width: min(364px, 100% - 2 * var(--s));
+    bottom: max(var(--m), env(safe-area-inset-bottom));
   }
   .tools :is(#select, #ellipse, #rect, #pan, #showLayers, .line) {
     display: none;
@@ -1270,15 +1444,13 @@ dialog:has(#photoTools) #dialogBody {
     justify-content: center;
     gap: 4px;
     height: 52px;
-    min-width: 56px;
+    flex: 1 1 0;
+    min-width: var(--ui-hit);
   }
   .tools button span {
     display: block;
     font-size: 10.5px;
     font-weight: 550;
-  }
-  #snap {
-    min-width: 50px;
   }
   #snap:after {
     content: 'Snap';
@@ -1313,9 +1485,8 @@ dialog:has(#photoTools) #dialogBody {
     height: 16px;
     width: 16px;
   }
-  #caption #addPage {
-    min-width: 34px;
-    min-height: 32px;
+  dialog {
+    padding: var(--l);
   }
   #panel .group {
     gap: 12px;
@@ -1332,19 +1503,18 @@ dialog:has(#photoTools) #dialogBody {
   #save,
   #preview,
   #createDesign span,
-  header .logo svg + span,
+  header .logo,
   header .line,
   #export i,
   #overview span,
   #save span {
     display: none;
   }
-  header .logo {
-    font-size: 0;
-    gap: 0;
-  }
-  header .logo svg {
-    width: 25px;
+  header .appMark {
+    display: block;
+    flex: none;
+    width: 26px;
+    height: 26px;
   }
   header .spacer {
     display: none;
@@ -1357,9 +1527,8 @@ dialog:has(#photoTools) #dialogBody {
     padding-inline: 4px;
   }
   #export {
-    padding: 0 12px;
-    min-height: 38px;
-    margin-left: 2px;
+    padding: 0 var(--m);
+    margin-left: var(--s);
   }
   #canvasBar .zoom #more,
   #canvasBar .zoom #less {
@@ -1414,6 +1583,45 @@ dialog:has(#photoTools) #dialogBody {
     min-height: 44px;
   }
 }
+/* Below the space required by the name, keep a single logo + chevron
+   project button. Long names are always available in the project dialog. */
+@media (max-width: 464px) {
+  header #projectName {
+    display: none;
+  }
+  header .project {
+    flex: none;
+    margin-right: auto;
+    gap: var(--xs);
+    padding: 0;
+  }
+  header:has(.unsaved) .project::after {
+    content: '';
+    height: var(--s);
+    width: var(--s);
+    border-radius: 50%;
+    background: var(--bad);
+  }
+  #export {
+    padding-inline: var(--s);
+  }
+}
+@media (max-width: 335px) {
+  #canvasBar {
+    inset-inline: var(--s);
+    gap: var(--xs);
+  }
+  #viewMenu {
+    right: var(--s);
+  }
+  #mobileForms #formats #singleFormat {
+    padding-inline: var(--xs);
+    gap: var(--xs);
+  }
+  #onObject #objEdit .icon {
+    display: none;
+  }
+}
 @media (max-width: 374px) {
   #commands {
     display: none;
@@ -1421,18 +1629,17 @@ dialog:has(#photoTools) #dialogBody {
   header .project {
     max-width: none !important;
   }
-  .tools button {
-    min-width: 50px;
+  .tools {
+    width: min(304px, 100% - 2 * var(--s));
   }
   #snap {
     display: none;
   }
-  #tiles.icons,
-  #tiles.elements {
+  #tiles.icons {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  #tiles .drawing {
-    grid-column: span 1;
+  #tiles.elements .element {
+    grid-column: span 4;
   }
   #catalog .search,
   #options {
@@ -1476,21 +1683,37 @@ dialog:has(#photoTools) #dialogBody {
   top: 50%;
   transform: translate(-50%, -50%);
   text-align: center;
-  max-width: 96%;
-  color: var(--muted);
+  /* A page can have any fill, so keep the label on the theme surface. */
+  container: starter / inline-size;
+  width: min(328px, max(164px, 100% - 2 * var(--s)));
+  padding: var(--m);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--rr);
+  box-shadow: var(--elevated);
 }
 #startBlank > div {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  margin-top: 12px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s);
+  margin-top: var(--m);
 }
 #startBlank button {
+  flex-direction: column;
+  gap: var(--xs);
   color: var(--ink);
   font-size: var(--small);
-  padding: 0 9px;
+  padding: var(--s) 0;
+  background: var(--cool);
+}
+@container starter (max-width: 204px) {
+  #startBlank > div {
+    gap: var(--xs);
+  }
+  #startBlank button {
+    font-size: 0;
+    gap: 0;
+  }
 }
 #startBlank button:hover {
   background: var(--soft);
@@ -1501,7 +1724,10 @@ dialog:has(#photoTools) #dialogBody {
   display: none;
 }
 #onObject:has(#objEdit) {
-  max-width: calc(100% - 12px);
+  max-width: calc(100% - 2 * var(--s));
+}
+#objEdit {
+  overflow: hidden;
 }
 #desk:has(.grabbing) #onObject {
   display: none;
@@ -1520,10 +1746,12 @@ button:focus-visible {
 #hit {
   cursor: default;
 }
+#catalog:has(#elementfilter) .search:focus-within,
 #dialogBody .search:focus-within {
   outline: 2px solid var(--action);
   outline-offset: -2px;
 }
+#catalog:has(#elementfilter) .search input:focus-visible,
 #dialogBody .search input:focus-visible {
   outline: none;
 }
@@ -1534,6 +1762,12 @@ button:focus-visible {
   outline-offset: -2px;
 }
 @media (max-width: 980px) {
+  main.panelMotion:not(.pickingColour) :is(#holder, #neighbors) {
+    transition: translate var(--panel-out) var(--panel-ease);
+  }
+  main.panelMotion.right:not(.pickingColour) :is(#holder, #neighbors) {
+    transition-duration: var(--panel-in);
+  }
   main.right :is(#holder, #neighbors) {
     translate: 0 var(--rise, 0px);
   }

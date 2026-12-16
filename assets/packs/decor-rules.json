@@ -1,0 +1,411 @@
+{
+  "id": "decor-rules",
+  "name": "Ornamental dividers",
+  "category": "Graphics",
+  "style": "Outline",
+  "author": "Lukis",
+  "license": "AGPL-3.0-only",
+  "tags": "wedding decoration line divider border separators invitation garis pemisah hiasan jemputan kahwin kad",
+  "items": [
+    {
+      "id": "decor-rules-lance-gem",
+      "name": "Lance gem",
+      "tags": "diamond berlian",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"#322D42\" d=\"M2 20Q28 14 83 20Q28 26 2 20Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"#322D42\" d=\"M2 20Q28 14 83 20Q28 26 2 20Z\"/></g><path fill=\"#322D42\" d=\"M100 13L107 20L100 27L93 20Z\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M100 6L114 20L100 34L86 20Z\"/>"
+    },
+    {
+      "id": "decor-rules-thistle-sprig",
+      "name": "Thistle sprig",
+      "tags": "leaf daun",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 20H80\"/><path fill=\"#322D42\" d=\"M8 14L14 20L8 26L2 20ZM18 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM28 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 20H80\"/><path fill=\"#322D42\" d=\"M8 14L14 20L8 26L2 20ZM18 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM28 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z\"/></g><path fill=\"#322D42\" d=\"M100 31Q83 19 100 4Q117 19 100 31ZM99 31Q82 32 85 17Q94 17 99 31ZM101 31Q118 32 115 17Q106 17 101 31Z\"/>"
+    },
+    {
+      "id": "decor-rules-scroll-sun",
+      "name": "Scroll sun",
+      "tags": "matahari",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 20C23 20 27 8 15 8S-7 34 42 21Q72 12 80 20\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 20C23 20 27 8 15 8S-7 34 42 21Q72 12 80 20\"/></g><path fill=\"#322D42\" d=\"M100 4L102.59 10.34L108 6.14L107.07 12.93L113.86 12L109.66 17.41L116 20L109.66 22.59L113.86 28L107.07 27.07L108 33.86L102.59 29.66L100 36L97.41 29.66L92 33.86L92.93 27.07L86.14 28L90.34 22.59L84 20L90.34 17.41L86.14 12L92.93 12.93L92 6.14L97.41 10.34Z\"/>"
+    },
+    {
+      "id": "decor-rules-ribbon-star",
+      "name": "Ribbon star",
+      "tags": "bintang",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"#322D42\" d=\"M2 14H82V26H2L10 20Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"#322D42\" d=\"M2 14H82V26H2L10 20Z\"/></g><path fill=\"#322D42\" d=\"M100 3Q102.16 17.84 117 20Q102.16 22.16 100 37Q97.84 22.16 83 20Q97.84 17.84 100 3Z\"/>"
+    },
+    {
+      "id": "decor-rules-crescent-heart",
+      "name": "Crescent heart",
+      "tags": "love hati",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 20Q30 4 81 20Q30 36 3 20Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 20Q30 4 81 20Q30 36 3 20Z\"/></g><path fill=\"#322D42\" d=\"M100 33C58 3 100 3 100 16C100 3 142 3 100 33Z\"/>"
+    },
+    {
+      "id": "decor-rules-thistle-gem",
+      "name": "Thistle gem",
+      "tags": "diamond berlian",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 20H80\"/><path fill=\"#322D42\" d=\"M8 14L14 20L8 26L2 20ZM18 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM28 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 20H80\"/><path fill=\"#322D42\" d=\"M8 14L14 20L8 26L2 20ZM18 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM28 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z\"/></g><path fill=\"#322D42\" d=\"M100 13L107 20L100 27L93 20Z\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M100 6L114 20L100 34L86 20Z\"/>"
+    },
+    {
+      "id": "decor-rules-scroll-sprig",
+      "name": "Scroll sprig",
+      "tags": "leaf daun",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 20C23 20 27 8 15 8S-7 34 42 21Q72 12 80 20\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 20C23 20 27 8 15 8S-7 34 42 21Q72 12 80 20\"/></g><path fill=\"#322D42\" d=\"M100 31Q83 19 100 4Q117 19 100 31ZM99 31Q82 32 85 17Q94 17 99 31ZM101 31Q118 32 115 17Q106 17 101 31Z\"/>"
+    },
+    {
+      "id": "decor-rules-ribbon-sun",
+      "name": "Ribbon sun",
+      "tags": "matahari",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"#322D42\" d=\"M2 14H82V26H2L10 20Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"#322D42\" d=\"M2 14H82V26H2L10 20Z\"/></g><path fill=\"#322D42\" d=\"M100 4L102.59 10.34L108 6.14L107.07 12.93L113.86 12L109.66 17.41L116 20L109.66 22.59L113.86 28L107.07 27.07L108 33.86L102.59 29.66L100 36L97.41 29.66L92 33.86L92.93 27.07L86.14 28L90.34 22.59L84 20L90.34 17.41L86.14 12L92.93 12.93L92 6.14L97.41 10.34Z\"/>"
+    },
+    {
+      "id": "decor-rules-crescent-star",
+      "name": "Crescent star",
+      "tags": "bintang",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 20Q30 4 81 20Q30 36 3 20Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 20Q30 4 81 20Q30 36 3 20Z\"/></g><path fill=\"#322D42\" d=\"M100 3Q102.16 17.84 117 20Q102.16 22.16 100 37Q97.84 22.16 83 20Q97.84 17.84 100 3Z\"/>"
+    },
+    {
+      "id": "decor-rules-dash-heart",
+      "name": "Dash heart",
+      "tags": "love hati",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"8 5\" d=\"M6 20H81\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"8 5\" d=\"M6 20H81\"/></g><path fill=\"#322D42\" d=\"M100 33C58 3 100 3 100 16C100 3 142 3 100 33Z\"/>"
+    },
+    {
+      "id": "decor-rules-scroll-gem",
+      "name": "Scroll gem",
+      "tags": "diamond berlian",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 20C23 20 27 8 15 8S-7 34 42 21Q72 12 80 20\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 20C23 20 27 8 15 8S-7 34 42 21Q72 12 80 20\"/></g><path fill=\"#322D42\" d=\"M100 13L107 20L100 27L93 20Z\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M100 6L114 20L100 34L86 20Z\"/>"
+    },
+    {
+      "id": "decor-rules-ribbon-sprig",
+      "name": "Ribbon sprig",
+      "tags": "leaf daun",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"#322D42\" d=\"M2 14H82V26H2L10 20Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"#322D42\" d=\"M2 14H82V26H2L10 20Z\"/></g><path fill=\"#322D42\" d=\"M100 31Q83 19 100 4Q117 19 100 31ZM99 31Q82 32 85 17Q94 17 99 31ZM101 31Q118 32 115 17Q106 17 101 31Z\"/>"
+    },
+    {
+      "id": "decor-rules-crescent-sun",
+      "name": "Crescent sun",
+      "tags": "matahari",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 20Q30 4 81 20Q30 36 3 20Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 20Q30 4 81 20Q30 36 3 20Z\"/></g><path fill=\"#322D42\" d=\"M100 4L102.59 10.34L108 6.14L107.07 12.93L113.86 12L109.66 17.41L116 20L109.66 22.59L113.86 28L107.07 27.07L108 33.86L102.59 29.66L100 36L97.41 29.66L92 33.86L92.93 27.07L86.14 28L90.34 22.59L84 20L90.34 17.41L86.14 12L92.93 12.93L92 6.14L97.41 10.34Z\"/>"
+    },
+    {
+      "id": "decor-rules-dash-star",
+      "name": "Dash star",
+      "tags": "bintang",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"8 5\" d=\"M6 20H81\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"8 5\" d=\"M6 20H81\"/></g><path fill=\"#322D42\" d=\"M100 3Q102.16 17.84 117 20Q102.16 22.16 100 37Q97.84 22.16 83 20Q97.84 17.84 100 3Z\"/>"
+    },
+    {
+      "id": "decor-rules-arrowhead-heart",
+      "name": "Arrowhead heart",
+      "tags": "love hati",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 20H81M12 13L4 20L12 27M20 13L12 20L20 27\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 20H81M12 13L4 20L12 27M20 13L12 20L20 27\"/></g><path fill=\"#322D42\" d=\"M100 33C58 3 100 3 100 16C100 3 142 3 100 33Z\"/>"
+    },
+    {
+      "id": "decor-rules-ribbon-gem",
+      "name": "Ribbon gem",
+      "tags": "diamond berlian",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"#322D42\" d=\"M2 14H82V26H2L10 20Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"#322D42\" d=\"M2 14H82V26H2L10 20Z\"/></g><path fill=\"#322D42\" d=\"M100 13L107 20L100 27L93 20Z\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M100 6L114 20L100 34L86 20Z\"/>"
+    },
+    {
+      "id": "decor-rules-crescent-sprig",
+      "name": "Crescent sprig",
+      "tags": "leaf daun",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 20Q30 4 81 20Q30 36 3 20Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 20Q30 4 81 20Q30 36 3 20Z\"/></g><path fill=\"#322D42\" d=\"M100 31Q83 19 100 4Q117 19 100 31ZM99 31Q82 32 85 17Q94 17 99 31ZM101 31Q118 32 115 17Q106 17 101 31Z\"/>"
+    },
+    {
+      "id": "decor-rules-dash-sun",
+      "name": "Dash sun",
+      "tags": "matahari",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"8 5\" d=\"M6 20H81\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"8 5\" d=\"M6 20H81\"/></g><path fill=\"#322D42\" d=\"M100 4L102.59 10.34L108 6.14L107.07 12.93L113.86 12L109.66 17.41L116 20L109.66 22.59L113.86 28L107.07 27.07L108 33.86L102.59 29.66L100 36L97.41 29.66L92 33.86L92.93 27.07L86.14 28L90.34 22.59L84 20L90.34 17.41L86.14 12L92.93 12.93L92 6.14L97.41 10.34Z\"/>"
+    },
+    {
+      "id": "decor-rules-arrowhead-star",
+      "name": "Arrowhead star",
+      "tags": "bintang",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 20H81M12 13L4 20L12 27M20 13L12 20L20 27\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 20H81M12 13L4 20L12 27M20 13L12 20L20 27\"/></g><path fill=\"#322D42\" d=\"M100 3Q102.16 17.84 117 20Q102.16 22.16 100 37Q97.84 22.16 83 20Q97.84 17.84 100 3Z\"/>"
+    },
+    {
+      "id": "decor-rules-morse-heart",
+      "name": "Morse heart",
+      "tags": "love hati",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"#322D42\" d=\"M4 20a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM12.5 20a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM21 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM29.5 20a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0ZM38 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM46.5 20a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0ZM55 20a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM63.5 20a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM72 20a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"#322D42\" d=\"M4 20a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM12.5 20a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM21 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM29.5 20a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0ZM38 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM46.5 20a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0ZM55 20a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM63.5 20a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM72 20a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z\"/></g><path fill=\"#322D42\" d=\"M100 33C58 3 100 3 100 16C100 3 142 3 100 33Z\"/>"
+    },
+    {
+      "id": "decor-rules-crescent-gem",
+      "name": "Crescent gem",
+      "tags": "diamond berlian",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 20Q30 4 81 20Q30 36 3 20Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 20Q30 4 81 20Q30 36 3 20Z\"/></g><path fill=\"#322D42\" d=\"M100 13L107 20L100 27L93 20Z\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M100 6L114 20L100 34L86 20Z\"/>"
+    },
+    {
+      "id": "decor-rules-dash-sprig",
+      "name": "Dash sprig",
+      "tags": "leaf daun",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"8 5\" d=\"M6 20H81\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"8 5\" d=\"M6 20H81\"/></g><path fill=\"#322D42\" d=\"M100 31Q83 19 100 4Q117 19 100 31ZM99 31Q82 32 85 17Q94 17 99 31ZM101 31Q118 32 115 17Q106 17 101 31Z\"/>"
+    },
+    {
+      "id": "decor-rules-arrowhead-sun",
+      "name": "Arrowhead sun",
+      "tags": "matahari",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 20H81M12 13L4 20L12 27M20 13L12 20L20 27\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 20H81M12 13L4 20L12 27M20 13L12 20L20 27\"/></g><path fill=\"#322D42\" d=\"M100 4L102.59 10.34L108 6.14L107.07 12.93L113.86 12L109.66 17.41L116 20L109.66 22.59L113.86 28L107.07 27.07L108 33.86L102.59 29.66L100 36L97.41 29.66L92 33.86L92.93 27.07L86.14 28L90.34 22.59L84 20L90.34 17.41L86.14 12L92.93 12.93L92 6.14L97.41 10.34Z\"/>"
+    },
+    {
+      "id": "decor-rules-morse-star",
+      "name": "Morse star",
+      "tags": "bintang",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"#322D42\" d=\"M4 20a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM12.5 20a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM21 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM29.5 20a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0ZM38 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM46.5 20a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0ZM55 20a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM63.5 20a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM72 20a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"#322D42\" d=\"M4 20a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM12.5 20a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM21 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM29.5 20a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0ZM38 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM46.5 20a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0ZM55 20a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM63.5 20a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM72 20a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z\"/></g><path fill=\"#322D42\" d=\"M100 3Q102.16 17.84 117 20Q102.16 22.16 100 37Q97.84 22.16 83 20Q97.84 17.84 100 3Z\"/>"
+    },
+    {
+      "id": "decor-rules-filigree-heart",
+      "name": "Filigree heart",
+      "tags": "love hati",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 20Q18 3 41 20T80 20M4 20Q18 37 41 20T80 20\"/><path fill=\"#322D42\" d=\"M20 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM59 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 20Q18 3 41 20T80 20M4 20Q18 37 41 20T80 20\"/><path fill=\"#322D42\" d=\"M20 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM59 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\"/></g><path fill=\"#322D42\" d=\"M100 33C58 3 100 3 100 16C100 3 142 3 100 33Z\"/>"
+    },
+    {
+      "id": "decor-rules-dash-gem",
+      "name": "Dash gem",
+      "tags": "diamond berlian",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"8 5\" d=\"M6 20H81\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"8 5\" d=\"M6 20H81\"/></g><path fill=\"#322D42\" d=\"M100 13L107 20L100 27L93 20Z\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M100 6L114 20L100 34L86 20Z\"/>"
+    },
+    {
+      "id": "decor-rules-arrowhead-sprig",
+      "name": "Arrowhead sprig",
+      "tags": "leaf daun",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 20H81M12 13L4 20L12 27M20 13L12 20L20 27\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 20H81M12 13L4 20L12 27M20 13L12 20L20 27\"/></g><path fill=\"#322D42\" d=\"M100 31Q83 19 100 4Q117 19 100 31ZM99 31Q82 32 85 17Q94 17 99 31ZM101 31Q118 32 115 17Q106 17 101 31Z\"/>"
+    },
+    {
+      "id": "decor-rules-morse-sun",
+      "name": "Morse sun",
+      "tags": "matahari",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"#322D42\" d=\"M4 20a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM12.5 20a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM21 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM29.5 20a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0ZM38 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM46.5 20a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0ZM55 20a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM63.5 20a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM72 20a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"#322D42\" d=\"M4 20a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM12.5 20a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM21 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM29.5 20a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0ZM38 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM46.5 20a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0ZM55 20a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM63.5 20a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM72 20a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z\"/></g><path fill=\"#322D42\" d=\"M100 4L102.59 10.34L108 6.14L107.07 12.93L113.86 12L109.66 17.41L116 20L109.66 22.59L113.86 28L107.07 27.07L108 33.86L102.59 29.66L100 36L97.41 29.66L92 33.86L92.93 27.07L86.14 28L90.34 22.59L84 20L90.34 17.41L86.14 12L92.93 12.93L92 6.14L97.41 10.34Z\"/>"
+    },
+    {
+      "id": "decor-rules-filigree-star",
+      "name": "Filigree star",
+      "tags": "bintang",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 20Q18 3 41 20T80 20M4 20Q18 37 41 20T80 20\"/><path fill=\"#322D42\" d=\"M20 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM59 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 20Q18 3 41 20T80 20M4 20Q18 37 41 20T80 20\"/><path fill=\"#322D42\" d=\"M20 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM59 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\"/></g><path fill=\"#322D42\" d=\"M100 3Q102.16 17.84 117 20Q102.16 22.16 100 37Q97.84 22.16 83 20Q97.84 17.84 100 3Z\"/>"
+    },
+    {
+      "id": "decor-rules-double-heart",
+      "name": "Double heart",
+      "tags": "love hati",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 17H73L81 20L73 23H2\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 17H73L81 20L73 23H2\"/></g><path fill=\"#322D42\" d=\"M100 33C58 3 100 3 100 16C100 3 142 3 100 33Z\"/>"
+    },
+    {
+      "id": "decor-rules-arrowhead-gem",
+      "name": "Arrowhead gem",
+      "tags": "diamond berlian",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 20H81M12 13L4 20L12 27M20 13L12 20L20 27\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 20H81M12 13L4 20L12 27M20 13L12 20L20 27\"/></g><path fill=\"#322D42\" d=\"M100 13L107 20L100 27L93 20Z\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M100 6L114 20L100 34L86 20Z\"/>"
+    },
+    {
+      "id": "decor-rules-morse-sprig",
+      "name": "Morse sprig",
+      "tags": "leaf daun",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"#322D42\" d=\"M4 20a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM12.5 20a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM21 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM29.5 20a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0ZM38 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM46.5 20a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0ZM55 20a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM63.5 20a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM72 20a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"#322D42\" d=\"M4 20a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM12.5 20a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM21 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM29.5 20a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0ZM38 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM46.5 20a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0ZM55 20a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM63.5 20a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM72 20a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z\"/></g><path fill=\"#322D42\" d=\"M100 31Q83 19 100 4Q117 19 100 31ZM99 31Q82 32 85 17Q94 17 99 31ZM101 31Q118 32 115 17Q106 17 101 31Z\"/>"
+    },
+    {
+      "id": "decor-rules-filigree-sun",
+      "name": "Filigree sun",
+      "tags": "matahari",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 20Q18 3 41 20T80 20M4 20Q18 37 41 20T80 20\"/><path fill=\"#322D42\" d=\"M20 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM59 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 20Q18 3 41 20T80 20M4 20Q18 37 41 20T80 20\"/><path fill=\"#322D42\" d=\"M20 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM59 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\"/></g><path fill=\"#322D42\" d=\"M100 4L102.59 10.34L108 6.14L107.07 12.93L113.86 12L109.66 17.41L116 20L109.66 22.59L113.86 28L107.07 27.07L108 33.86L102.59 29.66L100 36L97.41 29.66L92 33.86L92.93 27.07L86.14 28L90.34 22.59L84 20L90.34 17.41L86.14 12L92.93 12.93L92 6.14L97.41 10.34Z\"/>"
+    },
+    {
+      "id": "decor-rules-double-star",
+      "name": "Double star",
+      "tags": "bintang",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 17H73L81 20L73 23H2\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 17H73L81 20L73 23H2\"/></g><path fill=\"#322D42\" d=\"M100 3Q102.16 17.84 117 20Q102.16 22.16 100 37Q97.84 22.16 83 20Q97.84 17.84 100 3Z\"/>"
+    },
+    {
+      "id": "decor-rules-lance-heart",
+      "name": "Lance heart",
+      "tags": "love hati",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"#322D42\" d=\"M2 20Q28 14 83 20Q28 26 2 20Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"#322D42\" d=\"M2 20Q28 14 83 20Q28 26 2 20Z\"/></g><path fill=\"#322D42\" d=\"M100 33C58 3 100 3 100 16C100 3 142 3 100 33Z\"/>"
+    },
+    {
+      "id": "decor-rules-morse-gem",
+      "name": "Morse gem",
+      "tags": "diamond berlian",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"#322D42\" d=\"M4 20a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM12.5 20a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM21 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM29.5 20a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0ZM38 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM46.5 20a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0ZM55 20a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM63.5 20a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM72 20a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"#322D42\" d=\"M4 20a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM12.5 20a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM21 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM29.5 20a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0ZM38 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM46.5 20a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0ZM55 20a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM63.5 20a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM72 20a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z\"/></g><path fill=\"#322D42\" d=\"M100 13L107 20L100 27L93 20Z\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M100 6L114 20L100 34L86 20Z\"/>"
+    },
+    {
+      "id": "decor-rules-filigree-sprig",
+      "name": "Filigree sprig",
+      "tags": "leaf daun",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 20Q18 3 41 20T80 20M4 20Q18 37 41 20T80 20\"/><path fill=\"#322D42\" d=\"M20 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM59 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 20Q18 3 41 20T80 20M4 20Q18 37 41 20T80 20\"/><path fill=\"#322D42\" d=\"M20 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM59 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\"/></g><path fill=\"#322D42\" d=\"M100 31Q83 19 100 4Q117 19 100 31ZM99 31Q82 32 85 17Q94 17 99 31ZM101 31Q118 32 115 17Q106 17 101 31Z\"/>"
+    },
+    {
+      "id": "decor-rules-double-sun",
+      "name": "Double sun",
+      "tags": "matahari",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 17H73L81 20L73 23H2\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 17H73L81 20L73 23H2\"/></g><path fill=\"#322D42\" d=\"M100 4L102.59 10.34L108 6.14L107.07 12.93L113.86 12L109.66 17.41L116 20L109.66 22.59L113.86 28L107.07 27.07L108 33.86L102.59 29.66L100 36L97.41 29.66L92 33.86L92.93 27.07L86.14 28L90.34 22.59L84 20L90.34 17.41L86.14 12L92.93 12.93L92 6.14L97.41 10.34Z\"/>"
+    },
+    {
+      "id": "decor-rules-lance-star",
+      "name": "Lance star",
+      "tags": "bintang",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"#322D42\" d=\"M2 20Q28 14 83 20Q28 26 2 20Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"#322D42\" d=\"M2 20Q28 14 83 20Q28 26 2 20Z\"/></g><path fill=\"#322D42\" d=\"M100 3Q102.16 17.84 117 20Q102.16 22.16 100 37Q97.84 22.16 83 20Q97.84 17.84 100 3Z\"/>"
+    },
+    {
+      "id": "decor-rules-thistle-heart",
+      "name": "Thistle heart",
+      "tags": "love hati",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 20H80\"/><path fill=\"#322D42\" d=\"M8 14L14 20L8 26L2 20ZM18 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM28 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 20H80\"/><path fill=\"#322D42\" d=\"M8 14L14 20L8 26L2 20ZM18 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM28 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z\"/></g><path fill=\"#322D42\" d=\"M100 33C58 3 100 3 100 16C100 3 142 3 100 33Z\"/>"
+    },
+    {
+      "id": "decor-rules-filigree-gem",
+      "name": "Filigree gem",
+      "tags": "diamond berlian",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 20Q18 3 41 20T80 20M4 20Q18 37 41 20T80 20\"/><path fill=\"#322D42\" d=\"M20 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM59 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 20Q18 3 41 20T80 20M4 20Q18 37 41 20T80 20\"/><path fill=\"#322D42\" d=\"M20 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM59 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\"/></g><path fill=\"#322D42\" d=\"M100 13L107 20L100 27L93 20Z\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M100 6L114 20L100 34L86 20Z\"/>"
+    },
+    {
+      "id": "decor-rules-double-sprig",
+      "name": "Double sprig",
+      "tags": "leaf daun",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 17H73L81 20L73 23H2\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 17H73L81 20L73 23H2\"/></g><path fill=\"#322D42\" d=\"M100 31Q83 19 100 4Q117 19 100 31ZM99 31Q82 32 85 17Q94 17 99 31ZM101 31Q118 32 115 17Q106 17 101 31Z\"/>"
+    },
+    {
+      "id": "decor-rules-lance-sun",
+      "name": "Lance sun",
+      "tags": "matahari",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"#322D42\" d=\"M2 20Q28 14 83 20Q28 26 2 20Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"#322D42\" d=\"M2 20Q28 14 83 20Q28 26 2 20Z\"/></g><path fill=\"#322D42\" d=\"M100 4L102.59 10.34L108 6.14L107.07 12.93L113.86 12L109.66 17.41L116 20L109.66 22.59L113.86 28L107.07 27.07L108 33.86L102.59 29.66L100 36L97.41 29.66L92 33.86L92.93 27.07L86.14 28L90.34 22.59L84 20L90.34 17.41L86.14 12L92.93 12.93L92 6.14L97.41 10.34Z\"/>"
+    },
+    {
+      "id": "decor-rules-thistle-star",
+      "name": "Thistle star",
+      "tags": "bintang",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 20H80\"/><path fill=\"#322D42\" d=\"M8 14L14 20L8 26L2 20ZM18 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM28 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 20H80\"/><path fill=\"#322D42\" d=\"M8 14L14 20L8 26L2 20ZM18 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM28 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z\"/></g><path fill=\"#322D42\" d=\"M100 3Q102.16 17.84 117 20Q102.16 22.16 100 37Q97.84 22.16 83 20Q97.84 17.84 100 3Z\"/>"
+    },
+    {
+      "id": "decor-rules-scroll-heart",
+      "name": "Scroll heart",
+      "tags": "love hati",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 20C23 20 27 8 15 8S-7 34 42 21Q72 12 80 20\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 20C23 20 27 8 15 8S-7 34 42 21Q72 12 80 20\"/></g><path fill=\"#322D42\" d=\"M100 33C58 3 100 3 100 16C100 3 142 3 100 33Z\"/>"
+    },
+    {
+      "id": "decor-rules-double-gem",
+      "name": "Double gem",
+      "tags": "diamond berlian",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 17H73L81 20L73 23H2\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 17H73L81 20L73 23H2\"/></g><path fill=\"#322D42\" d=\"M100 13L107 20L100 27L93 20Z\"/><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M100 6L114 20L100 34L86 20Z\"/>"
+    },
+    {
+      "id": "decor-rules-lance-sprig",
+      "name": "Lance sprig",
+      "tags": "leaf daun",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"#322D42\" d=\"M2 20Q28 14 83 20Q28 26 2 20Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"#322D42\" d=\"M2 20Q28 14 83 20Q28 26 2 20Z\"/></g><path fill=\"#322D42\" d=\"M100 31Q83 19 100 4Q117 19 100 31ZM99 31Q82 32 85 17Q94 17 99 31ZM101 31Q118 32 115 17Q106 17 101 31Z\"/>"
+    },
+    {
+      "id": "decor-rules-thistle-sun",
+      "name": "Thistle sun",
+      "tags": "matahari",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 20H80\"/><path fill=\"#322D42\" d=\"M8 14L14 20L8 26L2 20ZM18 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM28 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 20H80\"/><path fill=\"#322D42\" d=\"M8 14L14 20L8 26L2 20ZM18 20a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM28 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z\"/></g><path fill=\"#322D42\" d=\"M100 4L102.59 10.34L108 6.14L107.07 12.93L113.86 12L109.66 17.41L116 20L109.66 22.59L113.86 28L107.07 27.07L108 33.86L102.59 29.66L100 36L97.41 29.66L92 33.86L92.93 27.07L86.14 28L90.34 22.59L84 20L90.34 17.41L86.14 12L92.93 12.93L92 6.14L97.41 10.34Z\"/>"
+    },
+    {
+      "id": "decor-rules-scroll-star",
+      "name": "Scroll star",
+      "tags": "bintang",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 20C23 20 27 8 15 8S-7 34 42 21Q72 12 80 20\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 20C23 20 27 8 15 8S-7 34 42 21Q72 12 80 20\"/></g><path fill=\"#322D42\" d=\"M100 3Q102.16 17.84 117 20Q102.16 22.16 100 37Q97.84 22.16 83 20Q97.84 17.84 100 3Z\"/>"
+    },
+    {
+      "id": "decor-rules-ribbon-heart",
+      "name": "Ribbon heart",
+      "tags": "love hati",
+      "w": 200,
+      "h": 40,
+      "body": "<path fill=\"#322D42\" d=\"M2 14H82V26H2L10 20Z\"/><g transform=\"translate(200 0)scale(-1 1)\"><path fill=\"#322D42\" d=\"M2 14H82V26H2L10 20Z\"/></g><path fill=\"#322D42\" d=\"M100 33C58 3 100 3 100 16C100 3 142 3 100 33Z\"/>"
+    }
+  ]
+}

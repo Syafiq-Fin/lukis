@@ -1,0 +1,176 @@
+/* Single-value form controls retain their real labels, values and focus.
+   The two strokes use the current theme colour, including while expanded. */
+@supports selector(:popover-open) {
+  :root
+    :is(#left, #right, #modal)
+    select:where(:not([multiple], #boardSize):is(:not([size]), [size='1'])) {
+    appearance: none;
+    cursor: pointer;
+    text-overflow: ellipsis;
+    padding-inline-end: calc(var(--ui-6) + var(--ui-2));
+    border-radius: var(--ui-radius);
+    --tilt: 45deg;
+    --arrow: currentColor;
+    background-image:
+      linear-gradient(var(--tilt), transparent 38%, var(--arrow) 40% 60%, transparent 62%),
+      linear-gradient(
+        calc(-1 * var(--tilt)),
+        transparent 38%,
+        var(--arrow) 40% 60%,
+        transparent 62%
+      );
+    background-size: 5px 5px;
+    background-position:
+      right 16px center,
+      right 11px center;
+    background-repeat: no-repeat;
+  }
+  :root :is(#left, #right, #modal) select:not(:disabled):hover {
+    border-color: var(--muted);
+  }
+  :root :is(#left, #right, #modal) select[aria-expanded='true'] {
+    --tilt: -45deg;
+    --arrow: var(--action);
+    background-color: var(--cool);
+    border-color: var(--action);
+    outline: none;
+  }
+  :root :is(#left, #right, #modal) select:focus-visible {
+    outline: 2px solid var(--action);
+    outline-offset: -2px;
+  }
+  :root :is(#left, #right, #modal) select:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  #left #iconfilter {
+    padding-inline-start: calc(var(--ui-3) + var(--ui-5) + var(--ui-2));
+    min-height: var(--ui-control);
+    padding-block: 0;
+    font-weight: 630;
+  }
+}
+#viewMenu,
+.editorDropdown {
+  background: var(--themeRail, var(--paper));
+  color: var(--ink);
+  font:
+    550 var(--body) / 1.4 DM,
+    system-ui,
+    sans-serif;
+  border: 1px solid var(--line);
+  border-radius: var(--rr);
+  padding: var(--ui-1);
+  box-shadow:
+    var(--float),
+    0 var(--s) var(--xl) color-mix(in srgb, var(--veil) 65%, transparent);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  scroll-padding-block: var(--ui-1);
+  user-select: none;
+}
+.editorDropdown:popover-open {
+  animation: appear var(--speed) var(--ease);
+}
+.editorDropdown:focus {
+  outline: none;
+}
+.editorDropdown {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  --available: min(
+    calc(var(--room) - 2 * var(--ui-2)),
+    calc(10 * var(--ui-control) + 2 * var(--ui-1) + 2px)
+  );
+  max-height: var(--available);
+  scroll-snap-type: y proximity;
+}
+@supports (height: round(down, 9px, 4px)) {
+  .editorDropdown {
+    --insets: calc(2 * var(--ui-1) + 2px);
+    max-height: calc(
+      var(--insets) + round(down, var(--available) - var(--insets), var(--ui-control))
+    );
+  }
+}
+.editorDropdown .choiceGroup {
+  padding: var(--ui-2);
+  font-size: var(--small);
+  color: var(--muted);
+  font-weight: 680;
+  border-top: 1px solid var(--line);
+  margin-top: var(--ui-1);
+  scroll-snap-align: start;
+}
+#viewMenu button,
+.editorDropdown [role='option'] {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-2);
+  min-height: var(--ui-control);
+  padding: var(--ui-1) var(--ui-2);
+  border-radius: var(--ui-radius);
+  font: inherit;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  scroll-snap-align: start;
+}
+.choicePreview {
+  flex: none;
+  width: var(--ui-5);
+  height: var(--ui-5);
+}
+.choicePreview :is(svg, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.choicePreview img {
+  border-radius: var(--ui-1);
+}
+.editorDropdown [role='option'] > .icon {
+  margin-left: auto;
+  stroke-width: 2.5;
+  visibility: hidden;
+}
+.editorDropdown [aria-selected='true'] > .icon {
+  visibility: visible;
+}
+#viewMenu button:hover:not(:disabled),
+.editorDropdown [aria-selected='false']:not([aria-disabled]):hover,
+.editorDropdown .highlighted {
+  background: var(--cool);
+  color: var(--ink);
+}
+.editorDropdown [role='option'][aria-selected='true'] {
+  background: var(--themeSpot, var(--action));
+  color: var(--spotInk, var(--paper));
+  font-weight: 700;
+}
+.editorDropdown [aria-disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+#viewMenu button:focus-visible,
+.editorDropdown.keyboard .highlighted[aria-selected='false'] {
+  outline: 2px solid var(--action);
+  outline-offset: -3px;
+}
+.editorDropdown [role='option']:not([aria-disabled]):active {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+#zoomMenu[aria-expanded='true'] {
+  background: var(--cool);
+  color: var(--action);
+  border-color: var(--action);
+}
+#zoomMenu .icon {
+  transition: transform var(--speed) var(--ease);
+}
+#zoomMenu[aria-expanded='true'] .icon {
+  transform: rotate(180deg);
+}

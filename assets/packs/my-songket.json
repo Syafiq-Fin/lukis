@@ -1,0 +1,411 @@
+{
+  "id": "my-songket",
+  "name": "Songket geometri",
+  "category": "Malaysia",
+  "style": "Minimal",
+  "tags": "songket kain pattern corak texture fabric textile tenun weaving motif pixel art tradisi geometric grid",
+  "author": "Lukis",
+  "license": "AGPL-3.0-only",
+  "items": [
+    {
+      "id": "my-pucuk-rebung-motif",
+      "name": "Pucuk rebung · Motif",
+      "tags": "bamboo shoot stamp abstract",
+      "w": 86,
+      "h": 86,
+      "body": "<g transform=\"translate(-7 -7)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM32 32h12v12h-12ZM56 32h12v12h-12ZM20 44h60v12h-60ZM20 56h12v12h-12ZM44 56h12v12h-12ZM68 56h12v12h-12ZM8 68h84v12h-84ZM8 80h12v12h-12ZM32 80h36v12h-36ZM80 80h12v12h-12Z\" fill=\"#93414D\"/></g></g>"
+    },
+    {
+      "id": "my-bintang-lapan-motif",
+      "name": "Bintang lapan · Motif",
+      "tags": "eight point star stamp abstract",
+      "w": 86,
+      "h": 86,
+      "body": "<g transform=\"translate(-7 -7)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 8h12v12h-12ZM44 8h12v12h-12ZM80 8h12v12h-12ZM20 20h60v12h-60ZM20 32h12v12h-12ZM68 32h12v12h-12ZM8 44h24v12h-24ZM44 44h12v12h-12ZM68 44h24v12h-24ZM20 56h12v12h-12ZM68 56h12v12h-12ZM20 68h60v12h-60ZM8 80h12v12h-12ZM44 80h12v12h-12ZM80 80h12v12h-12Z\" fill=\"#103D35\"/></g></g>"
+    },
+    {
+      "id": "my-bunga-pecah-motif",
+      "name": "Bunga pecah · Motif",
+      "tags": "flower floral stamp abstract",
+      "w": 86,
+      "h": 86,
+      "body": "<g transform=\"translate(-7 -7)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 8h24v12h-24ZM56 8h24v12h-24ZM8 20h36v12h-36ZM56 20h36v12h-36ZM8 32h24v12h-24ZM44 32h12v12h-12ZM68 32h24v12h-24ZM32 44h36v12h-36ZM8 56h24v12h-24ZM44 56h12v12h-12ZM68 56h24v12h-24ZM8 68h36v12h-36ZM56 68h36v12h-36ZM20 80h24v12h-24ZM56 80h24v12h-24Z\" fill=\"#6B63AC\"/></g></g>"
+    },
+    {
+      "id": "my-belah-ketupat-motif",
+      "name": "Belah ketupat · Motif",
+      "tags": "diamond stamp abstract",
+      "w": 86,
+      "h": 86,
+      "body": "<g transform=\"translate(-7 -7)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM20 32h24v12h-24ZM56 32h24v12h-24ZM8 44h24v12h-24ZM44 44h12v12h-12ZM68 44h24v12h-24ZM20 56h24v12h-24ZM56 56h24v12h-24ZM32 68h36v12h-36ZM44 80h12v12h-12Z\" fill=\"#713C25\"/></g></g>"
+    },
+    {
+      "id": "my-gunung-motif",
+      "name": "Gunung · Motif",
+      "tags": "mountain hill stamp abstract",
+      "w": 86,
+      "h": 86,
+      "body": "<g transform=\"translate(-7 -7)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM20 32h24v12h-24ZM56 32h24v12h-24ZM8 44h24v12h-24ZM68 44h24v12h-24ZM8 56h12v12h-12ZM44 56h12v12h-12ZM80 56h12v12h-12ZM32 68h36v12h-36ZM8 80h36v12h-36ZM56 80h36v12h-36Z\" fill=\"#6EA9CA\"/></g></g>"
+    },
+    {
+      "id": "my-ombak-laut-motif",
+      "name": "Ombak laut · Motif",
+      "tags": "waves sea stamp abstract",
+      "w": 86,
+      "h": 86,
+      "body": "<g transform=\"translate(-7 -7)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 8h12v12h-12ZM56 8h24v12h-24ZM20 20h36v12h-36ZM80 20h12v12h-12ZM8 32h24v12h-24ZM56 32h12v12h-12ZM8 44h12v12h-12ZM44 44h36v12h-36ZM32 56h36v12h-36ZM80 56h12v12h-12ZM20 68h36v12h-36ZM80 68h12v12h-12ZM8 80h24v12h-24ZM68 80h24v12h-24Z\" fill=\"#93414D\"/></g></g>"
+    },
+    {
+      "id": "my-tampuk-manggis-motif",
+      "name": "Tampuk manggis · Motif",
+      "tags": "mangosteen stamp abstract",
+      "w": 86,
+      "h": 86,
+      "body": "<g transform=\"translate(-7 -7)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 8h36v12h-36ZM20 20h24v12h-24ZM56 20h24v12h-24ZM8 32h24v12h-24ZM68 32h24v12h-24ZM8 44h12v12h-12ZM44 44h12v12h-12ZM80 44h12v12h-12ZM8 56h24v12h-24ZM68 56h24v12h-24ZM20 68h24v12h-24ZM56 68h24v12h-24ZM32 80h36v12h-36Z\" fill=\"#103D35\"/></g></g>"
+    },
+    {
+      "id": "my-anyaman-motif",
+      "name": "Anyaman · Motif",
+      "tags": "woven basket stamp abstract",
+      "w": 86,
+      "h": 86,
+      "body": "<g transform=\"translate(-7 -7)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 8h24v12h-24ZM56 8h24v12h-24ZM20 20h24v12h-24ZM68 20h24v12h-24ZM32 32h24v12h-24ZM80 32h12v12h-12ZM8 44h12v12h-12ZM44 44h24v12h-24ZM8 56h24v12h-24ZM56 56h24v12h-24ZM20 68h24v12h-24ZM68 68h24v12h-24ZM32 80h24v12h-24ZM80 80h12v12h-12Z\" fill=\"#6B63AC\"/></g></g>"
+    },
+    {
+      "id": "my-bunga-lawang-motif",
+      "name": "Bunga lawang · Motif",
+      "tags": "star anise spice rempah stamp abstract",
+      "w": 86,
+      "h": 86,
+      "body": "<g transform=\"translate(-7 -7)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 8h12v12h-12ZM56 8h12v12h-12ZM20 20h24v12h-24ZM56 20h24v12h-24ZM8 32h24v12h-24ZM44 32h12v12h-12ZM68 32h24v12h-24ZM32 44h36v12h-36ZM8 56h24v12h-24ZM44 56h12v12h-12ZM68 56h24v12h-24ZM20 68h24v12h-24ZM56 68h24v12h-24ZM32 80h12v12h-12ZM56 80h12v12h-12Z\" fill=\"#713C25\"/></g></g>"
+    },
+    {
+      "id": "my-kipas-motif",
+      "name": "Kipas · Motif",
+      "tags": "fan stamp abstract",
+      "w": 86,
+      "h": 86,
+      "body": "<g transform=\"translate(-7 -7)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 8h12v12h-12ZM32 8h12v12h-12ZM56 8h12v12h-12ZM80 8h12v12h-12ZM8 20h84v12h-84ZM20 32h24v12h-24ZM56 32h24v12h-24ZM20 44h60v12h-60ZM32 56h36v12h-36ZM44 68h12v12h-12ZM32 80h36v12h-36Z\" fill=\"#6EA9CA\"/></g></g>"
+    },
+    {
+      "id": "my-pucuk-rebung-square",
+      "name": "Pucuk rebung · Square",
+      "tags": "bamboo shoot frame kotak bingkai",
+      "w": 98,
+      "h": 98,
+      "body": "<g transform=\"translate(-1 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"0\" fill=\"#93414D\"/><rect x=\"6\" y=\"6\" width=\"88\" height=\"88\" rx=\"0\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"2\"/><g transform=\"translate(50 50) rotate(0) scale(0.82 0.82) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM32 32h12v12h-12ZM56 32h12v12h-12ZM20 44h60v12h-60ZM20 56h12v12h-12ZM44 56h12v12h-12ZM68 56h12v12h-12ZM8 68h84v12h-84ZM8 80h12v12h-12ZM32 80h36v12h-36ZM80 80h12v12h-12Z\" fill=\"#FFC238\"/></g><g transform=\"rotate(0 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(90 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(180 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(270 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g></g></g>"
+    },
+    {
+      "id": "my-bintang-lapan-border",
+      "name": "Bintang lapan · Border",
+      "tags": "eight point star trim sempadan jalur divider",
+      "w": 104,
+      "h": 56,
+      "body": "<g transform=\"translate(2 -22)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"30\" width=\"98\" height=\"40\" rx=\"0\" fill=\"#103D35\"/><path d=\"M1 25H99M1 75H99\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(18 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M8 8h12v12h-12ZM44 8h12v12h-12ZM80 8h12v12h-12ZM20 20h60v12h-60ZM20 32h12v12h-12ZM68 32h12v12h-12ZM8 44h24v12h-24ZM44 44h12v12h-12ZM68 44h24v12h-24ZM20 56h12v12h-12ZM68 56h12v12h-12ZM20 68h60v12h-60ZM8 80h12v12h-12ZM44 80h12v12h-12ZM80 80h12v12h-12Z\" fill=\"#FFEDC0\"/></g><g transform=\"translate(50 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M8 8h12v12h-12ZM44 8h12v12h-12ZM80 8h12v12h-12ZM20 20h60v12h-60ZM20 32h12v12h-12ZM68 32h12v12h-12ZM8 44h24v12h-24ZM44 44h12v12h-12ZM68 44h24v12h-24ZM20 56h12v12h-12ZM68 56h12v12h-12ZM20 68h60v12h-60ZM8 80h12v12h-12ZM44 80h12v12h-12ZM80 80h12v12h-12Z\" fill=\"#FFC238\"/></g><g transform=\"translate(82 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M8 8h12v12h-12ZM44 8h12v12h-12ZM80 8h12v12h-12ZM20 20h60v12h-60ZM20 32h12v12h-12ZM68 32h12v12h-12ZM8 44h24v12h-24ZM44 44h12v12h-12ZM68 44h24v12h-24ZM20 56h12v12h-12ZM68 56h12v12h-12ZM20 68h60v12h-60ZM8 80h12v12h-12ZM44 80h12v12h-12ZM80 80h12v12h-12Z\" fill=\"#FFEDC0\"/></g></g></g>"
+    },
+    {
+      "id": "my-bunga-pecah-fringe",
+      "name": "Bunga pecah · Fringe",
+      "tags": "flower floral hanging tassel gantung",
+      "w": 74,
+      "h": 98,
+      "body": "<g transform=\"translate(-13 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"15\" y=\"3\" width=\"70\" height=\"78\" rx=\"0\" fill=\"#6B63AC\"/><g transform=\"translate(50 41) rotate(0) scale(0.73 0.73) translate(-50 -50)\"><path d=\"M20 8h24v12h-24ZM56 8h24v12h-24ZM8 20h36v12h-36ZM56 20h36v12h-36ZM8 32h24v12h-24ZM44 32h12v12h-12ZM68 32h24v12h-24ZM32 44h36v12h-36ZM8 56h24v12h-24ZM44 56h12v12h-12ZM68 56h24v12h-24ZM8 68h36v12h-36ZM56 68h36v12h-36ZM20 80h24v12h-24ZM56 80h24v12h-24Z\" fill=\"#FFC238\"/></g><path d=\"M16 7H84M16 74H84\" fill=\"none\" stroke=\"#FFEDC0\" stroke-width=\"3\"/><path d=\"M18 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M25 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M32 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M39 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M46 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M53 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M60 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M67 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M74 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M81 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/></g></g>"
+    },
+    {
+      "id": "my-belah-ketupat-pattern",
+      "name": "Belah ketupat · Pattern",
+      "tags": "diamond checker tile jubin",
+      "w": 98,
+      "h": 98,
+      "body": "<g transform=\"translate(-1 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"0\" fill=\"#FFEDC0\"/><path d=\"M2 2H50V50H2ZM50 50H98V98H50Z\" fill=\"#713C25\"/><g transform=\"translate(26 26) rotate(0) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM20 32h24v12h-24ZM56 32h24v12h-24ZM8 44h24v12h-24ZM44 44h12v12h-12ZM68 44h24v12h-24ZM20 56h24v12h-24ZM56 56h24v12h-24ZM32 68h36v12h-36ZM44 80h12v12h-12Z\" fill=\"#FFC238\"/></g><g transform=\"translate(74 26) rotate(90) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM20 32h24v12h-24ZM56 32h24v12h-24ZM8 44h24v12h-24ZM44 44h12v12h-12ZM68 44h24v12h-24ZM20 56h24v12h-24ZM56 56h24v12h-24ZM32 68h36v12h-36ZM44 80h12v12h-12Z\" fill=\"#713C25\"/></g><g transform=\"translate(74 74) rotate(180) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM20 32h24v12h-24ZM56 32h24v12h-24ZM8 44h24v12h-24ZM44 44h12v12h-12ZM68 44h24v12h-24ZM20 56h24v12h-24ZM56 56h24v12h-24ZM32 68h36v12h-36ZM44 80h12v12h-12Z\" fill=\"#FFC238\"/></g><g transform=\"translate(26 74) rotate(270) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM20 32h24v12h-24ZM56 32h24v12h-24ZM8 44h24v12h-24ZM44 44h12v12h-12ZM68 44h24v12h-24ZM20 56h24v12h-24ZM56 56h24v12h-24ZM32 68h36v12h-36ZM44 80h12v12h-12Z\" fill=\"#713C25\"/></g></g></g>"
+    },
+    {
+      "id": "my-gunung-square",
+      "name": "Gunung · Square",
+      "tags": "mountain hill frame kotak bingkai",
+      "w": 98,
+      "h": 98,
+      "body": "<g transform=\"translate(-1 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"0\" fill=\"#6EA9CA\"/><rect x=\"6\" y=\"6\" width=\"88\" height=\"88\" rx=\"0\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"2\"/><g transform=\"translate(50 50) rotate(0) scale(0.82 0.82) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM20 32h24v12h-24ZM56 32h24v12h-24ZM8 44h24v12h-24ZM68 44h24v12h-24ZM8 56h12v12h-12ZM44 56h12v12h-12ZM80 56h12v12h-12ZM32 68h36v12h-36ZM8 80h36v12h-36ZM56 80h36v12h-36Z\" fill=\"#FFC238\"/></g><g transform=\"rotate(0 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(90 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(180 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(270 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g></g></g>"
+    },
+    {
+      "id": "my-ombak-laut-border",
+      "name": "Ombak laut · Border",
+      "tags": "waves sea trim sempadan jalur divider",
+      "w": 104,
+      "h": 56,
+      "body": "<g transform=\"translate(2 -22)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"30\" width=\"98\" height=\"40\" rx=\"0\" fill=\"#93414D\"/><path d=\"M1 25H99M1 75H99\" fill=\"none\" stroke=\"#93414D\" stroke-width=\"3\"/><g transform=\"translate(18 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M32 8h12v12h-12ZM56 8h24v12h-24ZM20 20h36v12h-36ZM80 20h12v12h-12ZM8 32h24v12h-24ZM56 32h12v12h-12ZM8 44h12v12h-12ZM44 44h36v12h-36ZM32 56h36v12h-36ZM80 56h12v12h-12ZM20 68h36v12h-36ZM80 68h12v12h-12ZM8 80h24v12h-24ZM68 80h24v12h-24Z\" fill=\"#FFEDC0\"/></g><g transform=\"translate(50 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M32 8h12v12h-12ZM56 8h24v12h-24ZM20 20h36v12h-36ZM80 20h12v12h-12ZM8 32h24v12h-24ZM56 32h12v12h-12ZM8 44h12v12h-12ZM44 44h36v12h-36ZM32 56h36v12h-36ZM80 56h12v12h-12ZM20 68h36v12h-36ZM80 68h12v12h-12ZM8 80h24v12h-24ZM68 80h24v12h-24Z\" fill=\"#FFC238\"/></g><g transform=\"translate(82 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M32 8h12v12h-12ZM56 8h24v12h-24ZM20 20h36v12h-36ZM80 20h12v12h-12ZM8 32h24v12h-24ZM56 32h12v12h-12ZM8 44h12v12h-12ZM44 44h36v12h-36ZM32 56h36v12h-36ZM80 56h12v12h-12ZM20 68h36v12h-36ZM80 68h12v12h-12ZM8 80h24v12h-24ZM68 80h24v12h-24Z\" fill=\"#FFEDC0\"/></g></g></g>"
+    },
+    {
+      "id": "my-tampuk-manggis-fringe",
+      "name": "Tampuk manggis · Fringe",
+      "tags": "mangosteen hanging tassel gantung",
+      "w": 74,
+      "h": 98,
+      "body": "<g transform=\"translate(-13 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"15\" y=\"3\" width=\"70\" height=\"78\" rx=\"0\" fill=\"#103D35\"/><g transform=\"translate(50 41) rotate(0) scale(0.73 0.73) translate(-50 -50)\"><path d=\"M32 8h36v12h-36ZM20 20h24v12h-24ZM56 20h24v12h-24ZM8 32h24v12h-24ZM68 32h24v12h-24ZM8 44h12v12h-12ZM44 44h12v12h-12ZM80 44h12v12h-12ZM8 56h24v12h-24ZM68 56h24v12h-24ZM20 68h24v12h-24ZM56 68h24v12h-24ZM32 80h36v12h-36Z\" fill=\"#FFC238\"/></g><path d=\"M16 7H84M16 74H84\" fill=\"none\" stroke=\"#FFEDC0\" stroke-width=\"3\"/><path d=\"M18 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M25 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M32 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M39 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M46 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M53 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M60 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M67 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M74 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M81 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/></g></g>"
+    },
+    {
+      "id": "my-anyaman-pattern",
+      "name": "Anyaman · Pattern",
+      "tags": "woven basket checker tile jubin",
+      "w": 98,
+      "h": 98,
+      "body": "<g transform=\"translate(-1 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"0\" fill=\"#FFEDC0\"/><path d=\"M2 2H50V50H2ZM50 50H98V98H50Z\" fill=\"#6B63AC\"/><g transform=\"translate(26 26) rotate(0) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M8 8h24v12h-24ZM56 8h24v12h-24ZM20 20h24v12h-24ZM68 20h24v12h-24ZM32 32h24v12h-24ZM80 32h12v12h-12ZM8 44h12v12h-12ZM44 44h24v12h-24ZM8 56h24v12h-24ZM56 56h24v12h-24ZM20 68h24v12h-24ZM68 68h24v12h-24ZM32 80h24v12h-24ZM80 80h12v12h-12Z\" fill=\"#FFC238\"/></g><g transform=\"translate(74 26) rotate(90) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M8 8h24v12h-24ZM56 8h24v12h-24ZM20 20h24v12h-24ZM68 20h24v12h-24ZM32 32h24v12h-24ZM80 32h12v12h-12ZM8 44h12v12h-12ZM44 44h24v12h-24ZM8 56h24v12h-24ZM56 56h24v12h-24ZM20 68h24v12h-24ZM68 68h24v12h-24ZM32 80h24v12h-24ZM80 80h12v12h-12Z\" fill=\"#6B63AC\"/></g><g transform=\"translate(74 74) rotate(180) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M8 8h24v12h-24ZM56 8h24v12h-24ZM20 20h24v12h-24ZM68 20h24v12h-24ZM32 32h24v12h-24ZM80 32h12v12h-12ZM8 44h12v12h-12ZM44 44h24v12h-24ZM8 56h24v12h-24ZM56 56h24v12h-24ZM20 68h24v12h-24ZM68 68h24v12h-24ZM32 80h24v12h-24ZM80 80h12v12h-12Z\" fill=\"#FFC238\"/></g><g transform=\"translate(26 74) rotate(270) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M8 8h24v12h-24ZM56 8h24v12h-24ZM20 20h24v12h-24ZM68 20h24v12h-24ZM32 32h24v12h-24ZM80 32h12v12h-12ZM8 44h12v12h-12ZM44 44h24v12h-24ZM8 56h24v12h-24ZM56 56h24v12h-24ZM20 68h24v12h-24ZM68 68h24v12h-24ZM32 80h24v12h-24ZM80 80h12v12h-12Z\" fill=\"#6B63AC\"/></g></g></g>"
+    },
+    {
+      "id": "my-bunga-lawang-square",
+      "name": "Bunga lawang · Square",
+      "tags": "star anise spice rempah frame kotak bingkai",
+      "w": 98,
+      "h": 98,
+      "body": "<g transform=\"translate(-1 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"0\" fill=\"#713C25\"/><rect x=\"6\" y=\"6\" width=\"88\" height=\"88\" rx=\"0\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"2\"/><g transform=\"translate(50 50) rotate(0) scale(0.82 0.82) translate(-50 -50)\"><path d=\"M32 8h12v12h-12ZM56 8h12v12h-12ZM20 20h24v12h-24ZM56 20h24v12h-24ZM8 32h24v12h-24ZM44 32h12v12h-12ZM68 32h24v12h-24ZM32 44h36v12h-36ZM8 56h24v12h-24ZM44 56h12v12h-12ZM68 56h24v12h-24ZM20 68h24v12h-24ZM56 68h24v12h-24ZM32 80h12v12h-12ZM56 80h12v12h-12Z\" fill=\"#FFC238\"/></g><g transform=\"rotate(0 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(90 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(180 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(270 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g></g></g>"
+    },
+    {
+      "id": "my-kipas-border",
+      "name": "Kipas · Border",
+      "tags": "fan trim sempadan jalur divider",
+      "w": 104,
+      "h": 56,
+      "body": "<g transform=\"translate(2 -22)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"30\" width=\"98\" height=\"40\" rx=\"0\" fill=\"#6EA9CA\"/><path d=\"M1 25H99M1 75H99\" fill=\"none\" stroke=\"#6EA9CA\" stroke-width=\"3\"/><g transform=\"translate(18 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M8 8h12v12h-12ZM32 8h12v12h-12ZM56 8h12v12h-12ZM80 8h12v12h-12ZM8 20h84v12h-84ZM20 32h24v12h-24ZM56 32h24v12h-24ZM20 44h60v12h-60ZM32 56h36v12h-36ZM44 68h12v12h-12ZM32 80h36v12h-36Z\" fill=\"#FFEDC0\"/></g><g transform=\"translate(50 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M8 8h12v12h-12ZM32 8h12v12h-12ZM56 8h12v12h-12ZM80 8h12v12h-12ZM8 20h84v12h-84ZM20 32h24v12h-24ZM56 32h24v12h-24ZM20 44h60v12h-60ZM32 56h36v12h-36ZM44 68h12v12h-12ZM32 80h36v12h-36Z\" fill=\"#FFC238\"/></g><g transform=\"translate(82 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M8 8h12v12h-12ZM32 8h12v12h-12ZM56 8h12v12h-12ZM80 8h12v12h-12ZM8 20h84v12h-84ZM20 32h24v12h-24ZM56 32h24v12h-24ZM20 44h60v12h-60ZM32 56h36v12h-36ZM44 68h12v12h-12ZM32 80h36v12h-36Z\" fill=\"#FFEDC0\"/></g></g></g>"
+    },
+    {
+      "id": "my-pucuk-rebung-border",
+      "name": "Pucuk rebung · Border",
+      "tags": "bamboo shoot trim sempadan jalur divider",
+      "w": 104,
+      "h": 56,
+      "body": "<g transform=\"translate(2 -22)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"30\" width=\"98\" height=\"40\" rx=\"0\" fill=\"#93414D\"/><path d=\"M1 25H99M1 75H99\" fill=\"none\" stroke=\"#93414D\" stroke-width=\"3\"/><g transform=\"translate(18 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM32 32h12v12h-12ZM56 32h12v12h-12ZM20 44h60v12h-60ZM20 56h12v12h-12ZM44 56h12v12h-12ZM68 56h12v12h-12ZM8 68h84v12h-84ZM8 80h12v12h-12ZM32 80h36v12h-36ZM80 80h12v12h-12Z\" fill=\"#FFEDC0\"/></g><g transform=\"translate(50 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM32 32h12v12h-12ZM56 32h12v12h-12ZM20 44h60v12h-60ZM20 56h12v12h-12ZM44 56h12v12h-12ZM68 56h12v12h-12ZM8 68h84v12h-84ZM8 80h12v12h-12ZM32 80h36v12h-36ZM80 80h12v12h-12Z\" fill=\"#FFC238\"/></g><g transform=\"translate(82 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM32 32h12v12h-12ZM56 32h12v12h-12ZM20 44h60v12h-60ZM20 56h12v12h-12ZM44 56h12v12h-12ZM68 56h12v12h-12ZM8 68h84v12h-84ZM8 80h12v12h-12ZM32 80h36v12h-36ZM80 80h12v12h-12Z\" fill=\"#FFEDC0\"/></g></g></g>"
+    },
+    {
+      "id": "my-bintang-lapan-fringe",
+      "name": "Bintang lapan · Fringe",
+      "tags": "eight point star hanging tassel gantung",
+      "w": 74,
+      "h": 98,
+      "body": "<g transform=\"translate(-13 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"15\" y=\"3\" width=\"70\" height=\"78\" rx=\"0\" fill=\"#103D35\"/><g transform=\"translate(50 41) rotate(0) scale(0.73 0.73) translate(-50 -50)\"><path d=\"M8 8h12v12h-12ZM44 8h12v12h-12ZM80 8h12v12h-12ZM20 20h60v12h-60ZM20 32h12v12h-12ZM68 32h12v12h-12ZM8 44h24v12h-24ZM44 44h12v12h-12ZM68 44h24v12h-24ZM20 56h12v12h-12ZM68 56h12v12h-12ZM20 68h60v12h-60ZM8 80h12v12h-12ZM44 80h12v12h-12ZM80 80h12v12h-12Z\" fill=\"#FFC238\"/></g><path d=\"M16 7H84M16 74H84\" fill=\"none\" stroke=\"#FFEDC0\" stroke-width=\"3\"/><path d=\"M18 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M25 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M32 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M39 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M46 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M53 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M60 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M67 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M74 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M81 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/></g></g>"
+    },
+    {
+      "id": "my-bunga-pecah-pattern",
+      "name": "Bunga pecah · Pattern",
+      "tags": "flower floral checker tile jubin",
+      "w": 98,
+      "h": 98,
+      "body": "<g transform=\"translate(-1 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"0\" fill=\"#FFEDC0\"/><path d=\"M2 2H50V50H2ZM50 50H98V98H50Z\" fill=\"#6B63AC\"/><g transform=\"translate(26 26) rotate(0) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M20 8h24v12h-24ZM56 8h24v12h-24ZM8 20h36v12h-36ZM56 20h36v12h-36ZM8 32h24v12h-24ZM44 32h12v12h-12ZM68 32h24v12h-24ZM32 44h36v12h-36ZM8 56h24v12h-24ZM44 56h12v12h-12ZM68 56h24v12h-24ZM8 68h36v12h-36ZM56 68h36v12h-36ZM20 80h24v12h-24ZM56 80h24v12h-24Z\" fill=\"#FFC238\"/></g><g transform=\"translate(74 26) rotate(90) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M20 8h24v12h-24ZM56 8h24v12h-24ZM8 20h36v12h-36ZM56 20h36v12h-36ZM8 32h24v12h-24ZM44 32h12v12h-12ZM68 32h24v12h-24ZM32 44h36v12h-36ZM8 56h24v12h-24ZM44 56h12v12h-12ZM68 56h24v12h-24ZM8 68h36v12h-36ZM56 68h36v12h-36ZM20 80h24v12h-24ZM56 80h24v12h-24Z\" fill=\"#6B63AC\"/></g><g transform=\"translate(74 74) rotate(180) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M20 8h24v12h-24ZM56 8h24v12h-24ZM8 20h36v12h-36ZM56 20h36v12h-36ZM8 32h24v12h-24ZM44 32h12v12h-12ZM68 32h24v12h-24ZM32 44h36v12h-36ZM8 56h24v12h-24ZM44 56h12v12h-12ZM68 56h24v12h-24ZM8 68h36v12h-36ZM56 68h36v12h-36ZM20 80h24v12h-24ZM56 80h24v12h-24Z\" fill=\"#FFC238\"/></g><g transform=\"translate(26 74) rotate(270) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M20 8h24v12h-24ZM56 8h24v12h-24ZM8 20h36v12h-36ZM56 20h36v12h-36ZM8 32h24v12h-24ZM44 32h12v12h-12ZM68 32h24v12h-24ZM32 44h36v12h-36ZM8 56h24v12h-24ZM44 56h12v12h-12ZM68 56h24v12h-24ZM8 68h36v12h-36ZM56 68h36v12h-36ZM20 80h24v12h-24ZM56 80h24v12h-24Z\" fill=\"#6B63AC\"/></g></g></g>"
+    },
+    {
+      "id": "my-belah-ketupat-square",
+      "name": "Belah ketupat · Square",
+      "tags": "diamond frame kotak bingkai",
+      "w": 98,
+      "h": 98,
+      "body": "<g transform=\"translate(-1 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"0\" fill=\"#713C25\"/><rect x=\"6\" y=\"6\" width=\"88\" height=\"88\" rx=\"0\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"2\"/><g transform=\"translate(50 50) rotate(0) scale(0.82 0.82) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM20 32h24v12h-24ZM56 32h24v12h-24ZM8 44h24v12h-24ZM44 44h12v12h-12ZM68 44h24v12h-24ZM20 56h24v12h-24ZM56 56h24v12h-24ZM32 68h36v12h-36ZM44 80h12v12h-12Z\" fill=\"#FFC238\"/></g><g transform=\"rotate(0 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(90 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(180 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(270 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g></g></g>"
+    },
+    {
+      "id": "my-gunung-border",
+      "name": "Gunung · Border",
+      "tags": "mountain hill trim sempadan jalur divider",
+      "w": 104,
+      "h": 56,
+      "body": "<g transform=\"translate(2 -22)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"30\" width=\"98\" height=\"40\" rx=\"0\" fill=\"#6EA9CA\"/><path d=\"M1 25H99M1 75H99\" fill=\"none\" stroke=\"#6EA9CA\" stroke-width=\"3\"/><g transform=\"translate(18 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM20 32h24v12h-24ZM56 32h24v12h-24ZM8 44h24v12h-24ZM68 44h24v12h-24ZM8 56h12v12h-12ZM44 56h12v12h-12ZM80 56h12v12h-12ZM32 68h36v12h-36ZM8 80h36v12h-36ZM56 80h36v12h-36Z\" fill=\"#FFEDC0\"/></g><g transform=\"translate(50 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM20 32h24v12h-24ZM56 32h24v12h-24ZM8 44h24v12h-24ZM68 44h24v12h-24ZM8 56h12v12h-12ZM44 56h12v12h-12ZM80 56h12v12h-12ZM32 68h36v12h-36ZM8 80h36v12h-36ZM56 80h36v12h-36Z\" fill=\"#FFC238\"/></g><g transform=\"translate(82 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM20 32h24v12h-24ZM56 32h24v12h-24ZM8 44h24v12h-24ZM68 44h24v12h-24ZM8 56h12v12h-12ZM44 56h12v12h-12ZM80 56h12v12h-12ZM32 68h36v12h-36ZM8 80h36v12h-36ZM56 80h36v12h-36Z\" fill=\"#FFEDC0\"/></g></g></g>"
+    },
+    {
+      "id": "my-ombak-laut-fringe",
+      "name": "Ombak laut · Fringe",
+      "tags": "waves sea hanging tassel gantung",
+      "w": 74,
+      "h": 98,
+      "body": "<g transform=\"translate(-13 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"15\" y=\"3\" width=\"70\" height=\"78\" rx=\"0\" fill=\"#93414D\"/><g transform=\"translate(50 41) rotate(0) scale(0.73 0.73) translate(-50 -50)\"><path d=\"M32 8h12v12h-12ZM56 8h24v12h-24ZM20 20h36v12h-36ZM80 20h12v12h-12ZM8 32h24v12h-24ZM56 32h12v12h-12ZM8 44h12v12h-12ZM44 44h36v12h-36ZM32 56h36v12h-36ZM80 56h12v12h-12ZM20 68h36v12h-36ZM80 68h12v12h-12ZM8 80h24v12h-24ZM68 80h24v12h-24Z\" fill=\"#FFC238\"/></g><path d=\"M16 7H84M16 74H84\" fill=\"none\" stroke=\"#FFEDC0\" stroke-width=\"3\"/><path d=\"M18 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M25 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M32 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M39 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M46 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M53 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M60 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M67 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M74 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M81 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/></g></g>"
+    },
+    {
+      "id": "my-tampuk-manggis-pattern",
+      "name": "Tampuk manggis · Pattern",
+      "tags": "mangosteen checker tile jubin",
+      "w": 98,
+      "h": 98,
+      "body": "<g transform=\"translate(-1 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"0\" fill=\"#FFEDC0\"/><path d=\"M2 2H50V50H2ZM50 50H98V98H50Z\" fill=\"#103D35\"/><g transform=\"translate(26 26) rotate(0) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M32 8h36v12h-36ZM20 20h24v12h-24ZM56 20h24v12h-24ZM8 32h24v12h-24ZM68 32h24v12h-24ZM8 44h12v12h-12ZM44 44h12v12h-12ZM80 44h12v12h-12ZM8 56h24v12h-24ZM68 56h24v12h-24ZM20 68h24v12h-24ZM56 68h24v12h-24ZM32 80h36v12h-36Z\" fill=\"#FFC238\"/></g><g transform=\"translate(74 26) rotate(90) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M32 8h36v12h-36ZM20 20h24v12h-24ZM56 20h24v12h-24ZM8 32h24v12h-24ZM68 32h24v12h-24ZM8 44h12v12h-12ZM44 44h12v12h-12ZM80 44h12v12h-12ZM8 56h24v12h-24ZM68 56h24v12h-24ZM20 68h24v12h-24ZM56 68h24v12h-24ZM32 80h36v12h-36Z\" fill=\"#103D35\"/></g><g transform=\"translate(74 74) rotate(180) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M32 8h36v12h-36ZM20 20h24v12h-24ZM56 20h24v12h-24ZM8 32h24v12h-24ZM68 32h24v12h-24ZM8 44h12v12h-12ZM44 44h12v12h-12ZM80 44h12v12h-12ZM8 56h24v12h-24ZM68 56h24v12h-24ZM20 68h24v12h-24ZM56 68h24v12h-24ZM32 80h36v12h-36Z\" fill=\"#FFC238\"/></g><g transform=\"translate(26 74) rotate(270) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M32 8h36v12h-36ZM20 20h24v12h-24ZM56 20h24v12h-24ZM8 32h24v12h-24ZM68 32h24v12h-24ZM8 44h12v12h-12ZM44 44h12v12h-12ZM80 44h12v12h-12ZM8 56h24v12h-24ZM68 56h24v12h-24ZM20 68h24v12h-24ZM56 68h24v12h-24ZM32 80h36v12h-36Z\" fill=\"#103D35\"/></g></g></g>"
+    },
+    {
+      "id": "my-anyaman-square",
+      "name": "Anyaman · Square",
+      "tags": "woven basket frame kotak bingkai",
+      "w": 98,
+      "h": 98,
+      "body": "<g transform=\"translate(-1 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"0\" fill=\"#6B63AC\"/><rect x=\"6\" y=\"6\" width=\"88\" height=\"88\" rx=\"0\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"2\"/><g transform=\"translate(50 50) rotate(0) scale(0.82 0.82) translate(-50 -50)\"><path d=\"M8 8h24v12h-24ZM56 8h24v12h-24ZM20 20h24v12h-24ZM68 20h24v12h-24ZM32 32h24v12h-24ZM80 32h12v12h-12ZM8 44h12v12h-12ZM44 44h24v12h-24ZM8 56h24v12h-24ZM56 56h24v12h-24ZM20 68h24v12h-24ZM68 68h24v12h-24ZM32 80h24v12h-24ZM80 80h12v12h-12Z\" fill=\"#FFC238\"/></g><g transform=\"rotate(0 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(90 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(180 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(270 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g></g></g>"
+    },
+    {
+      "id": "my-bunga-lawang-border",
+      "name": "Bunga lawang · Border",
+      "tags": "star anise spice rempah trim sempadan jalur divider",
+      "w": 104,
+      "h": 56,
+      "body": "<g transform=\"translate(2 -22)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"30\" width=\"98\" height=\"40\" rx=\"0\" fill=\"#713C25\"/><path d=\"M1 25H99M1 75H99\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"3\"/><g transform=\"translate(18 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M32 8h12v12h-12ZM56 8h12v12h-12ZM20 20h24v12h-24ZM56 20h24v12h-24ZM8 32h24v12h-24ZM44 32h12v12h-12ZM68 32h24v12h-24ZM32 44h36v12h-36ZM8 56h24v12h-24ZM44 56h12v12h-12ZM68 56h24v12h-24ZM20 68h24v12h-24ZM56 68h24v12h-24ZM32 80h12v12h-12ZM56 80h12v12h-12Z\" fill=\"#FFEDC0\"/></g><g transform=\"translate(50 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M32 8h12v12h-12ZM56 8h12v12h-12ZM20 20h24v12h-24ZM56 20h24v12h-24ZM8 32h24v12h-24ZM44 32h12v12h-12ZM68 32h24v12h-24ZM32 44h36v12h-36ZM8 56h24v12h-24ZM44 56h12v12h-12ZM68 56h24v12h-24ZM20 68h24v12h-24ZM56 68h24v12h-24ZM32 80h12v12h-12ZM56 80h12v12h-12Z\" fill=\"#FFC238\"/></g><g transform=\"translate(82 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M32 8h12v12h-12ZM56 8h12v12h-12ZM20 20h24v12h-24ZM56 20h24v12h-24ZM8 32h24v12h-24ZM44 32h12v12h-12ZM68 32h24v12h-24ZM32 44h36v12h-36ZM8 56h24v12h-24ZM44 56h12v12h-12ZM68 56h24v12h-24ZM20 68h24v12h-24ZM56 68h24v12h-24ZM32 80h12v12h-12ZM56 80h12v12h-12Z\" fill=\"#FFEDC0\"/></g></g></g>"
+    },
+    {
+      "id": "my-kipas-fringe",
+      "name": "Kipas · Fringe",
+      "tags": "fan hanging tassel gantung",
+      "w": 74,
+      "h": 98,
+      "body": "<g transform=\"translate(-13 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"15\" y=\"3\" width=\"70\" height=\"78\" rx=\"0\" fill=\"#6EA9CA\"/><g transform=\"translate(50 41) rotate(0) scale(0.73 0.73) translate(-50 -50)\"><path d=\"M8 8h12v12h-12ZM32 8h12v12h-12ZM56 8h12v12h-12ZM80 8h12v12h-12ZM8 20h84v12h-84ZM20 32h24v12h-24ZM56 32h24v12h-24ZM20 44h60v12h-60ZM32 56h36v12h-36ZM44 68h12v12h-12ZM32 80h36v12h-36Z\" fill=\"#FFC238\"/></g><path d=\"M16 7H84M16 74H84\" fill=\"none\" stroke=\"#FFEDC0\" stroke-width=\"3\"/><path d=\"M18 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M25 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M32 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M39 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M46 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M53 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M60 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M67 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M74 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M81 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/></g></g>"
+    },
+    {
+      "id": "my-pucuk-rebung-fringe",
+      "name": "Pucuk rebung · Fringe",
+      "tags": "bamboo shoot hanging tassel gantung",
+      "w": 74,
+      "h": 98,
+      "body": "<g transform=\"translate(-13 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"15\" y=\"3\" width=\"70\" height=\"78\" rx=\"0\" fill=\"#93414D\"/><g transform=\"translate(50 41) rotate(0) scale(0.73 0.73) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM32 32h12v12h-12ZM56 32h12v12h-12ZM20 44h60v12h-60ZM20 56h12v12h-12ZM44 56h12v12h-12ZM68 56h12v12h-12ZM8 68h84v12h-84ZM8 80h12v12h-12ZM32 80h36v12h-36ZM80 80h12v12h-12Z\" fill=\"#FFC238\"/></g><path d=\"M16 7H84M16 74H84\" fill=\"none\" stroke=\"#FFEDC0\" stroke-width=\"3\"/><path d=\"M18 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M25 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M32 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M39 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M46 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M53 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M60 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M67 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M74 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M81 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/></g></g>"
+    },
+    {
+      "id": "my-bintang-lapan-pattern",
+      "name": "Bintang lapan · Pattern",
+      "tags": "eight point star checker tile jubin",
+      "w": 98,
+      "h": 98,
+      "body": "<g transform=\"translate(-1 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"0\" fill=\"#FFEDC0\"/><path d=\"M2 2H50V50H2ZM50 50H98V98H50Z\" fill=\"#103D35\"/><g transform=\"translate(26 26) rotate(0) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M8 8h12v12h-12ZM44 8h12v12h-12ZM80 8h12v12h-12ZM20 20h60v12h-60ZM20 32h12v12h-12ZM68 32h12v12h-12ZM8 44h24v12h-24ZM44 44h12v12h-12ZM68 44h24v12h-24ZM20 56h12v12h-12ZM68 56h12v12h-12ZM20 68h60v12h-60ZM8 80h12v12h-12ZM44 80h12v12h-12ZM80 80h12v12h-12Z\" fill=\"#FFC238\"/></g><g transform=\"translate(74 26) rotate(90) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M8 8h12v12h-12ZM44 8h12v12h-12ZM80 8h12v12h-12ZM20 20h60v12h-60ZM20 32h12v12h-12ZM68 32h12v12h-12ZM8 44h24v12h-24ZM44 44h12v12h-12ZM68 44h24v12h-24ZM20 56h12v12h-12ZM68 56h12v12h-12ZM20 68h60v12h-60ZM8 80h12v12h-12ZM44 80h12v12h-12ZM80 80h12v12h-12Z\" fill=\"#103D35\"/></g><g transform=\"translate(74 74) rotate(180) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M8 8h12v12h-12ZM44 8h12v12h-12ZM80 8h12v12h-12ZM20 20h60v12h-60ZM20 32h12v12h-12ZM68 32h12v12h-12ZM8 44h24v12h-24ZM44 44h12v12h-12ZM68 44h24v12h-24ZM20 56h12v12h-12ZM68 56h12v12h-12ZM20 68h60v12h-60ZM8 80h12v12h-12ZM44 80h12v12h-12ZM80 80h12v12h-12Z\" fill=\"#FFC238\"/></g><g transform=\"translate(26 74) rotate(270) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M8 8h12v12h-12ZM44 8h12v12h-12ZM80 8h12v12h-12ZM20 20h60v12h-60ZM20 32h12v12h-12ZM68 32h12v12h-12ZM8 44h24v12h-24ZM44 44h12v12h-12ZM68 44h24v12h-24ZM20 56h12v12h-12ZM68 56h12v12h-12ZM20 68h60v12h-60ZM8 80h12v12h-12ZM44 80h12v12h-12ZM80 80h12v12h-12Z\" fill=\"#103D35\"/></g></g></g>"
+    },
+    {
+      "id": "my-bunga-pecah-square",
+      "name": "Bunga pecah · Square",
+      "tags": "flower floral frame kotak bingkai",
+      "w": 98,
+      "h": 98,
+      "body": "<g transform=\"translate(-1 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"0\" fill=\"#6B63AC\"/><rect x=\"6\" y=\"6\" width=\"88\" height=\"88\" rx=\"0\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"2\"/><g transform=\"translate(50 50) rotate(0) scale(0.82 0.82) translate(-50 -50)\"><path d=\"M20 8h24v12h-24ZM56 8h24v12h-24ZM8 20h36v12h-36ZM56 20h36v12h-36ZM8 32h24v12h-24ZM44 32h12v12h-12ZM68 32h24v12h-24ZM32 44h36v12h-36ZM8 56h24v12h-24ZM44 56h12v12h-12ZM68 56h24v12h-24ZM8 68h36v12h-36ZM56 68h36v12h-36ZM20 80h24v12h-24ZM56 80h24v12h-24Z\" fill=\"#FFC238\"/></g><g transform=\"rotate(0 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(90 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(180 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(270 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g></g></g>"
+    },
+    {
+      "id": "my-belah-ketupat-border",
+      "name": "Belah ketupat · Border",
+      "tags": "diamond trim sempadan jalur divider",
+      "w": 104,
+      "h": 56,
+      "body": "<g transform=\"translate(2 -22)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"30\" width=\"98\" height=\"40\" rx=\"0\" fill=\"#713C25\"/><path d=\"M1 25H99M1 75H99\" fill=\"none\" stroke=\"#713C25\" stroke-width=\"3\"/><g transform=\"translate(18 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM20 32h24v12h-24ZM56 32h24v12h-24ZM8 44h24v12h-24ZM44 44h12v12h-12ZM68 44h24v12h-24ZM20 56h24v12h-24ZM56 56h24v12h-24ZM32 68h36v12h-36ZM44 80h12v12h-12Z\" fill=\"#FFEDC0\"/></g><g transform=\"translate(50 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM20 32h24v12h-24ZM56 32h24v12h-24ZM8 44h24v12h-24ZM44 44h12v12h-12ZM68 44h24v12h-24ZM20 56h24v12h-24ZM56 56h24v12h-24ZM32 68h36v12h-36ZM44 80h12v12h-12Z\" fill=\"#FFC238\"/></g><g transform=\"translate(82 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM20 32h24v12h-24ZM56 32h24v12h-24ZM8 44h24v12h-24ZM44 44h12v12h-12ZM68 44h24v12h-24ZM20 56h24v12h-24ZM56 56h24v12h-24ZM32 68h36v12h-36ZM44 80h12v12h-12Z\" fill=\"#FFEDC0\"/></g></g></g>"
+    },
+    {
+      "id": "my-gunung-fringe",
+      "name": "Gunung · Fringe",
+      "tags": "mountain hill hanging tassel gantung",
+      "w": 74,
+      "h": 98,
+      "body": "<g transform=\"translate(-13 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"15\" y=\"3\" width=\"70\" height=\"78\" rx=\"0\" fill=\"#6EA9CA\"/><g transform=\"translate(50 41) rotate(0) scale(0.73 0.73) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM20 32h24v12h-24ZM56 32h24v12h-24ZM8 44h24v12h-24ZM68 44h24v12h-24ZM8 56h12v12h-12ZM44 56h12v12h-12ZM80 56h12v12h-12ZM32 68h36v12h-36ZM8 80h36v12h-36ZM56 80h36v12h-36Z\" fill=\"#FFC238\"/></g><path d=\"M16 7H84M16 74H84\" fill=\"none\" stroke=\"#FFEDC0\" stroke-width=\"3\"/><path d=\"M18 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M25 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M32 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M39 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M46 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M53 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M60 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M67 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M74 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M81 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/></g></g>"
+    },
+    {
+      "id": "my-ombak-laut-pattern",
+      "name": "Ombak laut · Pattern",
+      "tags": "waves sea checker tile jubin",
+      "w": 98,
+      "h": 98,
+      "body": "<g transform=\"translate(-1 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"0\" fill=\"#FFEDC0\"/><path d=\"M2 2H50V50H2ZM50 50H98V98H50Z\" fill=\"#93414D\"/><g transform=\"translate(26 26) rotate(0) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M32 8h12v12h-12ZM56 8h24v12h-24ZM20 20h36v12h-36ZM80 20h12v12h-12ZM8 32h24v12h-24ZM56 32h12v12h-12ZM8 44h12v12h-12ZM44 44h36v12h-36ZM32 56h36v12h-36ZM80 56h12v12h-12ZM20 68h36v12h-36ZM80 68h12v12h-12ZM8 80h24v12h-24ZM68 80h24v12h-24Z\" fill=\"#FFC238\"/></g><g transform=\"translate(74 26) rotate(90) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M32 8h12v12h-12ZM56 8h24v12h-24ZM20 20h36v12h-36ZM80 20h12v12h-12ZM8 32h24v12h-24ZM56 32h12v12h-12ZM8 44h12v12h-12ZM44 44h36v12h-36ZM32 56h36v12h-36ZM80 56h12v12h-12ZM20 68h36v12h-36ZM80 68h12v12h-12ZM8 80h24v12h-24ZM68 80h24v12h-24Z\" fill=\"#93414D\"/></g><g transform=\"translate(74 74) rotate(180) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M32 8h12v12h-12ZM56 8h24v12h-24ZM20 20h36v12h-36ZM80 20h12v12h-12ZM8 32h24v12h-24ZM56 32h12v12h-12ZM8 44h12v12h-12ZM44 44h36v12h-36ZM32 56h36v12h-36ZM80 56h12v12h-12ZM20 68h36v12h-36ZM80 68h12v12h-12ZM8 80h24v12h-24ZM68 80h24v12h-24Z\" fill=\"#FFC238\"/></g><g transform=\"translate(26 74) rotate(270) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M32 8h12v12h-12ZM56 8h24v12h-24ZM20 20h36v12h-36ZM80 20h12v12h-12ZM8 32h24v12h-24ZM56 32h12v12h-12ZM8 44h12v12h-12ZM44 44h36v12h-36ZM32 56h36v12h-36ZM80 56h12v12h-12ZM20 68h36v12h-36ZM80 68h12v12h-12ZM8 80h24v12h-24ZM68 80h24v12h-24Z\" fill=\"#93414D\"/></g></g></g>"
+    },
+    {
+      "id": "my-tampuk-manggis-square",
+      "name": "Tampuk manggis · Square",
+      "tags": "mangosteen frame kotak bingkai",
+      "w": 98,
+      "h": 98,
+      "body": "<g transform=\"translate(-1 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"0\" fill=\"#103D35\"/><rect x=\"6\" y=\"6\" width=\"88\" height=\"88\" rx=\"0\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"2\"/><g transform=\"translate(50 50) rotate(0) scale(0.82 0.82) translate(-50 -50)\"><path d=\"M32 8h36v12h-36ZM20 20h24v12h-24ZM56 20h24v12h-24ZM8 32h24v12h-24ZM68 32h24v12h-24ZM8 44h12v12h-12ZM44 44h12v12h-12ZM80 44h12v12h-12ZM8 56h24v12h-24ZM68 56h24v12h-24ZM20 68h24v12h-24ZM56 68h24v12h-24ZM32 80h36v12h-36Z\" fill=\"#FFC238\"/></g><g transform=\"rotate(0 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(90 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(180 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(270 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g></g></g>"
+    },
+    {
+      "id": "my-anyaman-border",
+      "name": "Anyaman · Border",
+      "tags": "woven basket trim sempadan jalur divider",
+      "w": 104,
+      "h": 56,
+      "body": "<g transform=\"translate(2 -22)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"30\" width=\"98\" height=\"40\" rx=\"0\" fill=\"#6B63AC\"/><path d=\"M1 25H99M1 75H99\" fill=\"none\" stroke=\"#6B63AC\" stroke-width=\"3\"/><g transform=\"translate(18 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M8 8h24v12h-24ZM56 8h24v12h-24ZM20 20h24v12h-24ZM68 20h24v12h-24ZM32 32h24v12h-24ZM80 32h12v12h-12ZM8 44h12v12h-12ZM44 44h24v12h-24ZM8 56h24v12h-24ZM56 56h24v12h-24ZM20 68h24v12h-24ZM68 68h24v12h-24ZM32 80h24v12h-24ZM80 80h12v12h-12Z\" fill=\"#FFEDC0\"/></g><g transform=\"translate(50 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M8 8h24v12h-24ZM56 8h24v12h-24ZM20 20h24v12h-24ZM68 20h24v12h-24ZM32 32h24v12h-24ZM80 32h12v12h-12ZM8 44h12v12h-12ZM44 44h24v12h-24ZM8 56h24v12h-24ZM56 56h24v12h-24ZM20 68h24v12h-24ZM68 68h24v12h-24ZM32 80h24v12h-24ZM80 80h12v12h-12Z\" fill=\"#FFC238\"/></g><g transform=\"translate(82 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M8 8h24v12h-24ZM56 8h24v12h-24ZM20 20h24v12h-24ZM68 20h24v12h-24ZM32 32h24v12h-24ZM80 32h12v12h-12ZM8 44h12v12h-12ZM44 44h24v12h-24ZM8 56h24v12h-24ZM56 56h24v12h-24ZM20 68h24v12h-24ZM68 68h24v12h-24ZM32 80h24v12h-24ZM80 80h12v12h-12Z\" fill=\"#FFEDC0\"/></g></g></g>"
+    },
+    {
+      "id": "my-bunga-lawang-fringe",
+      "name": "Bunga lawang · Fringe",
+      "tags": "star anise spice rempah hanging tassel gantung",
+      "w": 74,
+      "h": 98,
+      "body": "<g transform=\"translate(-13 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"15\" y=\"3\" width=\"70\" height=\"78\" rx=\"0\" fill=\"#713C25\"/><g transform=\"translate(50 41) rotate(0) scale(0.73 0.73) translate(-50 -50)\"><path d=\"M32 8h12v12h-12ZM56 8h12v12h-12ZM20 20h24v12h-24ZM56 20h24v12h-24ZM8 32h24v12h-24ZM44 32h12v12h-12ZM68 32h24v12h-24ZM32 44h36v12h-36ZM8 56h24v12h-24ZM44 56h12v12h-12ZM68 56h24v12h-24ZM20 68h24v12h-24ZM56 68h24v12h-24ZM32 80h12v12h-12ZM56 80h12v12h-12Z\" fill=\"#FFC238\"/></g><path d=\"M16 7H84M16 74H84\" fill=\"none\" stroke=\"#FFEDC0\" stroke-width=\"3\"/><path d=\"M18 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M25 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M32 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M39 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M46 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M53 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M60 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M67 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M74 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M81 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/></g></g>"
+    },
+    {
+      "id": "my-kipas-pattern",
+      "name": "Kipas · Pattern",
+      "tags": "fan checker tile jubin",
+      "w": 98,
+      "h": 98,
+      "body": "<g transform=\"translate(-1 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"0\" fill=\"#FFEDC0\"/><path d=\"M2 2H50V50H2ZM50 50H98V98H50Z\" fill=\"#6EA9CA\"/><g transform=\"translate(26 26) rotate(0) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M8 8h12v12h-12ZM32 8h12v12h-12ZM56 8h12v12h-12ZM80 8h12v12h-12ZM8 20h84v12h-84ZM20 32h24v12h-24ZM56 32h24v12h-24ZM20 44h60v12h-60ZM32 56h36v12h-36ZM44 68h12v12h-12ZM32 80h36v12h-36Z\" fill=\"#FFC238\"/></g><g transform=\"translate(74 26) rotate(90) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M8 8h12v12h-12ZM32 8h12v12h-12ZM56 8h12v12h-12ZM80 8h12v12h-12ZM8 20h84v12h-84ZM20 32h24v12h-24ZM56 32h24v12h-24ZM20 44h60v12h-60ZM32 56h36v12h-36ZM44 68h12v12h-12ZM32 80h36v12h-36Z\" fill=\"#6EA9CA\"/></g><g transform=\"translate(74 74) rotate(180) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M8 8h12v12h-12ZM32 8h12v12h-12ZM56 8h12v12h-12ZM80 8h12v12h-12ZM8 20h84v12h-84ZM20 32h24v12h-24ZM56 32h24v12h-24ZM20 44h60v12h-60ZM32 56h36v12h-36ZM44 68h12v12h-12ZM32 80h36v12h-36Z\" fill=\"#FFC238\"/></g><g transform=\"translate(26 74) rotate(270) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M8 8h12v12h-12ZM32 8h12v12h-12ZM56 8h12v12h-12ZM80 8h12v12h-12ZM8 20h84v12h-84ZM20 32h24v12h-24ZM56 32h24v12h-24ZM20 44h60v12h-60ZM32 56h36v12h-36ZM44 68h12v12h-12ZM32 80h36v12h-36Z\" fill=\"#6EA9CA\"/></g></g></g>"
+    },
+    {
+      "id": "my-pucuk-rebung-pattern",
+      "name": "Pucuk rebung · Pattern",
+      "tags": "bamboo shoot checker tile jubin",
+      "w": 98,
+      "h": 98,
+      "body": "<g transform=\"translate(-1 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"0\" fill=\"#FFEDC0\"/><path d=\"M2 2H50V50H2ZM50 50H98V98H50Z\" fill=\"#93414D\"/><g transform=\"translate(26 26) rotate(0) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM32 32h12v12h-12ZM56 32h12v12h-12ZM20 44h60v12h-60ZM20 56h12v12h-12ZM44 56h12v12h-12ZM68 56h12v12h-12ZM8 68h84v12h-84ZM8 80h12v12h-12ZM32 80h36v12h-36ZM80 80h12v12h-12Z\" fill=\"#FFC238\"/></g><g transform=\"translate(74 26) rotate(90) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM32 32h12v12h-12ZM56 32h12v12h-12ZM20 44h60v12h-60ZM20 56h12v12h-12ZM44 56h12v12h-12ZM68 56h12v12h-12ZM8 68h84v12h-84ZM8 80h12v12h-12ZM32 80h36v12h-36ZM80 80h12v12h-12Z\" fill=\"#93414D\"/></g><g transform=\"translate(74 74) rotate(180) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM32 32h12v12h-12ZM56 32h12v12h-12ZM20 44h60v12h-60ZM20 56h12v12h-12ZM44 56h12v12h-12ZM68 56h12v12h-12ZM8 68h84v12h-84ZM8 80h12v12h-12ZM32 80h36v12h-36ZM80 80h12v12h-12Z\" fill=\"#FFC238\"/></g><g transform=\"translate(26 74) rotate(270) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM32 32h12v12h-12ZM56 32h12v12h-12ZM20 44h60v12h-60ZM20 56h12v12h-12ZM44 56h12v12h-12ZM68 56h12v12h-12ZM8 68h84v12h-84ZM8 80h12v12h-12ZM32 80h36v12h-36ZM80 80h12v12h-12Z\" fill=\"#93414D\"/></g></g></g>"
+    },
+    {
+      "id": "my-bintang-lapan-square",
+      "name": "Bintang lapan · Square",
+      "tags": "eight point star frame kotak bingkai",
+      "w": 98,
+      "h": 98,
+      "body": "<g transform=\"translate(-1 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"0\" fill=\"#103D35\"/><rect x=\"6\" y=\"6\" width=\"88\" height=\"88\" rx=\"0\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"2\"/><g transform=\"translate(50 50) rotate(0) scale(0.82 0.82) translate(-50 -50)\"><path d=\"M8 8h12v12h-12ZM44 8h12v12h-12ZM80 8h12v12h-12ZM20 20h60v12h-60ZM20 32h12v12h-12ZM68 32h12v12h-12ZM8 44h24v12h-24ZM44 44h12v12h-12ZM68 44h24v12h-24ZM20 56h12v12h-12ZM68 56h12v12h-12ZM20 68h60v12h-60ZM8 80h12v12h-12ZM44 80h12v12h-12ZM80 80h12v12h-12Z\" fill=\"#FFC238\"/></g><g transform=\"rotate(0 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(90 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(180 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(270 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g></g></g>"
+    },
+    {
+      "id": "my-bunga-pecah-border",
+      "name": "Bunga pecah · Border",
+      "tags": "flower floral trim sempadan jalur divider",
+      "w": 104,
+      "h": 56,
+      "body": "<g transform=\"translate(2 -22)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"30\" width=\"98\" height=\"40\" rx=\"0\" fill=\"#6B63AC\"/><path d=\"M1 25H99M1 75H99\" fill=\"none\" stroke=\"#6B63AC\" stroke-width=\"3\"/><g transform=\"translate(18 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M20 8h24v12h-24ZM56 8h24v12h-24ZM8 20h36v12h-36ZM56 20h36v12h-36ZM8 32h24v12h-24ZM44 32h12v12h-12ZM68 32h24v12h-24ZM32 44h36v12h-36ZM8 56h24v12h-24ZM44 56h12v12h-12ZM68 56h24v12h-24ZM8 68h36v12h-36ZM56 68h36v12h-36ZM20 80h24v12h-24ZM56 80h24v12h-24Z\" fill=\"#FFEDC0\"/></g><g transform=\"translate(50 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M20 8h24v12h-24ZM56 8h24v12h-24ZM8 20h36v12h-36ZM56 20h36v12h-36ZM8 32h24v12h-24ZM44 32h12v12h-12ZM68 32h24v12h-24ZM32 44h36v12h-36ZM8 56h24v12h-24ZM44 56h12v12h-12ZM68 56h24v12h-24ZM8 68h36v12h-36ZM56 68h36v12h-36ZM20 80h24v12h-24ZM56 80h24v12h-24Z\" fill=\"#FFC238\"/></g><g transform=\"translate(82 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M20 8h24v12h-24ZM56 8h24v12h-24ZM8 20h36v12h-36ZM56 20h36v12h-36ZM8 32h24v12h-24ZM44 32h12v12h-12ZM68 32h24v12h-24ZM32 44h36v12h-36ZM8 56h24v12h-24ZM44 56h12v12h-12ZM68 56h24v12h-24ZM8 68h36v12h-36ZM56 68h36v12h-36ZM20 80h24v12h-24ZM56 80h24v12h-24Z\" fill=\"#FFEDC0\"/></g></g></g>"
+    },
+    {
+      "id": "my-belah-ketupat-fringe",
+      "name": "Belah ketupat · Fringe",
+      "tags": "diamond hanging tassel gantung",
+      "w": 74,
+      "h": 98,
+      "body": "<g transform=\"translate(-13 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"15\" y=\"3\" width=\"70\" height=\"78\" rx=\"0\" fill=\"#713C25\"/><g transform=\"translate(50 41) rotate(0) scale(0.73 0.73) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM20 32h24v12h-24ZM56 32h24v12h-24ZM8 44h24v12h-24ZM44 44h12v12h-12ZM68 44h24v12h-24ZM20 56h24v12h-24ZM56 56h24v12h-24ZM32 68h36v12h-36ZM44 80h12v12h-12Z\" fill=\"#FFC238\"/></g><path d=\"M16 7H84M16 74H84\" fill=\"none\" stroke=\"#FFEDC0\" stroke-width=\"3\"/><path d=\"M18 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M25 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M32 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M39 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M46 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M53 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M60 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M67 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M74 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M81 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/></g></g>"
+    },
+    {
+      "id": "my-gunung-pattern",
+      "name": "Gunung · Pattern",
+      "tags": "mountain hill checker tile jubin",
+      "w": 98,
+      "h": 98,
+      "body": "<g transform=\"translate(-1 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"0\" fill=\"#FFEDC0\"/><path d=\"M2 2H50V50H2ZM50 50H98V98H50Z\" fill=\"#6EA9CA\"/><g transform=\"translate(26 26) rotate(0) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM20 32h24v12h-24ZM56 32h24v12h-24ZM8 44h24v12h-24ZM68 44h24v12h-24ZM8 56h12v12h-12ZM44 56h12v12h-12ZM80 56h12v12h-12ZM32 68h36v12h-36ZM8 80h36v12h-36ZM56 80h36v12h-36Z\" fill=\"#FFC238\"/></g><g transform=\"translate(74 26) rotate(90) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM20 32h24v12h-24ZM56 32h24v12h-24ZM8 44h24v12h-24ZM68 44h24v12h-24ZM8 56h12v12h-12ZM44 56h12v12h-12ZM80 56h12v12h-12ZM32 68h36v12h-36ZM8 80h36v12h-36ZM56 80h36v12h-36Z\" fill=\"#6EA9CA\"/></g><g transform=\"translate(74 74) rotate(180) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM20 32h24v12h-24ZM56 32h24v12h-24ZM8 44h24v12h-24ZM68 44h24v12h-24ZM8 56h12v12h-12ZM44 56h12v12h-12ZM80 56h12v12h-12ZM32 68h36v12h-36ZM8 80h36v12h-36ZM56 80h36v12h-36Z\" fill=\"#FFC238\"/></g><g transform=\"translate(26 74) rotate(270) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M44 8h12v12h-12ZM32 20h36v12h-36ZM20 32h24v12h-24ZM56 32h24v12h-24ZM8 44h24v12h-24ZM68 44h24v12h-24ZM8 56h12v12h-12ZM44 56h12v12h-12ZM80 56h12v12h-12ZM32 68h36v12h-36ZM8 80h36v12h-36ZM56 80h36v12h-36Z\" fill=\"#6EA9CA\"/></g></g></g>"
+    },
+    {
+      "id": "my-ombak-laut-square",
+      "name": "Ombak laut · Square",
+      "tags": "waves sea frame kotak bingkai",
+      "w": 98,
+      "h": 98,
+      "body": "<g transform=\"translate(-1 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"0\" fill=\"#93414D\"/><rect x=\"6\" y=\"6\" width=\"88\" height=\"88\" rx=\"0\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"2\"/><g transform=\"translate(50 50) rotate(0) scale(0.82 0.82) translate(-50 -50)\"><path d=\"M32 8h12v12h-12ZM56 8h24v12h-24ZM20 20h36v12h-36ZM80 20h12v12h-12ZM8 32h24v12h-24ZM56 32h12v12h-12ZM8 44h12v12h-12ZM44 44h36v12h-36ZM32 56h36v12h-36ZM80 56h12v12h-12ZM20 68h36v12h-36ZM80 68h12v12h-12ZM8 80h24v12h-24ZM68 80h24v12h-24Z\" fill=\"#FFC238\"/></g><g transform=\"rotate(0 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(90 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(180 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(270 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g></g></g>"
+    },
+    {
+      "id": "my-tampuk-manggis-border",
+      "name": "Tampuk manggis · Border",
+      "tags": "mangosteen trim sempadan jalur divider",
+      "w": 104,
+      "h": 56,
+      "body": "<g transform=\"translate(2 -22)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"30\" width=\"98\" height=\"40\" rx=\"0\" fill=\"#103D35\"/><path d=\"M1 25H99M1 75H99\" fill=\"none\" stroke=\"#103D35\" stroke-width=\"3\"/><g transform=\"translate(18 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M32 8h36v12h-36ZM20 20h24v12h-24ZM56 20h24v12h-24ZM8 32h24v12h-24ZM68 32h24v12h-24ZM8 44h12v12h-12ZM44 44h12v12h-12ZM80 44h12v12h-12ZM8 56h24v12h-24ZM68 56h24v12h-24ZM20 68h24v12h-24ZM56 68h24v12h-24ZM32 80h36v12h-36Z\" fill=\"#FFEDC0\"/></g><g transform=\"translate(50 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M32 8h36v12h-36ZM20 20h24v12h-24ZM56 20h24v12h-24ZM8 32h24v12h-24ZM68 32h24v12h-24ZM8 44h12v12h-12ZM44 44h12v12h-12ZM80 44h12v12h-12ZM8 56h24v12h-24ZM68 56h24v12h-24ZM20 68h24v12h-24ZM56 68h24v12h-24ZM32 80h36v12h-36Z\" fill=\"#FFC238\"/></g><g transform=\"translate(82 50) rotate(0) scale(0.33 0.33) translate(-50 -50)\"><path d=\"M32 8h36v12h-36ZM20 20h24v12h-24ZM56 20h24v12h-24ZM8 32h24v12h-24ZM68 32h24v12h-24ZM8 44h12v12h-12ZM44 44h12v12h-12ZM80 44h12v12h-12ZM8 56h24v12h-24ZM68 56h24v12h-24ZM20 68h24v12h-24ZM56 68h24v12h-24ZM32 80h36v12h-36Z\" fill=\"#FFEDC0\"/></g></g></g>"
+    },
+    {
+      "id": "my-anyaman-fringe",
+      "name": "Anyaman · Fringe",
+      "tags": "woven basket hanging tassel gantung",
+      "w": 74,
+      "h": 98,
+      "body": "<g transform=\"translate(-13 -2)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"15\" y=\"3\" width=\"70\" height=\"78\" rx=\"0\" fill=\"#6B63AC\"/><g transform=\"translate(50 41) rotate(0) scale(0.73 0.73) translate(-50 -50)\"><path d=\"M8 8h24v12h-24ZM56 8h24v12h-24ZM20 20h24v12h-24ZM68 20h24v12h-24ZM32 32h24v12h-24ZM80 32h12v12h-12ZM8 44h12v12h-12ZM44 44h24v12h-24ZM8 56h24v12h-24ZM56 56h24v12h-24ZM20 68h24v12h-24ZM68 68h24v12h-24ZM32 80h24v12h-24ZM80 80h12v12h-12Z\" fill=\"#FFC238\"/></g><path d=\"M16 7H84M16 74H84\" fill=\"none\" stroke=\"#FFEDC0\" stroke-width=\"3\"/><path d=\"M18 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M25 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M32 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M39 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M46 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M53 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M60 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M67 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M74 81v16\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/><path d=\"M81 81v11\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"4\"/></g></g>"
+    },
+    {
+      "id": "my-bunga-lawang-pattern",
+      "name": "Bunga lawang · Pattern",
+      "tags": "star anise spice rempah checker tile jubin",
+      "w": 98,
+      "h": 98,
+      "body": "<g transform=\"translate(-1 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"0\" fill=\"#FFEDC0\"/><path d=\"M2 2H50V50H2ZM50 50H98V98H50Z\" fill=\"#713C25\"/><g transform=\"translate(26 26) rotate(0) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M32 8h12v12h-12ZM56 8h12v12h-12ZM20 20h24v12h-24ZM56 20h24v12h-24ZM8 32h24v12h-24ZM44 32h12v12h-12ZM68 32h24v12h-24ZM32 44h36v12h-36ZM8 56h24v12h-24ZM44 56h12v12h-12ZM68 56h24v12h-24ZM20 68h24v12h-24ZM56 68h24v12h-24ZM32 80h12v12h-12ZM56 80h12v12h-12Z\" fill=\"#FFC238\"/></g><g transform=\"translate(74 26) rotate(90) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M32 8h12v12h-12ZM56 8h12v12h-12ZM20 20h24v12h-24ZM56 20h24v12h-24ZM8 32h24v12h-24ZM44 32h12v12h-12ZM68 32h24v12h-24ZM32 44h36v12h-36ZM8 56h24v12h-24ZM44 56h12v12h-12ZM68 56h24v12h-24ZM20 68h24v12h-24ZM56 68h24v12h-24ZM32 80h12v12h-12ZM56 80h12v12h-12Z\" fill=\"#713C25\"/></g><g transform=\"translate(74 74) rotate(180) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M32 8h12v12h-12ZM56 8h12v12h-12ZM20 20h24v12h-24ZM56 20h24v12h-24ZM8 32h24v12h-24ZM44 32h12v12h-12ZM68 32h24v12h-24ZM32 44h36v12h-36ZM8 56h24v12h-24ZM44 56h12v12h-12ZM68 56h24v12h-24ZM20 68h24v12h-24ZM56 68h24v12h-24ZM32 80h12v12h-12ZM56 80h12v12h-12Z\" fill=\"#FFC238\"/></g><g transform=\"translate(26 74) rotate(270) scale(0.47 0.47) translate(-50 -50)\"><path d=\"M32 8h12v12h-12ZM56 8h12v12h-12ZM20 20h24v12h-24ZM56 20h24v12h-24ZM8 32h24v12h-24ZM44 32h12v12h-12ZM68 32h24v12h-24ZM32 44h36v12h-36ZM8 56h24v12h-24ZM44 56h12v12h-12ZM68 56h24v12h-24ZM20 68h24v12h-24ZM56 68h24v12h-24ZM32 80h12v12h-12ZM56 80h12v12h-12Z\" fill=\"#713C25\"/></g></g></g>"
+    },
+    {
+      "id": "my-kipas-square",
+      "name": "Kipas · Square",
+      "tags": "fan frame kotak bingkai",
+      "w": 98,
+      "h": 98,
+      "body": "<g transform=\"translate(-1 -1)\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"0\" fill=\"#6EA9CA\"/><rect x=\"6\" y=\"6\" width=\"88\" height=\"88\" rx=\"0\" fill=\"none\" stroke=\"#FFC238\" stroke-width=\"2\"/><g transform=\"translate(50 50) rotate(0) scale(0.82 0.82) translate(-50 -50)\"><path d=\"M8 8h12v12h-12ZM32 8h12v12h-12ZM56 8h12v12h-12ZM80 8h12v12h-12ZM8 20h84v12h-84ZM20 32h24v12h-24ZM56 32h24v12h-24ZM20 44h60v12h-60ZM32 56h36v12h-36ZM44 68h12v12h-12ZM32 80h36v12h-36Z\" fill=\"#FFC238\"/></g><g transform=\"rotate(0 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(90 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(180 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g><g transform=\"rotate(270 50 50)\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"#FFEDC0\"/></g></g></g>"
+    }
+  ]
+}

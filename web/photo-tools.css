@@ -57,7 +57,7 @@ dialog:has(#photoTools) {
   gap: var(--s);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 0 4px 4px;
+  padding: var(--ui-1);
   min-height: 0;
 }
 #photoTools .ptTop,
@@ -70,7 +70,7 @@ dialog:has(#photoTools) {
 }
 #photoTools .ptTop:not(:first-child) {
   border-top: 1px solid var(--line);
-  padding-top: 4px;
+  padding-top: var(--ui-2);
 }
 #photoTools h3 {
   margin: 0;
@@ -79,15 +79,16 @@ dialog:has(#photoTools) {
 }
 #photoTools select {
   width: 100%;
-  min-height: var(--tap);
+  min-height: var(--ui-control);
 }
 #photoTools .ptOptions button {
   font-size: var(--small);
-  padding-inline: 5px;
-  min-width: 0;
+  padding-inline: var(--ui-1);
+  min-height: var(--ui-control);
+  min-width: var(--ui-hit);
 }
 #photoTools .ptRow button {
-  flex: 1 0 auto;
+  flex: 1 1 auto;
   border-color: var(--line);
 }
 #photoTools .ptRow button[aria-pressed='true'] {
@@ -127,15 +128,18 @@ dialog:has(#photoTools) {
   padding-top: var(--m);
   border-top: 1px solid var(--line);
 }
+#photoTools .ptFoot button {
+  min-height: var(--ui-control);
+}
 #photoReset {
   margin-right: auto;
 }
 #photoApply {
   min-width: 96px;
 }
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 980px) {
   #photoTools input[type='range'] {
-    height: 44px;
+    height: var(--ui-hit);
   }
 }
 @media (max-width: 650px) {
@@ -155,7 +159,7 @@ dialog:has(#photoTools) {
     padding: var(--s);
   }
   #photoTools .ptRow {
-    gap: 4px;
+    gap: var(--ui-1);
   }
   #photoTools .ptFoot {
     padding-top: var(--s);

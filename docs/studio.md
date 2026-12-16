@@ -2,10 +2,21 @@
 
 Open the standalone editor in a recent browser. **Design Git** and **Inspect** are in the top bar. On small screens use **Tools**. Save a project file before moving between browsers, offline copies or devices.
 
+## Try a linked edit
+
+Open [Stereo Nights](../fixtures/Stereo-Nights.lukis) from the project menu. In **Tools → Brand Kit → Text**, choose **Venue**, change the text and select **Update links**. The venue changes on all six posters. **Undo** restores them together. Reopen the original project to keep working on your campaign.
+
+- **Select and align.** Shift-click to select several objects. Drag for alignment and equal-gap measurements, or hold Alt / Option to bypass snapping. Ctrl / Cmd-click cycles through overlapping layers. Double-click a group to select one member.
+- **Preview type.** Select a headline and press **Aa** in the inspector. Try a font, weight, tracking and line height against your artwork. Apply once or press Esc to cancel. Ctrl / Cmd+K also finds tools, fonts, designs and assets.
+- **Resize.** Use **Design → Smart resize**. Choose one or both formats. **Adapt** uses the template's layout where possible. **Fit** centres the composition at a uniform scale. Check the previews, then create editable copies. Copies keep Brand Kit links and detach component and CSV bindings. The original stays intact.
+- **Reuse artwork.** Select one or more layers and open **Tools → Components**. Create a source, insert a linked copy on another board, then edit the source. A local style override stays with that copy. Duplicate live catalogue fields first to freeze their current values.
+- **Arrange.** Select multiple layers and press **Shift+A** to set row or column direction, gap, padding and alignment. Resizing a frame reflows its neighbours. Auto Layout uses fixed-size boxes with one layout per component. Nested layouts and content-based sizing are outside this version.
+- **Keep an identity consistent.** Save colours, type styles, text variables and logos in **Brand Kit**. Link a property explicitly to receive updates. Editing that property locally detaches its link. Locked artwork stays unchanged and inserted logos are independent copies. Save the full `.lukis` project to keep all links and sources.
+
 ## Choose colours and dither
 
 - **Tools → Editor themes** changes the workspace immediately. On desktop, **Themes** in the left rail opens the same picker. This browser remembers the choice when storage is available. Project files and exports keep their own colours.
-- **Design → Colours → Artwork palettes** previews the current design in six palettes. Deselect any layers first, or search for **Artwork palettes** in Quick actions. Choose **Original** to compare, then **Preview** to return. **Apply palette** changes only this design and clears its approval. One Undo restores the previous colours and approval.
+- **Design → Colours → Palettes** previews the current design in six palettes. Deselect any layers first, or search for **Artwork palettes** in Quick actions. Choose **Original** to compare, then **Preview** to return. **Apply palette** changes only this design and clears its approval. One Undo restores the previous colours and approval.
 - **Tools → Editor themes → Dithered desk** toggles the texture around the artwork. It starts on and stays local to this browser.
 - **Design → Colours → Dither** applies an ordered pixel pattern to the current artboard. Click off any selected layers or search for **Dither** in Quick actions. Choose Colour, Mono or Duotone, set Pixel size and Strength, and use **Original** to compare. Duotone lets you choose the ink and paper colours. **Apply** or **Remove** counts as one edit. The layers stay editable.
 

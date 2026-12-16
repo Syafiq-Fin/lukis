@@ -1,0 +1,210 @@
+/* Keep rulers in screen pixels as the artboard zoom changes. */
+.gapMeasure {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  color: var(--guide);
+  background: currentColor;
+}
+.gapMeasure.across {
+  height: 1px;
+}
+.gapMeasure.down {
+  width: 1px;
+}
+.gapMeasure::before,
+.gapMeasure::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+.gapMeasure.across::before,
+.gapMeasure.across::after {
+  top: -4px;
+  width: 1px;
+  height: 9px;
+}
+.gapMeasure.down::before,
+.gapMeasure.down::after {
+  left: -4px;
+  width: 9px;
+  height: 1px;
+}
+.gapMeasure::after {
+  right: 0;
+  bottom: 0;
+}
+.gapMeasure span {
+  position: absolute;
+  display: block;
+  color: white;
+  background: var(--night);
+  box-shadow: 0 0 0 1px #ffffff75;
+  font-size: 11px;
+  font-weight: 660;
+  line-height: 18px;
+  padding: 0 5px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.gapMeasure.equalGap span {
+  background: #a3136f;
+}
+.gapMeasure.across span {
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+}
+.gapMeasure.down span {
+  top: 50%;
+  left: 6px;
+  transform: translateY(-50%);
+}
+.fontChoice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 6px;
+}
+#panel #browseFonts {
+  min-height: 32px;
+  width: 38px;
+  font-size: 16px;
+  letter-spacing: -0.05em;
+}
+dialog:has(#fontStudio) {
+  width: min(736px, 94vw);
+}
+#fontStudio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.facePreview {
+  display: grid;
+  place-items: center;
+  grid-area: 1 / 2 / 3 / 3;
+  background: var(--board);
+  padding: 12px;
+  border-radius: var(--rr);
+  min-width: 0;
+  contain: size;
+}
+.faceOptions {
+  display: grid;
+  gap: 4px;
+}
+.faceOptions button {
+  display: grid;
+  grid-template-columns: 42% minmax(0, 1fr) 16px;
+  min-height: 46px;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  padding: 4px 10px;
+  font-size: 12.5px;
+}
+.faceOptions .icon {
+  width: 16px;
+  height: 16px;
+  visibility: hidden;
+}
+.faceOptions [aria-checked='true'] .icon {
+  visibility: visible;
+}
+.faceOptions [aria-checked='true'],
+.faceOptions [aria-checked='true']:hover:not(:disabled),
+.faceAxis [aria-pressed='true'] {
+  color: var(--action);
+  background: var(--soft);
+}
+.sampleFace svg {
+  display: block;
+  width: 100%;
+}
+.faceControls {
+  display: grid;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.faceAxis {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+}
+.faceAxis label:has(select) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.faceAxis output {
+  width: 32px;
+  text-align: right;
+  font-weight: 660;
+}
+.faceAxis input[type='range'] {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  padding: 0;
+  accent-color: var(--action);
+}
+.faceDetails {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.faceDetails input {
+  min-width: 0;
+  width: 100%;
+}
+.faceDetails label {
+  min-width: 0;
+}
+.faceFooter {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+#faceNote {
+  flex: 1;
+}
+.faceFooter button {
+  min-height: 40px;
+}
+#fontStudio button:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 1px;
+}
+@media (max-width: 670px) {
+  #fontStudio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .facePreview {
+    grid-area: auto;
+    height: clamp(138px, 24vh, 230px);
+    padding: 6px;
+  }
+  .faceOptions button {
+    min-height: 44px;
+    font-size: 12px;
+  }
+  #panel #browseFonts,
+  .faceFooter button,
+  .faceControls :is(input, button, select) {
+    min-height: 44px;
+  }
+  #faceNote {
+    font-size: 11.5px;
+  }
+  .faceDetails label {
+    font-size: 11px;
+  }
+}

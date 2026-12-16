@@ -1,0 +1,431 @@
+{
+  "id": "decor-frames",
+  "name": "Portrait frames",
+  "category": "Graphics",
+  "style": "Outline",
+  "author": "Lukis",
+  "license": "AGPL-3.0-only",
+  "tags": "portrait photo wedding frame border outline picture window frame invitation bingkai gambar tingkap perkahwinan jemputan",
+  "items": [
+    {
+      "id": "decor-frames-arch-fine",
+      "name": "Arch fine",
+      "tags": "portrait picture bingkai double line dua garis",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V54A46 46 0 0 1 96 54V116Z\"/><g transform=\"translate(4.75 5.7)scale(.91 .91)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V54A46 46 0 0 1 96 54V116Z\"/></g>"
+    },
+    {
+      "id": "decor-frames-oval-stitch",
+      "name": "Oval stitch",
+      "tags": "portrait picture bingkai dashed thread jahitan",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"5 5\" d=\"M5 60a45 55 0 1 0 90 0a45 55 0 1 0 -90 0Z\"/>"
+    },
+    {
+      "id": "decor-frames-cameo-pearl",
+      "name": "Cameo pearl",
+      "tags": "portrait picture bingkai beads dots manik",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.1 7.7\" d=\"M21 5H79Q80 20 95 21V99Q80 100 79 115H21Q20 100 5 99V21Q20 20 21 5Z\"/><g transform=\"translate(6.3 7.56)scale(.87 .87)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 5H79Q80 20 95 21V99Q80 100 79 115H21Q20 100 5 99V21Q20 20 21 5Z\"/></g>"
+    },
+    {
+      "id": "decor-frames-cut-corner-deco",
+      "name": "Cut corner deco",
+      "tags": "portrait picture bingkai art deco diamond permata",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#40254C\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 4H80L96 20V100L80 116H20L4 100V20Z\"/><g transform=\"translate(5 6)scale(.9 .9)\"><path fill=\"none\" stroke=\"#FFC962\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 4H80L96 20V100L80 116H20L4 100V20Z\"/></g><g transform=\"translate(9 10.8)scale(.82 .82)\"><path fill=\"none\" stroke=\"#40254C\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 4H80L96 20V100L80 116H20L4 100V20Z\"/></g><path fill=\"#FFC962\" stroke=\"#40254C\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 53Q8.89 59.11 15 60Q8.89 60.89 8 67Q7.11 60.89 1 60Q7.11 59.11 8 53Z\"/><path fill=\"#FFC962\" stroke=\"#40254C\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M92 53Q92.89 59.11 99 60Q92.89 60.89 92 67Q91.11 60.89 85 60Q91.11 59.11 92 53Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-frames-gallery-inlay",
+      "name": "Gallery inlay",
+      "tags": "portrait picture bingkai rainbow pelangi retro",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#1D3057\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 4h92v112h-92Z\"/><g transform=\"translate(3.75 4.5)scale(.93 .93)\"><path fill=\"none\" stroke=\"#446CBE\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 4h92v112h-92Z\"/></g><g transform=\"translate(7.5 9)scale(.85 .85)\"><path fill=\"none\" stroke=\"#E29DB7\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 4h92v112h-92Z\"/></g><g transform=\"translate(10.25 12.3)scale(.8 .8)\"><path fill=\"none\" stroke=\"#1D3057\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 4h92v112h-92Z\"/></g>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-frames-oval-fine",
+      "name": "Oval fine",
+      "tags": "portrait picture bingkai double line dua garis",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 60a45 55 0 1 0 90 0a45 55 0 1 0 -90 0Z\"/><g transform=\"translate(4.75 5.7)scale(.91 .91)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 60a45 55 0 1 0 90 0a45 55 0 1 0 -90 0Z\"/></g>"
+    },
+    {
+      "id": "decor-frames-cameo-stitch",
+      "name": "Cameo stitch",
+      "tags": "portrait picture bingkai dashed thread jahitan",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"5 5\" d=\"M21 5H79Q80 20 95 21V99Q80 100 79 115H21Q20 100 5 99V21Q20 20 21 5Z\"/>"
+    },
+    {
+      "id": "decor-frames-cut-corner-pearl",
+      "name": "Cut corner pearl",
+      "tags": "portrait picture bingkai beads dots manik",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.1 7.7\" d=\"M20 4H80L96 20V100L80 116H20L4 100V20Z\"/><g transform=\"translate(6.3 7.56)scale(.87 .87)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 4H80L96 20V100L80 116H20L4 100V20Z\"/></g>"
+    },
+    {
+      "id": "decor-frames-gallery-deco",
+      "name": "Gallery deco",
+      "tags": "portrait picture bingkai art deco diamond permata",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#1D3057\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 4h92v112h-92Z\"/><g transform=\"translate(5 6)scale(.9 .9)\"><path fill=\"none\" stroke=\"#E29DB7\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 4h92v112h-92Z\"/></g><g transform=\"translate(9 10.8)scale(.82 .82)\"><path fill=\"none\" stroke=\"#1D3057\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 4h92v112h-92Z\"/></g><path fill=\"#E29DB7\" stroke=\"#1D3057\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 53Q8.89 59.11 15 60Q8.89 60.89 8 67Q7.11 60.89 1 60Q7.11 59.11 8 53Z\"/><path fill=\"#E29DB7\" stroke=\"#1D3057\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M92 53Q92.89 59.11 99 60Q92.89 60.89 92 67Q91.11 60.89 85 60Q91.11 59.11 92 53Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-frames-pill-inlay",
+      "name": "Pill inlay",
+      "tags": "portrait picture bingkai rainbow pelangi retro",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#172B38\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M49 4H51q45 0 45 45V71q0 45 -45 45H49q-45 0 -45 -45V49q0 -45 45 -45Z\"/><g transform=\"translate(3.75 4.5)scale(.93 .93)\"><path fill=\"none\" stroke=\"#A23545\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M49 4H51q45 0 45 45V71q0 45 -45 45H49q-45 0 -45 -45V49q0 -45 45 -45Z\"/></g><g transform=\"translate(7.5 9)scale(.85 .85)\"><path fill=\"none\" stroke=\"#EF6B3E\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M49 4H51q45 0 45 45V71q0 45 -45 45H49q-45 0 -45 -45V49q0 -45 45 -45Z\"/></g><g transform=\"translate(10.25 12.3)scale(.8 .8)\"><path fill=\"none\" stroke=\"#172B38\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M49 4H51q45 0 45 45V71q0 45 -45 45H49q-45 0 -45 -45V49q0 -45 45 -45Z\"/></g>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-frames-cameo-fine",
+      "name": "Cameo fine",
+      "tags": "portrait picture bingkai double line dua garis",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 5H79Q80 20 95 21V99Q80 100 79 115H21Q20 100 5 99V21Q20 20 21 5Z\"/><g transform=\"translate(4.75 5.7)scale(.91 .91)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 5H79Q80 20 95 21V99Q80 100 79 115H21Q20 100 5 99V21Q20 20 21 5Z\"/></g>"
+    },
+    {
+      "id": "decor-frames-cut-corner-stitch",
+      "name": "Cut corner stitch",
+      "tags": "portrait picture bingkai dashed thread jahitan",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"5 5\" d=\"M20 4H80L96 20V100L80 116H20L4 100V20Z\"/>"
+    },
+    {
+      "id": "decor-frames-gallery-pearl",
+      "name": "Gallery pearl",
+      "tags": "portrait picture bingkai beads dots manik",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.1 7.7\" d=\"M4 4h92v112h-92Z\"/><g transform=\"translate(6.3 7.56)scale(.87 .87)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 4h92v112h-92Z\"/></g>"
+    },
+    {
+      "id": "decor-frames-pill-deco",
+      "name": "Pill deco",
+      "tags": "portrait picture bingkai art deco diamond permata",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#172B38\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M49 4H51q45 0 45 45V71q0 45 -45 45H49q-45 0 -45 -45V49q0 -45 45 -45Z\"/><g transform=\"translate(5 6)scale(.9 .9)\"><path fill=\"none\" stroke=\"#EF6B3E\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M49 4H51q45 0 45 45V71q0 45 -45 45H49q-45 0 -45 -45V49q0 -45 45 -45Z\"/></g><g transform=\"translate(9 10.8)scale(.82 .82)\"><path fill=\"none\" stroke=\"#172B38\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M49 4H51q45 0 45 45V71q0 45 -45 45H49q-45 0 -45 -45V49q0 -45 45 -45Z\"/></g><path fill=\"#EF6B3E\" stroke=\"#172B38\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 53Q8.89 59.11 15 60Q8.89 60.89 8 67Q7.11 60.89 1 60Q7.11 59.11 8 53Z\"/><path fill=\"#EF6B3E\" stroke=\"#172B38\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M92 53Q92.89 59.11 99 60Q92.89 60.89 92 67Q91.11 60.89 85 60Q91.11 59.11 92 53Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-frames-lantern-inlay",
+      "name": "Lantern inlay",
+      "tags": "portrait picture bingkai rainbow pelangi retro",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#4B2422\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 4Q57 15 78 20Q98 25 95 48V100Q81 100 78 115H22Q19 100 5 100V48Q2 25 22 20Q43 15 50 4Z\"/><g transform=\"translate(3.75 4.5)scale(.93 .93)\"><path fill=\"none\" stroke=\"#971C33\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 4Q57 15 78 20Q98 25 95 48V100Q81 100 78 115H22Q19 100 5 100V48Q2 25 22 20Q43 15 50 4Z\"/></g><g transform=\"translate(7.5 9)scale(.85 .85)\"><path fill=\"none\" stroke=\"#F9B647\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 4Q57 15 78 20Q98 25 95 48V100Q81 100 78 115H22Q19 100 5 100V48Q2 25 22 20Q43 15 50 4Z\"/></g><g transform=\"translate(10.25 12.3)scale(.8 .8)\"><path fill=\"none\" stroke=\"#4B2422\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 4Q57 15 78 20Q98 25 95 48V100Q81 100 78 115H22Q19 100 5 100V48Q2 25 22 20Q43 15 50 4Z\"/></g>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-frames-cut-corner-fine",
+      "name": "Cut corner fine",
+      "tags": "portrait picture bingkai double line dua garis",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 4H80L96 20V100L80 116H20L4 100V20Z\"/><g transform=\"translate(4.75 5.7)scale(.91 .91)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 4H80L96 20V100L80 116H20L4 100V20Z\"/></g>"
+    },
+    {
+      "id": "decor-frames-gallery-stitch",
+      "name": "Gallery stitch",
+      "tags": "portrait picture bingkai dashed thread jahitan",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"5 5\" d=\"M4 4h92v112h-92Z\"/>"
+    },
+    {
+      "id": "decor-frames-pill-pearl",
+      "name": "Pill pearl",
+      "tags": "portrait picture bingkai beads dots manik",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.1 7.7\" d=\"M49 4H51q45 0 45 45V71q0 45 -45 45H49q-45 0 -45 -45V49q0 -45 45 -45Z\"/><g transform=\"translate(6.3 7.56)scale(.87 .87)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M49 4H51q45 0 45 45V71q0 45 -45 45H49q-45 0 -45 -45V49q0 -45 45 -45Z\"/></g>"
+    },
+    {
+      "id": "decor-frames-lantern-deco",
+      "name": "Lantern deco",
+      "tags": "portrait picture bingkai art deco diamond permata",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#4B2422\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 4Q57 15 78 20Q98 25 95 48V100Q81 100 78 115H22Q19 100 5 100V48Q2 25 22 20Q43 15 50 4Z\"/><g transform=\"translate(5 6)scale(.9 .9)\"><path fill=\"none\" stroke=\"#F9B647\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 4Q57 15 78 20Q98 25 95 48V100Q81 100 78 115H22Q19 100 5 100V48Q2 25 22 20Q43 15 50 4Z\"/></g><g transform=\"translate(9 10.8)scale(.82 .82)\"><path fill=\"none\" stroke=\"#4B2422\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 4Q57 15 78 20Q98 25 95 48V100Q81 100 78 115H22Q19 100 5 100V48Q2 25 22 20Q43 15 50 4Z\"/></g><path fill=\"#F9B647\" stroke=\"#4B2422\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 53Q8.89 59.11 15 60Q8.89 60.89 8 67Q7.11 60.89 1 60Q7.11 59.11 8 53Z\"/><path fill=\"#F9B647\" stroke=\"#4B2422\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M92 53Q92.89 59.11 99 60Q92.89 60.89 92 67Q91.11 60.89 85 60Q91.11 59.11 92 53Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-frames-dome-inlay",
+      "name": "Dome inlay",
+      "tags": "portrait picture bingkai rainbow pelangi retro",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#14453D\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V34Q4 4 34 4H66Q96 4 96 34V116Z\"/><g transform=\"translate(3.75 4.5)scale(.93 .93)\"><path fill=\"none\" stroke=\"#3A8A61\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V34Q4 4 34 4H66Q96 4 96 34V116Z\"/></g><g transform=\"translate(7.5 9)scale(.85 .85)\"><path fill=\"none\" stroke=\"#F77849\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V34Q4 4 34 4H66Q96 4 96 34V116Z\"/></g><g transform=\"translate(10.25 12.3)scale(.8 .8)\"><path fill=\"none\" stroke=\"#14453D\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V34Q4 4 34 4H66Q96 4 96 34V116Z\"/></g>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-frames-gallery-fine",
+      "name": "Gallery fine",
+      "tags": "portrait picture bingkai double line dua garis",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 4h92v112h-92Z\"/><g transform=\"translate(4.75 5.7)scale(.91 .91)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 4h92v112h-92Z\"/></g>"
+    },
+    {
+      "id": "decor-frames-pill-stitch",
+      "name": "Pill stitch",
+      "tags": "portrait picture bingkai dashed thread jahitan",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"5 5\" d=\"M49 4H51q45 0 45 45V71q0 45 -45 45H49q-45 0 -45 -45V49q0 -45 45 -45Z\"/>"
+    },
+    {
+      "id": "decor-frames-lantern-pearl",
+      "name": "Lantern pearl",
+      "tags": "portrait picture bingkai beads dots manik",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.1 7.7\" d=\"M50 4Q57 15 78 20Q98 25 95 48V100Q81 100 78 115H22Q19 100 5 100V48Q2 25 22 20Q43 15 50 4Z\"/><g transform=\"translate(6.3 7.56)scale(.87 .87)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 4Q57 15 78 20Q98 25 95 48V100Q81 100 78 115H22Q19 100 5 100V48Q2 25 22 20Q43 15 50 4Z\"/></g>"
+    },
+    {
+      "id": "decor-frames-dome-deco",
+      "name": "Dome deco",
+      "tags": "portrait picture bingkai art deco diamond permata",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#14453D\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V34Q4 4 34 4H66Q96 4 96 34V116Z\"/><g transform=\"translate(5 6)scale(.9 .9)\"><path fill=\"none\" stroke=\"#F77849\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V34Q4 4 34 4H66Q96 4 96 34V116Z\"/></g><g transform=\"translate(9 10.8)scale(.82 .82)\"><path fill=\"none\" stroke=\"#14453D\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V34Q4 4 34 4H66Q96 4 96 34V116Z\"/></g><path fill=\"#F77849\" stroke=\"#14453D\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 53Q8.89 59.11 15 60Q8.89 60.89 8 67Q7.11 60.89 1 60Q7.11 59.11 8 53Z\"/><path fill=\"#F77849\" stroke=\"#14453D\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M92 53Q92.89 59.11 99 60Q92.89 60.89 92 67Q91.11 60.89 85 60Q91.11 59.11 92 53Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-frames-scalloped-inlay",
+      "name": "Scalloped inlay",
+      "tags": "portrait picture bingkai rainbow pelangi retro",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#41336D\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 15Q19 -3 34 10Q50 -2 66 10Q81 -3 96 15V105Q81 123 66 110Q50 122 34 110Q19 123 4 105Z\"/><g transform=\"translate(3.75 4.5)scale(.93 .93)\"><path fill=\"none\" stroke=\"#FF5352\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 15Q19 -3 34 10Q50 -2 66 10Q81 -3 96 15V105Q81 123 66 110Q50 122 34 110Q19 123 4 105Z\"/></g><g transform=\"translate(7.5 9)scale(.85 .85)\"><path fill=\"none\" stroke=\"#FF9475\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 15Q19 -3 34 10Q50 -2 66 10Q81 -3 96 15V105Q81 123 66 110Q50 122 34 110Q19 123 4 105Z\"/></g><g transform=\"translate(10.25 12.3)scale(.8 .8)\"><path fill=\"none\" stroke=\"#41336D\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 15Q19 -3 34 10Q50 -2 66 10Q81 -3 96 15V105Q81 123 66 110Q50 122 34 110Q19 123 4 105Z\"/></g>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-frames-pill-fine",
+      "name": "Pill fine",
+      "tags": "portrait picture bingkai double line dua garis",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M49 4H51q45 0 45 45V71q0 45 -45 45H49q-45 0 -45 -45V49q0 -45 45 -45Z\"/><g transform=\"translate(4.75 5.7)scale(.91 .91)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M49 4H51q45 0 45 45V71q0 45 -45 45H49q-45 0 -45 -45V49q0 -45 45 -45Z\"/></g>"
+    },
+    {
+      "id": "decor-frames-lantern-stitch",
+      "name": "Lantern stitch",
+      "tags": "portrait picture bingkai dashed thread jahitan",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"5 5\" d=\"M50 4Q57 15 78 20Q98 25 95 48V100Q81 100 78 115H22Q19 100 5 100V48Q2 25 22 20Q43 15 50 4Z\"/>"
+    },
+    {
+      "id": "decor-frames-dome-pearl",
+      "name": "Dome pearl",
+      "tags": "portrait picture bingkai beads dots manik",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.1 7.7\" d=\"M4 116V34Q4 4 34 4H66Q96 4 96 34V116Z\"/><g transform=\"translate(6.3 7.56)scale(.87 .87)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V34Q4 4 34 4H66Q96 4 96 34V116Z\"/></g>"
+    },
+    {
+      "id": "decor-frames-scalloped-deco",
+      "name": "Scalloped deco",
+      "tags": "portrait picture bingkai art deco diamond permata",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#41336D\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 15Q19 -3 34 10Q50 -2 66 10Q81 -3 96 15V105Q81 123 66 110Q50 122 34 110Q19 123 4 105Z\"/><g transform=\"translate(5 6)scale(.9 .9)\"><path fill=\"none\" stroke=\"#FF9475\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 15Q19 -3 34 10Q50 -2 66 10Q81 -3 96 15V105Q81 123 66 110Q50 122 34 110Q19 123 4 105Z\"/></g><g transform=\"translate(9 10.8)scale(.82 .82)\"><path fill=\"none\" stroke=\"#41336D\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 15Q19 -3 34 10Q50 -2 66 10Q81 -3 96 15V105Q81 123 66 110Q50 122 34 110Q19 123 4 105Z\"/></g><path fill=\"#FF9475\" stroke=\"#41336D\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 53Q8.89 59.11 15 60Q8.89 60.89 8 67Q7.11 60.89 1 60Q7.11 59.11 8 53Z\"/><path fill=\"#FF9475\" stroke=\"#41336D\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M92 53Q92.89 59.11 99 60Q92.89 60.89 92 67Q91.11 60.89 85 60Q91.11 59.11 92 53Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-frames-keyhole-inlay",
+      "name": "Keyhole inlay",
+      "tags": "portrait picture bingkai rainbow pelangi retro",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#102459\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V74Q8 65 18 63C-5 40 18 4 50 4S105 40 82 63Q92 65 96 74V116Z\"/><g transform=\"translate(3.75 4.5)scale(.93 .93)\"><path fill=\"none\" stroke=\"#49AEB2\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V74Q8 65 18 63C-5 40 18 4 50 4S105 40 82 63Q92 65 96 74V116Z\"/></g><g transform=\"translate(7.5 9)scale(.85 .85)\"><path fill=\"none\" stroke=\"#E1E37A\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V74Q8 65 18 63C-5 40 18 4 50 4S105 40 82 63Q92 65 96 74V116Z\"/></g><g transform=\"translate(10.25 12.3)scale(.8 .8)\"><path fill=\"none\" stroke=\"#102459\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V74Q8 65 18 63C-5 40 18 4 50 4S105 40 82 63Q92 65 96 74V116Z\"/></g>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-frames-lantern-fine",
+      "name": "Lantern fine",
+      "tags": "portrait picture bingkai double line dua garis",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 4Q57 15 78 20Q98 25 95 48V100Q81 100 78 115H22Q19 100 5 100V48Q2 25 22 20Q43 15 50 4Z\"/><g transform=\"translate(4.75 5.7)scale(.91 .91)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M50 4Q57 15 78 20Q98 25 95 48V100Q81 100 78 115H22Q19 100 5 100V48Q2 25 22 20Q43 15 50 4Z\"/></g>"
+    },
+    {
+      "id": "decor-frames-dome-stitch",
+      "name": "Dome stitch",
+      "tags": "portrait picture bingkai dashed thread jahitan",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"5 5\" d=\"M4 116V34Q4 4 34 4H66Q96 4 96 34V116Z\"/>"
+    },
+    {
+      "id": "decor-frames-scalloped-pearl",
+      "name": "Scalloped pearl",
+      "tags": "portrait picture bingkai beads dots manik",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.1 7.7\" d=\"M4 15Q19 -3 34 10Q50 -2 66 10Q81 -3 96 15V105Q81 123 66 110Q50 122 34 110Q19 123 4 105Z\"/><g transform=\"translate(6.3 7.56)scale(.87 .87)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 15Q19 -3 34 10Q50 -2 66 10Q81 -3 96 15V105Q81 123 66 110Q50 122 34 110Q19 123 4 105Z\"/></g>"
+    },
+    {
+      "id": "decor-frames-keyhole-deco",
+      "name": "Keyhole deco",
+      "tags": "portrait picture bingkai art deco diamond permata",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#102459\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V74Q8 65 18 63C-5 40 18 4 50 4S105 40 82 63Q92 65 96 74V116Z\"/><g transform=\"translate(5 6)scale(.9 .9)\"><path fill=\"none\" stroke=\"#E1E37A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V74Q8 65 18 63C-5 40 18 4 50 4S105 40 82 63Q92 65 96 74V116Z\"/></g><g transform=\"translate(9 10.8)scale(.82 .82)\"><path fill=\"none\" stroke=\"#102459\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V74Q8 65 18 63C-5 40 18 4 50 4S105 40 82 63Q92 65 96 74V116Z\"/></g><path fill=\"#E1E37A\" stroke=\"#102459\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 53Q8.89 59.11 15 60Q8.89 60.89 8 67Q7.11 60.89 1 60Q7.11 59.11 8 53Z\"/><path fill=\"#E1E37A\" stroke=\"#102459\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M92 53Q92.89 59.11 99 60Q92.89 60.89 92 67Q91.11 60.89 85 60Q91.11 59.11 92 53Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-frames-arch-inlay",
+      "name": "Arch inlay",
+      "tags": "portrait picture bingkai rainbow pelangi retro",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#113D34\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V54A46 46 0 0 1 96 54V116Z\"/><g transform=\"translate(3.75 4.5)scale(.93 .93)\"><path fill=\"none\" stroke=\"#ED492C\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V54A46 46 0 0 1 96 54V116Z\"/></g><g transform=\"translate(7.5 9)scale(.85 .85)\"><path fill=\"none\" stroke=\"#FFB82E\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V54A46 46 0 0 1 96 54V116Z\"/></g><g transform=\"translate(10.25 12.3)scale(.8 .8)\"><path fill=\"none\" stroke=\"#113D34\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V54A46 46 0 0 1 96 54V116Z\"/></g>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-frames-dome-fine",
+      "name": "Dome fine",
+      "tags": "portrait picture bingkai double line dua garis",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V34Q4 4 34 4H66Q96 4 96 34V116Z\"/><g transform=\"translate(4.75 5.7)scale(.91 .91)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V34Q4 4 34 4H66Q96 4 96 34V116Z\"/></g>"
+    },
+    {
+      "id": "decor-frames-scalloped-stitch",
+      "name": "Scalloped stitch",
+      "tags": "portrait picture bingkai dashed thread jahitan",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"5 5\" d=\"M4 15Q19 -3 34 10Q50 -2 66 10Q81 -3 96 15V105Q81 123 66 110Q50 122 34 110Q19 123 4 105Z\"/>"
+    },
+    {
+      "id": "decor-frames-keyhole-pearl",
+      "name": "Keyhole pearl",
+      "tags": "portrait picture bingkai beads dots manik",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.1 7.7\" d=\"M4 116V74Q8 65 18 63C-5 40 18 4 50 4S105 40 82 63Q92 65 96 74V116Z\"/><g transform=\"translate(6.3 7.56)scale(.87 .87)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V74Q8 65 18 63C-5 40 18 4 50 4S105 40 82 63Q92 65 96 74V116Z\"/></g>"
+    },
+    {
+      "id": "decor-frames-arch-deco",
+      "name": "Arch deco",
+      "tags": "portrait picture bingkai art deco diamond permata",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#113D34\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V54A46 46 0 0 1 96 54V116Z\"/><g transform=\"translate(5 6)scale(.9 .9)\"><path fill=\"none\" stroke=\"#FFB82E\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V54A46 46 0 0 1 96 54V116Z\"/></g><g transform=\"translate(9 10.8)scale(.82 .82)\"><path fill=\"none\" stroke=\"#113D34\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V54A46 46 0 0 1 96 54V116Z\"/></g><path fill=\"#FFB82E\" stroke=\"#113D34\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 53Q8.89 59.11 15 60Q8.89 60.89 8 67Q7.11 60.89 1 60Q7.11 59.11 8 53Z\"/><path fill=\"#FFB82E\" stroke=\"#113D34\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M92 53Q92.89 59.11 99 60Q92.89 60.89 92 67Q91.11 60.89 85 60Q91.11 59.11 92 53Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-frames-oval-inlay",
+      "name": "Oval inlay",
+      "tags": "portrait picture bingkai rainbow pelangi retro",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#1B2852\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 60a45 55 0 1 0 90 0a45 55 0 1 0 -90 0Z\"/><g transform=\"translate(3.75 4.5)scale(.93 .93)\"><path fill=\"none\" stroke=\"#EBAAC7\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 60a45 55 0 1 0 90 0a45 55 0 1 0 -90 0Z\"/></g><g transform=\"translate(7.5 9)scale(.85 .85)\"><path fill=\"none\" stroke=\"#FF8261\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 60a45 55 0 1 0 90 0a45 55 0 1 0 -90 0Z\"/></g><g transform=\"translate(10.25 12.3)scale(.8 .8)\"><path fill=\"none\" stroke=\"#1B2852\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 60a45 55 0 1 0 90 0a45 55 0 1 0 -90 0Z\"/></g>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-frames-scalloped-fine",
+      "name": "Scalloped fine",
+      "tags": "portrait picture bingkai double line dua garis",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 15Q19 -3 34 10Q50 -2 66 10Q81 -3 96 15V105Q81 123 66 110Q50 122 34 110Q19 123 4 105Z\"/><g transform=\"translate(4.75 5.7)scale(.91 .91)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 15Q19 -3 34 10Q50 -2 66 10Q81 -3 96 15V105Q81 123 66 110Q50 122 34 110Q19 123 4 105Z\"/></g>"
+    },
+    {
+      "id": "decor-frames-keyhole-stitch",
+      "name": "Keyhole stitch",
+      "tags": "portrait picture bingkai dashed thread jahitan",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"5 5\" d=\"M4 116V74Q8 65 18 63C-5 40 18 4 50 4S105 40 82 63Q92 65 96 74V116Z\"/>"
+    },
+    {
+      "id": "decor-frames-arch-pearl",
+      "name": "Arch pearl",
+      "tags": "portrait picture bingkai beads dots manik",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.1 7.7\" d=\"M4 116V54A46 46 0 0 1 96 54V116Z\"/><g transform=\"translate(6.3 7.56)scale(.87 .87)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V54A46 46 0 0 1 96 54V116Z\"/></g>"
+    },
+    {
+      "id": "decor-frames-oval-deco",
+      "name": "Oval deco",
+      "tags": "portrait picture bingkai art deco diamond permata",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#1B2852\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 60a45 55 0 1 0 90 0a45 55 0 1 0 -90 0Z\"/><g transform=\"translate(5 6)scale(.9 .9)\"><path fill=\"none\" stroke=\"#FF8261\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 60a45 55 0 1 0 90 0a45 55 0 1 0 -90 0Z\"/></g><g transform=\"translate(9 10.8)scale(.82 .82)\"><path fill=\"none\" stroke=\"#1B2852\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 60a45 55 0 1 0 90 0a45 55 0 1 0 -90 0Z\"/></g><path fill=\"#FF8261\" stroke=\"#1B2852\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 53Q8.89 59.11 15 60Q8.89 60.89 8 67Q7.11 60.89 1 60Q7.11 59.11 8 53Z\"/><path fill=\"#FF8261\" stroke=\"#1B2852\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M92 53Q92.89 59.11 99 60Q92.89 60.89 92 67Q91.11 60.89 85 60Q91.11 59.11 92 53Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-frames-cameo-inlay",
+      "name": "Cameo inlay",
+      "tags": "portrait picture bingkai rainbow pelangi retro",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#274038\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 5H79Q80 20 95 21V99Q80 100 79 115H21Q20 100 5 99V21Q20 20 21 5Z\"/><g transform=\"translate(3.75 4.5)scale(.93 .93)\"><path fill=\"none\" stroke=\"#2B9783\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 5H79Q80 20 95 21V99Q80 100 79 115H21Q20 100 5 99V21Q20 20 21 5Z\"/></g><g transform=\"translate(7.5 9)scale(.85 .85)\"><path fill=\"none\" stroke=\"#ACE17C\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 5H79Q80 20 95 21V99Q80 100 79 115H21Q20 100 5 99V21Q20 20 21 5Z\"/></g><g transform=\"translate(10.25 12.3)scale(.8 .8)\"><path fill=\"none\" stroke=\"#274038\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 5H79Q80 20 95 21V99Q80 100 79 115H21Q20 100 5 99V21Q20 20 21 5Z\"/></g>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-frames-keyhole-fine",
+      "name": "Keyhole fine",
+      "tags": "portrait picture bingkai double line dua garis",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V74Q8 65 18 63C-5 40 18 4 50 4S105 40 82 63Q92 65 96 74V116Z\"/><g transform=\"translate(4.75 5.7)scale(.91 .91)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 116V74Q8 65 18 63C-5 40 18 4 50 4S105 40 82 63Q92 65 96 74V116Z\"/></g>"
+    },
+    {
+      "id": "decor-frames-arch-stitch",
+      "name": "Arch stitch",
+      "tags": "portrait picture bingkai dashed thread jahitan",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"5 5\" d=\"M4 116V54A46 46 0 0 1 96 54V116Z\"/>"
+    },
+    {
+      "id": "decor-frames-oval-pearl",
+      "name": "Oval pearl",
+      "tags": "portrait picture bingkai beads dots manik",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#322D42\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"0.1 7.7\" d=\"M5 60a45 55 0 1 0 90 0a45 55 0 1 0 -90 0Z\"/><g transform=\"translate(6.3 7.56)scale(.87 .87)\"><path fill=\"none\" stroke=\"#322D42\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 60a45 55 0 1 0 90 0a45 55 0 1 0 -90 0Z\"/></g>"
+    },
+    {
+      "id": "decor-frames-cameo-deco",
+      "name": "Cameo deco",
+      "tags": "portrait picture bingkai art deco diamond permata",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#274038\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 5H79Q80 20 95 21V99Q80 100 79 115H21Q20 100 5 99V21Q20 20 21 5Z\"/><g transform=\"translate(5 6)scale(.9 .9)\"><path fill=\"none\" stroke=\"#ACE17C\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 5H79Q80 20 95 21V99Q80 100 79 115H21Q20 100 5 99V21Q20 20 21 5Z\"/></g><g transform=\"translate(9 10.8)scale(.82 .82)\"><path fill=\"none\" stroke=\"#274038\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 5H79Q80 20 95 21V99Q80 100 79 115H21Q20 100 5 99V21Q20 20 21 5Z\"/></g><path fill=\"#ACE17C\" stroke=\"#274038\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 53Q8.89 59.11 15 60Q8.89 60.89 8 67Q7.11 60.89 1 60Q7.11 59.11 8 53Z\"/><path fill=\"#ACE17C\" stroke=\"#274038\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M92 53Q92.89 59.11 99 60Q92.89 60.89 92 67Q91.11 60.89 85 60Q91.11 59.11 92 53Z\"/>",
+      "style": "Retro"
+    },
+    {
+      "id": "decor-frames-cut-corner-inlay",
+      "name": "Cut corner inlay",
+      "tags": "portrait picture bingkai rainbow pelangi retro",
+      "w": 100,
+      "h": 120,
+      "body": "<path fill=\"none\" stroke=\"#40254C\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 4H80L96 20V100L80 116H20L4 100V20Z\"/><g transform=\"translate(3.75 4.5)scale(.93 .93)\"><path fill=\"none\" stroke=\"#D24565\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 4H80L96 20V100L80 116H20L4 100V20Z\"/></g><g transform=\"translate(7.5 9)scale(.85 .85)\"><path fill=\"none\" stroke=\"#FFC962\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 4H80L96 20V100L80 116H20L4 100V20Z\"/></g><g transform=\"translate(10.25 12.3)scale(.8 .8)\"><path fill=\"none\" stroke=\"#40254C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 4H80L96 20V100L80 116H20L4 100V20Z\"/></g>",
+      "style": "Retro"
+    }
+  ]
+}

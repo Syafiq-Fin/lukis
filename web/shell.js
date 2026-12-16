@@ -6,7 +6,9 @@ function artboardOptions(s, p) {
     '<section class="group pageControls"><div class="row"><h3>Format</h3><span class="sub">1080 × ' +
     SIZES[size] +
     ' px</span></div>' +
-    '<div id="pageFormats"></div><p class="alert" id="warning" hidden>Some text extends beyond its frame. Adjust its size or position before export.</p></section>' +
+    '<div id="pageFormats"></div>' +
+    button('smartResize', 'Smart resize', 'resizePage', 'border') +
+    '<p class="alert" id="warning" hidden>Some text extends beyond its frame. Adjust its size or position before export.</p></section>' +
     '<section class="group pageColour"><div class="row"><h3>Colours</h3>' +
     button('resetPaint', 'Reset', 'reset', 'quiet') +
     '</div>' +
@@ -28,7 +30,8 @@ function artboardOptions(s, p) {
       )
       .join('') +
     '</div>' +
-    button('artworkPalettes', 'Artwork palettes', 'paletteKit') +
+    '<div class="kitActions">' + button('artworkPalettes', 'Palettes', 'paletteKit') +
+    button('openKit', 'Brand Kit', 'brandKit') + '</div>' +
     ditherButton(s.dither) +
     '</section>' +
     '<section class="group guideGroup"><button id="guidesBtn" class="sectionTitle">' +
@@ -46,7 +49,10 @@ function wireBoard(s) {
     .querySelectorAll('#panel .swatch')
     .forEach((b, i) => (b.onclick = () => theme('bg', palette[i])));
   for (const k of ['bg', 'accent']) on(k, (v) => theme(k, v));
+  act('smartResize', resizeDialog);
   act('artworkPalettes', showArtworkPalettes);
+  $('artworkPalettes').ariaLabel = 'Artwork palettes';
+  act('openKit', () => brandKitDialog());
   act('artworkDither', showDither);
   $('resetPaint').ariaLabel = $('resetPaint').title = 'Reset background and accent';
   act('resetPaint', () => {
@@ -128,16 +134,82 @@ function markTemplate() {
     else b.removeAttribute('aria-current');
   });
 }
+function syncPanelControls() {
+  const focus = main.classList.contains('focusOnly'),
+    folded = main.classList.contains('foldRight'),
+    button = $('focusMode');
+  $('libraryBody').inert = main.classList.contains('foldLeft');
+  $('left').inert = focus;
+  $('right').inert = focus || folded;
+  button.innerHTML = icon(focus ? 'collapse' : folded ? 'panel' : 'expand');
+  button.setAttribute('aria-pressed', String(focus));
+  button.title = focus ? 'Show panels (Shift F)' : folded ? 'Show inspector' : 'Hide panels (Shift F)';
+}
+
+// Commit the new grid in one layout pass. Animate back from the previous
+// screen positions so resizing the desk never runs the camera on every frame.
+const reducePanelMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let deskAnimations = [];
+function stopPanelMotion() {
+  for (const a of deskAnimations) a.cancel();
+  deskAnimations = [];
+  main.classList.remove('shifting');
+}
+function setFold(name, folded) {
+  if (main.classList.contains(name) === folded) return;
+  const animate = !narrow() && !reducePanelMotion.matches && !!view.animate;
+  const controls = animate
+    ? [...main.querySelectorAll('.tools, #canvasBar > :not(.mobile), #onObject')]
+    : [];
+  // Capture before cancelling so another click can reverse a slide in flight.
+  const first = animate && [holder, ...controls].map((el) => el.getBoundingClientRect());
+  stopPanelMotion();
+  main.classList.add('panelMotion');
+  main.classList.toggle(name, folded);
+  syncPanelControls();
+  if (!animate) return;
+
+  fit();
+  const style = getComputedStyle(main);
+  const timing = {
+    duration: parseFloat(style.getPropertyValue(folded ? '--panel-out' : '--panel-in')),
+    easing: style.getPropertyValue('--panel-ease'),
+  };
+  const last = [holder, ...controls].map((el) => el.getBoundingClientRect());
+  const origin = view.getBoundingClientRect();
+  main.classList.add('shifting');
+  for (const [i, el] of [view, ...controls].entries()) {
+    const a = first[i], b = last[i];
+    if (!a.width || !b.width) continue;
+    // A narrow desk moves the zoom bar between the top and bottom edges.
+    // Don't fly it across the artwork when crossing that breakpoint.
+    if (i && Math.abs(a.y - b.y) > origin.height / 2) {
+      deskAnimations.push(el.animate({ opacity: [0, 1] }, timing));
+      continue;
+    }
+    const scale = i ? 1 : a.width / b.width;
+    const x = a.x - b.x + (1 - scale) * (b.x - origin.x);
+    const y = a.y - b.y + (1 - scale) * (b.y - origin.y);
+    if (x || y || scale !== 1)
+      deskAnimations.push(el.animate([
+        { translate: x + 'px ' + y + 'px', scale: String(scale) },
+        { translate: '0px 0px', scale: '1' },
+      ], timing));
+  }
+  const running = deskAnimations;
+  Promise.allSettled(running.map((a) => a.finished)).then(() => {
+    if (running !== deskAnimations) return;
+    stopPanelMotion();
+    positionActions();
+  });
+}
 function foldLibrary() {
   if (narrow()) side();
-  else main.classList.add('foldLeft');
+  else setFold('foldLeft', true);
 }
 function toggleFocus() {
   if (narrow()) return;
-  const on = main.classList.toggle('focusOnly');
-  $('focusMode').innerHTML = icon(on ? 'collapse' : 'expand');
-  $('focusMode').setAttribute('aria-pressed', String(on));
-  $('focusMode').title = on ? 'Show panels (Shift F)' : 'Hide panels (Shift F)';
+  setFold('focusOnly', !main.classList.contains('focusOnly'));
 }
 function lockCurrent() {
   if (!selection.size) return;
@@ -183,6 +255,7 @@ function showObjectActions() {
           l.kind === 'image' ? 'crop' : 'pencil',
           '',
         )) +
+    contextTools(l, multi) +
     '<i class="line"></i>' +
     toolButton('objCopy', 'copy', 'Duplicate') +
     toolButton('objLock', 'lock', 'Lock') +
@@ -196,6 +269,7 @@ function showObjectActions() {
       panel();
     } else editCurrent();
   });
+  wireContextTools();
   act('objCopy', () => {
     copyLayers();
     pasteLayers();
@@ -235,9 +309,11 @@ function positionActions() {
     return;
   }
   bar.hidden = false;
+  const toolbar = $('canvasBar');
+  const firstRow = toolbar.offsetTop < r.height / 2 ? toolbar.offsetTop + toolbar.offsetHeight + 8 : 12;
   let y = top - bar.offsetHeight - 49;
-  if (y < 12) y = bottom + 14;
-  if (y + bar.offsetHeight > r.height - 82) y = 9;
+  if (y < firstRow) y = bottom + 16;
+  if (y + bar.offsetHeight > r.height - 82) y = firstRow;
   bar.style.left = clamp((left + right - bar.offsetWidth) / 2, 6, r.width - bar.offsetWidth - 6) + 'px';
   bar.style.top = y + 'px';
 }
@@ -246,12 +322,16 @@ function openSection(id) {
   showLibrary(id);
   side('left');
 }
+function hideViews(restoreFocus = false) {
+  if ($('viewMenu').hidden) return;
+  $('viewMenu').hidden = true;
+  $('zoomMenu').setAttribute('aria-expanded', 'false');
+  if (restoreFocus) $('zoomMenu').focus({ preventScroll: true });
+}
 function showViews() {
   const menu = $('viewMenu');
-  if (!menu.hidden) {
-    menu.hidden = true;
-    return;
-  }
+  if (!menu.hidden) return hideViews();
+  $('zoomMenu').setAttribute('aria-expanded', 'true');
   menu.innerHTML =
     button('vFit', 'Fit current design', 'fit', '') +
     button('vAll', 'Fit all (' + boardMap.size + ')', 'grid', '') +
@@ -265,6 +345,8 @@ function showViews() {
       '',
     );
   menu.hidden = false;
+  menu.scrollTop = 0;
+  if ($('zoomMenu').matches(':focus-visible')) menu.firstElementChild.focus({ preventScroll: true });
   for (const [id, fn] of Object.entries({
     vFit: centerBoard,
     vAll: overview,
@@ -274,7 +356,7 @@ function showViews() {
     vDots: () => view.classList.toggle('plain'),
   })) {
     act(id, () => {
-      menu.hidden = true;
+      hideViews(true);
       fn();
     });
   }
@@ -351,16 +433,17 @@ function blankPage() {
 }
 function setupShell() {
   if (!/Mac|iPhone|iPad/.test(navigator.platform)) $('cmdHint').textContent = 'Ctrl K';
-  act('toggleRight', () => {
-    main.classList.add('foldRight');
-    $('focusMode').title = 'Show inspector';
-    $('focusMode').innerHTML = icon('panel');
-  });
+  function toggleInspector(event) {
+    const collapse = event.currentTarget === $('toggleRight');
+    const keyboard = event.currentTarget.matches(':focus-visible');
+    setFold('foldRight', collapse);
+    if (keyboard) $(collapse ? 'restoreRight' : 'toggleRight').focus({ preventScroll: true });
+  }
+  act('toggleRight', toggleInspector);
+  act('restoreRight', toggleInspector);
   act('focusMode', () => {
     if (main.classList.contains('foldRight') && !main.classList.contains('focusOnly')) {
-      main.classList.remove('foldRight');
-      $('focusMode').title = 'Hide panels (Shift F)';
-      $('focusMode').innerHTML = icon('expand');
+      setFold('foldRight', false);
       return;
     }
     toggleFocus();
@@ -370,19 +453,40 @@ function setupShell() {
   act('mobileShape', () => openSection('elements'));
   act('createDesign', () => newBoardDialog());
   act('zoomMenu', showViews);
+  $('viewMenu').onkeydown = (event) => {
+    const buttons = Array.from($('viewMenu').children);
+    const index = buttons.indexOf(event.target);
+    const next = {
+      ArrowUp: (index + buttons.length - 1) % buttons.length,
+      ArrowDown: (index + 1) % buttons.length,
+      Home: 0, End: buttons.length - 1,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    event.stopPropagation();
+    buttons[next].focus();
+  };
   document.addEventListener('pointerdown', (e) => {
-    if (!e.target.closest('#viewMenu,#zoomMenu')) $('viewMenu').hidden = true;
-    $('tip').hidden = true;
+    if (deskAnimations.length && e.target.closest('#viewport')) stopPanelMotion();
+    if (!e.target.closest('#viewMenu,#zoomMenu')) hideViews();
+    clearHint();
   });
+  reducePanelMotion.addEventListener('change', stopPanelMotion);
   matchMedia('(max-width:980px)').addEventListener('change', () => {
-    main.classList.remove('foldLeft', 'foldRight', 'focusOnly');
+    stopPanelMotion();
+    main.classList.remove('foldLeft', 'foldRight', 'focusOnly', 'panelMotion');
+    syncPanelControls();
     side();
     placeFormats();
-    $('viewMenu').hidden = true;
+    hideViews();
   });
   window.addEventListener('resize', () => {
+    stopPanelMotion();
     placeFormats();
-    $('viewMenu').hidden = true;
+    hideViews();
+  });
+  document.addEventListener('focusin', (e) => {
+    if (!$('viewMenu').hidden && !e.target.closest('#viewMenu,#zoomMenu')) hideViews();
   });
   document.addEventListener('pointerover', hint);
   document.addEventListener('pointerout', clearHint);
@@ -399,18 +503,22 @@ function clearHint() {
   $('tip').hidden = true;
 }
 function hint(e) {
-  const b = e.target.closest('button[title]');
-  if (!b || narrow() || $('modal').open || b.closest('#tiles,#holder,#neighbors')) return;
+  const b = e.target.closest('button[title],button[data-format]');
+  if (!b || e.pointerType === 'touch' || (narrow() && !b.dataset.format) || $('modal').open || b.closest('#tiles,#holder,#neighbors')) return;
   clearHint();
   tipTimer = setTimeout(() => {
     if (!b.isConnected || !b.matches(':hover') || $('modal').open) return;
     const tip = $('tip'),
       r = b.getBoundingClientRect();
-    tip.textContent = b.title;
+    tip.textContent = b.dataset.format
+      ? b.getAttribute('aria-label') + ' · ' + b.getAttribute('aria-description')
+      : b.title;
     tip.hidden = false;
     tip.style.left =
       clamp(r.left + r.width / 2 - tip.offsetWidth / 2, 8, innerWidth - tip.offsetWidth - 8) + 'px';
-    tip.style.top = (r.top < 48 ? r.bottom + 6 : r.top - tip.offsetHeight - 7) + 'px';
+    const above = r.top - tip.offsetHeight - 8;
+    const showBelow = above < 8 || (b.closest('#canvasBar') && r.top < innerHeight / 2);
+    tip.style.top = clamp(showBelow ? r.bottom + 8 : above, 8, innerHeight - tip.offsetHeight - 8) + 'px';
   }, 480);
 }
 
@@ -421,7 +529,8 @@ function keepInView() {
     l = selected && layer();
   let shift = 0;
   if (sheet && b && l && tab === 'design') {
-    const room = $('right').getBoundingClientRect().top - view.getBoundingClientRect().top;
+    // Measure the docked sheet, even while it is sliding up.
+    const room = view.clientHeight - $('right').offsetHeight;
     const centre = (b.y + l.y + l.h / 2 - cam.y) * cam.z + view.clientHeight / 2;
     const bottom = centre + (bounds(l).h * cam.z) / 2;
     if (bottom > room - 15) shift = Math.min(0, room * 0.5 - centre);

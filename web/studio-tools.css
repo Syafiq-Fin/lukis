@@ -3,7 +3,7 @@ dialog:has(.st-tools) {
 }
 .st-tools {
   display: grid;
-  gap: 14px;
+  gap: var(--ui-4);
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -23,7 +23,7 @@ dialog:has(.st-tools) {
 }
 .st-tools label:not(.st-check) {
   display: grid;
-  gap: 6px;
+  gap: var(--ui-2);
   font-weight: 600;
   min-width: 0;
 }
@@ -32,19 +32,25 @@ dialog:has(.st-tools) {
   max-width: 100%;
   min-width: 0;
   font-weight: 500;
-  min-height: 38px;
+  min-height: max(40px, var(--ui-control));
+}
+.st-tools select {
+  text-overflow: ellipsis;
 }
 .st-tools button {
-  min-height: 40px;
+  min-height: max(40px, var(--ui-control));
 }
 .st-tools .seg button {
   flex: 1;
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.25;
 }
 .st-strip,
 .st-pair,
 .st-grid {
   display: grid;
-  gap: 10px;
+  gap: var(--ui-2);
   grid-template-columns: repeat(2, minmax(0, 1fr));
   min-width: 0;
 }
@@ -65,23 +71,30 @@ dialog:has(.st-tools) {
   height: min(25vh, 230px);
   background: var(--board);
   border-radius: var(--r);
-  padding: 10px;
+  padding: var(--ui-2);
 }
 .st-tools figcaption {
   text-align: center;
   color: var(--muted);
   font-size: 11px;
-  margin-top: 6px;
+  margin-top: var(--ui-1);
 }
 .st-check {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--ui-2);
   border: 1px solid var(--line);
   border-radius: var(--r);
-  padding: 11px;
+  padding: var(--ui-3);
   cursor: pointer;
   min-width: 0;
+}
+.st-check:hover {
+  background: var(--cool);
+}
+.st-check:has(input:focus-visible) {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
 }
 .st-check:has(input:checked) {
   border-color: var(--action);
@@ -94,8 +107,9 @@ dialog:has(.st-tools) {
 .st-check input[type='checkbox'] {
   accent-color: var(--action);
   padding: 0;
-  width: 17px;
-  height: 17px;
+  width: var(--ui-4);
+  height: var(--ui-4);
+  min-height: 0;
   flex: none;
   margin: 0;
   appearance: auto;

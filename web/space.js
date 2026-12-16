@@ -44,14 +44,20 @@ function centerBoard() {
   cam.y = b.y + b.h / 2;
   cam.id = b.id;
   cam.auto = true;
+  // Reserve the actual touch controls, including the home indicator inset.
+  // Leave width-limited pages centred unless the caption needs more room.
+  const bar = $('canvasBar'),
+    height = view.clientHeight,
+    topBar = bar.offsetTop < height / 2,
+    captionHeight = parseFloat(getComputedStyle($('caption')).height),
+    above = topBar ? bar.offsetTop + bar.offsetHeight + captionHeight + 8 : 64,
+    below = Math.max(90, height - document.querySelector('.tools').offsetTop + 12);
   cam.z = Math.max(
     0.01,
-    Math.min(
-      (view.clientWidth - (narrow() ? 38 : 96)) / 1080,
-      (view.clientHeight - (narrow() ? 174 : 154)) / b.h,
-    ),
+    Math.min((view.clientWidth - (narrow() ? 38 : 96)) / 1080, (height - above - below) / b.h),
   );
-  cam.y += (narrow() ? 0 : 13) / cam.z;
+  const spare = (height - cam.z * b.h) / 2;
+  cam.y += (topBar ? Math.min(0, spare - above) : 13) / cam.z;
   camera();
 }
 function fit() {
@@ -77,13 +83,23 @@ function frameBoards(a) {
   cam.y += (narrow() ? 0 : 22) / cam.z;
   camera();
 }
-function zoomAt(mult, x = view.clientWidth / 2, y = view.clientHeight / 2) {
+// Keep pointer coordinates exact while coalescing high-frequency wheel and
+// pinch input to one visual update per display frame.
+let viewFrame = 0;
+function scheduleView() {
+  if (!viewFrame) viewFrame = requestAnimationFrame(() => {
+    viewFrame = 0;
+    camera();
+  });
+}
+function zoomAt(mult, x = view.clientWidth / 2, y = view.clientHeight / 2, defer = false) {
   const old = cam.z;
   cam.auto = false;
   cam.z = clamp(old * mult, 0.0001, 5);
   cam.x += (x - view.clientWidth / 2) * (1 / old - 1 / cam.z);
   cam.y += (y - view.clientHeight / 2) * (1 / old - 1 / cam.z);
-  camera();
+  if (defer) scheduleView();
+  else camera();
 }
 function place(el, b, viewportW, viewportH) {
   const x = (b.x - cam.x) * cam.z + viewportW / 2,
@@ -181,6 +197,10 @@ function loadNearby() {
   if (cameraQueue.length) cameraFrame = requestAnimationFrame(loadNearby);
 }
 function camera() {
+  if (viewFrame) {
+    cancelAnimationFrame(viewFrame);
+    viewFrame = 0;
+  }
   const b = board();
   if (!b) return;
   // Collect dimensions first. Reading layout after each thumbnail write
@@ -360,9 +380,9 @@ function newBoardDialog(tpl) {
   });
 }
 // Reserve a clear strip of canvas for the set. One edit keeps undo and redo atomic.
-function addRestaurantKit(pieces) {
+function insertBoardSet(pieces) {
   if ((doc.boards?.length || 0) + pieces.length > 1000)
-    return error('This project needs room for three more artboards. The limit is 1,000.');
+    return error('This project needs room for ' + pieces.length + ' more artboards. The limit is 1,000.');
   const stride = 1350;
   const strip = stride * (pieces.length + 1);
   let start = -strip;
@@ -390,32 +410,52 @@ function addRestaurantKit(pieces) {
   side();
   frameBoards(ids.map((id) => boardMap.get(id)));
 }
+function addRestaurantKit(pieces) {
+  insertBoardSet(pieces);
+}
+
+function independentCopy(scene, name) {
+  const product = {
+    ...row(),
+    sku: 'L' + uid(),
+    name_en: name,
+    name_ms: name,
+    independent: true,
+    lang: scene.lang,
+    size: scene.size,
+  };
+  delete product.restaurantKit;
+  make(product, product.lang, product.size);
+  scene.sku = product.sku;
+  separateComponents(scene);
+  // Freeze the current campaign values. The copy has its own editable layers.
+  const ids = new Set(scene.layers.map((a) => a.id));
+  for (const a of scene.layers) {
+    if (!['price', 'cta', 'title'].includes(a.id)) continue;
+    const fixed = 'fixed-' + a.id;
+    a.id = ids.has(fixed) ? uid() : fixed;
+  }
+  return { product, scene };
+}
+
 function addBoard(content, name, z) {
   if (doc.boards?.length >= 1000)
     return error('This project has reached its limit of 1,000 extra artboards.');
   const current = board(),
-    source = design(),
-    p = { ...row(), sku: 'L' + uid(), name_en: name, name_ms: name, independent: true, lang, size: z };
-  // Ordinary new boards and copies are independent of their source kit.
-  delete p.restaurantKit;
-  const ref = make(row(), lang, z);
-  let s = { ...ref, bg: '#FFFFFF', layers: [] };
-  if (content === 'copy') {
-    s = structuredClone(source);
-    const ratio = SIZES[z] / SIZES[s.size];
-    s.layers.forEach((a) => {
-      a.y *= ratio;
-      a.h *= ratio;
-    });
-  } else if (content !== 'blank') s = findTemplate(content).build(ref);
-  Object.assign(s, {
-    sku: p.sku,
-    size: z,
-    lang,
-    template: content === 'copy' ? source.template : content,
-  });
-  // Extra artboards have no CSV bindings.
-  for (const a of s.layers) if (['price', 'cta', 'title'].includes(a.id)) a.id = 'fixed-' + a.id;
+    ref = make(row(), lang, z);
+  let p, s;
+  try {
+    const art =
+      content === 'copy'
+        ? resizedScene(design(), z, 'adapt')
+        : content === 'blank'
+          ? { ...ref, bg: '#FFFFFF', layers: [] }
+          : findTemplate(content).build(ref);
+    if (content !== 'copy') art.template = content;
+    ({ product: p, scene: s } = independentCopy(art, name));
+  } catch (err) {
+    return error(err);
+  }
   let x = current.x + 1350,
     y = current.y;
   const blocked = () =>
@@ -493,12 +533,13 @@ function initCamera() {
           Math.exp(-clamp(e.deltaY, -180, 180) * (e.ctrlKey ? 0.008 : 0.0025)),
           e.clientX - r.left,
           e.clientY - r.top,
+          true,
         );
       } else {
         cam.auto = false;
         cam.x += (e.shiftKey ? e.deltaY : e.deltaX) / cam.z;
         cam.y += (e.shiftKey ? 0 : e.deltaY) / cam.z;
-        camera();
+        scheduleView();
       }
     },
     { passive: false },
@@ -510,6 +551,7 @@ function initCamera() {
   view.addEventListener(
     'pointerdown',
     (e) => {
+      if (viewFrame) camera();
       if (e.target.closest('textarea,input,[contenteditable]')) return;
       if (e.pointerType === 'touch') contacts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       const grab = cam.space || cam.mode === 'pan' || e.button === 1;
@@ -553,7 +595,7 @@ function initCamera() {
           r = view.getBoundingClientRect();
         cam.x -= (n.x - old.x) / cam.z;
         cam.y -= (n.y - old.y) / cam.z;
-        zoomAt(n.d / old.d, n.x - r.left, n.y - r.top);
+        zoomAt(n.d / old.d, n.x - r.left, n.y - r.top, true);
         pull.pinch = n;
       } else if (pull.id === e.pointerId) {
         cam.auto = false;
@@ -600,6 +642,12 @@ function startMarquee(e) {
     el,
     r: el.getBoundingClientRect(),
   }));
+  const folders = componentGroups(design().layers, 'layerGroup');
+  const peers = new Map();
+  for (const group of folders.values()) {
+    const ids = group.filter(l => !l.locked).map(l => l.id);
+    for (const id of ids) peers.set(id, ids);
+  }
   const set = new Set(e.shiftKey ? selection : []),
     events = new AbortController(),
     opts = { signal: events.signal };
@@ -628,8 +676,11 @@ function startMarquee(e) {
     current = new Set(set);
     for (const { el, r } of targets) {
       const id = el.dataset.id;
-      if (r.right >= x && r.left <= x + w && r.top <= y + h && r.bottom >= y) current.add(id);
-      el.classList.toggle('selected', current.has(id));
+      if (r.right >= x && r.left <= x + w && r.top <= y + h && r.bottom >= y)
+        for (const peer of peers.get(id) || [id]) current.add(peer);
+    }
+    for (const { el } of targets) {
+      el.classList.toggle('selected', current.has(el.dataset.id));
     }
     measureAt(ev, current.size + ' selected');
   }

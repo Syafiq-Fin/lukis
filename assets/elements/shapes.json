@@ -1,0 +1,162 @@
+[
+  {
+    "id": "star",
+    "name": "Star",
+    "tags": "bintang lima five pointed favourite rating",
+    "w": 100,
+    "h": 100,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M50 1L63.52 31.39L96.6 34.86L71.87 57.11L78.8 89.64L50 73L21.2 89.64L28.13 57.11L3.4 34.86L36.48 31.39Z\"/>"
+  },
+  {
+    "id": "heart",
+    "name": "Heart",
+    "tags": "love hati kasih cinta valentines",
+    "w": 100,
+    "h": 100,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M50 94C40 85 1 57 1 31C1 3 35 -5 50 21C65 -5 99 3 99 31C99 57 60 85 50 94Z\"/>"
+  },
+  {
+    "id": "triangle",
+    "name": "Triangle",
+    "tags": "segi tiga segitiga pyramid mountain",
+    "w": 100,
+    "h": 89,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M50 1L99 88H1Z\"/>"
+  },
+  {
+    "id": "diamond",
+    "name": "Diamond",
+    "tags": "berlian permata kite belah ketupat rhombus",
+    "w": 84,
+    "h": 100,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M42 1L83 50L42 99L1 50Z\"/>"
+  },
+  {
+    "id": "hexagon",
+    "name": "Hexagon",
+    "tags": "segi enam hex honeycomb",
+    "w": 100,
+    "h": 88,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M25 1H75L99 44L75 87H25L1 44Z\"/>"
+  },
+  {
+    "id": "pentagon",
+    "name": "Pentagon",
+    "tags": "segi lima house rumah",
+    "w": 100,
+    "h": 100,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M50 1L96.6 34.86L78.8 89.64L21.2 89.64L3.4 34.86Z\"/>"
+  },
+  {
+    "id": "half-circle",
+    "name": "Half circle",
+    "tags": "separuh bulat semicircle semi circle sunset",
+    "w": 100,
+    "h": 51,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M1 50A49 49 0 0 1 99 50Z\"/>"
+  },
+  {
+    "id": "quarter-circle",
+    "name": "Quarter circle",
+    "tags": "suku bulatan corner fan kipas",
+    "w": 100,
+    "h": 100,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M1 1A98 98 0 0 1 99 99H1Z\"/>"
+  },
+  {
+    "id": "ring",
+    "name": "Ring",
+    "tags": "donut doughnut round circle outline lubang cincin bulat",
+    "w": 100,
+    "h": 100,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M1 50a49 49 0 1 0 98 0a49 49 0 1 0 -98 0ZM18 50a32 32 0 1 0 64 0a32 32 0 1 0 -64 0Z\"/>"
+  },
+  {
+    "id": "plus",
+    "name": "Plus",
+    "tags": "cross tambah pangkah salib",
+    "w": 100,
+    "h": 100,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M35 1H65V35H99V65H65V99H35V65H1V35H35Z\"/>"
+  },
+  {
+    "id": "crescent",
+    "name": "Crescent",
+    "tags": "bulan sabit ramadan raya moon night",
+    "w": 89,
+    "h": 100,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M76 14C28 4 24 83 84 79A45 45 0 1 1 76 14Z\"/>"
+  },
+  {
+    "id": "bolt",
+    "name": "Bolt",
+    "tags": "electric lightning flash petir kilat",
+    "w": 81,
+    "h": 100,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M44 1H76L51 38H77L13 99L30 57H4Z\"/>"
+  },
+  {
+    "id": "cloud",
+    "name": "Cloud",
+    "tags": "sky weather awan langit",
+    "w": 120,
+    "h": 74,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M27 72C-5 72 -6 33 19 29C21 2 59 -9 74 19C92 11 109 26 107 42C127 49 120 72 102 72Z\"/>"
+  },
+  {
+    "id": "droplet",
+    "name": "Droplet",
+    "tags": "raindrop hujan air titisan water tear",
+    "w": 76,
+    "h": 100,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M38 1C34 14 1 46 1 62A37 37 0 0 0 75 62C75 46 42 14 38 1Z\"/>"
+  },
+  {
+    "id": "pebble",
+    "name": "Pebble",
+    "tags": "batu organic blob asymmetric liquid",
+    "w": 100,
+    "h": 100,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M2 48C8 22 37 -3 65 2S107 48 94 77S19 106 5 77Q-1 66 2 48Z\"/>"
+  },
+  {
+    "id": "leaf",
+    "name": "Leaf",
+    "tags": "daun petal kelopak diagonal",
+    "w": 100,
+    "h": 100,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M1 99Q-1 38 19 19Q38 -1 99 1Q101 62 81 81Q62 101 1 99Z\"/>"
+  },
+  {
+    "id": "slanted-block",
+    "name": "Slanted block",
+    "tags": "parallelogram banner parallelogram condong segi empat selari",
+    "w": 130,
+    "h": 76,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M26 1H129L104 75H1Z\"/>"
+  },
+  {
+    "id": "capsule",
+    "name": "Capsule",
+    "tags": "pill rounded rectangle bujur butang button",
+    "w": 150,
+    "h": 72,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M36 1H114A35 35 0 0 1 114 71H36A35 35 0 0 1 36 1Z\"/>"
+  },
+  {
+    "id": "clover",
+    "name": "Clover",
+    "tags": "quatrefoil four flower bunga empat lucky",
+    "w": 100,
+    "h": 100,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M26 26A24 24 0 0 1 74 26A24 24 0 0 1 74 74A24 24 0 0 1 26 74A24 24 0 0 1 26 26Z\"/>"
+  },
+  {
+    "id": "asterisk",
+    "name": "Asterisk",
+    "tags": "retro sun bintang matahari eight rays",
+    "w": 100,
+    "h": 100,
+    "body": "<path fill=\"#322D42\" fill-rule=\"evenodd\" d=\"M42.33 1.6L57.67 1.6L57.65 31.52L78.8 10.36L89.64 21.2L68.48 42.35L98.4 42.33L98.4 57.67L68.48 57.65L89.64 78.8L78.8 89.64L57.65 68.48L57.67 98.4L42.33 98.4L42.35 68.48L21.2 89.64L10.36 78.8L31.52 57.65L1.6 57.67L1.6 42.33L31.52 42.35L10.36 21.2L21.2 10.36L42.35 31.52Z\"/>"
+  }
+]

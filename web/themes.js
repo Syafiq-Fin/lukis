@@ -1,10 +1,10 @@
 'use strict';
 // Loaded in the head so the opening screen uses the same colours as the editor.
-const editorThemeNames = ['Lukis', 'Classic', 'Clay', 'Midnight', 'Lagoon', 'Plum'];
+const editorThemeNames = ['Volt', 'Sorbet', 'Ember', 'Lukis', 'Classic', 'Clay', 'Midnight', 'Lagoon', 'Plum'];
 const themeKey = 'lukis.theme';
 const deskDitherKey = 'lukis.deskDither';
 const themeRoot = document.documentElement;
-themeRoot.dataset.theme = 'lukis';
+themeRoot.dataset.theme = 'volt';
 themeRoot.dataset.deskDither = 'on';
 try {
   const saved = localStorage.getItem(themeKey);
@@ -15,6 +15,19 @@ try {
   // Storage can be disabled even when the offline editor is available.
 }
 
+// Offline builds can be opened from a separate local document with its own
+// isolated storage. Honour a known theme only, without touching the project.
+if (location.protocol === 'file:') {
+  const url = new URL(location.href);
+  const id = url.searchParams.get('theme');
+  if (editorThemeNames.some(name => name.toLowerCase() === id)) {
+    themeRoot.dataset.theme = id;
+    try { localStorage.setItem(themeKey, id); } catch {}
+    url.searchParams.delete('theme');
+    try { history.replaceState(null, '', url); } catch {}
+  }
+}
+
 function showEditorThemes() {
   // Each miniature uses the real editor tokens, scoped inside the radio label.
   const options = editorThemeNames.map((name) => {
@@ -23,13 +36,15 @@ function showEditorThemes() {
       <input type="radio" name="editorTheme" value="${id}" ${themeRoot.dataset.theme === id ? 'checked' : ''}>
       <svg class="themePreview" data-theme="${id}" viewBox="0 0 144 82" aria-hidden="true">
         <rect width="144" height="82" fill="var(--paper)"/>
+        <path d="M0 0H144V17H0Z" fill="var(--themeTop, var(--paper))"/>
+        <path d="M0 17H27V82H0Z" fill="var(--themeRail, var(--paper))"/>
         <path d="M0 17H144M27 17V82M117 17V82" stroke="var(--line)"/>
         <path d="M28 18H116V82H28Z" fill="var(--board)"/>
-        <rect class="themeDesk" x="28" y="50" width="88" height="32" fill="var(--action)"/>
+        <rect class="themeDesk" x="28" y="50" width="88" height="32" fill="var(--themePrint, var(--action))"/>
         <g fill="var(--action)">
-          <circle cx="9" cy="8.5" r="4"/>
-          <rect x="113" y="5" width="25" height="7" rx="2"/>
-          <rect x="6" y="24" width="15" height="10" rx="2"/>
+          <circle cx="9" cy="8.5" r="4" fill="var(--brand-loop)"/>
+          <rect x="113" y="5" width="25" height="7" rx="2" fill="var(--themeExport, var(--action))"/>
+          <rect x="6" y="24" width="15" height="10" rx="2" fill="var(--themeSpot, var(--action))"/>
         </g>
         <path d="M17 8.5H37M124 26H137" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
         <path d="M8 42H19M8 51H19M8 60H19M124 36H137M124 44H133" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/>

@@ -325,7 +325,11 @@
     const sample = desk.querySelector('template').content.firstElementChild.cloneNode(true);
     sample.hidden = i >= 2;
     sample.classList.add(i % 2 ? 'right' : 'left');
-    sample.querySelector('.cursor span').textContent = i % 2 ? 'AI' : 'You';
+    const badge = sample.querySelector('.cursor span');
+    if (i % 2) {
+      badge.className = 'assistantMarks';
+      badge.append(...Array.from(document.getElementById('inviteCursor').children, logo => logo.cloneNode(true)));
+    } else badge.textContent = 'You';
     desk.append(sample);
     return sample.querySelector('.print');
   });
